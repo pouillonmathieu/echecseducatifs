@@ -56,7 +56,8 @@
   "Continuer": "Continue",
   "Pause": "Pause",
   "Revoir la consigne": "See the instructions again",
-  "Compris": "Got it"
+  "Compris": "Got it",
+  "Crok'Pom'": "Chomp'Pom'"
  },
  "index.html": {
   "Les échecs, en petits jeux.": "Chess, in little games.",
@@ -151,13 +152,12 @@
   "À l'aveugle": "Blindfold",
   "Joue une partie contre l'ordinateur sans voir l'échiquier.": "Play a game against the computer without seeing the board.",
   "La mer rouge": "The Red Sea",
-  "Croque toutes les pommes en le moins de coups possible.": "Munch all the apples in as few moves as possible.",
+  "Croque toutes les pommes en le moins de coups possible.": "Chomp all the apples in as few moves as possible.",
   "Tours contre fous": "Rooks vs bishops",
   "Les tours doivent prendre 3 fous, les fous 2 tours.": "The rooks must take 3 bishops, the bishops 2 rooks.",
   "Petit poisson, peut-on traverser ? Fais passer tes pions !": "Little fish, may we cross? Get your pawns across!"
  },
  "identiques": [
-  "Crok'Pom'",
   "Auto",
   "CC BY-SA 3.0",
   "Colin M. L. Burnett",

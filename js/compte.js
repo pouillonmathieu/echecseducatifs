@@ -21,7 +21,7 @@
 
   // les jeux, dans l'ordre de l'accueil (id = dossier jeux/<id>/)
   const JEUX = [
-    ['crok', 'Crok\'Pom\'', 'Crok\'Pom\''], ['labyrinthe', 'Le labyrinthe', 'The maze'], ['roi', 'Capture le roi', 'Capture the king'],
+    ['crok', 'Crok\'Pom\'', 'Chomp\'Pom\''], ['labyrinthe', 'Le labyrinthe', 'The maze'], ['roi', 'Capture le roi', 'Capture the king'],
     ['mat', 'Mat ou pas mat ?', 'Mate or not mate?'], ['mat1', 'Mat en un', 'Mate in one'],
     ['cases', 'Trouve la case', 'Find the square'], ['notation', 'Note le coup', 'Write the move'],
     ['joue', 'Joue le coup', 'Play the move'], ['mots', 'Comment ça s\'appelle ?', 'What\'s it called?'],

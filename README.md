@@ -190,7 +190,7 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   (pour un fou, une case n'est dangereuse que s'il n'y est pas protégé : la tour qui le prendrait serait reprise).
   Défis comme le cheval de la reine (5 parties, chrono 15 s par coup), revoir les coups (`js/revoir.js`), clic-clic
   ou glisser.
-- **Crok'Pom'** (`jeux/crok/`) : une seule pièce (cavalier, fou, tour, dame ou roi ; au hasard par défaut) part d'une
+- **Crok'Pom'** (en anglais **Chomp'Pom'**, `jeux/crok/`) : une seule pièce (cavalier, fou, tour, dame ou roi ; au hasard par défaut) part d'une
   case au hasard et doit croquer toutes les pommes (`pomme.png` : la tête de Pom' sans son chapeau, avec sa tige et sa
   feuille, tirée du dessin de Pom') en le moins de coups possible. Une pomme est croquée quand la pièce s'arrête dessus ; elle ne bloque pas le
   passage. Les pommes sont posées en suivant un chemin de la pièce au hasard : un coup par pomme suffit toujours, le

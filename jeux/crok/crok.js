@@ -447,7 +447,7 @@
   function lancerLibre() {
     preparer('libre');
     document.body.dataset.chrono = 'non';
-    $('titre').textContent = 'Crok\'Pom\'';
+    $('titre').textContent = t('Crok\'Pom\'', 'Chomp\'Pom\'');
     nouveau();
   }
   function ouvrirChoix() {

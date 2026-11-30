@@ -178,7 +178,7 @@
           'Pom\' jumps anywhere and catches a pawn that isn\'t wearing the announced colour and has left its starting square… unless it is defended: another pawn just behind it, diagonally. Build pawn chains! The exclamation mark shows the pawns in danger.')],
     ],
     crok: [
-      [t('Crok\'Pom\'', 'Crok\'Pom\''),
+      [t('Crok\'Pom\'', 'Chomp\'Pom\''),
         t('Une pièce (cavalier, fou, tour, dame ou roi) a faim : aide-la à croquer toutes les pommes de l\'échiquier !',
           'A piece (knight, bishop, rook, queen or king) is hungry: help it munch all the apples on the board!')],
       [t('Croquer une pomme', 'Munching an apple'),
