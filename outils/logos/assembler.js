@@ -14,10 +14,11 @@ const recettes = {
     // les yeux inquiets de l'élément de Crok'Pom', à l'échelle du brouillon
     ['brut', imgPlace('yeux', 25 + 600 * 0.54, 351 + 60 * 0.54, 0.54)],
     ['pom', 'pom-chapeau', 476.7, 288.7, 1.25, 507, 160, 8.67],
+    // les bras (traits noirs, comme sur le brouillon), derrière les barreaux
+    ['brut', '<path d="M380 700C368 724 352 746 349 772C346 798 318 802 300 774C290 756 282 742 276 728M612 706C650 713 690 706 712 681C724 667 732 652 740 638" fill="none" stroke="#16181C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>'],
     // les barreaux (élément), espacés comme sur le brouillon
     ['brut', imgEchelle('barreaux', -55.6, -56, 1.112)],
-    // les bras (traits noirs, comme sur le brouillon) et les poings du brouillon, devant les barreaux
-    ['brut', '<path d="M380 700C368 724 352 746 349 772C346 798 318 802 300 774C290 756 282 742 276 728M612 706C650 713 690 706 712 681C724 667 732 652 740 638" fill="none" stroke="#16181C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>'],
+    // les poings du brouillon, devant les barreaux
     ['img', 'poing-g'], ['img', 'poing-d'],
   ],
   aveugle: [
