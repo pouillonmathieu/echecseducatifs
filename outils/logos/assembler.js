@@ -9,7 +9,7 @@ const imgPlace = (k, x, y, s) => `<image x="${x}" y="${y}" width="${M[k].w * s}"
 const imgEchelle = (k, ox, oy, s) => `<image x="${ox + M[k].x * s}" y="${oy + M[k].y * s}" width="${M[k].w * s}" height="${M[k].h * s}" href="${M[k].data}"/>`;
 const recettes = {
   aveugle: [
-    ['pom', 'pom-tete', 295, 515.6, 2.486, 415, 270, 0],
+    ['pom', 'pom-tete', 295, 515.6, 2.486, 415, 270, 0, 'sansYeux'],
     // le bandeau de l'élément, à l'échelle du brouillon (0,717)
     ['brut', imgEchelle('bandeau', 163.8, 239.2, 0.717)],
     ['pom', 'pom-chapeau', 450, 336.7, 2.2, 507, 160, -9.33],
@@ -45,7 +45,7 @@ const recettes = {
         g.removeAttribute('id');
         [...g.querySelectorAll('*')].forEach((el) => { if (el.isConnected && cache(el)) el.remove(); });
         g.querySelectorAll('.sourcil').forEach((el) => el.remove());
-        if (option === 'sansYeux') g.querySelectorAll('.blanc-oeil, .pupille, .lueur, .contour-oeil, .paupiere, .bord-paupiere').forEach((el) => el.remove());
+        if (option === 'sansYeux') g.querySelectorAll('.blanc-oeil, .pupille, .lueur, .contour-oeil, .paupiere, .bord-paupiere, .oeil-ferme, .pupille-oeil, .spirale').forEach((el) => el.remove());
         [g, ...g.querySelectorAll('*')].forEach((el) => {
           const st = el.getAttribute('style'); if (!st) return;
           const garde = st.split(';').map((v) => v.trim()).filter((v) => v && !/^(display:inline|visibility:visible|opacity:1|stroke-linecap:butt|stroke-linejoin:miter|transform:none|transform-origin|transform-box|fill-opacity:1|stroke:none|stroke-width:1px)/.test(v));
