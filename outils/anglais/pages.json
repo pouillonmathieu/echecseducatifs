@@ -881,7 +881,15 @@
   "Un booster multiplie l'expérience (XP) gagnée pendant quelques épreuves réussies. Un seul à la fois !": "A booster multiplies the experience (XP) you earn for a few passed challenges. One at a time!",
   "Tu as": "You have",
   "Les chapeaux de Pom'": "Pom's hats",
-  "Bientôt : des chapeaux et des accessoires pour habiller Pom'.": "Coming soon: hats and accessories to dress Pom' up."
+  "Bientôt : des chapeaux et des accessoires pour habiller Pom'.": "Coming soon: hats and accessories to dress Pom' up.",
+  "Réglages": "Settings",
+  "Son": "Sound",
+  "Recommencer l'aventure": "Restart the adventure",
+  "Tout repart de zéro": "Everything starts again from zero",
+  "Les étoiles, l'XP, les pièces, les coffres et les badges de l'aventure seront effacés. On recommence ?": "The adventure's stars, XP, coins, chests and badges will be erased. Start again?",
+  "Oui, recommencer": "Yes, restart",
+  "Annuler": "Cancel",
+  "Depuis « Mon compte »": "From “My account”"
  },
  "aventure/lecon.html": {
   "Leçon · Pom'chess": "Lesson · Pom'chess",

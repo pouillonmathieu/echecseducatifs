@@ -494,6 +494,9 @@ fenêtre de fin d'épreuve dans les jeux).
   (ou le profil de l'enfant). L'XP gagnée est aussi notée dans la progression du compte, sous le jeu « aventure »
   (`Compte.noter`) ; dans l'aventure, les réactions de Pom' ne donnent pas d'XP en plus. Les enseignants ouvrent
   l'aventure comme un jeu.
+- **Recommencer de zéro** : connecté, dans « Mon compte » (« Recommencer l'aventure » sous « Ma progression », ou dans
+  la carte de chaque enfant : sur le serveur, et sur cet appareil si c'est lui qui joue) ; sans compte, dans les
+  réglages de la carte (avec une confirmation). L'XP déjà notée dans la progression du compte reste.
 
 ## Version anglaise
 

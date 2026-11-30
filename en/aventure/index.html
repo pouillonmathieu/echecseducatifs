@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../../css/commun.css?v=202611301903">
-<link rel="stylesheet" href="../../css/jeux.css?v=202611301903">
-<link rel="stylesheet" href="../../aventure/aventure.css?v=202611301903">
-<script src="../../js/commun.js?v=202611301903"></script>
-<script src="../../js/compte.js?v=202611301903"></script>
+<link rel="stylesheet" href="../../css/commun.css?v=202611302125">
+<link rel="stylesheet" href="../../css/jeux.css?v=202611302125">
+<link rel="stylesheet" href="../../aventure/aventure.css?v=202611302125">
+<script src="../../js/commun.js?v=202611302125"></script>
+<script src="../../js/compte.js?v=202611302125"></script>
 </head>
 <body>
 <main class="ecran ecran-aventure">
@@ -37,6 +37,35 @@
     <button id="btn-boutique" class="bouton-icone bouton-boutique" type="button" aria-label="The shop" title="The shop" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24"><path d="M4 9.5h16l-1.2 9.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8Z"/><path d="M8.5 9.5V7.5a3.5 3.5 0 0 1 7 0v2"/></svg>
     </button>
+    <div class="reglages">
+      <button id="btn-reglages" class="bouton-icone" type="button" aria-label="Settings" title="Settings" aria-controls="panneau-reglages" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+      </button>
+      <div id="panneau-reglages" class="panneau panneau-aventure" hidden>
+        <button id="reg-son" class="ligne-reglage" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>
+          <span>Sound</span><span class="interrupteur" aria-hidden="true"></span>
+        </button>
+        <!-- sans compte : on recommence ici ; avec un compte : depuis « Mon compte » -->
+        <div class="recommencer" id="recommencer-local">
+          <button id="btn-recommencer" class="ligne-reglage danger" type="button">
+            <svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/></svg>
+            <span>Restart the adventure<small>Everything starts again from zero</small></span>
+          </button>
+          <div class="confirmer" id="confirmer" hidden>
+            <p>The adventure's stars, XP, coins, chests and badges will be erased. Start again?</p>
+            <div class="confirmer-boutons">
+              <button id="btn-oui-recommencer" class="bouton-principal danger-plein" type="button">Yes, restart</button>
+              <button id="btn-non-recommencer" class="bouton-secondaire" type="button">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <a class="ligne-reglage" id="recommencer-compte" href="../compte/index.html" hidden data-hors-artifact>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.9 3.8-6 7.5-6s6.7 2.2 7.5 6"/></svg>
+          <span>Restart the adventure<small>From “My account”</small></span>
+        </a>
+      </div>
+    </div>
   </header>
 
   <div class="carte" id="carte">
@@ -91,11 +120,11 @@
   </div>
 </div>
 
-<script src="../../js/pieces.js?v=202611301903"></script>
-<script src="../../js/ui.js?v=202611301903"></script>
-<script src="../../js/sons.js?v=202611301903"></script>
-<script src="../../js/pom.js?v=202611301903"></script>
-<script src="../../js/aventure.js?v=202611301903"></script>
-<script src="../../aventure/carte.js?v=202611301903"></script>
+<script src="../../js/pieces.js?v=202611302125"></script>
+<script src="../../js/ui.js?v=202611302125"></script>
+<script src="../../js/sons.js?v=202611302125"></script>
+<script src="../../js/pom.js?v=202611302125"></script>
+<script src="../../js/aventure.js?v=202611302125"></script>
+<script src="../../aventure/carte.js?v=202611302125"></script>
 </body>
 </html>

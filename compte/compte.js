@@ -259,7 +259,7 @@
     const lignes = await progression(c.type === 'eleve' ? etat.enfants.map((x) => x.id) : [c.id]);
     let corps = '';
     if (c.type === 'eleve') corps = sectionEnfants(lignes);
-    else corps = `<section class="carte-compte"><h2>${t('Ma progression', 'My progress')}</h2>${tableauProgression(lignes)}</section>`;
+    else corps = `<section class="carte-compte"><h2>${t('Ma progression', 'My progress')}</h2>${tableauProgression(lignes)}${boutonAventure(t('Recommencer l\'aventure', 'Restart the adventure'))}</section>`;
     if (c.type === 'enseignant') {
       corps = `<section class="carte-compte carte-enseignant"><h2>${t('Mes classes', 'My classes')}</h2>
         <p>${t('Crée tes classes, ouvre les jeux au rythme de tes leçons et suis la progression de tes élèves.', 'Create your classes, open the games at the pace of your lessons and follow your pupils\' progress.')}</p>
@@ -296,6 +296,33 @@
     if (messageSuivant) { const m = messageSuivant; info(m); messageSuivant = ''; }
   }
 
+  // ---------- L'aventure : recommencer de zéro ----------
+  // la progression de l'aventure est un réglage (echecs.aventure, voir js/aventure.js) : on l'efface ici et sur le
+  // serveur, pour le compte ou pour un enfant (sur cet appareil si c'est lui qui joue). L'XP déjà notée dans la
+  // progression du compte reste.
+  const AVENTURE_VIDE = JSON.stringify({ etapes: {}, coffres: [], xp: 0, pieces: 0, booster: null, badges: [] });
+  const boutonAventure = (texte) => `<div class="ligne-aventure">
+      <p class="petit">${t('L\'aventure : épreuves, étoiles, XP, pièces, coffres et badges.', 'The adventure: challenges, stars, XP, coins, chests and badges.')}</p>
+      <button class="bouton-secondaire petit-bouton danger" type="button" data-action="recommencer-aventure">${texte}</button>
+    </div>`;
+  async function recommencerAventure(enfant) {
+    const qui = enfant ? enfant.prenom : null;
+    if (!confirm(qui ? t(`Recommencer l'aventure de ${qui} depuis le début ? Ses étoiles, son XP, ses pièces, ses coffres et ses badges de l'aventure seront effacés.`, `Restart ${qui}'s adventure from the beginning? Their adventure stars, XP, coins, chests and badges will be erased.`)
+      : t('Recommencer l\'aventure depuis le début ? Les étoiles, l\'XP, les pièces, les coffres et les badges de l\'aventure seront effacés.', 'Restart the adventure from the beginning? The adventure stars, XP, coins, chests and badges will be erased.'))) return;
+    const ici = enfant ? !!(etat.enfant && etat.enfant.id === enfant.id) : true;
+    if (ici) {
+      try { localStorage.setItem('echecs.aventure', AVENTURE_VIDE); } catch (err) { /* rien */ }
+      await C.envoyerReglages();
+    } else {
+      const sb = await C.client();
+      const reglages = { ...(enfant.reglages || {}), 'echecs.aventure': AVENTURE_VIDE, _maj: Date.now() };
+      const { error } = await sb.from('enfants').update({ reglages }).eq('id', enfant.id);
+      if (error) { erreur(error.message); return; }
+    }
+    messageSuivant = qui ? t(`L'aventure de ${qui} repart de zéro.`, `${qui}'s adventure starts again from zero.`) : t('L\'aventure repart de zéro.', 'The adventure starts again from zero.');
+    rafraichir();
+  }
+
   function sectionEnfants(lignes) {
     const xpDe = (id) => lignes.filter((l) => l.joueur === id).reduce((s, l) => s + l.xp, 0);
     const cartes = etat.enfants.map((x) => {
@@ -320,6 +347,7 @@
               <button class="bouton-secondaire petit-bouton danger" type="button" data-action="supprimer">${t('Supprimer ce profil', 'Delete this profile')}</button>
             </div>
           </form>
+          ${boutonAventure(t(`Recommencer l'aventure de ${e(x.prenom)}`, `Restart ${e(x.prenom)}'s adventure`))}
         </details>
       </article>`;
     }).join('');
@@ -349,6 +377,10 @@
     });
     $('btn-deconnecter').addEventListener('click', async () => { await C.deconnecter(); location.href = C.lienAccueil(); });
     $('btn-telecharger').addEventListener('click', telecharger);
+    // (compte basique ou enseignant : le bouton est dans « Ma progression » ; ceux des enfants sont dans leur carte)
+    contenu.querySelectorAll('[data-action="recommencer-aventure"]').forEach((b) => {
+      if (!b.closest('.enfant')) b.addEventListener('click', () => recommencerAventure(null));
+    });
     $('btn-supprimer').addEventListener('click', async () => {
       if (!confirm(t('Supprimer ton compte, et tout ce qu\'il contient (enfants, classes, progression) ? C\'est définitif.', 'Delete your account and everything in it (children, classes, progress)? This cannot be undone.'))) return;
       const sb = await sbP;
@@ -378,6 +410,7 @@
         const sb = await sbP;
         if (b.dataset.action === 'jouer') { await C.choisirEnfant(id); info(t('C\'est noté : c\'est cet enfant qui joue sur cet appareil.', 'Got it: this child is playing on this device.')); rafraichir(); }
         if (b.dataset.action === 'quitter') { await sb.rpc('quitter_classe', { enfant: id }); rafraichir(); }
+        if (b.dataset.action === 'recommencer-aventure') recommencerAventure(etat.enfants.find((x) => x.id === id));
         if (b.dataset.action === 'supprimer') {
           if (!confirm(t('Supprimer ce profil et sa progression ?', 'Delete this profile and its progress?'))) return;
           await sb.from('enfants').delete().eq('id', id);

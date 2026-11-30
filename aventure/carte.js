@@ -339,6 +339,31 @@
     [fiche, voileCoffre, boutique].forEach((v) => { if (!v.hidden) fermer(v); });
   });
 
+  // ---------- Réglages : le son ; recommencer l'aventure ----------
+  // sans compte, on recommence ici ; connecté, depuis « Mon compte » (la progression y est rangée avec le profil)
+  window.Commun.brancherReglages($('btn-reglages'), $('panneau-reglages'));
+  window.Commun.brancherInterrupteur($('reg-son'), Sons.actif, (v) => { Sons.actif = v; });
+  function majRecommencer() {
+    let connecte = false;
+    try { const c = JSON.parse(localStorage.getItem('echecs.compte.etat') || 'null'); connecte = !!(c && c.type); } catch (err) { /* rien */ }
+    $('recommencer-local').hidden = connecte;
+    $('recommencer-compte').hidden = !connecte;
+    $('recommencer-compte').href = `${A.RACINE}${EN ? 'en/' : ''}compte/index.html`;
+    $('confirmer').hidden = true;
+    $('btn-recommencer').hidden = false;
+  }
+  $('btn-reglages').addEventListener('click', majRecommencer);
+  $('btn-recommencer').addEventListener('click', () => { $('btn-recommencer').hidden = true; $('confirmer').hidden = false; $('btn-non-recommencer').focus(); });
+  $('btn-non-recommencer').addEventListener('click', () => { $('confirmer').hidden = true; $('btn-recommencer').hidden = false; });
+  $('btn-oui-recommencer').addEventListener('click', () => {
+    A.effacer();
+    $('panneau-reglages').hidden = true;
+    $('btn-reglages').setAttribute('aria-expanded', 'false');
+    construire();
+    centrer((A.prochaine() || {}).id, true);
+    window.Pom && window.Pom.jouer('vague');
+  });
+
   // ---------- Branchements ----------
   carte.addEventListener('click', (ev) => {
     const b = ev.target.closest('.arret');

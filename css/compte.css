@@ -141,3 +141,6 @@
 .liste-legale { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.5; }
 .contact-legal { font-weight: 700; }
 .maj-legale { text-align: center; }
+/* l'aventure : recommencer de zéro */
+.ligne-aventure { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ligne); }
+.ligne-aventure .petit { margin: 0; }
