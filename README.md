@@ -26,7 +26,7 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   de partie. On joue en touchant une case ou en faisant glisser la pièce. Mode libre (annuler, recommencer,
   solution), défi (10 labyrinthes à faire par le chemin le plus court) et défi chrono (30 s par labyrinthe).
 - **Capture le roi** (`jeux/roi/`) : le roi noir est seul sur l'échiquier ; avec une équipe blanche choisie par des
-  icônes (deux tours ; une tour et deux fous ; une tour et deux cavaliers ; trois fous ; roi et dame ; roi et tour ;
+  icônes (deux tours ; une tour et deux fous ; une tour et deux cavaliers ; trois fous ; quatre fous ; roi et dame ; roi et tour ;
   roi et deux fous ; roi, fou et cavalier ; ou une au hasard), il faut le capturer en le moins de coups possible.
   Le roi noir doit bouger à chaque coup (mat ou pat : il est pris au coup suivant) et peut prendre une pièce non
   protégée ; si ce qui reste ne suffit plus, il s'échappe. Départ au hasard, jamais gagnable en un ou deux coups.
@@ -34,6 +34,9 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   comparent le nombre de coups au minimum théorique (★★★ jusqu'au minimum + 25 %, ★★ jusqu'au minimum + 75 %) ;
   le panneau n'affiche que ce minimum (au niveau facile, il précise « si le roi se défend parfaitement » : le roi s'y
   trompe souvent, et on peut alors faire mieux que le minimum).
+  Quatre fous (deux sur les cases blanches, deux sur les noires) : il n'y a pas de table à cinq pièces (trop grosse) ;
+  la valeur d'une position est la meilleure avec trois de ces fous (table des trois fous). C'est une estimation un
+  peu prudente : le roi noir s'en sert pour se défendre et le panneau affiche « environ N coups ».
   Défis : 5 parties (jusqu'à 15 étoiles), défi chrono à 15 s par coup. Comme dans « Le cheval de la reine » : glisser
   les pièces ou clic-clic (choisir la pièce, puis la case ; un 2e clic sur la pièce la lâche), revoir les
   coups, « Recommencer » (même position) et « Solution » (difficile : une partie parfaite au minimum de coups). Le minimum et le jeu parfait viennent de

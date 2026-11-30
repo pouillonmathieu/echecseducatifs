@@ -31,6 +31,7 @@
     'tour-fous': ['R', 'B', 'B'],
     'tour-cavaliers': ['R', 'N', 'N'],
     'fous': ['B', 'B', 'B'],
+    'fous4': ['B', 'B', 'B', 'B'],
     'roi-dame': ['K', 'Q'],
     'roi-tour': ['K', 'R'],
     'roi-fous': ['K', 'B', 'B'],
@@ -38,7 +39,7 @@
   };
   const NOMS_EQUIPES = {
     'tours': ['deux tours', 'two rooks'], 'tour-fous': ['une tour et deux fous', 'a rook and two bishops'],
-    'tour-cavaliers': ['une tour et deux cavaliers', 'a rook and two knights'], 'fous': ['trois fous', 'three bishops'],
+    'tour-cavaliers': ['une tour et deux cavaliers', 'a rook and two knights'], 'fous': ['trois fous', 'three bishops'], 'fous4': ['quatre fous', 'four bishops'],
     'roi-dame': ['un roi et une dame', 'a king and a queen'], 'roi-tour': ['un roi et une tour', 'a king and a rook'],
     'roi-fous': ['un roi et deux fous', 'a king and two bishops'], 'roi-fou-cavalier': ['un roi, un fou et un cavalier', 'a king, a bishop and a knight'],
   };
@@ -64,11 +65,17 @@
       T.table(types);
     }
   }
+  // quatre fous : pas de table à cinq pièces (trop grosse) ; on se sert de celle des trois fous (voir valeur)
+  const QUATRE_FOUS = (types) => types.length === 4 && types.every(x => x === 'B');
+  const aTables = (types) => T.dejaLa(QUATRE_FOUS(types) ? ['B', 'B', 'B'] : types);
   async function preparer(types) {
-    for (const s of T.sousEquipes(types)) await lireTable(s);
+    for (const s of T.sousEquipes(QUATRE_FOUS(types) ? ['B', 'B', 'B'] : types)) await lireTable(s);
   }
-  // valeur d'une position (Blancs au trait) : nombre de coups blancs pour capturer, 255 = impossible
+  // valeur d'une position (Blancs au trait) : nombre de coups blancs pour capturer, 255 = impossible.
+  // Avec quatre fous : la meilleure valeur avec trois d'entre eux (le quatrième ne peut qu'aider : c'est une estimation
+  // un peu prudente, que le roi noir suit pour se défendre)
   function valeur(pieces, kb) {
+    if (pieces.length === 4 && pieces.every(p => p.t === 'B')) return Math.min(...pieces.map((_, i) => valeur(pieces.filter((__, j) => j !== i), kb)));
     const tri = [...pieces].sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
     const tb = T.dejaLa(tri.map(p => p.t));
     return tb ? tb.valeur(kb, tri.map(p => p.c)) : T.INF;
@@ -132,6 +139,8 @@
       // les fous : pas tous sur la même couleur
       const fous = pieces.filter(p => p.t === 'B').map(p => couleurCase(p.c));
       if (fous.length >= 2 && fous.every(x => x === fous[0])) continue;
+      // quatre fous : deux sur les cases blanches, deux sur les noires
+      if (fous.length === 4 && fous.filter(x => x).length !== 2) continue;
       // pas de victoire en un ou deux coups, et une position gagnable
       const v = valeur(pieces, kb);
       if (v < 3 || v === T.INF) continue;
@@ -140,6 +149,7 @@
     return null;
   }
 
+  const auHasardEquipe = () => { const ids = Object.keys(EQUIPES); return ids[Math.floor(Math.random() * ids.length)]; };
   // la position du moment (pour revoir les coups)
   const photo = () => ({ pieces: jeu.pieces.map(p => ({ t: p.t, c: p.c })), kb: jeu.kb, dernier: jeu.dernier, coups: jeu.coups });
   // memePosition : « Recommencer » reprend le même départ
@@ -148,13 +158,13 @@
     arreterChrono();
     jeu.fini = true;
     const reprendre = memePosition === true && jeu.initial;
-    const id = reprendre ? jeu.initial.equipe : reglages.equipe === 'hasard' ? Object.keys(EQUIPES)[Math.floor(Math.random() * 8)] : reglages.equipe;
+    const id = reprendre ? jeu.initial.equipe : reglages.equipe === 'hasard' ? auHasardEquipe() : reglages.equipe;
     jeu.equipe = id;
     $('resultats').hidden = true;
     $('pluie').innerHTML = '';
     $('btn-suivante').hidden = true;
     $('etoiles-partie').textContent = '';
-    if (!T.dejaLa(EQUIPES[id])) {
+    if (!aTables(EQUIPES[id])) {
       $('chargement').hidden = false;
       await new Promise(r => setTimeout(r, 30));
       await preparer(EQUIPES[id]);
@@ -232,7 +242,10 @@
     jeu.objectif = { titre: t('Capture le roi !', 'Capture the king!'), texte: t(`Avec ${NOMS_EQUIPES[jeu.equipe][0]}, attrape le roi noir en le moins de coups possible.`,
       `With ${NOMS_EQUIPES[jeu.equipe][1]}, catch the black king in as few moves as possible.`) };
     // au niveau facile, le roi se trompe souvent : le minimum suppose qu'il se défend parfaitement
-    $('bareme').textContent = reglages.niveau === 'difficile'
+    // (quatre fous : le minimum est estimé avec trois d'entre eux, voir valeur)
+    $('bareme').textContent = jeu.equipe === 'fous4'
+      ? t(`Le plus court possible : environ ${coupsTexte(jeu.min)}.`, `The shortest possible: about ${coupsTexte(jeu.min)}.`)
+      : reglages.niveau === 'difficile'
       ? t(`Le plus court possible : ${coupsTexte(jeu.min)}.`, `The shortest possible: ${coupsTexte(jeu.min)}.`)
       : t(`Le plus court possible si le roi se défend parfaitement : ${coupsTexte(jeu.min)}.`, `The shortest possible if the king defends perfectly: ${coupsTexte(jeu.min)}.`);
     $('btn-solution').hidden = reglages.niveau !== 'difficile';
