@@ -13,7 +13,9 @@
   const $ = (id) => document.getElementById(id);
   const plateau = $('echiquier');
 
-  const NB_DEFIS = 10;
+  // une épreuve de l'aventure (js/aventure.js) : un défi sans chrono, avec ses pièces et son niveau
+  const AV = window.Aventure && window.Aventure.epreuve;
+  const NB_DEFIS = AV ? AV.nb : 10;
   const DUREE = 30;
 
   // ---------- Échiquier et déplacements ----------
@@ -471,7 +473,7 @@
 
   // ---------- Partie ----------
   function nouveau() {
-    const piece = choix.piece === 'hasard' ? auHasard(PIECES) : choix.piece;
+    const piece = AV ? auHasard(AV.pieces) : choix.piece === 'hasard' ? auHasard(PIECES) : choix.piece;
     if (choix.obstacle === 'hasard') jeu.theme = auHasard(THEMES);
     jeu.laby = generer(piece, jeu.mode === 'defi' ? defi.niveau : reglages.niveau);
     demarrer();
@@ -669,7 +671,7 @@
     fermerChoix();
     preparer('defi');
     defi.chrono = chrono;
-    defi.niveau = reglages.niveau;
+    defi.niveau = AV ? AV.niveau : reglages.niveau;
     document.body.dataset.chrono = chrono ? 'oui' : 'non';
     defi.numero = 0;
     defi.resultats = [];
@@ -740,6 +742,11 @@
   function montrerResultats() {
     arreterChrono();
     const score = defi.resultats.filter(r => r.ok).length;
+    if (AV) {
+      window.Aventure.terminer({ reussi: score >= AV.reussite, etoiles: score - AV.reussite + 1,
+        resume: t(`<b>${score}</b> labyrinthe${score > 1 ? 's' : ''} réussi${score > 1 ? 's' : ''} sur ${NB_DEFIS}.`, `<b>${score}</b> maze${score > 1 ? 's' : ''} solved out of ${NB_DEFIS}.`) });
+      return;
+    }
     const etoiles = score === NB_DEFIS ? 3 : score >= 7 ? 2 : score >= 4 ? 1 : 0;
     $('resd-titre').textContent = score === NB_DEFIS ? t('Parfait !', 'Perfect!') : score >= 7 ? t('Bravo !', 'Well done!') : score >= 4 ? t('Bien joué !', 'Nice work!') : t('Continue, tu progresses !', 'Keep going, you\'re getting better!');
     allumerEtoiles($('etoiles-defi'), etoiles);
@@ -853,7 +860,7 @@
   });
   majNiveau();
   appliquerCoord();
-  lancerLibre();
+  if (AV) lancerDefi(false); else lancerLibre();
   // pour les tests
   window.Labyrinthe = { generer, parcourir, coups, chemin, etat: () => jeu, defi: () => defi, dessinCalque };
 })();

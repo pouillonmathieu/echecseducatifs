@@ -144,7 +144,13 @@
     return { liste, notes };
   }
   const auHasard = (l) => l[Math.floor(Math.random() * l.length)];
+  // (réglés par des parties simulées contre l'ordinateur facile, qui joue l'enfant : il gagne environ 8 fois sur 10 contre
+  // « debutant » et 1 fois sur 2 contre « moyen », d'un côté comme de l'autre)
+  let PRISE_SURE = 0.35, PRISE = 0.05, COUP_SUR = 0.5, MOYEN = 0.15;
+  // niveaux de l'aventure, plus doux : 'debutant' (au lieu de facile), 'moyen' (au lieu de difficile)
+  const DOSAGE = { facile: [0.75, 0.3, 0.8], debutant: [PRISE_SURE, PRISE, COUP_SUR] };
   function coupOrdinateur(pl, camp, niveau) {
+    if (niveau === 'moyen') return coupOrdinateur(pl, camp, Math.random() < MOYEN ? 'difficile' : 'facile');
     if (niveau === 'difficile') {
       const { liste, notes } = noterCoups(pl, camp, 3);
       const max = Math.max(...notes);
@@ -160,12 +166,13 @@
       return ok;
     };
     // une prise sans risque, souvent ; une prise tout court, parfois
+    const [pSure, pPrise, pSur] = DOSAGE[niveau] || DOSAGE.facile;
     const prises = liste.filter(m => m[2]);
     const prisesSures = prises.filter(sur);
-    if (prisesSures.length && Math.random() < 0.75) return auHasard(prisesSures);
-    if (prises.length && Math.random() < 0.3) return auHasard(prises);
+    if (prisesSures.length && Math.random() < pSure) return auHasard(prisesSures);
+    if (prises.length && Math.random() < pPrise) return auHasard(prises);
     const surs = liste.filter(sur);
-    if (surs.length && Math.random() < 0.8) return auHasard(surs);
+    if (surs.length && Math.random() < pSur) return auHasard(surs);
     return auHasard(liste);
   }
 
@@ -179,6 +186,10 @@
     danger: Prefs.lire('echecs.tours.danger', true),
     coordonnees: Prefs.lire('echecs.tours.coordonnees', true),
   };
+  // une épreuve de l'aventure (js/aventure.js) : une partie, camp et niveau imposés (pas enregistrés), ordinateur plus doux
+  const AV = window.Aventure && window.Aventure.epreuve;
+  if (AV) { reglages.camp = AV.camp; reglages.niveau = AV.niveau; }
+  const niveauOrdinateur = () => (AV ? { facile: 'debutant', difficile: 'moyen' }[reglages.niveau] : reglages.niveau);
   const LIMITE = 50;  // coups des tours : au-delà, match nul
   const NB_DEFIS = 5; // parties par défi
   const DUREE = 15;   // secondes par coup en défi chrono
@@ -355,7 +366,7 @@
     const p = jeu.partie;
     setTimeout(() => {
       if (p !== jeu.partie || jeu.fini) return;
-      jouer(coupOrdinateur(jeu.pl.slice(), jeu.trait, reglages.niveau));
+      jouer(coupOrdinateur(jeu.pl.slice(), jeu.trait, niveauOrdinateur()));
     }, 550);
   }
 
@@ -449,6 +460,11 @@
     $('etat').textContent = titre;
     const rate = !deux() && etoiles < 2;
     if (rate) Sons.echec(); else Sons.bravo();
+    if (AV) {
+      const p = jeu.partie;
+      setTimeout(() => { if (p === jeu.partie) window.Aventure.terminer({ reussi: !rate, etoiles, resume: detail }); }, 900);
+      return;
+    }
     window.Pom?.etoiles(rate ? (etoiles === 1 ? 1 : 0) : deux() ? 2 : etoiles);
     // défi : on note la partie et on passe à la suivante
     if (jeu.mode === 'defi') {
@@ -589,7 +605,7 @@
   brancherInterrupteur($('reg-son'), Sons.actif, (v) => { Sons.actif = v; });
 
   // pour les tests
-  window.Tours = { etat: () => jeu, defi: () => defi, reglages, coupsDe, coupOrdinateur, placer, attaquee, protege, TOUR, FOU, VIDE, nom, numero, jouer: (m) => jouer(m) };
+  window.Tours = { regler: (a, b, c, d) => { PRISE_SURE = a; PRISE = b; COUP_SUR = c; MOYEN = d; DOSAGE.debutant = [a, b, c]; }, etat: () => jeu, defi: () => defi, reglages, coupsDe, coupOrdinateur, placer, attaquee, protege, TOUR, FOU, VIDE, nom, numero, jouer: (m) => jouer(m) };
 
   if (window.Aide) window.Aide.objectif = () => jeu.objectif;
 

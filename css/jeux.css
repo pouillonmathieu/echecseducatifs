@@ -291,3 +291,36 @@ svg.illus { display: block; fill: none; stroke: none; }
 }
 .icones button { gap: 0; }
 :root .icones button svg { width: 24px; height: 24px; }
+
+/* ---------- L'aventure (js/aventure.js) : une épreuve aux réglages imposés ----------
+   Pas de choix au-dessus de l'échiquier, pas de défis ni de retour à l'accueil : le bouton de la carte les remplace. */
+html[data-aventure] .choix-jeu,
+html[data-aventure] #btn-defis,
+html[data-aventure] #btn-retour,
+html[data-aventure] #btn-solution,
+html[data-aventure] #btn-nouvelle,
+html[data-aventure] #btn-nouveau,
+html[data-aventure] header.barre > a.bouton-icone:not(#btn-carte) { display: none !important; }
+#btn-carte svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fin-aventure .fin-resume { margin: 0; font-size: 17px; line-height: 1.45; text-wrap: balance; }
+.fin-aventure .fin-but { margin: 0; font-size: 15px; line-height: 1.45; color: var(--encre-douce); text-wrap: balance; }
+.fin-aventure .gains { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 2px 0 4px; }
+.gain {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-doux);
+  color: var(--accent);
+  font-size: 18px;
+  animation: etoile .5s cubic-bezier(.2, 1.6, .4, 1) 1.1s both;
+}
+.gain small { font-size: 13px; font-weight: 600; }
+.gain-pieces { background: color-mix(in srgb, var(--or) 22%, transparent); color: color-mix(in srgb, var(--or) 60%, var(--encre)); animation-delay: 1.3s; }
+.ico-piece-or { width: 20px; height: 20px; fill: var(--or); stroke: color-mix(in srgb, var(--or) 55%, #000); stroke-width: 1.4; stroke-linecap: round; }
+.ico-piece-or path { fill: none; }
+.fin-aventure .fin-niveau, .fin-aventure .fin-booster { margin: 0; font-weight: 700; color: var(--accent); }
+.fin-aventure .fin-booster { font-size: 14px; font-weight: 600; color: var(--encre-douce); }
+.fin-aventure .res-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.fin-aventure .res-actions svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

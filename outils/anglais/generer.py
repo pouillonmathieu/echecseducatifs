@@ -9,7 +9,8 @@
 import json, os, re, sys
 
 RACINE = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
-PAGES = ['index.html', 'confidentialite.html', 'compte/index.html', 'enseignant/index.html'] + sorted('jeux/%s/%s' % (d, f) for d in os.listdir(os.path.join(RACINE, 'jeux'))
+PAGES = ['index.html', 'confidentialite.html', 'compte/index.html', 'enseignant/index.html', 'jeux/index.html'] + \
+    sorted('aventure/' + f for f in os.listdir(os.path.join(RACINE, 'aventure')) if f.endswith('.html')) + sorted('jeux/%s/%s' % (d, f) for d in os.listdir(os.path.join(RACINE, 'jeux'))
                                 if os.path.isdir(os.path.join(RACINE, 'jeux', d))
                                 for f in os.listdir(os.path.join(RACINE, 'jeux', d)) if f.endswith('.html'))
 DICO = json.load(open(os.path.join(os.path.dirname(__file__), 'pages.json'), encoding='utf-8'))
@@ -82,7 +83,7 @@ def traduire_page(page):
         cible = os.path.normpath(os.path.join(dossier_fr, val))
         if val.endswith('.html') and not re.match(r'[a-z]+:', val) and cible not in TRADUITES:
             return 'href="%s"' % os.path.relpath(cible, dossier_en).replace(os.sep, '/')
-        return m.group(0)
+        return 'href="%s"' % val
     html = re.sub(r'(?<=<a )class="carte-jeu" href="([^"]+)"', lambda m: 'class="carte-jeu" ' + lien(m), html)
     html = html.replace('<html lang="fr">', '<html lang="en">', 1)
     # (la langue se choisit dans les réglages de la page d'accueil : son script règle les liens selon la langue)

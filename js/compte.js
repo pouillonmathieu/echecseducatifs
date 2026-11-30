@@ -19,8 +19,9 @@
   const t = (fr, en) => (EN ? en : fr);
   const appli = () => !!window.EchecsAndroid || document.documentElement.classList.contains('appli-android');
 
-  // les jeux, dans l'ordre de l'accueil (id = dossier jeux/<id>/)
+  // les jeux, dans l'ordre de l'accueil (id = dossier jeux/<id>/) ; l'aventure (aventure/) en premier
   const JEUX = [
+    ['aventure', 'L\'aventure', 'The adventure'],
     ['crok', 'Crok\'Pom\'', 'Chomp\'Pom\''], ['labyrinthe', 'Le labyrinthe', 'The maze'], ['roi', 'Capture le roi', 'Capture the king'],
     ['mat', 'Mat ou pas mat ?', 'Mate or not mate?'], ['mat1', 'Mat en un', 'Mate in one'],
     ['cases', 'Trouve la case', 'Find the square'], ['notation', 'Note le coup', 'Write the move'],
@@ -28,7 +29,9 @@
     ['balance', 'La balance', 'The scales'], ['cheval', 'Le cheval de la reine', 'The queen\'s horse'], ['tours', 'Tours contre fous', 'Rooks vs bishops'],
     ['ouvertures', 'Quiz des ouvertures', 'Openings quiz'], ['mer', 'La mer rouge', 'The Red Sea'], ['aveugle', 'À l\'aveugle', 'Blindfold'], ['des', 'Dice chess', 'Dice chess'],
   ].map(([id, fr, en]) => ({ id, nom: EN ? en : fr }));
-  const JEU = (location.pathname.match(/\/jeux\/([^/]+)\//) || [])[1] || null;
+  // dans l'aventure (sa carte, ses leçons, ou un jeu ouvert pour une de ses épreuves : ?aventure=…), le jeu est l'aventure
+  const AVENTURE = /\/aventure\//.test(location.pathname) || /[?&]aventure=/.test(location.search);
+  const JEU = AVENTURE ? 'aventure' : (location.pathname.match(/\/jeux\/([^/]+)\//) || [])[1] || null;
   // le niveau d'un jeu, d'après l'expérience (1 au départ, puis 40, 160, 360, 640… XP)
   const niveau = (xp) => 1 + Math.floor(Math.sqrt(Math.max(0, xp) / 40));
 
@@ -133,15 +136,16 @@
   // l'accueil : les cartes des jeux fermés, avec un cadenas
   function verrouillerCartes(cache) {
     const eleve = cache && cache.type === 'eleve';
-    document.querySelectorAll('.carte-jeu').forEach((a) => {
-      const id = (a.getAttribute('href').match(/jeux\/([^/]+)\//) || [])[1];
+    document.querySelectorAll('.carte-jeu, [data-verrou]').forEach((a) => {
+      const m = a.getAttribute('href').match(/jeux\/([^/]+)\/|(aventure)\//) || [];
+      const id = m[1] || m[2];
       const ferme = eleve && (!cache.enfant || !(cache.acces || []).includes(id));
       a.classList.toggle('verrouillee', !!ferme);
       if (ferme) a.setAttribute('aria-disabled', 'true'); else a.removeAttribute('aria-disabled');
     });
   }
   document.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('.carte-jeu.verrouillee');
+    const a = e.target.closest && e.target.closest('.carte-jeu.verrouillee, [data-verrou].verrouillee');
     if (!a) return;
     e.preventDefault();
     const cache = lire('echecs.compte.etat');
@@ -155,7 +159,7 @@
   // ---------- Le bouton du compte (accueil) ----------
   function bouton(cache) {
     const barre = document.querySelector('body > .ecran > .barre, .accueil > .barre, header.barre');
-    if (!barre || !document.querySelector('.grille-jeux')) return;
+    if (!barre || !document.querySelector('.grille-jeux, [data-compte]')) return;
     let b = document.getElementById('btn-compte');
     if (!b) {
       b = document.createElement('a');
@@ -272,9 +276,10 @@
     } catch (e) { /* hors ligne : retenté plus tard */ }
     finally { envoiEnCours = false; }
   }
+  // (dans l'aventure, c'est elle qui note l'expérience gagnée : js/aventure.js, avec Compte.noter)
   function brancherPom() {
     const P = window.Pom;
-    if (!P || P.__compte) return;
+    if (!P || P.__compte || AVENTURE) return;
     P.__compte = true;
     const avant = (nom, f) => { const o = P[nom]; if (typeof o === 'function') P[nom] = function (...a) { try { f(...a); } catch (e) { /* rien */ } return o.apply(this, a); }; };
     avant('bonneReponse', () => noter({ xp: 5, reussites: 1 }));
@@ -320,7 +325,7 @@
         if (nouveaux && JEU && !sessionStorage.getItem('echecs.recharge')) { sessionStorage.setItem('echecs.recharge', '1'); location.reload(); return; }
         sessionStorage.removeItem('echecs.recharge');
         envoyerProgression();
-        if (JEU || document.querySelector('.grille-jeux')) presence(etat);
+        if (JEU || document.querySelector('.grille-jeux, [data-compte]')) presence(etat);
       }
     });
   }
@@ -345,7 +350,7 @@
   window.Compte = {
     JEUX, niveau, t, EN, RACINE, appli, lienCompte, lienAccueil,
     client: chargerClient, etat: chargerEtat, get pret() { return pret; }, set pret(p) { pret = p; },
-    choisirEnfant, deconnecter, envoyerReglages, reglagesLocaux, appliquerReglages, oublier, accesDe,
+    choisirEnfant, deconnecter, envoyerReglages, noter, reglagesLocaux, appliquerReglages, oublier, accesDe,
     retourConnexion: () => (appli() ? 'pomchess://connexion' : location.href.split(/[?#]/)[0]),
   };
 })();

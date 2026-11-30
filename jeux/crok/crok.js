@@ -21,7 +21,9 @@
   Sons.annoncer('croque', [1, 2, 3, 4, 5, 6].map((n) => fichier(`sons/croque-${n}.mp3`)));
   const $ = (id) => document.getElementById(id);
   const plateau = $('echiquier');
-  const NB_DEFIS = 10;
+  // une épreuve de l'aventure (js/aventure.js) : un défi sans chrono, avec ses pièces et son niveau
+  const AV = window.Aventure && window.Aventure.epreuve;
+  const NB_DEFIS = AV ? AV.nb : 10;
   const DUREES = { facile: 30, moyen: 45, difficile: 60 }; // secondes par énigme, au défi chrono
 
   // ---------- Échiquier et déplacements (une case = un nombre de 0 à 63 : rangée × 8 + colonne) ----------
@@ -195,7 +197,7 @@
 
   // ---------- Partie ----------
   function nouveau() {
-    const piece = reglages.piece === 'hasard' || jeu.mode === 'defi' ? auHasard(PIECES) : reglages.piece;
+    const piece = AV ? auHasard(AV.pieces) : reglages.piece === 'hasard' || jeu.mode === 'defi' ? auHasard(PIECES) : reglages.piece;
     jeu.enigme = generer(piece, jeu.mode === 'defi' ? defi.niveau : reglages.niveau);
     demarrer();
   }
@@ -343,7 +345,7 @@
     fermerChoix();
     preparer('defi');
     defi.chrono = chrono;
-    defi.niveau = reglages.niveau;
+    defi.niveau = AV ? AV.niveau : reglages.niveau;
     defi.duree = DUREES[defi.niveau];
     document.body.dataset.chrono = chrono ? 'oui' : 'non';
     defi.numero = 0;
@@ -417,6 +419,11 @@
   function montrerResultats() {
     arreterChrono();
     const score = defi.resultats.filter(r => r.ok).length;
+    if (AV) {
+      window.Aventure.terminer({ reussi: score >= AV.reussite, etoiles: score - AV.reussite + 1,
+        resume: t(`<b>${score}</b> énigme${score > 1 ? 's' : ''} réussie${score > 1 ? 's' : ''} sur ${NB_DEFIS}.`, `<b>${score}</b> puzzle${score > 1 ? 's' : ''} solved out of ${NB_DEFIS}.`) });
+      return;
+    }
     const etoiles = score === NB_DEFIS ? 3 : score >= 7 ? 2 : score >= 4 ? 1 : 0;
     $('resd-titre').textContent = score === NB_DEFIS ? t('Parfait !', 'Perfect!') : score >= 7 ? t('Bravo !', 'Well done!') : score >= 4 ? t('Bien joué !', 'Nice work!') : t('Continue, tu progresses !', 'Keep going, you\'re getting better!');
     allumerEtoiles($('etoiles-defi'), etoiles);
@@ -525,7 +532,7 @@
   majPiece();
   majNiveau();
   appliquerCoord();
-  lancerLibre();
+  if (AV) lancerDefi(false); else lancerLibre();
   // pour les tests
   window.Crok = { generer, compter, choix, solution, COUPS, nom, numero, etat: () => jeu, defi: () => defi, restantes };
 })();

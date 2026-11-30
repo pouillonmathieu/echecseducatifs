@@ -199,3 +199,70 @@
   .carte-jeu { padding: 7px 8px; gap: 9px; }
   .icone-jeu { width: 52px; }
 }
+
+/* ---------- Accueil : deux grands blocs, l'aventure et les mini-jeux ---------- */
+.blocs-accueil { flex: 1 1 auto; display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-content: center; }
+.bloc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--ligne);
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--encre);
+  text-decoration: none;
+  transition: border-color .15s, transform .15s, box-shadow .2s;
+}
+.bloc:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0, 0, 0, .1); }
+.bloc:active { transform: scale(.985); }
+.bloc:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.bloc-aventure { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface) 70%); }
+.bloc-aventure:hover { border-color: var(--accent); }
+.bloc-mini:hover { border-color: var(--encre-douce); }
+.bloc-illus { display: grid; place-items: center; border-radius: 20px; background: var(--surface-2); }
+.bloc-aventure .bloc-illus { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.bloc-illus svg { width: min(100%, 340px); height: auto; aspect-ratio: 200 / 120; padding: 10px; box-sizing: border-box; overflow: visible;
+  --piece-blanc: #FFFFFF; --piece-blanc-trait: #1A1E27; --piece-noir: #2B303B; --piece-noir-trait: #1A1E27; --piece-noir-detail: #FFFFFF; }
+.bloc-chemin { fill: none; stroke: var(--accent); stroke-opacity: .45; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 13; }
+.bloc-arret { fill: var(--accent); stroke: color-mix(in srgb, var(--accent) 65%, #000); stroke-width: 2.5; }
+.bloc-arret:not(.fait) { fill: var(--surface); stroke: var(--accent); stroke-width: 4; }
+.bloc-etoile { fill: var(--or); stroke: color-mix(in srgb, var(--or) 60%, #000); stroke-width: 1.2; stroke-linejoin: round; }
+.bloc-tuile { fill: var(--surface); stroke: var(--ligne); stroke-width: 1.5; }
+.bloc-lettres { font-family: var(--police); font-size: 18px; font-weight: 700; fill: var(--accent); text-anchor: middle; }
+.bloc-texte { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.bloc-texte h2 { margin: 0; font-size: 28px; letter-spacing: -0.01em; }
+.bloc-texte p { margin: 0; color: var(--encre-douce); line-height: 1.45; text-wrap: pretty; }
+.bloc-etiquette { padding: 3px 10px; border-radius: 999px; background: var(--or); color: #3A2A00; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.bloc-progres { font-size: 14px; color: var(--encre-douce); }
+.bloc-progres b { color: var(--accent); }
+.bloc-bouton {
+  margin-top: 4px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-weight: 700;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 65%, #000);
+}
+.bloc-mini .bloc-bouton { background: var(--surface-2); color: var(--encre); box-shadow: 0 4px 0 var(--ligne); }
+
+/* la page des mini-jeux : la grille seule */
+.mini-jeux .jeux { justify-content: flex-start; }
+
+@media (max-width: 760px) {
+  .blocs-accueil { grid-template-columns: 1fr; gap: 14px; align-content: start; }
+  .bloc { gap: 10px; padding: 12px 14px 14px; border-radius: 22px; }
+  .bloc-illus { display: block; height: 84px; overflow: hidden; }
+  .bloc-illus svg { display: block; width: 100%; height: 100%; aspect-ratio: auto; padding: 6px; }
+  .bloc-texte { gap: 6px; }
+  .bloc-texte h2 { font-size: 22px; }
+  .bloc-texte p { font-size: 14px; line-height: 1.35; }
+  .bloc-bouton { align-self: stretch; padding: 10px 14px; font-size: 15px; text-align: center; }
+  .bloc-etiquette { position: absolute; top: -9px; right: 14px; }
+}
+@media (max-width: 760px) and (max-height: 760px) {
+  .bloc-illus { height: 60px; }
+  .bloc-texte p { display: none; }
+}

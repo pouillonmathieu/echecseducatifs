@@ -90,6 +90,9 @@
     danger: Prefs.lire('echecs.roi.danger', true),
     coordonnees: Prefs.lire('echecs.roi.coordonnees', true),
   };
+  // une épreuve de l'aventure (js/aventure.js) : une partie, avec l'équipe et le niveau imposés (pas enregistrés)
+  const AV = window.Aventure && window.Aventure.epreuve;
+  if (AV) { reglages.equipe = AV.equipe; reglages.niveau = AV.niveau; }
 
   // ---------- La partie ----------
   const jeu = { mode: 'libre', equipe: 'roi-dame', pieces: [], kb: 0, trait: 'blanc', coups: 0, fini: true, partie: 0, min: 0, selection: -1, dernier: null, issue: null, initial: null };
@@ -437,6 +440,11 @@
     }
     $('etat').textContent = titre;
     if (issue === 'capture') Sons.bravo(); else Sons.echec();
+    if (AV) {
+      const p = jeu.partie;
+      setTimeout(() => { if (p === jeu.partie) window.Aventure.terminer({ reussi: issue === 'capture', etoiles, resume: detail }); }, 900);
+      return;
+    }
     window.Pom?.etoiles(issue === 'capture' ? Math.max(1, etoiles) : 0);
     if (jeu.mode === 'defi') {
       defi.resultats.push({ etoiles, coups: jeu.coups, min: jeu.min, equipe: jeu.equipe, temps: (performance.now() - defi.debut) / 1000 });

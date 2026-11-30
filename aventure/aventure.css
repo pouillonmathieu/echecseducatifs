@@ -1,0 +1,387 @@
+/* La carte de l'aventure (aventure/index.html, aventure/carte.js) : une colonne, les chapitres l'un sous l'autre,
+   chacun avec son bandeau (qui reste en haut de l'écran pendant qu'on fait défiler) et son chemin qui serpente. */
+.ecran-aventure { max-width: 640px; gap: 14px; }
+.cache-visuel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- En-tête : niveau, XP, pièces, booster, boutique ---------- */
+.ecran-aventure .barre { flex-wrap: nowrap; }
+.ecran-aventure .titre { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stats { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 15px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.niveau-rond {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.xp-barre { width: 46px; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.xp-barre span { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--accent); transition: width .6s; }
+.stat-texte { font-size: 13px; color: var(--encre-douce); }
+.stat-texte b { color: var(--encre); font-size: 14px; }
+.stat-booster { gap: 3px; border-color: color-mix(in srgb, var(--or) 60%, transparent); background: color-mix(in srgb, var(--or) 18%, var(--surface)); }
+.stat-booster svg { width: 16px; height: 16px; fill: var(--or); stroke: color-mix(in srgb, var(--or) 50%, #000); stroke-width: 1.2; stroke-linejoin: round; }
+.stat-booster small { margin-left: 2px; padding: 0 5px; border-radius: 8px; background: var(--surface); font-size: 11px; font-weight: 700; }
+.stat-booster.nouveau { animation: etoile .6s cubic-bezier(.2, 1.6, .4, 1); }
+.bouton-boutique svg { fill: none; }
+
+/* ---------- La carte ---------- */
+.carte { position: relative; display: flex; flex-direction: column; gap: 22px; padding-bottom: 20px; }
+.chapitre {
+  --c: var(--accent);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--c) 7%, var(--fond));
+  border: 1px solid color-mix(in srgb, var(--c) 18%, transparent);
+}
+.chapitre.pas-encore { filter: saturate(.55); }
+.bandeau-chapitre {
+  position: sticky;
+  top: 6px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: var(--c);
+  color: #FFFFFF;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 70%, #000), 0 10px 24px rgba(0, 0, 0, .12);
+}
+.ch-pieces { display: flex; flex: none; }
+.ch-pieces svg { width: 38px; height: 38px; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .25)); }
+.ch-pieces svg + svg { margin-left: -12px; }
+.ch-titre { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.15; }
+.ch-titre small { font-size: 12px; font-weight: 600; opacity: .85; text-transform: uppercase; letter-spacing: .06em; }
+.ch-titre b { font-size: 21px; }
+.ch-progres { flex: none; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .22); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ch-badge svg { display: block; width: 36px; height: 36px; }
+
+.chemin {
+  --amp: min(150px, 27vw);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 58px 0 34px;
+}
+.trace { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.trace path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trace-fond { stroke: color-mix(in srgb, var(--c) 30%, transparent); stroke-width: 7; stroke-dasharray: 1 15; }
+.trace-faite { stroke: color-mix(in srgb, var(--c) 55%, transparent); stroke-width: 9; }
+
+/* ---------- Les arrêts ---------- */
+.arret {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transform: translateX(calc(var(--dx) * var(--amp)));
+  -webkit-tap-highlight-color: transparent;
+}
+.arret .rond {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 68%, #000), inset 0 -3px 0 rgba(0, 0, 0, .12);
+  transition: transform .12s;
+}
+.arret:active .rond { transform: translateY(4px); box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 68%, #000); }
+.arret:focus-visible { outline: none; }
+.arret:focus-visible .rond { outline: 3px solid var(--encre); outline-offset: 4px; }
+.arret .rond > svg, .arret .rond > img { width: 62%; height: 62%; }
+.ico-lecon, .ico-roi { filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .3)); }
+.ico-pomme { object-fit: contain; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .25)); }
+.ico-maison { fill: none; stroke: #FFFFFF; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.ico-mots { color: #FFFFFF; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+.ico-duo { display: flex; align-items: center; }
+.ico-duo svg { width: 34px; height: 34px; }
+.ico-duo svg + svg { margin-left: -12px; }
+.arret .rond > .ico-roi { background: #FFFFFF; border-radius: 50%; padding: 3px; box-sizing: border-box; }
+
+/* fermée : grise, avec un petit cadenas */
+.arret.fermee .rond { background: var(--surface-2); box-shadow: 0 6px 0 var(--ligne); }
+.arret.fermee .rond > :not(.cadenas-mini):not(.pastille-revision) { opacity: .35; filter: grayscale(1); }
+.arret.fermee .ico-maison { stroke: var(--encre-douce); }
+.arret.fermee .ico-mots { color: var(--encre-douce); }
+.cadenas-mini {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--surface);
+  fill: none;
+  stroke: var(--encre-douce);
+  stroke-width: 2.2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+}
+.pastille-revision {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--surface);
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+}
+/* la prochaine : plus grande, avec un halo qui bat */
+.arret.actuelle .rond { width: 82px; height: 82px; }
+.arret.actuelle .rond::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border: 4px solid var(--c);
+  border-radius: 50%;
+  opacity: .55;
+  animation: halo 1.8s ease-out infinite;
+}
+@keyframes halo { 0% { transform: scale(.9); opacity: .7; } 100% { transform: scale(1.25); opacity: 0; } }
+.bulle-depart {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--c);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
+  transform: translateX(-50%);
+  animation: rebond 1.6s ease-in-out infinite;
+}
+.bulle-depart::after { content: ''; position: absolute; left: calc(50% - 7px); top: 100%; border: 7px solid transparent; border-top-color: var(--surface); }
+@keyframes rebond { 50% { transform: translate(-50%, -5px); } }
+/* l'épreuve finale du chapitre : plus grande, une couronne */
+.arret.boss .rond { width: 88px; height: 88px; }
+.couronne { position: absolute; z-index: 2; top: -20px; width: 34px; height: 34px; fill: #F2B827; stroke: #B07C10; stroke-width: 1.4; stroke-linejoin: round; }
+.arret.fermee .couronne { filter: grayscale(1); opacity: .5; }
+.mini-etoiles { display: flex; gap: 2px; margin-top: 2px; }
+.mini-etoiles i {
+  width: 15px;
+  height: 15px;
+  background: color-mix(in srgb, var(--encre) 16%, transparent);
+  clip-path: polygon(50% 4%, 62% 37%, 96% 38%, 69% 59%, 79% 93%, 50% 73%, 21% 93%, 31% 59%, 4% 38%, 38% 37%);
+}
+.mini-etoiles i.pleine { background: var(--or); }
+
+/* les coffres */
+.arret-coffre .rond { width: 64px; height: 64px; background: none; box-shadow: none; }
+.arret-coffre.grand .rond { width: 84px; height: 84px; }
+.arret-coffre .rond > svg { width: 100%; height: 100%; }
+.arret-coffre:active .rond { transform: scale(.94); box-shadow: none; }
+.arret-coffre.ferme .rond > svg { filter: grayscale(.75); opacity: .6; }
+.arret-coffre.ouvert .rond > svg { opacity: .75; }
+.arret-coffre.pret .rond { animation: tremble 2.4s ease-in-out infinite; }
+.arret-coffre.pret .rond::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 184, 39, .45), transparent 68%);
+  animation: halo 1.8s ease-out infinite;
+}
+@keyframes tremble { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-8deg); } 80% { transform: rotate(8deg); } 85% { transform: rotate(-6deg); } 90% { transform: rotate(4deg); } }
+.dessin-coffre .lumiere { fill: rgba(255, 220, 110, .55); }
+.dessin-coffre .couvercle { transform-origin: 32px 31px; transition: transform .4s cubic-bezier(.2, 1.4, .4, 1); }
+.dessin-coffre .couvercle.ouvert { transform: translateY(-6px) rotate(-14deg); }
+.arret.refus .rond { animation: secoue .35s; }
+.bulle-arret {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--encre);
+  color: var(--fond);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: apparait .2s ease-out;
+  pointer-events: none;
+}
+
+.fin-aventure-carte { margin: 0; padding: 18px; border-radius: 20px; background: var(--surface); text-align: center; font-size: 17px; font-weight: 600; }
+
+/* ---------- Pom' sur la carte ---------- */
+.pom-carte {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  height: 104px;
+  aspect-ratio: 420 / 1010;
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pom-carte .pom-svg {
+  position: absolute;
+  left: calc(-100% * 240 / 420);
+  top: calc(-100% * 280 / 1010);
+  width: calc(100% * 900 / 420);
+  height: calc(100% * 1300 / 1010);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ---------- La fiche d'une épreuve ---------- */
+.carte-fiche, .carte-boutique {
+  position: relative;
+  box-sizing: border-box;
+  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 22px 22px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--ombre-carte);
+  text-align: center;
+  animation: arrivee .35s cubic-bezier(.2, 1.2, .4, 1) both;
+}
+.fermer-fiche {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--encre);
+  cursor: pointer;
+}
+.fermer-fiche svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.fiche-icone {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 68%, #000);
+}
+.fiche-icone > svg, .fiche-icone > img { width: 62%; height: 62%; }
+.fiche-icone .ico-duo svg { width: 40px; height: 40px; }
+.fiche-icone .ico-roi { background: #FFFFFF; border-radius: 50%; padding: 3px; box-sizing: border-box; }
+.fiche-etiquette { margin: 10px 0 0; font-size: 13px; font-weight: 700; color: var(--c); text-transform: uppercase; letter-spacing: .06em; }
+.fiche-titre { margin: 0; font-size: 24px; }
+.fiche-detail { margin: 0; color: var(--encre-douce); }
+.fiche-but { margin: 4px 0; padding: 10px 14px; border-radius: 14px; background: var(--surface-2); line-height: 1.4; text-wrap: balance; }
+.etoiles-fiche { height: auto; }
+.etoiles-fiche svg { width: 32px; height: 32px; }
+.etoiles-fiche svg:nth-child(2) { width: 38px; height: 38px; }
+.etoiles-fiche svg.pleine { animation: none; }
+#fiche-jouer { align-self: stretch; margin-top: 6px; justify-content: center; text-decoration: none; background: var(--c); border-color: var(--c); }
+.fiche-verrou { margin: 6px 0 0; color: var(--encre-douce); }
+
+/* ---------- Un coffre qu'on ouvre ---------- */
+.coffre-grand { width: 130px; height: 130px; }
+.coffre-grand svg { width: 100%; height: 100%; animation: etoile .5s cubic-bezier(.2, 1.6, .4, 1); }
+.coffre-detail { margin: 0 0 6px; line-height: 1.45; color: var(--encre-douce); }
+.gains { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; }
+.gain-booster { background: color-mix(in srgb, var(--or) 22%, transparent); color: color-mix(in srgb, var(--or) 55%, var(--encre)); animation-delay: 1.5s; }
+.gain-booster svg { width: 18px; height: 18px; fill: var(--or); stroke: color-mix(in srgb, var(--or) 50%, #000); stroke-width: 1.2; stroke-linejoin: round; }
+.gain-badge { padding: 0 6px; background: none; animation-delay: 1.7s; }
+.gain-badge svg { width: 54px; height: 54px; }
+
+/* ---------- La boutique ---------- */
+.carte-boutique { width: min(460px, 100%); gap: 10px; }
+.boutique-titre { margin: 0; font-size: 24px; }
+.boutique-intro { margin: 0; color: var(--encre-douce); line-height: 1.4; text-wrap: balance; }
+.boutique-solde { display: flex; align-items: center; gap: 6px; margin: 2px 0; font-size: 17px; }
+.boutique-solde b { font-size: 22px; }
+.boutique-actif { margin: 0; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--or) 18%, transparent); font-weight: 600; }
+.rayons { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.rayon { display: grid; grid-template-columns: 58px repeat(3, 1fr); align-items: center; gap: 8px; }
+.rayon-x { font-size: 20px; font-weight: 700; color: color-mix(in srgb, var(--or) 55%, var(--encre)); }
+.offre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border: 2px solid var(--ligne);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--encre);
+  font: inherit;
+  cursor: pointer;
+}
+.offre:hover:not(:disabled) { border-color: var(--or); }
+.offre:disabled { opacity: .45; cursor: default; }
+.offre-n { font-size: 12px; color: var(--encre-douce); }
+.offre-prix { display: inline-flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 700; }
+.offre-prix .ico-piece-or { width: 17px; height: 17px; }
+.bientot { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 12px 14px; border: 2px dashed var(--ligne); border-radius: 16px; text-align: left; }
+.bientot svg { flex: none; width: 42px; height: 42px; fill: none; stroke: var(--encre-douce); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bientot p { display: flex; flex-direction: column; margin: 0; }
+.bientot span { font-size: 14px; color: var(--encre-douce); }
+
+@media (max-width: 560px) {
+  .stat { height: 34px; padding: 0 8px; font-size: 14px; }
+  .stat-texte, .xp-barre { display: none; }
+  .niveau-rond { margin-left: -3px; }
+  .ch-titre b { font-size: 18px; }
+  .ch-pieces svg { width: 32px; height: 32px; }
+  .arret .rond { width: 62px; height: 62px; }
+  .arret.actuelle .rond { width: 72px; height: 72px; }
+  .arret.boss .rond { width: 78px; height: 78px; }
+  .pom-carte { height: 92px; }
+}
+@media (max-width: 380px) {
+  .ecran-aventure .titre { font-size: 19px; }
+}

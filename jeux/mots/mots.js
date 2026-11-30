@@ -30,6 +30,9 @@
     niveau: lire('echecs.mots.niveau', 'facile') === 'difficile' ? 'difficile' : 'facile',
   };
 
+  // une épreuve de l'aventure (js/aventure.js) : quelques mots imposés, dans la langue du site
+  const AV = window.Aventure && window.Aventure.epreuve;
+  if (AV) reglages.langue = EN ? 'en' : 'fr';
   // défis : 10 mots du niveau choisi ; chrono : 30 secondes par mot
   const NB_DEFIS = 10;
   const DUREE = 30;
@@ -297,7 +300,7 @@
     preparer('libre');
     document.body.dataset.chrono = 'non';
     $('titre').textContent = t('Comment ça s\'appelle ?', 'What\'s it called?');
-    jeu.serie = melanger(pool());
+    jeu.serie = AV ? melanger(TERMES.filter(x => AV.termes.includes(x.id))) : melanger(pool());
     afficher();
   }
   function lancerDefi(chrono) {
@@ -468,6 +471,11 @@
     const trouves = jeu.parfaits + jeu.aides;
     const part = jeu.parfaits / total;
     const etoiles = jeu.solutions === 0 && part >= 0.8 ? 3 : part >= 0.5 ? 2 : trouves >= total / 2 ? 1 : 0;
+    if (AV) {
+      window.Aventure.terminer({ reussi: etoiles >= 1, etoiles,
+        resume: t(`<b>${trouves}</b> mot${trouves > 1 ? 's' : ''} trouvé${trouves > 1 ? 's' : ''} sur ${total}, dont ${jeu.parfaits} du premier coup.`, `<b>${trouves}</b> word${trouves > 1 ? 's' : ''} found out of ${total}, ${jeu.parfaits} on the first try.`) });
+      return;
+    }
     $('res-titre').textContent = etoiles === 3 ? t('Champion !', 'Champion!') : etoiles >= 1 ? t('Bravo !', 'Well done!') : t('Continue !', 'Keep going!');
     $('res-sur').textContent = `/ ${total}`;
     compterJusqua($('res-score'), trouves);

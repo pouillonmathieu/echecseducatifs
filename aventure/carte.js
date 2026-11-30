@@ -1,0 +1,368 @@
+/* La carte de l'aventure (aventure/index.html) : les chapitres l'un sous l'autre, chacun avec son chemin qui serpente
+   d'épreuve en épreuve (et de coffre en coffre). Pom' se tient à côté de la prochaine épreuve ; en revenant d'une
+   épreuve réussie (?fait=<id>), il saute jusqu'à la suivante. Toucher une épreuve ouvre sa fiche (et le bouton pour
+   jouer) ; toucher un coffre qu'on a atteint l'ouvre. En haut : le niveau, l'expérience, les pièces, le booster et la
+   boutique. Le chemin et la progression sont dans js/aventure.js. */
+(function () {
+  const A = window.Aventure;
+  const { t, EN } = A;
+  const { lancerPluie, compterJusqua } = window.UI;
+  const Sons = window.Sons;
+  const $ = (id) => document.getElementById(id);
+  const carte = $('carte');
+  const pom = $('pom-accueil');
+  const reduit = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const COULEURS = { tour: '#2F8F5B', fou: '#3D72B0', 'tours-fous': '#8A55B8' };
+  // le chemin serpente : décalage de chaque arrêt, en part de la demi-largeur
+  const DECALAGES = [0, 0.42, 0.68, 0.42, 0, -0.42, -0.68, -0.42];
+
+  // retour d'une épreuve réussie : d'où part Pom'
+  const fait = new URLSearchParams(location.search).get('fait');
+  if (fait) history.replaceState(null, '', location.pathname);
+
+  // ---------- Dessins ----------
+  const piece = (nom, couleur, cls = '') => `<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true"><use href="#piece-${nom}-${couleur}"/></svg>`;
+  function icone(x) {
+    switch (x.jeu) {
+      case 'lecon': return piece(x.lecon, 'blanc', 'ico-lecon');
+      case 'crok': return `<img src="${A.RACINE}jeux/crok/pomme.png" alt="" class="ico-pomme" draggable="false">`;
+      case 'labyrinthe': return `<svg viewBox="0 0 48 48" class="ico-maison" aria-hidden="true"><path d="M8 24 24 10l16 14"/><path d="M12 21v17h24V21"/><path d="M21 38v-9h6v9"/></svg>`;
+      case 'mots': return '<span class="ico-mots" aria-hidden="true">Abc</span>';
+      case 'roi': return piece('roi', 'noir', 'ico-roi');
+      case 'tours': return `<span class="ico-duo" aria-hidden="true">${piece('tour', 'blanc')}${piece('fou', 'noir')}</span>`;
+      default: return '';
+    }
+  }
+  const CADENAS = '<svg viewBox="0 0 24 24" class="cadenas-mini" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
+  const COURONNE = '<svg viewBox="0 0 24 24" class="couronne" aria-hidden="true"><path d="M3 18 4.5 7l5 5L12 5l2.5 7 5-5L21 18Z"/></svg>';
+  const REVISION = '<svg viewBox="0 0 24 24" class="pastille-revision" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2-4.9"/><path d="M5 4.5V8h3.5"/></svg>';
+  const ETOILE = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8Z"/></svg>';
+  // un coffre : fermé, ou ouvert (le couvercle relevé, la lumière qui en sort)
+  function coffre(ouvert, grand) {
+    const bois = grand ? '#B8642E' : '#9A6236', fonce = grand ? '#7E3F18' : '#6B4122', or = '#F2B827';
+    return `<svg viewBox="0 0 64 64" class="dessin-coffre" aria-hidden="true">
+      ${ouvert ? '<path d="M14 30 4 6h56L50 30Z" class="lumiere"/>' : ''}
+      <rect x="10" y="30" width="44" height="24" rx="4" fill="${bois}" stroke="${fonce}" stroke-width="2.5"/>
+      <rect x="10" y="38" width="44" height="4" fill="${fonce}" opacity=".35"/>
+      <g class="couvercle${ouvert ? ' ouvert' : ''}">
+        <path d="M10 31V24c0-7 5-11 11-11h22c6 0 11 4 11 11v7Z" fill="${bois}" stroke="${fonce}" stroke-width="2.5"/>
+        <rect x="18" y="13" width="5" height="18" fill="${or}"/><rect x="41" y="13" width="5" height="18" fill="${or}"/>
+      </g>
+      <rect x="18" y="30" width="5" height="24" fill="${or}"/><rect x="41" y="30" width="5" height="24" fill="${or}"/>
+      <rect x="27" y="27" width="10" height="11" rx="2" fill="${or}" stroke="${fonce}" stroke-width="2"/>
+      <circle cx="32" cy="32" r="1.8" fill="${fonce}"/>
+      ${grand ? `<path d="M32 2l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7Z" fill="${or}" class="etoile-coffre"/>` : ''}
+    </svg>`;
+  }
+  const ICONE_PIECE = '<svg viewBox="0 0 24 24" class="ico-piece-or" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"/></svg>';
+  const MEDAILLE = (c) => `<svg viewBox="0 0 48 48" class="medaille" aria-hidden="true"><path d="M16 4h7l4 12h-7ZM32 4h-7l-4 12h7Z" fill="${c}"/><circle cx="24" cy="30" r="13" fill="#F2B827" stroke="#B07C10" stroke-width="2.5"/><path d="M24 22.5l2.2 4.6 5 .6-3.7 3.5 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.5 5-.6Z" fill="#FFF6D6"/></svg>`;
+  const fois = A.fois;
+
+  // ---------- La carte ----------
+  let noeuds = new Map(); // id (épreuve ou coffre) → élément
+  function construire() {
+    const e = A.lire();
+    const prochaine = A.prochaine(e);
+    noeuds = new Map();
+    carte.querySelectorAll('.chapitre, .fin-aventure-carte').forEach((n) => n.remove());
+    A.CHAPITRES.forEach((ch, n) => {
+      const epreuves = ch.etapes.filter((x) => x.id);
+      const faites = epreuves.filter((x) => e.etapes[x.id]).length;
+      const atteint = A.ouverte(epreuves[0].id, e);
+      const sec = document.createElement('section');
+      sec.className = 'chapitre' + (atteint ? '' : ' pas-encore');
+      sec.style.setProperty('--c', COULEURS[ch.id]);
+      sec.dataset.chapitre = ch.id;
+      const badge = e.badges.includes(ch.id);
+      const titre = EN ? ch.titre[1] : ch.titre[0];
+      const pieces = ch.piece === 'tour-fou' ? piece('tour', 'blanc') + piece('fou', 'blanc') : piece(ch.piece, 'blanc');
+      sec.innerHTML = `<header class="bandeau-chapitre">
+          <span class="ch-pieces">${pieces}</span>
+          <span class="ch-titre"><small>${t('Chapitre', 'Chapter')} ${n + 1}</small><b>${titre}</b></span>
+          <span class="ch-progres" title="${t('Épreuves réussies', 'Challenges passed')}">${faites}/${epreuves.length}</span>
+          ${badge ? `<span class="ch-badge" title="${EN ? ch.badge[1] : ch.badge[0]}">${MEDAILLE(COULEURS[ch.id])}</span>` : ''}
+        </header>
+        <div class="chemin"><svg class="trace" aria-hidden="true"><path class="trace-fond"/><path class="trace-faite"/></svg></div>`;
+      const chemin = sec.querySelector('.chemin');
+      let numero = 0;
+      ch.etapes.forEach((x, k) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.style.setProperty('--dx', DECALAGES[k % DECALAGES.length]);
+        if (x.coffre) {
+          const ouvert = e.coffres.includes(x.coffre);
+          const pret = !ouvert && A.ouverte(x.coffre, e);
+          b.className = `arret arret-coffre${x.grand ? ' grand' : ''}${ouvert ? ' ouvert' : pret ? ' pret' : ' ferme'}`;
+          b.dataset.coffre = x.coffre;
+          b.innerHTML = `<span class="rond">${coffre(ouvert, x.grand)}</span>`;
+          b.setAttribute('aria-label', ouvert ? t('Coffre ouvert', 'Opened chest') : pret ? t('Un coffre à ouvrir !', 'A chest to open!') : t('Un coffre, plus loin', 'A chest, further on'));
+          noeuds.set(x.coffre, b);
+        } else {
+          numero++;
+          const etoiles = e.etapes[x.id] || 0;
+          const ouverte = A.ouverte(x.id, e);
+          const actuelle = prochaine && prochaine.id === x.id;
+          b.className = `arret${etoiles ? ' faite' : ''}${actuelle ? ' actuelle' : ''}${ouverte ? '' : ' fermee'}${x.boss ? ' boss' : ''}${x.revision ? ' revision' : ''}`;
+          b.dataset.id = x.id;
+          b.innerHTML = `${x.boss ? COURONNE : ''}<span class="rond">${icone(x)}${ouverte ? '' : CADENAS}${x.revision ? REVISION : ''}</span>` +
+            (etoiles ? `<span class="mini-etoiles" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= etoiles ? 'pleine' : ''}"></i>`).join('')}</span>` : '') +
+            (actuelle ? `<span class="bulle-depart">${etoiles ? t('Rejouer', 'Replay') : numero === 1 && n === 0 ? t('Commence ici !', 'Start here!') : t('À toi !', 'Your turn!')}</span>` : '');
+          b.setAttribute('aria-label', `${A.nomEpreuve(x)} : ${A.detailEpreuve(x)}${etoiles ? t(` (${etoiles} étoile${etoiles > 1 ? 's' : ''})`, ` (${etoiles} star${etoiles > 1 ? 's' : ''})`) : ouverte ? '' : t(' (fermée)', ' (locked)')}`);
+          noeuds.set(x.id, b);
+        }
+        chemin.appendChild(b);
+      });
+      carte.insertBefore(sec, pom);
+    });
+    if (!prochaine) {
+      const fin = document.createElement('p');
+      fin.className = 'fin-aventure-carte';
+      fin.innerHTML = t('Bravo, tu as fini les trois premiers chapitres ! La suite arrive bientôt…', 'Well done, you\'ve finished the first three chapters! More is coming soon…');
+      carte.insertBefore(fin, pom);
+    }
+    majEntete(e);
+    requestAnimationFrame(tracer);
+  }
+
+  // le tracé du chemin : une courbe qui passe par le centre de chaque arrêt ; en couleur jusqu'où on est arrivé
+  function tracer() {
+    const e = A.lire();
+    carte.querySelectorAll('.chapitre').forEach((sec) => {
+      const chemin = sec.querySelector('.chemin');
+      const r0 = chemin.getBoundingClientRect();
+      const arrets = [...chemin.querySelectorAll('.arret')];
+      const pts = arrets.map((b) => { const r = b.querySelector('.rond').getBoundingClientRect(); return [r.left + r.width / 2 - r0.left, r.top + r.height / 2 - r0.top]; });
+      const svg = chemin.querySelector('.trace');
+      svg.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);
+      svg.setAttribute('width', r0.width);
+      svg.setAttribute('height', r0.height);
+      const d = (liste) => liste.map(([x, y], i) => {
+        if (!i) return `M${x} ${y}`;
+        const [px, py] = liste[i - 1];
+        const my = (py + y) / 2;
+        return `C${px} ${my} ${x} ${my} ${x} ${y}`;
+      }).join('');
+      // jusqu'où : le dernier arrêt ouvert de ce chapitre
+      let jusqua = -1;
+      arrets.forEach((b, i) => { if (A.ouverte(b.dataset.id || b.dataset.coffre, e)) jusqua = i; });
+      svg.querySelector('.trace-fond').setAttribute('d', d(pts));
+      svg.querySelector('.trace-faite').setAttribute('d', jusqua > 0 ? d(pts.slice(0, jusqua + 1)) : '');
+    });
+    placerPom(depart || (A.prochaine() || {}).id);
+  }
+
+  // ---------- En-tête ----------
+  function majEntete(e = A.lire()) {
+    const n = A.niveau(e.xp);
+    $('niveau').textContent = n;
+    $('xp').textContent = e.xp;
+    $('xp-plein').style.width = `${Math.round(100 * (e.xp - A.seuil(n)) / (A.seuil(n + 1) - A.seuil(n)))}%`;
+    $('niveau').parentElement.title = t(`Niveau ${n} : ${e.xp} XP (niveau ${n + 1} à ${A.seuil(n + 1)} XP)`, `Level ${n}: ${e.xp} XP (level ${n + 1} at ${A.seuil(n + 1)} XP)`);
+    $('pieces').textContent = e.pieces;
+    const b = $('booster');
+    b.hidden = !e.booster;
+    if (e.booster) {
+      b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l8-11.5h-6Z"/></svg><b>${fois(e.booster.x)}</b><small>${e.booster.n}</small>`;
+      b.title = t(`Booster ${fois(e.booster.x)} : encore ${e.booster.n} épreuve${e.booster.n > 1 ? 's' : ''} réussie${e.booster.n > 1 ? 's' : ''}`, `${fois(e.booster.x)} booster: ${e.booster.n} more challenge${e.booster.n > 1 ? 's' : ''} passed`);
+    }
+  }
+
+  // ---------- Pom' ----------
+  // il se tient à côté d'un arrêt, du côté du milieu de la carte
+  let depart = null;
+  function positionPres(id) {
+    const b = noeuds.get(id);
+    if (!b) return null;
+    const r = b.querySelector('.rond').getBoundingClientRect();
+    const rc = carte.getBoundingClientRect();
+    const h = pom.offsetHeight, w = pom.offsetWidth;
+    const dx = parseFloat(b.style.getPropertyValue('--dx')) || 0;
+    const cote = dx > 0.1 ? -1 : 1; // à gauche d'un arrêt de droite, à droite des autres
+    const x = r.left + r.width / 2 - rc.left + cote * (r.width / 2 + w * 0.55) - w / 2;
+    const y = r.bottom - rc.top - h + 4;
+    return { x, y };
+  }
+  function placerPom(id) {
+    const p = id && positionPres(id);
+    if (!p) { pom.hidden = true; return; }
+    pom.hidden = false;
+    pom.style.transform = `translate(${p.x}px, ${p.y}px)`;
+  }
+  // de l'épreuve réussie à la suivante : il saute d'arrêt en arrêt (coffres compris)
+  async function avancer(de) {
+    const vers = (A.prochaine() || {}).id;
+    const ids = A.CHEMIN.map((x) => x.id || x.coffre);
+    const i = ids.indexOf(de), j = vers ? ids.indexOf(vers) : ids.length - 1;
+    if (i < 0 || j <= i) { depart = null; tracer(); return; }
+    depart = null;
+    centrer(de, false);
+    await attendre(500);
+    const etapes = ids.slice(i, j + 1).map(positionPres).filter(Boolean);
+    if (reduit() || !pom.animate) { placerPom(vers); centrer(vers, true); return; }
+    for (let k = 1; k < etapes.length; k++) {
+      const [a, b] = [etapes[k - 1], etapes[k]];
+      Sons.pose && Sons.pose(2);
+      centrer(ids[i + k], true);
+      await pom.animate([
+        { transform: `translate(${a.x}px, ${a.y}px)` },
+        { transform: `translate(${(a.x + b.x) / 2}px, ${Math.min(a.y, b.y) - 46}px)`, offset: 0.5 },
+        { transform: `translate(${b.x}px, ${b.y}px)` },
+      ], { duration: 520, easing: 'ease-in-out', fill: 'forwards' }).finished;
+      pom.style.transform = `translate(${b.x}px, ${b.y}px)`;
+    }
+    pom.getAnimations().forEach((a) => a.cancel());
+    placerPom(vers);
+    window.Pom && window.Pom.jouer(window.Pom.auHasard(2) || 'hourra');
+  }
+  const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+  function centrer(id, doux) {
+    const b = noeuds.get(id);
+    if (b) b.scrollIntoView({ block: 'center', behavior: doux && !reduit() ? 'smooth' : 'auto' });
+  }
+  pom.addEventListener('click', () => {
+    const P = window.Pom;
+    if (!P || !P.moteur || P.moteur.enCours === 'reveil' || reduit()) return;
+    P.jouer(P.auHasard(1 + Math.floor(Math.random() * 3)));
+  });
+
+  // ---------- La fiche d'une épreuve ----------
+  const fiche = $('fiche');
+  function ouvrirFiche(id) {
+    const x = A.CHEMIN.find((y) => y.id === id);
+    const e = A.lire();
+    const ouverte = A.ouverte(id, e);
+    const etoiles = e.etapes[id] || 0;
+    const ch = A.CHAPITRES[x.numChapitre];
+    const rang = ch.etapes.filter((y) => y.id).findIndex((y) => y.id === id) + 1;
+    fiche.querySelector('.carte-fiche').style.setProperty('--c', COULEURS[ch.id]);
+    $('fiche-icone').innerHTML = icone(x);
+    $('fiche-etiquette').textContent = `${t('Chapitre', 'Chapter')} ${x.numChapitre + 1} · ${x.boss ? t('Épreuve finale', 'Final challenge') : x.revision ? t('Révision', 'Review') : `${t('Épreuve', 'Challenge')} ${rang}`}`;
+    $('fiche-titre').textContent = A.nomEpreuve(x);
+    $('fiche-detail').textContent = A.detailEpreuve(x);
+    $('fiche-but').textContent = A.butEpreuve(x);
+    $('fiche-etoiles').innerHTML = ETOILE.repeat(3);
+    $('fiche-etoiles').hidden = !etoiles;
+    $('fiche-etoiles').querySelectorAll('svg').forEach((s, i) => s.classList.toggle('pleine', i < etoiles));
+    const jouer = $('fiche-jouer');
+    jouer.hidden = !ouverte;
+    jouer.href = A.adresse(x);
+    jouer.textContent = etoiles ? (etoiles < 3 ? t('Rejouer pour plus d\'étoiles', 'Replay for more stars') : t('Rejouer', 'Replay')) : t('Jouer', 'Play');
+    $('fiche-verrou').hidden = ouverte;
+    fiche.hidden = false;
+    (ouverte ? jouer : fiche.querySelector('.fermer-fiche')).focus({ preventScroll: true });
+  }
+  const fermer = (v) => { v.hidden = true; };
+  fiche.addEventListener('click', (ev) => { if (ev.target === fiche || ev.target.closest('.fermer-fiche')) fermer(fiche); });
+
+  // ---------- Les coffres ----------
+  const voileCoffre = $('coffre');
+  function toucherCoffre(b) {
+    const id = b.dataset.coffre;
+    if (b.classList.contains('ferme')) {
+      Sons.refus && Sons.refus();
+      b.classList.remove('refus'); void b.offsetWidth; b.classList.add('refus');
+      dire(b, t('Avance jusqu\'ici pour l\'ouvrir !', 'Get here to open it!'));
+      return;
+    }
+    if (b.classList.contains('ouvert')) { dire(b, t('Déjà ouvert', 'Already opened')); return; }
+    const g = A.ouvrirCoffre(id);
+    if (!g) return;
+    const x = A.CHEMIN.find((y) => y.coffre === id);
+    $('coffre-dessin').innerHTML = coffre(false, x.grand);
+    $('coffre-titre').textContent = x.grand ? t('Le grand trésor du chapitre !', 'The chapter\'s great treasure!') : t('Un trésor !', 'A treasure!');
+    $('coffre-gains').innerHTML = `<span class="gain gain-pieces">${ICONE_PIECE}<b>+${g.pieces}</b></span>` +
+      (g.booster ? `<span class="gain gain-booster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l8-11.5h-6Z"/></svg><b>${fois(g.booster.x)}</b></span>` : '') +
+      (g.badge ? `<span class="gain gain-badge">${MEDAILLE(COULEURS[g.badge])}</span>` : '');
+    const ch = g.badge && A.CHAPITRES.find((c) => c.id === g.badge);
+    $('coffre-detail').innerHTML = [
+      t(`${g.pieces} pièces pour la boutique.`, `${g.pieces} coins for the shop.`),
+      g.booster ? t(`Un booster ${fois(g.booster.x)} : l'expérience de tes ${g.booster.n} prochaines épreuves réussies est multipliée par ${String(g.booster.x).replace('.', ',')} !`, `A ${fois(g.booster.x)} booster: the XP of your next ${g.booster.n} passed challenges is multiplied by ${g.booster.x}!`) : '',
+      ch ? t(`Et le badge « ${ch.badge[0]} » !`, `And the “${ch.badge[1]}” badge!`) : '',
+    ].filter(Boolean).join('<br>');
+    voileCoffre.hidden = false;
+    $('btn-coffre-ok').focus({ preventScroll: true });
+    // le couvercle s'ouvre, puis le trésor apparaît
+    setTimeout(() => {
+      $('coffre-dessin').innerHTML = coffre(true, x.grand);
+      Sons.victoire && Sons.victoire();
+      lancerPluie($('pluie-coffre'), x.grand ? 80 : 45);
+    }, 450);
+    construire();
+  }
+  $('btn-coffre-ok').addEventListener('click', () => fermer(voileCoffre));
+  voileCoffre.addEventListener('click', (ev) => { if (ev.target === voileCoffre) fermer(voileCoffre); });
+
+  // une petite bulle au-dessus d'un arrêt
+  function dire(b, texte) {
+    carte.querySelectorAll('.bulle-arret').forEach((x) => x.remove());
+    const s = document.createElement('span');
+    s.className = 'bulle-arret';
+    s.textContent = texte;
+    b.appendChild(s);
+    setTimeout(() => s.remove(), 1800);
+  }
+
+  // ---------- La boutique ----------
+  const boutique = $('boutique');
+  function majBoutique() {
+    const e = A.lire();
+    $('solde').textContent = e.pieces;
+    const actif = $('boutique-actif');
+    actif.hidden = !e.booster;
+    if (e.booster) actif.textContent = t(`Ton booster ${fois(e.booster.x)} marche encore pendant ${e.booster.n} épreuve${e.booster.n > 1 ? 's' : ''} réussie${e.booster.n > 1 ? 's' : ''}.`, `Your ${fois(e.booster.x)} booster lasts ${e.booster.n} more passed challenge${e.booster.n > 1 ? 's' : ''}.`);
+    const rangs = [1.5, 2, 2.5].map((x) => {
+      const offres = A.BOUTIQUE.map((b, i) => ({ ...b, i })).filter((b) => b.x === x);
+      return `<div class="rayon"><span class="rayon-x">${fois(x)}</span>${offres.map((b) => `
+        <button type="button" class="offre" data-i="${b.i}" ${e.booster || e.pieces < b.prix ? 'disabled' : ''}>
+          <span class="offre-n">${b.n} ${b.n > 1 ? t('épreuves', 'challenges') : t('épreuve', 'challenge')}</span>
+          <span class="offre-prix">${ICONE_PIECE}${b.prix}</span>
+        </button>`).join('')}</div>`;
+    });
+    $('rayons').innerHTML = rangs.join('');
+  }
+  $('btn-boutique').addEventListener('click', () => { majBoutique(); boutique.hidden = false; boutique.querySelector('.fermer-fiche').focus({ preventScroll: true }); });
+  boutique.addEventListener('click', (ev) => {
+    if (ev.target === boutique || ev.target.closest('.fermer-fiche')) { fermer(boutique); return; }
+    const o = ev.target.closest('.offre');
+    if (!o || o.disabled) return;
+    if (A.acheter(+o.dataset.i)) {
+      Sons.juste && Sons.juste();
+      majBoutique();
+      majEntete();
+      const b = $('booster');
+      b.classList.remove('nouveau'); void b.offsetWidth; b.classList.add('nouveau');
+    }
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape') return;
+    [fiche, voileCoffre, boutique].forEach((v) => { if (!v.hidden) fermer(v); });
+  });
+
+  // ---------- Branchements ----------
+  carte.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.arret');
+    if (!b) return;
+    if (b.dataset.coffre) toucherCoffre(b); else ouvrirFiche(b.dataset.id);
+  });
+  let largeur = window.innerWidth;
+  window.addEventListener('resize', () => { if (window.innerWidth !== largeur) { largeur = window.innerWidth; tracer(); } });
+  document.fonts?.ready.then(tracer);
+  // les réglages et la progression peuvent arriver du compte (un autre appareil) : la page se recharge alors (compte.js)
+
+  // ---------- Démarrage ----------
+  window.Echecs.injecterSprite();
+  depart = fait && A.CHEMIN.some((x) => x.id === fait) ? fait : null;
+  construire();
+  const debut = depart;
+  if (debut) {
+    // il saute quand il est prêt (ou tout de suite, s'il ne vient pas)
+    let parti = false;
+    const go = () => { if (!parti) { parti = true; avancer(debut); } };
+    document.addEventListener('pom-pret', () => setTimeout(go, 200));
+    setTimeout(go, 1500);
+  } else {
+    requestAnimationFrame(() => centrer((A.prochaine() || {}).id, false));
+  }
+  window.CarteAventure = { construire, tracer };
+})();

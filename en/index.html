@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../css/commun.css?v=202611301751">
-<link rel="stylesheet" href="../css/accueil.css?v=202611301751">
-<script src="../js/commun.js?v=202611301751"></script>
-<script src="../js/compte.js?v=202611301751"></script>
+<link rel="stylesheet" href="../css/commun.css?v=202611301855">
+<link rel="stylesheet" href="../css/accueil.css?v=202611301855">
+<script src="../js/commun.js?v=202611301855"></script>
+<script src="../js/compte.js?v=202611301855"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -35,7 +35,7 @@
   </defs>
 </svg>
 
-<main class="ecran accueil">
+<main class="ecran accueil" data-compte>
   <header class="barre">
     <span class="logo" aria-hidden="true">
       <svg viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="8"/><path d="M9 9h7v7H9zM16 16h7v7h-7z"/></svg>
@@ -100,125 +100,45 @@
 
   <section class="bienvenue">
     <button id="pom-accueil" class="pom-accueil" type="button" aria-label="Pom', the coach: tap for a dance!" title="Tap me!"></button>
-    <p class="bulle" aria-live="polite"><span id="bulle-pom">Hi! I'm <strong>Pom'</strong>. Pick a game: I'll be there to cheer you on!</span></p>
+    <p class="bulle" aria-live="polite"><span id="bulle-pom">Hi! I'm <strong>Pom'</strong>. Shall we go on an adventure, or would you rather play a mini-game?</span></p>
   </section>
 
-  <section class="jeux" aria-labelledby="titre-jeux">
-    <h2 id="titre-jeux" class="cache-visuel">Pick a game</h2>
-    <div class="grille-jeux">
-      <a class="carte-jeu" class="carte-jeu" href="jeux/crok/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" style="fill:var(--plateau-claire)"/><g style="fill:var(--plateau-foncee)"><rect x="24" y="8" width="16" height="16"/><rect x="8" y="24" width="16" height="16"/><rect x="40" y="24" width="16" height="16"/><rect x="24" y="40" width="16" height="16"/></g><path d="M16 46V20h28" style="fill:none;stroke:#2F8F5B;stroke-width:2;stroke-dasharray:2.5 2.5;stroke-linecap:round"/><image href="../jeux/crok/pomme.png" x="9" y="9" width="14" height="14"/><image href="../jeux/crok/pomme.png" x="41" y="9" width="14" height="14"/><image href="../jeux/crok/pomme.png" x="41" y="41" width="14" height="14"/><use href="#piece-tour-noir" x="8" y="40" width="16" height="16"/></svg></span>
-        <span class="carte-texte">
-          <h3>Chomp'Pom'</h3>
-          <p>Chomp all the apples in as few moves as possible.</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/labyrinthe/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" style="fill:var(--plateau-claire)"/><g style="fill:var(--plateau-foncee)"><rect x="24" y="8" width="16" height="16"/><rect x="8" y="24" width="16" height="16"/><rect x="40" y="24" width="16" height="16"/><rect x="24" y="40" width="16" height="16"/></g><rect x="26" y="10" width="12" height="28" rx="6" style="fill:#3C9450;stroke:#1F5E33" stroke-width="1.6"/><circle cx="32" cy="16" r="2" style="fill:#5DB86E"/><circle cx="31" cy="30" r="2" style="fill:#5DB86E"/><path d="M48 11 54.5 17H52.5v5h-9v-5H41.5Z" style="fill:rgba(242,184,39,.55);stroke:#E0A526" stroke-width="1.4" stroke-linejoin="round"/><path d="M17 47Q22 33 33 45Q40 52 47 27" class="saut"/><use href="#piece-cavalier-noir" x="8" y="40" width="16" height="16"/></svg></span>
-        <span class="carte-texte">
-          <h3>The maze</h3>
-          <p>Bring the piece home by the shortest route.</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/roi/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" style="fill:var(--plateau-claire)"/><g style="fill:var(--plateau-foncee)"><rect x="24" y="8" width="16" height="16"/><rect x="8" y="24" width="16" height="16"/><rect x="40" y="24" width="16" height="16"/><rect x="24" y="40" width="16" height="16"/></g><rect x="8" y="8" width="48" height="16" style="fill:rgba(200,50,60,.28)"/><use href="#piece-roi-noir" x="25" y="8" width="15" height="15"/><use href="#piece-tour-blanc" x="40" y="8" width="15" height="15"/><use href="#piece-tour-blanc" x="8" y="25" width="15" height="15"/><path d="M49 31v-6M46 27l3-3 3 3" style="fill:none;stroke:#C8323C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
-        <span class="carte-texte">
-          <h3>Capture the king</h3>
-          <p>Trap the black king with your team, then take it.</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/mat/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" style="fill:var(--plateau-claire)"/><g style="fill:var(--plateau-foncee)"><rect x="32" y="8" width="24" height="24"/><rect x="8" y="32" width="24" height="24"/></g><circle cx="44" cy="20" r="11" fill="url(#i-danger)"/><use href="#piece-roi-noir" x="33" y="9" width="22" height="22"/><use href="#piece-dame-blanc" x="9" y="33" width="22" height="22"/><circle cx="50" cy="50" r="10" style="fill:#D2553F;stroke:var(--surface-2)" stroke-width="2.5"/><text x="50" y="55.5" class="signe-icone">#</text></svg></span>
-        <span class="carte-texte">
-          <h3>Mate or not mate?</h3>
-          <p>Is the king checkmated?</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/mat1/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" style="fill:var(--plateau-claire)"/><g style="fill:var(--plateau-foncee)"><rect x="32" y="8" width="24" height="24"/><rect x="8" y="32" width="24" height="24"/></g><path d="M24 39 37 26" class="fleche-icone"/><path d="M31 25.5 38 25 37.5 32" class="fleche-icone"/><use href="#piece-roi-noir" x="33" y="9" width="22" height="22"/><use href="#piece-dame-blanc" x="9" y="33" width="22" height="22"/><circle cx="50" cy="50" r="10" style="fill:#D2553F;stroke:var(--surface-2)" stroke-width="2.5"/><text x="50" y="55.5" class="signe-icone">1</text></svg></span>
-        <span class="carte-texte">
-          <h3>Mate in one</h3>
-          <p>A champion just blundered: find the mate!</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/cases/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" style="fill:var(--plateau-claire)"/><g style="fill:var(--plateau-foncee)"><rect x="24" y="8" width="16" height="16"/><rect x="8" y="24" width="16" height="16"/><rect x="40" y="24" width="16" height="16"/><rect x="24" y="40" width="16" height="16"/></g><rect x="25.5" y="25.5" width="13" height="13" style="fill:rgba(47,163,107,.55);stroke:#2FA36B" stroke-width="2.4"/><rect x="18" y="1" width="28" height="15" rx="7.5" style="fill:#3A8A64"/><text x="32" y="12.6" class="texte-icone">e4</text></svg></span>
-        <span class="carte-texte">
-          <h3>Find the square</h3>
-          <p>Tap the square you're asked for on the board.</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/notation/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="40" height="52" rx="5" style="fill:#FFFFFF;stroke:#2A2E38;stroke-opacity:.3" stroke-width="1.4"/><path d="M19 17h26M19 25h26M19 33h14M19 41h26M19 49h18" style="stroke:#2A2E38;stroke-opacity:.18" stroke-width="2" stroke-linecap="round"/><rect x="17" y="27" width="22" height="12" rx="3" style="fill:rgba(242,184,39,.35)"/><text x="28" y="36.5" class="texte-icone sombre">Nf3</text><path d="M41 45 55 31l4 4-14 14-6 2Z" style="fill:#E8913A;stroke:#2A2E38" stroke-width="1.4" stroke-linejoin="round"/><path d="M53 33l4 4" style="stroke:#2A2E38" stroke-width="1.4"/></svg></span>
-        <span class="carte-texte">
-          <h3>Write the move</h3>
-          <p>Write down the move played, like a real player.</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/joue/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" style="fill:var(--plateau-claire)"/><g style="fill:var(--plateau-foncee)"><rect x="32" y="8" width="24" height="24"/><rect x="8" y="32" width="24" height="24"/></g><path d="M20 44C20 30 28 24 40 22" class="fleche-icone"/><path d="M35 17.5 42 21.5 37 28" class="fleche-icone"/><use href="#piece-cavalier-blanc" x="8" y="33" width="24" height="24"/><path d="M38 50 41 41l5 4 4-7 4 7 5-4 3 9Z" style="fill:#F2B827;stroke:#B07C10" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
-        <span class="carte-texte">
-          <h3>Play the move</h3>
-          <p>Play a champion's best moves.</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/mots/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#piece-pion-blanc" x="16" y="3" width="32" height="32"/><g style="fill:#DCEEE5;stroke:#2E7D5B" stroke-width="1.6"><rect x="5" y="39" width="15" height="18" rx="4"/><rect x="24.5" y="39" width="15" height="18" rx="4"/></g><rect x="44" y="39" width="15" height="18" rx="4" style="fill:#FFFFFF;stroke:#2E7D5B" stroke-width="2.2"/><text x="12.5" y="52.5" class="lettre-icone">p</text><text x="32" y="52.5" class="lettre-icone">a</text></svg></span>
-        <span class="carte-texte">
-          <h3>What's it called?</h3>
-          <p>Write the name of what you see, in 9 languages.</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/balance/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="55" width="20" height="5" rx="2" fill="url(#v-bois)"/><rect x="30.5" y="14" width="3" height="42" rx="1.5" fill="url(#v-laiton-h)"/><rect x="6" y="14.5" width="52" height="3.5" rx="1.75" transform="rotate(-8 32 16)" fill="url(#v-laiton)"/><circle cx="32" cy="16" r="4.5" fill="url(#v-laiton)"/><path d="M9 20 2 38M9 20l7 18M55 13l-7 18M55 13l7 18" style="fill:none;stroke:var(--laiton-fonce)" stroke-width="1" stroke-dasharray="1 1.6"/><use href="#piece-tour-blanc" x="2" y="22" width="14" height="16"/><path d="M1 38h16c-1 4-4 5-8 5s-7-1-8-5Z" fill="url(#v-laiton)"/><use href="#piece-pion-noir" x="49" y="18" width="12" height="13"/><path d="M47 31h16c-1 4-4 5-8 5s-7-1-8-5Z" fill="url(#v-laiton)"/></svg></span>
-        <span class="carte-texte">
-          <h3>The scales</h3>
-          <p>Balance the scales using the pieces' values.</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/cheval/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" style="fill:var(--plateau-claire)"/><g style="fill:var(--plateau-foncee)"><rect x="24" y="8" width="16" height="16"/><rect x="8" y="24" width="16" height="16"/><rect x="40" y="24" width="16" height="16"/><rect x="24" y="40" width="16" height="16"/></g><path d="M25 43 37 25" class="fleche-icone"/><path d="M30.5 24.5 38 23.5 37.5 31" class="fleche-icone"/><path d="M51 14h7M53 20h6M50 26h5" style="stroke:#5A6474;stroke-width:2;stroke-linecap:round"/><use href="#piece-cavalier-noir" x="34" y="7" width="18" height="18"/><use href="#piece-dame-blanc" x="7" y="38" width="20" height="20"/></svg></span>
-        <span class="carte-texte">
-          <h3>The queen's horse</h3>
-          <p>Catch the knight with the queen, or escape from her.</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/tours/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" style="fill:var(--plateau-claire)"/><g style="fill:var(--plateau-foncee)"><rect x="24" y="8" width="16" height="16"/><rect x="8" y="24" width="16" height="16"/><rect x="40" y="24" width="16" height="16"/><rect x="24" y="40" width="16" height="16"/></g><path d="M16 46V20" class="fleche-icone"/><path d="M11.5 25 16 19.5l4.5 5.5" class="fleche-icone"/><use href="#piece-tour-blanc" x="8" y="40" width="16" height="16"/><use href="#piece-tour-blanc" x="40" y="40" width="16" height="16"/><use href="#piece-fou-noir" x="8" y="8" width="16" height="16"/><use href="#piece-fou-noir" x="40" y="8" width="16" height="16"/></svg></span>
-        <span class="carte-texte">
-          <h3>Rooks vs bishops</h3>
-          <p>The rooks must take 3 bishops, the bishops 2 rooks.</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/ouvertures/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" style="fill:var(--plateau-claire)"/><g style="fill:var(--plateau-foncee)"><rect x="20" y="8" width="12" height="12"/><rect x="44" y="8" width="12" height="12"/><rect x="8" y="20" width="12" height="12"/><rect x="32" y="20" width="12" height="12"/><rect x="20" y="32" width="12" height="12"/><rect x="44" y="32" width="12" height="12"/><rect x="8" y="44" width="12" height="12"/><rect x="32" y="44" width="12" height="12"/></g><path d="M26 49V31" class="fleche-icone"/><path d="M21.5 35.5 26 30.5l4.5 5" class="fleche-icone"/><use href="#piece-pion-blanc" x="18" y="44" width="16" height="16"/><use href="#piece-cavalier-noir" x="36" y="10" width="16" height="16"/><circle cx="50" cy="48" r="10" style="fill:#3A8A64;stroke:var(--surface-2)" stroke-width="2.5"/><text x="50" y="53.5" class="signe-icone">?</text></svg></span>
-        <span class="carte-texte">
-          <h3>Openings quiz</h3>
-          <p>Recognise the opening played on the board.</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/mer/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" style="fill:var(--plateau-claire)"/><g style="fill:var(--plateau-foncee)"><rect x="32" y="8" width="24" height="24"/><rect x="8" y="32" width="24" height="24"/></g><rect x="8" y="8" width="48" height="48" rx="3" fill="#D63434" opacity=".22"/><path d="M8 24q6-4 12 0t12 0 12 0 12 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/><image href="../jeux/mer/pom.png" x="31" y="7" width="26" height="26"/><g stroke="#1A1E27" stroke-width="1.4" stroke-linejoin="round" transform="translate(9 31) scale(.24)"><path fill="#F08A24" d="M18 92 H82 A4 4 0 0 0 86 88 V84 A6 6 0 0 0 80 78 H20 A6 6 0 0 0 14 84 V88 A4 4 0 0 0 18 92 Z" stroke-width="5"/><path fill="#2F6FE4" d="M33 78 C33 66 39 58 43 52 H57 C61 58 67 66 67 78 Z" stroke-width="5"/><rect fill="#2F6FE4" x="35" y="44" width="30" height="9" rx="4.5" stroke-width="5"/><circle fill="#F5C518" cx="50" cy="29" r="15" stroke-width="5"/></g></svg></span>
-        <span class="carte-texte">
-          <h3>The Red Sea</h3>
-          <p>Little fish, may we cross? Get your pawns across!</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/aveugle/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" style="fill:var(--plateau-claire)"/><g style="fill:var(--plateau-foncee)"><rect x="32" y="8" width="24" height="24"/><rect x="8" y="32" width="24" height="24"/></g><use href="#piece-cavalier-blanc" x="9" y="33" width="22" height="22"/><use href="#piece-roi-noir" x="33" y="9" width="22" height="22"/><rect x="3" y="24" width="58" height="16" rx="8" style="fill:#2B303B"/><path d="M21 31.5q11 7 22 0" class="oeil-ferme"/><path d="M24 34.5l-2 3M32 36l0 3.5M40 34.5l2 3" class="oeil-ferme"/></svg></span>
-        <span class="carte-texte">
-          <h3>Blindfold</h3>
-          <p>Play a game against the computer without seeing the board.</p>
-        </span>
-      </a>
-      <a class="carte-jeu" class="carte-jeu" href="jeux/des/index.html">
-        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="30" y="8" width="28" height="28" rx="6" transform="rotate(12 44 22)" style="fill:#FFFFFF;stroke:#2A2E38;stroke-opacity:.35" stroke-width="1.4"/><g transform="rotate(12 44 22)" style="fill:#2A2E38"><circle cx="37" cy="15" r="2.6"/><circle cx="44" cy="22" r="2.6"/><circle cx="51" cy="29" r="2.6"/></g><rect x="6" y="24" width="32" height="32" rx="7" transform="rotate(-8 22 40)" style="fill:#FFFFFF;stroke:#2A2E38;stroke-opacity:.35" stroke-width="1.4"/><use href="#piece-cavalier-noir" x="9" y="27" width="26" height="26" transform="rotate(-8 22 40)"/></svg></span>
-        <span class="carte-texte">
-          <h3>Dice chess</h3>
-          <p>Chess with dice, on a real board.</p>
-        </span>
-      </a>
-    </div>
+  <section class="blocs-accueil" aria-label="Choose how to play">
+    <a class="bloc bloc-aventure" href="aventure/index.html" data-verrou>
+      <span class="bloc-illus" aria-hidden="true">
+        <svg viewBox="0 0 200 120">
+          <path d="M22 98C60 98 52 60 92 60S130 24 176 22" class="bloc-chemin"/>
+          <circle cx="22" cy="98" r="15" class="bloc-arret fait"/><circle cx="92" cy="60" r="15" class="bloc-arret fait"/><circle cx="176" cy="22" r="17" class="bloc-arret"/>
+          <use href="#piece-tour-blanc" x="10" y="86" width="24" height="24"/><use href="#piece-fou-blanc" x="80" y="48" width="24" height="24"/>
+          <path d="M168 14l4 8 9 1-6.5 6 1.6 9L168 34l-8 4 1.6-9-6.5-6 9-1Z" class="bloc-etoile"/>
+          <g transform="translate(126 74)"><rect x="0" y="12" width="34" height="20" rx="3" fill="#9A6236" stroke="#6B4122" stroke-width="2"/><path d="M0 13V9c0-5 4-8 9-8h16c5 0 9 3 9 8v4Z" fill="#9A6236" stroke="#6B4122" stroke-width="2"/><rect x="6" y="1" width="4" height="31" fill="#F2B827"/><rect x="24" y="1" width="4" height="31" fill="#F2B827"/><rect x="13" y="10" width="8" height="9" rx="1.5" fill="#F2B827" stroke="#6B4122" stroke-width="1.6"/></g>
+        </svg>
+      </span>
+      <span class="bloc-texte">
+        <span class="bloc-etiquette">New</span>
+        <h2>The adventure</h2>
+        <p>Learn chess step by step with Pom', from the rook to the bishop: challenges, stars and treasures.</p>
+        <span class="bloc-progres" id="progres-aventure" hidden></span>
+        <span class="bloc-bouton" id="bouton-aventure">Start the adventure</span>
+      </span>
+    </a>
+    <a class="bloc bloc-mini" href="jeux/index.html">
+      <span class="bloc-illus" aria-hidden="true">
+        <svg viewBox="0 0 200 120">
+          <g transform="translate(18 10)"><rect width="46" height="46" rx="12" class="bloc-tuile"/><image href="../jeux/crok/pomme.png" x="7" y="7" width="32" height="32"/></g>
+          <g transform="translate(77 10)"><rect width="46" height="46" rx="12" class="bloc-tuile"/><use href="#piece-cavalier-noir" x="7" y="6" width="32" height="32"/></g>
+          <g transform="translate(136 10)"><rect width="46" height="46" rx="12" class="bloc-tuile"/><text x="23" y="31" class="bloc-lettres">e4</text></g>
+          <g transform="translate(18 64)"><rect width="46" height="46" rx="12" class="bloc-tuile"/><use href="#piece-roi-noir" x="7" y="6" width="32" height="32"/></g>
+          <g transform="translate(77 64)"><rect width="46" height="46" rx="12" class="bloc-tuile"/><use href="#piece-dame-blanc" x="7" y="6" width="32" height="32"/></g>
+          <g transform="translate(136 64)"><rect width="46" height="46" rx="12" class="bloc-tuile"/><text x="23" y="31" class="bloc-lettres">#</text></g>
+        </svg>
+      </span>
+      <span class="bloc-texte">
+        <h2>The mini-games</h2>
+        <p>16 games to practise freely: the maze, mate in one, the scales, rooks vs bishops…</p>
+        <span class="bloc-bouton">Choose a mini-game</span>
+      </span>
+    </a>
   </section>
 
   <footer class="pied">
@@ -229,8 +149,9 @@
   </footer>
 </main>
 
-<script src="../js/pieces.js?v=202611301751"></script>
-<script src="../js/pom.js?v=202611301751"></script>
+<script src="../js/pieces.js?v=202611301855"></script>
+<script src="../js/aventure.js?v=202611301855"></script>
+<script src="../js/pom.js?v=202611301855"></script>
 <script>
   (function () {
     const t = Commun.t;
@@ -260,6 +181,22 @@
       bulle.innerHTML = html;
       bulle.parentNode.classList.add('parle');
     }
+    // l'aventure : où on en est
+    (function () {
+      const A = window.Aventure;
+      const e = A.lire();
+      const p = A.prochaine(e);
+      if (!Object.keys(e.etapes).length) return;
+      const ch = p ? A.CHAPITRES[p.numChapitre] : null;
+      const faites = ch ? ch.etapes.filter((x) => x.id && e.etapes[x.id]).length : 0;
+      const total = ch ? ch.etapes.filter((x) => x.id).length : 0;
+      const el = document.getElementById('progres-aventure');
+      el.innerHTML = ch
+        ? t(`Chapitre ${p.numChapitre + 1} · ${ch.titre[0]} : <b>${faites}/${total}</b> · ${e.xp} XP`, `Chapter ${p.numChapitre + 1} · ${ch.titre[1]}: <b>${faites}/${total}</b> · ${e.xp} XP`)
+        : t(`Tous les chapitres finis ! · ${e.xp} XP`, `All chapters done! · ${e.xp} XP`);
+      el.hidden = false;
+      document.getElementById('bouton-aventure').textContent = t('Continuer l\'aventure', 'Continue the adventure');
+    })();
     // tous les jeux restent visibles sans faire défiler : si la page dépasse de l'écran, Pom' se fait plus petit
     function ajuster() {
       bouton.style.height = '';
