@@ -398,3 +398,6 @@
 .confirmer-boutons { display: flex; gap: 8px; }
 .confirmer-boutons button { flex: 1; padding: 9px 10px; font-size: 14px; }
 .danger-plein { background: var(--alerte); border-color: var(--alerte); }
+
+/* les logos dessinés des mini-jeux (le labyrinthe, Capture le roi) : sur un disque blanc, dans le rond */
+.arret .rond > img.ico-logo, .fiche-icone > img.ico-logo { width: 84%; height: 84%; padding: 4%; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; object-fit: contain; }

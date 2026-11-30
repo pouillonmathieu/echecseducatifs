@@ -27,9 +27,9 @@
     switch (x.jeu) {
       case 'lecon': return piece(x.lecon, 'blanc', 'ico-lecon');
       case 'crok': return `<img src="${A.RACINE}jeux/crok/pomme.png" alt="" class="ico-pomme" draggable="false">`;
-      case 'labyrinthe': return `<svg viewBox="0 0 48 48" class="ico-maison" aria-hidden="true"><path d="M8 24 24 10l16 14"/><path d="M12 21v17h24V21"/><path d="M21 38v-9h6v9"/></svg>`;
+      case 'labyrinthe': return `<img src="${A.RACINE}jeux/labyrinthe/logo.svg" alt="" class="ico-logo" draggable="false">`;
       case 'mots': return '<span class="ico-mots" aria-hidden="true">Abc</span>';
-      case 'roi': return piece('roi', 'noir', 'ico-roi');
+      case 'roi': return `<img src="${A.RACINE}jeux/roi/logo.svg" alt="" class="ico-logo" draggable="false">`;
       case 'tours': return `<span class="ico-duo" aria-hidden="true">${piece('tour', 'blanc')}${piece('fou', 'noir')}</span>`;
       default: return '';
     }
