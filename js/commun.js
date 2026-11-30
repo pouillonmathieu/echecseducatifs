@@ -114,6 +114,16 @@
     return { definir: maj };
   }
 
+  // ---------- La fenêtre des résultats se ferme en touchant à côté ----------
+  // (dans tous les jeux : on revient au jeu tel qu'il était, l'échiquier de la fin par exemple ; une fenêtre avec
+  // data-garder, qui attend une réponse, reste ouverte ; celle de fin d'épreuve de l'aventure disparaît)
+  document.addEventListener('click', (e) => {
+    const v = e.target;
+    if (!v || !v.classList || !v.classList.contains('voile') || v.hidden || 'garder' in v.dataset) return;
+    if (!v.querySelector(':scope > .carte-resultats')) return;
+    if (v.classList.contains('fin-aventure')) v.remove(); else v.hidden = true;
+  });
+
   // ---------- « Suivant » toujours à portée ----------
   // Après une réussite, on doit pouvoir passer à la suite sans faire défiler la page. Quand le bouton qui fait passer à
   // la suite (Suivant, Partie suivante, Continuer) est affiché mais hors de l'écran (sous l'explication, sur un

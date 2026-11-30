@@ -323,6 +323,12 @@ doucement pour qu'on le remarque. Dice chess ouvre ses règles illustrées, qui 
 - Vérifié : les jeux tiennent sans défiler sur 390 × 844, 360 × 740, 375 × 667 et sur ordinateur, avec l'échiquier
   en pleine largeur (sauf « Note le coup » sur 375 × 667, dont le clavier prend de la place).
 
+## Fenêtre des résultats
+
+Dans tous les jeux, toucher à côté de la fenêtre des résultats (fin de partie, de série ou de défi) la ferme : on
+revient au jeu tel qu'il était (`js/commun.js`). La fenêtre de fin d'épreuve de l'aventure se ferme de même ; celle
+de Dice chess, qui attend une réponse (« Qui a capturé le roi ? »), reste ouverte (`data-garder`).
+
 ## « Suivant » toujours à portée
 
 Après une réussite, on passe à la suite sans faire défiler : si le bouton « Suivant » (« Partie suivante »,
