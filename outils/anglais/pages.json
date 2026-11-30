@@ -153,7 +153,7 @@
   "La mer rouge": "The Red Sea",
   "Croque toutes les pommes en le moins de coups possible.": "Munch all the apples in as few moves as possible.",
   "Tours contre fous": "Rooks vs bishops",
-  "4 tours contre 4 fous : prends toutes les pièces de l'autre camp.": "4 rooks against 4 bishops: take all the other side's pieces.",
+  "Les tours doivent prendre 3 fous, les fous 2 tours.": "The rooks must take 3 bishops, the bishops 2 rooks.",
   "Petit poisson, peut-on traverser ? Fais passer tes pions !": "Little fish, may we cross? Get your pawns across!"
  },
  "identiques": [
@@ -731,8 +731,8 @@
   "5 parties d'affilée, avec le camp et le niveau choisis : jusqu'à 15 étoiles.": "5 games in a row, with the side and level you chose: up to 15 stars.",
   "15 secondes par coup": "15 seconds per move",
   "Camp joué": "Side played",
-  "Tu joues les tours : prends les 4 fous": "You play the rooks: take all 4 bishops",
-  "Tu joues les fous : prends les 4 tours": "You play the bishops: take all 4 rooks",
+  "Tu joues les tours : prends 3 fous": "You play the rooks: take 3 bishops",
+  "Tu joues les fous : prends 2 tours": "You play the bishops: take 2 rooks",
   "Deux joueurs : l'un joue les tours, l'autre les fous": "Two players: one plays the rooks, the other the bishops",
   "L'adversaire réfléchit plusieurs coups à l'avance": "The opponent thinks several moves ahead",
   "4 tours": "4 rooks",

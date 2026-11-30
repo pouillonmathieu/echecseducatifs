@@ -126,8 +126,8 @@
     ],
     tours: [
       [t('Tours contre fous', 'Rooks vs bishops'),
-        t('4 tours blanches contre 4 fous noirs. Le premier camp qui prend toutes les pièces de l\'autre a gagné !',
-          '4 white rooks against 4 black bishops. The first side to take all the other side\'s pieces wins!')],
+        t('4 tours blanches contre 4 fous noirs. Les tours gagnent en prenant 3 fous, les fous en prenant 2 tours : une tour est plus forte qu\'un fou, alors les tours ont plus à faire !',
+          '4 white rooks against 4 black bishops. The rooks win by taking 3 bishops, the bishops by taking 2 rooks: a rook is stronger than a bishop, so the rooks have more to do!')],
       [t('Choisis ton camp', 'Choose your side'),
         t('En haut : les tours, les fous, ou à deux sur le même écran. L\'ordinateur joue l\'autre camp, en facile ou en difficile.',
           'At the top: the rooks, the bishops, or two players on the same screen. The computer plays the other side, easy or hard.')],

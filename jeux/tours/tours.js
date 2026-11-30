@@ -1,10 +1,12 @@
 /* Tours contre fous
    4 tours blanches contre 4 fous noirs, sur un échiquier sans autre pièce. Les tours commencent.
-   - Le même but pour les deux camps : prendre toutes les pièces adverses (une tour vaut plus qu'un fou, mais il y
-     en a autant de chaque côté : on peut perdre une pièce et gagner quand même).
+   - Les tours gagnent en prenant 3 fous ; les fous gagnent en prenant 2 tours (une tour est plus forte qu'un fou :
+     les tours ont plus à faire).
    - Le camp qui ne peut plus bouger a perdu. Après 50 coups des tours sans vainqueur, c'est match nul.
-   (Au début, une seule tour prise suffisait aux fous : en faisant jouer l'ordinateur contre lui-même, les fous
-   gagnaient bien trop souvent. Avec le même but, c'est le meilleur joueur qui gagne, et entre bons joueurs, nul.)
+   Ces buts ont été choisis en faisant jouer l'ordinateur contre lui-même (voir README.md) : une seule tour pour les
+   fous, et ils gagnaient presque tout ; toutes les pièces, et les fins de partie s'éternisaient (2 tours ne coincent
+   pas un fou seul) ; 2 prises chacun, et les tours gagnaient presque tout. Avec 3 fous / 2 tours, à niveau égal,
+   chaque camp gagne aussi souvent que l'autre ; le meilleur joueur gagne ; entre bons joueurs, parfois match nul.
    Au départ, les pièces sont posées au hasard (deux fous sur les cases claires, deux sur les foncées), sans
    qu'aucune prise soit possible, ni pour les tours ni pour les fous.
    On choisit son camp : les tours, les fous (l'échiquier est alors vu du côté des noirs) ou 2 joueurs.
@@ -72,6 +74,10 @@
     return r;
   }
   const compter = (pl, p) => pl.reduce((n, x) => n + (x === p), 0);
+  // le but : les pièces adverses à prendre (aux tours : 3 fous ; aux fous : 2 tours)
+  const BUT = { [TOUR]: 3, [FOU]: 2 };
+  // `camp` a perdu ses pièces : l'adversaire en a pris assez
+  const perdu = (pl, camp) => compter(pl, camp) <= 4 - BUT[adverse(camp)];
 
   // ---------- L'ordinateur ----------
   const GAGNE = 100000;
@@ -109,8 +115,8 @@
     for (const [de, vers, prise] of liste) {
       const avant = pl[vers];
       pl[vers] = pl[de]; pl[de] = VIDE;
-      // la dernière pièce adverse prise : gagné (plus tôt, c'est mieux)
-      const v = prise && !pl.includes(adverse(camp)) ? GAGNE + prof : -chercher(pl, adverse(camp), prof - 1, -beta, -alpha);
+      // le but atteint : gagné (plus tôt, c'est mieux)
+      const v = prise && perdu(pl, adverse(camp)) ? GAGNE + prof : -chercher(pl, adverse(camp), prof - 1, -beta, -alpha);
       pl[de] = pl[vers]; pl[vers] = avant;
       if (v > meilleur) meilleur = v;
       if (v > alpha) alpha = v;
@@ -129,7 +135,7 @@
         notes = liste.map(([de, vers, prise]) => {
           const avant = pl[vers];
           pl[vers] = pl[de]; pl[de] = VIDE;
-          try { return prise && !pl.includes(adverse(camp)) ? GAGNE + prof : -chercher(pl, adverse(camp), prof - 1, -Infinity, Infinity); }
+          try { return prise && perdu(pl, adverse(camp)) ? GAGNE + prof : -chercher(pl, adverse(camp), prof - 1, -Infinity, Infinity); }
           finally { pl[de] = pl[vers]; pl[vers] = avant; }
         });
       } catch (e) { if (e !== TROP) throw e; break; } // trop long : on garde la profondeur d'avant
@@ -270,8 +276,13 @@
     const nbF = compter(ph.pl, FOU), nbT = compter(ph.pl, TOUR);
     $('reste-fous').innerHTML = Array.from({ length: 4 }, (_, i) => `<svg viewBox="0 0 100 100" class="${i < nbF ? '' : 'prise'}" aria-hidden="true"><use href="#piece-fou-noir"/></svg>`).join('');
     $('reste-tours').innerHTML = Array.from({ length: 4 }, (_, i) => `<svg viewBox="0 0 100 100" class="${i < nbT ? '' : 'prise'}" aria-hidden="true"><use href="#piece-tour-blanc"/></svg>`).join('');
-    $('reste-fous').setAttribute('aria-label', t(`${nbF} fou${nbF > 1 ? 's' : ''}`, `${nbF} bishop${nbF > 1 ? 's' : ''}`));
-    $('reste-tours').setAttribute('aria-label', t(`${nbT} tour${nbT > 1 ? 's' : ''}`, `${nbT} rook${nbT > 1 ? 's' : ''}`));
+    // combien il en reste à prendre pour gagner
+    const aPrendre = (n, p) => Math.max(0, n - (4 - BUT[adverse(p)]));
+    const resteT = aPrendre(nbT, TOUR), resteF = aPrendre(nbF, FOU);
+    $('reste-tours').insertAdjacentHTML('beforeend', `<span class="a-prendre">${t(`encore ${resteT}`, `${resteT} to go`)}</span>`);
+    $('reste-fous').insertAdjacentHTML('afterbegin', `<span class="a-prendre">${t(`encore ${resteF}`, `${resteF} to go`)}</span>`);
+    $('reste-fous').setAttribute('aria-label', t(`${nbF} fou${nbF > 1 ? 's' : ''}, encore ${resteF} à prendre`, `${nbF} bishop${nbF > 1 ? 's' : ''}, ${resteF} more to take`));
+    $('reste-tours').setAttribute('aria-label', t(`${nbT} tour${nbT > 1 ? 's' : ''}, encore ${resteT} à prendre`, `${nbT} rook${nbT > 1 ? 's' : ''}, ${resteT} more to take`));
     const n = deux() ? ph.coupsTours : reglages.camp === 'fous' ? ph.coupsFous : ph.coupsTours;
     $('coups').textContent = n;
     $('coups-mot').textContent = deux() ? (n > 1 ? t('coups des tours', 'rook moves') : t('coup des tours', 'rook move'))
@@ -284,21 +295,21 @@
     const camp = reglages.camp;
     // l'objectif du moment (selon le camp) : la première étape de l'aide (le bouton « ? », js/aide.js)
     jeu.objectif = {};
-    jeu.objectif.titre = camp === 'tours' ? t('Prends les 4 fous !', 'Take all 4 bishops!')
-      : camp === 'fous' ? t('Prends les 4 tours !', 'Take all 4 rooks!') : t('À deux : les tours contre les fous', 'Two players: rooks against bishops');
+    jeu.objectif.titre = camp === 'tours' ? t('Prends 3 fous !', 'Take 3 bishops!')
+      : camp === 'fous' ? t('Prends 2 tours !', 'Take 2 rooks!') : t('À deux : les tours contre les fous', 'Two players: rooks against bishops');
     jeu.objectif.texte = camp === 'tours'
-      ? t('Tu joues les 4 tours blanches. Prends les 4 fous noirs avant qu\'ils prennent tes tours ! Attention : un fou protégé par un autre fou, si tu le prends, ta tour sera reprise.',
-        'You play the 4 white rooks. Take the 4 black bishops before they take your rooks! Careful: if you take a bishop protected by another bishop, your rook will be taken back.')
+      ? t('Tu joues les 4 tours blanches. Prends 3 fous noirs avant qu\'ils prennent 2 de tes tours ! Attention : un fou protégé par un autre fou, si tu le prends, ta tour sera reprise.',
+        'You play the 4 white rooks. Take 3 black bishops before they take 2 of your rooks! Careful: if you take a bishop protected by another bishop, your rook will be taken back.')
       : camp === 'fous'
-        ? t('Tu joues les 4 fous noirs. Prends les 4 tours blanches avant qu\'elles prennent tes fous ! Protège tes fous : un fou défendu par un autre fou ne peut pas être pris sans danger.',
-          'You play the 4 black bishops. Take the 4 white rooks before they take your bishops! Protect your bishops: a bishop defended by another bishop can\'t be taken safely.')
-        : t(`L'un joue les tours blanches, l'autre les fous noirs. Les tours commencent. Le premier qui prend toutes les pièces de l'autre a gagné. Après ${LIMITE} coups des tours : match nul.`,
-          `One player has the white rooks, the other the black bishops. The rooks start. The first to take all the other's pieces wins. After ${LIMITE} rook moves: draw.`);
+        ? t('Tu joues les 4 fous noirs. Prends 2 tours blanches avant qu\'elles prennent 3 de tes fous ! Protège tes fous : un fou défendu par un autre fou ne peut pas être pris sans danger.',
+          'You play the 4 black bishops. Take 2 white rooks before they take 3 of your bishops! Protect your bishops: a bishop defended by another bishop can\'t be taken safely.')
+        : t(`L'un joue les tours blanches, l'autre les fous noirs. Les tours commencent. Les tours gagnent en prenant 3 fous, les fous en prenant 2 tours. Après ${LIMITE} coups des tours : match nul.`,
+          `One player has the white rooks, the other the black bishops. The rooks start. The rooks win by taking 3 bishops, the bishops by taking 2 rooks. After ${LIMITE} rook moves: draw.`);
     $('bareme').textContent = camp === 'fous'
-      ? t(`Prends les 4 tours : 3 étoiles en ${PALIER} coups ou moins. Après ${LIMITE} coups : match nul.`, `Take all 4 rooks: 3 stars in ${PALIER} moves or fewer. After ${LIMITE} moves: draw.`)
+      ? t(`Prends 2 tours : 3 étoiles en ${PALIER} coups ou moins. Après ${LIMITE} coups des tours : match nul.`, `Take 2 rooks: 3 stars in ${PALIER} moves or fewer. After ${LIMITE} rook moves: draw.`)
       : camp === 'tours'
-        ? t(`Prends les 4 fous : 3 étoiles en ${PALIER} coups ou moins. Après ${LIMITE} coups : match nul.`, `Take all 4 bishops: 3 stars in ${PALIER} moves or fewer. After ${LIMITE} moves: draw.`)
-        : t(`Match nul après ${LIMITE} coups des tours.`, `Draw after ${LIMITE} rook moves.`);
+        ? t(`Prends 3 fous : 3 étoiles en ${PALIER} coups ou moins. Après ${LIMITE} coups : match nul.`, `Take 3 bishops: 3 stars in ${PALIER} moves or fewer. After ${LIMITE} moves: draw.`)
+        : t(`Tours : 3 fous à prendre. Fous : 2 tours à prendre. Match nul après ${LIMITE} coups des tours.`, `Rooks: 3 bishops to take. Bishops: 2 rooks to take. Draw after ${LIMITE} rook moves.`);
   }
   function majEtat() {
     if (jeu.fini) return;
@@ -360,8 +371,8 @@
     annotations.effacer();
     jeu.trait = adverse(camp);
     let issue = null;
-    if (!jeu.pl.includes(TOUR)) issue = 'fous-gagnent';
-    else if (!jeu.pl.includes(FOU)) issue = 'tours-gagnent';
+    if (perdu(jeu.pl, TOUR)) issue = 'fous-gagnent';
+    else if (perdu(jeu.pl, FOU)) issue = 'tours-gagnent';
     else if (!coupsDe(jeu.pl, jeu.trait).length) issue = jeu.trait === TOUR ? 'tours-bloquees' : 'fous-bloques';
     else if (camp === FOU && jeu.coupsTours >= LIMITE) issue = 'nul';
     if (issue) jeu.fini = true;
@@ -415,20 +426,20 @@
     if (issue === 'temps') return [t('Temps écoulé !', 'Time\'s up!'), t(`Il faut jouer en moins de ${DUREE} secondes.`, `You have to move within ${DUREE} seconds.`)];
     if (issue === 'nul') {
       const nbT = compter(jeu.pl, TOUR), nbF = compter(jeu.pl, FOU);
-      return [t('Match nul !', 'Draw!'), t(`${LIMITE} coups des tours, et personne n'a tout pris : il reste ${nbT} tour${nbT > 1 ? 's' : ''} et ${nbF} fou${nbF > 1 ? 's' : ''}.`, `${LIMITE} rook moves, and nobody took everything: ${nbT} rook${nbT > 1 ? 's' : ''} and ${nbF} bishop${nbF > 1 ? 's' : ''} are left.`)];
+      return [t('Match nul !', 'Draw!'), t(`${LIMITE} coups des tours, et personne n'a atteint son but : il reste ${nbT} tour${nbT > 1 ? 's' : ''} et ${nbF} fou${nbF > 1 ? 's' : ''}.`, `${LIMITE} rook moves, and nobody reached their goal: ${nbT} rook${nbT > 1 ? 's' : ''} and ${nbF} bishop${nbF > 1 ? 's' : ''} are left.`)];
     }
     const g = gagnant(issue);
     const bloque = issue === 'tours-bloquees' || issue === 'fous-bloques';
     if (camp === 'deux') {
-      if (g === 'tours') return [t('Les tours ont gagné !', 'The rooks win!'), bloque ? t('Les fous ne peuvent plus bouger.', 'The bishops can\'t move any more.') : t(`Elles ont pris les 4 fous en ${coupsTexte(jeu.coupsTours)}.`, `They took all 4 bishops in ${coupsTexte(jeu.coupsTours)}.`)];
-      return [t('Les fous ont gagné !', 'The bishops win!'), bloque ? t('Les tours ne peuvent plus bouger.', 'The rooks can\'t move any more.') : t(`Ils ont pris les 4 tours en ${coupsTexte(jeu.coupsFous)}.`, `They took all 4 rooks in ${coupsTexte(jeu.coupsFous)}.`)];
+      if (g === 'tours') return [t('Les tours ont gagné !', 'The rooks win!'), bloque ? t('Les fous ne peuvent plus bouger.', 'The bishops can\'t move any more.') : t(`Elles ont pris 3 fous en ${coupsTexte(jeu.coupsTours)}.`, `They took 3 bishops in ${coupsTexte(jeu.coupsTours)}.`)];
+      return [t('Les fous ont gagné !', 'The bishops win!'), bloque ? t('Les tours ne peuvent plus bouger.', 'The rooks can\'t move any more.') : t(`Ils ont pris 2 tours en ${coupsTexte(jeu.coupsFous)}.`, `They took 2 rooks in ${coupsTexte(jeu.coupsFous)}.`)];
     }
     if (camp === 'tours') {
-      if (g === 'fous') return [t('Oh non !', 'Oh no!'), bloque ? t('Tes tours ne peuvent plus bouger.', 'Your rooks can\'t move any more.') : t('Les fous ont pris tes 4 tours. Avant de bouger, regarde bien les diagonales des fous !', 'The bishops took all your rooks. Before you move, look carefully at the bishops\' diagonals!')];
-      return [etoiles === 3 ? t('Bravo, quelle chasse !', 'Well done, what a hunt!') : t('Gagné !', 'You win!'), bloque ? t('Les fous ne peuvent plus bouger.', 'The bishops can\'t move any more.') : t(`Tu as pris les 4 fous en ${coupsTexte(jeu.coupsTours)}.`, `You took all 4 bishops in ${coupsTexte(jeu.coupsTours)}.`)];
+      if (g === 'fous') return [t('Oh non !', 'Oh no!'), bloque ? t('Tes tours ne peuvent plus bouger.', 'Your rooks can\'t move any more.') : t('Les fous ont pris 2 de tes tours. Avant de bouger, regarde bien les diagonales des fous !', 'The bishops took 2 of your rooks. Before you move, look carefully at the bishops\' diagonals!')];
+      return [etoiles === 3 ? t('Bravo, quelle chasse !', 'Well done, what a hunt!') : t('Gagné !', 'You win!'), bloque ? t('Les fous ne peuvent plus bouger.', 'The bishops can\'t move any more.') : t(`Tu as pris 3 fous en ${coupsTexte(jeu.coupsTours)}.`, `You took 3 bishops in ${coupsTexte(jeu.coupsTours)}.`)];
     }
-    if (g === 'tours') return [t('Oh non !', 'Oh no!'), bloque ? t('Tes fous ne peuvent plus bouger.', 'Your bishops can\'t move any more.') : t('Les tours ont pris tes 4 fous. Garde tes fous ensemble, pour qu\'ils se protègent !', 'The rooks took all your bishops. Keep your bishops together so they protect each other!')];
-    return [etoiles === 3 ? t('Bravo, bien visé !', 'Well done, good aim!') : t('Gagné !', 'You win!'), bloque ? t('Les tours ne peuvent plus bouger.', 'The rooks can\'t move any more.') : t(`Tu as pris les 4 tours en ${coupsTexte(jeu.coupsFous)}.`, `You took all 4 rooks in ${coupsTexte(jeu.coupsFous)}.`)];
+    if (g === 'tours') return [t('Oh non !', 'Oh no!'), bloque ? t('Tes fous ne peuvent plus bouger.', 'Your bishops can\'t move any more.') : t('Les tours ont pris 3 de tes fous. Garde tes fous ensemble, pour qu\'ils se protègent !', 'The rooks took 3 of your bishops. Keep your bishops together so they protect each other!')];
+    return [etoiles === 3 ? t('Bravo, bien visé !', 'Well done, good aim!') : t('Gagné !', 'You win!'), bloque ? t('Les tours ne peuvent plus bouger.', 'The rooks can\'t move any more.') : t(`Tu as pris 2 tours en ${coupsTexte(jeu.coupsFous)}.`, `You took 2 rooks in ${coupsTexte(jeu.coupsFous)}.`)];
   }
   function finir(issue) {
     arreterChrono();

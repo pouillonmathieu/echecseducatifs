@@ -175,18 +175,21 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   5 arrivés ou plus 3 étoiles, 3 ou 4 deux, 1 ou 2 une.
 - **Tours contre fous** (`jeux/tours/`) : 4 tours blanches contre 4 fous noirs, posés au hasard (deux fous sur les
   cases claires, deux sur les foncées) sans qu'aucune prise soit possible au départ, pour un camp comme pour l'autre.
-  Les tours commencent ; le premier camp qui prend toutes les pièces de l'autre a gagné. Le camp qui ne peut plus
-  bouger a perdu ; après 50 coups des tours sans vainqueur, match nul. Au début, une seule tour prise suffisait aux
-  fous : en faisant jouer l'ordinateur contre lui-même, les fous gagnaient bien trop souvent (des fous bien joués se
-  protègent l'un l'autre, et une seule erreur des tours suffisait). Avec le même but, c'est le meilleur joueur qui
-  gagne (entre débutants, les tours un peu plus souvent : une tour vaut plus qu'un fou), et entre bons joueurs c'est
-  presque toujours match nul. On choisit son camp (les tours, les fous : l'échiquier est alors vu côté noir, ou
-  2 joueurs) et le niveau de l'ordinateur : difficile, il cherche 3 demi-coups à l'avance (alpha-bêta avec un budget
-  de positions ; évaluation : tour 5, fou 3, pièces menacées, mobilité) ; facile, il prend souvent ce qui se présente
-  sans risque et joue souvent au hasard. Étoiles : 3 pour une victoire en 20 coups ou moins, 2 au-delà, 1 pour un
-  match nul. Réglage « Cases dangereuses » (pour un fou, une case n'est dangereuse que s'il n'y est pas protégé : la
-  tour qui le prendrait serait reprise). Défis comme le cheval de la reine (5 parties, chrono 15 s par coup), revoir
-  les coups (`js/revoir.js`), clic-clic ou glisser.
+  Les tours commencent ; elles gagnent en prenant 3 fous, les fous en prenant 2 tours (une tour est plus forte qu'un
+  fou : les tours ont plus à faire). Le camp qui ne peut plus bouger a perdu ; après 50 coups des tours sans
+  vainqueur, match nul. Ces buts ont été choisis en faisant jouer l'ordinateur contre lui-même, à niveau égal (faible,
+  moyen, fort) : avec une seule tour à prendre pour les fous (la première règle), les fous gagnaient presque tout ;
+  avec toutes les pièces à prendre, les fins de partie s'éternisaient (2 tours ne coincent pas un fou seul) ; avec
+  2 prises chacun, les tours gagnaient presque tout ; avec 3 fous / 2 tours, chaque camp gagne à peu près aussi
+  souvent (19-21 entre faibles, 9-15 et 6 nuls entre moyens, 3-4 et 5 nuls entre forts), et le plus fort gagne
+  toujours. Sous l'échiquier, les pièces qui restent et combien il en reste à prendre. On choisit son camp (les
+  tours, les fous : l'échiquier est alors vu côté noir, ou 2 joueurs) et le niveau de l'ordinateur : difficile, il
+  cherche 3 demi-coups à l'avance (alpha-bêta avec un budget de positions ; évaluation : tour 5, fou 3, pièces
+  menacées, mobilité) ; facile, il prend souvent ce qui se présente sans risque et joue souvent au hasard.
+  Étoiles : 3 pour une victoire en 20 coups ou moins, 2 au-delà, 1 pour un match nul. Réglage « Cases dangereuses »
+  (pour un fou, une case n'est dangereuse que s'il n'y est pas protégé : la tour qui le prendrait serait reprise).
+  Défis comme le cheval de la reine (5 parties, chrono 15 s par coup), revoir les coups (`js/revoir.js`), clic-clic
+  ou glisser.
 - **Crok'Pom'** (`jeux/crok/`) : une seule pièce (cavalier, fou, tour, dame ou roi ; au hasard par défaut) part d'une
   case au hasard et doit croquer toutes les pommes (`pomme.png` : la tête de Pom' sans son chapeau, avec sa tige et sa
   feuille, tirée du dessin de Pom') en le moins de coups possible. Une pomme est croquée quand la pièce s'arrête dessus ; elle ne bloque pas le
