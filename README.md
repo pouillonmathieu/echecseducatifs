@@ -173,6 +173,16 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   réagit pas pendant la partie (il est déjà sur l'échiquier) : la page a `data-pom="fin"`, et `js/pom.js` ne le met
   alors jamais à côté de l'échiquier, seulement dans la fenêtre des résultats. Fin quand plus aucun pion n'est en mer :
   5 arrivés ou plus 3 étoiles, 3 ou 4 deux, 1 ou 2 une.
+- **Crok'Pom'** (`jeux/crok/`) : une seule pièce (cavalier, fou, tour, dame ou roi ; au hasard par défaut) part d'une
+  case au hasard et doit croquer toutes les pommes (`pomme.png` : la tête de Pom' sans son chapeau, tirée du dessin de
+  Pom') en le moins de coups possible. Une pomme est croquée quand la pièce s'arrête dessus ; elle ne bloque pas le
+  passage. Les pommes sont posées en suivant un chemin de la pièce au hasard : un coup par pomme suffit toujours, le
+  minimum est le nombre de pommes (facile 3, moyen 5, difficile 7). Aux niveaux moyen et difficile, la pièce a le choix
+  entre plusieurs pommes au premier ou au deuxième coup (au premier et au deuxième en difficile) et une seule permet de
+  toutes les croquer sans coup de trop : vérifié en comptant tous les ordres possibles (`compter`, `choix`), en
+  quelques millisecondes. Annuler (la pomme revient), recommencer, solution (parcours en largeur sur la case et les
+  pommes qui restent, depuis la position du moment), nouveau. Étoiles comme le labyrinthe : 3 au minimum, 2 jusqu'à
+  2 coups de plus, sinon 1 (1 au plus avec la solution). Clic-clic ou glisser (`js/glisser.js`).
 - **À l'aveugle** (`jeux/aveugle/`) : une partie complète contre l'ordinateur, sans voir l'échiquier. Il est caché en
   permanence par un échiquier vide, vu du même côté, dont les lettres et les chiffres restent toujours affichés (pour se
   repérer dans les cases), avec l'étiquette « Échiquier masqué » au milieu ; le bouton « Coup d'œil », entre l'échiquier et la feuille de partie, le montre tant qu'on le garde

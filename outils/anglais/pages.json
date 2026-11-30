@@ -151,9 +151,11 @@
   "À l'aveugle": "Blindfold",
   "Joue une partie contre l'ordinateur sans voir l'échiquier.": "Play a game against the computer without seeing the board.",
   "La mer rouge": "The Red Sea",
+  "Croque toutes les pommes en le moins de coups possible.": "Munch all the apples in as few moves as possible.",
   "Petit poisson, peut-on traverser ? Fais passer tes pions !": "Little fish, may we cross? Get your pawns across!"
  },
  "identiques": [
+  "Crok'Pom'",
   "Auto",
   "CC BY-SA 3.0",
   "Colin M. L. Burnett",
@@ -677,5 +679,25 @@
   "Bravo !": "Well done!",
   "Rejouer": "Play again",
   "Voir l'échiquier": "See the board"
+ },
+ "jeux/crok/index.html": {
+  "Toujours montrer les cases possibles": "Always show possible squares",
+  "Sinon, touche la pièce pour les voir": "Otherwise, tap the piece to see them",
+  "pommes à croquer": "apples to munch",
+  "coups joués": "moves played",
+  "le moins possible": "fewest possible",
+  "Nouveau": "New",
+  "Roi": "King",
+  "Facile : 3 pommes": "Easy: 3 apples",
+  "Facile (3 pommes)": "Easy (3 apples)",
+  "Moyen : 5 pommes": "Medium: 5 apples",
+  "Moyen (5 pommes)": "Medium (5 apples)",
+  "Difficile : 7 pommes": "Hard: 7 apples",
+  "Difficile (7 pommes)": "Hard (7 apples)",
+  "Annuler le dernier coup": "Undo the last move",
+  "Recommencer avec les mêmes pommes": "Restart with the same apples",
+  "Montrer le chemin le plus court": "Show the shortest path",
+  "Nouvelles pommes": "New apples",
+  "Rejouer avec les mêmes pommes": "Replay with the same apples"
  }
 }

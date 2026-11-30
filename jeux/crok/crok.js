@@ -1,0 +1,374 @@
+/* Crok'Pom'
+   Une seule pièce (cavalier, fou, tour, dame ou roi ; au hasard par défaut) part d'une case au hasard. Des pommes
+   (la tête de Pom', sans son chapeau) sont posées sur l'échiquier : la pièce croque une pomme quand elle s'arrête
+   dessus (elle peut passer par-dessus sans la manger). But : croquer toutes les pommes en le moins de coups possible.
+   Les pommes sont posées en suivant un chemin de la pièce : un coup par pomme suffit toujours, le moins possible
+   est donc le nombre de pommes. Niveaux : 3, 5 ou 7 pommes. Aux niveaux moyen et difficile, la pièce a le choix entre
+   plusieurs pommes au premier ou au deuxième coup (au premier et au deuxième en difficile), et un seul de ces choix
+   permet de toutes les croquer sans coup de trop (vérifié en essayant tous les ordres possibles).
+   La pièce se déplace en touchant une case ou en la faisant glisser (js/glisser.js). */
+(function () {
+  const { EN, t, Prefs, brancherReglages, brancherInterrupteur } = window.Commun;
+  const { lancerPluie, allumerEtoiles } = window.UI;
+  const Sons = window.Sons;
+  const $ = (id) => document.getElementById(id);
+  const plateau = $('echiquier');
+
+  // ---------- Échiquier et déplacements (une case = un nombre de 0 à 63 : rangée × 8 + colonne) ----------
+  const COL = 'abcdefgh';
+  const nom = (c) => COL[c & 7] + ((c >> 3) + 1);
+  const numero = (n) => (+n[1] - 1) * 8 + COL.indexOf(n[0]);
+  const dedans = (f, r) => f >= 0 && f < 8 && r >= 0 && r < 8;
+  const DIRECTIONS = { tour: [[1, 0], [-1, 0], [0, 1], [0, -1]], fou: [[1, 1], [1, -1], [-1, 1], [-1, -1]] };
+  DIRECTIONS.dame = DIRECTIONS.roi = [...DIRECTIONS.tour, ...DIRECTIONS.fou];
+  const SAUTS = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]];
+  const PIECES = ['cavalier', 'fou', 'tour', 'dame', 'roi'];
+  const NOMS = { cavalier: ['le cavalier', 'the knight'], fou: ['le fou', 'the bishop'], tour: ['la tour', 'the rook'], dame: ['la dame', 'the queen'], roi: ['le roi', 'the king'] };
+  // l'échiquier est vide : les pommes ne bloquent pas (on passe par-dessus sans les manger)
+  function calculerCoups(piece, c) {
+    const f = c & 7, r = c >> 3, res = [];
+    if (piece === 'cavalier') {
+      for (const [a, b] of SAUTS) if (dedans(f + a, r + b)) res.push((r + b) * 8 + f + a);
+      return res;
+    }
+    for (const [a, b] of DIRECTIONS[piece]) {
+      let g = f + a, s = r + b;
+      while (dedans(g, s)) { res.push(s * 8 + g); if (piece === 'roi') break; g += a; s += b; }
+    }
+    return res;
+  }
+  const COUPS = Object.fromEntries(PIECES.map(p => [p, Array.from({ length: 64 }, (_, c) => calculerCoups(p, c))]));
+
+  // ---------- Énigmes ----------
+  const NIVEAUX = { facile: 3, moyen: 5, difficile: 7 };
+  const auHasard = (t) => t[Math.floor(Math.random() * t.length)];
+  // nombre de façons de croquer les pommes `reste` depuis `pos` avec un coup par pomme
+  function compter(piece, pos, reste, memo = new Map()) {
+    if (!reste.length) return 1;
+    const cle = pos + ':' + reste.join(',');
+    if (memo.has(cle)) return memo.get(cle);
+    const atteint = COUPS[piece][pos];
+    let n = 0;
+    for (const a of reste) if (atteint.includes(a)) n += compter(piece, a, reste.filter(x => x !== a), memo);
+    memo.set(cle, n);
+    return n;
+  }
+  // les pommes qu'on peut croquer tout de suite, et celles qui permettent ensuite de croquer toutes les autres
+  function choix(piece, pos, reste) {
+    const atteint = COUPS[piece][pos];
+    const possibles = reste.filter(a => atteint.includes(a));
+    return { possibles, bons: possibles.filter(a => compter(piece, a, reste.filter(x => x !== a)) > 0) };
+  }
+  // un piège : plusieurs pommes à portée, une seule est le bon choix
+  const piege = (c) => c.possibles.length >= 2 && c.bons.length === 1;
+  function generer(piece, niveau) {
+    const nb = NIVEAUX[niveau];
+    let secours = null;
+    for (let essai = 0; essai < 20000; essai++) {
+      // un chemin de la pièce au hasard : chaque arrivée reçoit une pomme
+      const depart = Math.floor(Math.random() * 64);
+      const prises = new Set([depart]);
+      const pommes = [];
+      let pos = depart;
+      for (let i = 0; i < nb; i++) {
+        const libres = COUPS[piece][pos].filter(c => !prises.has(c));
+        if (!libres.length) break;
+        pos = auHasard(libres);
+        prises.add(pos);
+        pommes.push(pos);
+      }
+      if (pommes.length < nb) continue;
+      const E = { piece, depart, pommes, optimal: nb };
+      if (niveau === 'facile') return E;
+      if (!secours) secours = E;
+      const c1 = choix(piece, depart, pommes);
+      const p1 = piege(c1);
+      let p2 = false;
+      if (c1.bons.length === 1) p2 = piege(choix(piece, c1.bons[0], pommes.filter(x => x !== c1.bons[0])));
+      if (niveau === 'moyen' ? p1 || p2 : p1 && p2) return E;
+    }
+    return secours; // (jamais vu en pratique : quelques centaines d'essais suffisent)
+  }
+
+  // le plus court chemin depuis `pos` pour croquer les pommes `reste` (parcours en largeur sur la case et les
+  // pommes qui restent ; la pièce peut passer par des cases sans pomme)
+  function solution(piece, pos, reste) {
+    if (!reste.length) return [];
+    const indice = new Map(reste.map((a, i) => [a, i]));
+    const plein = (1 << reste.length) - 1;
+    const cle = (p, m) => p * 256 + m;
+    const avant = new Map([[cle(pos, plein), null]]);
+    let file = [[pos, plein]];
+    while (file.length) {
+      const suivante = [];
+      for (const [p, m] of file) {
+        for (const c of COUPS[piece][p]) {
+          const i = indice.get(c);
+          const m2 = i !== undefined && m & (1 << i) ? m & ~(1 << i) : m;
+          const k = cle(c, m2);
+          if (avant.has(k)) continue;
+          avant.set(k, cle(p, m));
+          if (m2 === 0) {
+            const res = [];
+            for (let x = k; x !== null && x !== cle(pos, plein); x = avant.get(x)) res.unshift(Math.floor(x / 256));
+            return res;
+          }
+          suivante.push([c, m2]);
+        }
+      }
+      file = suivante;
+    }
+    return null;
+  }
+
+  // ---------- État ----------
+  const lireTexte = (cle, defaut) => { try { return localStorage.getItem(cle) || defaut; } catch (e) { return defaut; } };
+  const ecrireTexte = (cle, v) => { try { localStorage.setItem(cle, v); } catch (e) { /* stockage indisponible */ } };
+  const reglages = {
+    piece: 'hasard', // au hasard à chaque visite
+    niveau: lireTexte('echecs.crok.niveau', 'moyen'),
+    possibles: Prefs.lire('echecs.crok.possibles', false),
+    coordonnees: Prefs.lire('echecs.crok.coordonnees', true),
+  };
+  if (!NIVEAUX[reglages.niveau]) reglages.niveau = 'moyen';
+  const jeu = { enigme: null, parcours: [], fini: false, aide: false, voir: false, anim: false, solution: null, partie: 0 };
+  const ici = () => jeu.parcours[jeu.parcours.length - 1];
+  // les pommes qui restent : on rejoue le parcours (une pomme est croquée quand la pièce s'arrête dessus)
+  const restantes = (parcours = jeu.parcours) => jeu.enigme.pommes.filter(a => !parcours.slice(1).includes(a));
+
+  // ---------- Affichage ----------
+  const cellule = (c) => plateau.querySelector(`[data-case="${nom(c)}"]`);
+  const annotations = Echiquier.annotations(plateau);
+  function dessiner() {
+    Echiquier.dessiner(plateau, '8/8/8/8/8/8/8/8');
+    annotations.effacer();
+    for (const a of restantes()) poserPomme(a);
+    poserPiece(ici());
+    majMarques();
+  }
+  function poserPomme(a) {
+    const el = cellule(a);
+    el.insertAdjacentHTML('beforeend', '<img class="pomme" src="pomme.png" alt="" draggable="false">');
+    el.classList.add('avec-pomme');
+    el.setAttribute('aria-label', `${nom(a)}${t(' : une pomme', ': an apple')}`);
+  }
+  function poserPiece(c) {
+    const ancienne = plateau.querySelector('.piece-crok');
+    if (ancienne) ancienne.remove();
+    cellule(c).insertAdjacentHTML('beforeend',
+      `<svg class="piece-e piece-crok" viewBox="0 0 100 100" aria-hidden="true"><use href="#piece-${jeu.enigme.piece}-noir"/></svg>`);
+  }
+  // numéros du chemin parcouru, cases possibles, solution, compteurs
+  function majMarques() {
+    plateau.querySelectorAll('.etape').forEach(e => e.remove());
+    Echiquier.effacer(plateau, 'possible', 'chemin');
+    jeu.parcours.slice(1).forEach((c, i) => {
+      cellule(c).insertAdjacentHTML('beforeend', `<span class="etape" aria-hidden="true">${i + 1}</span>`);
+      cellule(c).classList.add('chemin');
+    });
+    if (jeu.solution) {
+      jeu.solution.slice(jeu.parcours.length).forEach((c, i) => {
+        cellule(c).insertAdjacentHTML('beforeend', `<span class="etape solution" aria-hidden="true">${jeu.parcours.length + i}</span>`);
+      });
+    }
+    if (!jeu.fini && (reglages.possibles || jeu.voir)) Echiquier.marquer(plateau, COUPS[jeu.enigme.piece][ici()].map(nom), 'possible');
+    const joues = jeu.parcours.length - 1;
+    $('nb-coups').textContent = joues;
+    $('nb-coups').parentElement.classList.toggle('depasse', joues > jeu.enigme.optimal);
+    $('nb-pommes').textContent = restantes().length;
+    $('btn-annuler').disabled = joues < 1 || jeu.fini;
+    $('btn-recommencer').disabled = joues < 1 && !jeu.solution;
+    $('btn-solution').disabled = jeu.fini;
+  }
+
+  // ---------- Partie ----------
+  function nouveau() {
+    const piece = reglages.piece === 'hasard' ? auHasard(PIECES) : reglages.piece;
+    jeu.enigme = generer(piece, reglages.niveau);
+    demarrer();
+  }
+  function demarrer() {
+    jeu.partie++;
+    jeu.parcours = [jeu.enigme.depart];
+    jeu.fini = false;
+    jeu.aide = false;
+    jeu.voir = false;
+    jeu.anim = false;
+    jeu.solution = null;
+    $('resultats').hidden = true;
+    $('pluie').innerHTML = '';
+    $('nb-optimal').textContent = jeu.enigme.optimal;
+    dessiner();
+  }
+  const permis = (c) => COUPS[jeu.enigme.piece][ici()].includes(c);
+  function toucher(c) {
+    if (jeu.fini || jeu.anim) return;
+    if (c === ici()) { // la pièce : on montre (ou cache) où elle peut aller
+      jeu.voir = !jeu.voir;
+      majMarques();
+      return;
+    }
+    if (!permis(c)) { refuser(c); return; }
+    jouer(c, true);
+  }
+  function refuser(c) {
+    Sons.refus();
+    const el = cellule(c);
+    if (el) { el.classList.remove('refus'); void el.offsetWidth; el.classList.add('refus'); }
+    jeu.voir = true; // on montre les cases possibles
+    majMarques();
+  }
+  function jouer(c, animer) {
+    const de = ici();
+    const fin = () => {
+      jeu.anim = false;
+      const croquee = restantes().includes(c);
+      jeu.parcours.push(c);
+      annotations.effacer(); // les dessins au clic droit s'effacent quand la pièce bouge
+      if (jeu.solution && jeu.solution[jeu.parcours.length - 1] !== c) jeu.solution = null; // on a quitté la solution
+      poserPiece(c);
+      if (croquee) croquer(c); else Sons.pose(3);
+      majMarques();
+      if (!restantes().length) fini();
+    };
+    jeu.voir = false;
+    Echiquier.effacer(plateau, 'possible');
+    if (!animer) { fin(); return; }
+    jeu.anim = true;
+    glisser(de, c, fin);
+  }
+  // la pomme est croquée : une bouchée, puis elle disparaît
+  function croquer(c) {
+    Sons.juste();
+    const el = cellule(c);
+    const img = el.querySelector('.pomme');
+    el.classList.remove('avec-pomme');
+    el.removeAttribute('aria-label');
+    if (!img) return;
+    img.classList.add('croquee');
+    setTimeout(() => img.remove(), 600);
+  }
+  // la pièce glisse jusqu'à sa nouvelle case
+  function glisser(de, a, fin) {
+    const piece = plateau.querySelector('.piece-crok');
+    const r1 = cellule(de).getBoundingClientRect();
+    const r2 = cellule(a).getBoundingClientRect();
+    const dx = r2.left - r1.left, dy = r2.top - r1.top;
+    if (!piece || !piece.animate) { fin(); return; }
+    const cases = Math.max(Math.abs(dx), Math.abs(dy)) / r1.width;
+    cellule(de).style.zIndex = 3;
+    const p = jeu.partie;
+    const anim = piece.animate([
+      { transform: 'translate(0, 0) scale(1)' },
+      { transform: `translate(${dx / 2}px, ${dy / 2}px) scale(1.12)`, offset: 0.5 },
+      { transform: `translate(${dx}px, ${dy}px) scale(1)` },
+    ], { duration: Math.min(650, 260 + cases * 70), easing: 'ease-in-out', fill: 'forwards' });
+    anim.onfinish = () => {
+      const el = cellule(de);
+      if (el) el.style.zIndex = '';
+      if (p === jeu.partie) fin();
+    };
+  }
+
+  // ---------- Fin ----------
+  const etoilesPour = (n, opt) => (n === opt ? 3 : n <= opt + 2 ? 2 : 1);
+  function fini() {
+    jeu.fini = true;
+    majMarques();
+    const n = jeu.parcours.length - 1;
+    const opt = jeu.enigme.optimal;
+    let etoiles = etoilesPour(n, opt);
+    if (jeu.aide) etoiles = Math.min(etoiles, 1);
+    const p = jeu.partie;
+    const [le, the] = NOMS[jeu.enigme.piece];
+    setTimeout(() => {
+      if (p !== jeu.partie) return;
+      $('res-titre').textContent = n === opt && !jeu.aide ? t('Parfait !', 'Perfect!') : t('Bravo !', 'Well done!');
+      $('res-detail').innerHTML = EN
+        ? `${the[0].toUpperCase() + the.slice(1)} ate all ${opt} apples in <b>${n} move${n > 1 ? 's' : ''}</b>.<br>` +
+          (n === opt ? 'One move per apple: you can\'t do better!' : `It can be done in <b>${opt} moves</b>, one per apple.`) +
+          (jeu.aide ? '<br><small>With help from the solution.</small>' : '')
+        : `${le[0].toUpperCase() + le.slice(1)} a croqué les ${opt} pommes en <b>${n} coup${n > 1 ? 's' : ''}</b>.<br>` +
+          (n === opt ? 'Un coup par pomme : impossible de faire mieux !' : `On peut le faire en <b>${opt} coups</b>, un par pomme.`) +
+          (jeu.aide ? '<br><small>Avec l\'aide de la solution.</small>' : '');
+      allumerEtoiles($('etoiles'), etoiles);
+      $('resultats').hidden = false;
+      $('btn-res-nouveau').focus({ preventScroll: true });
+      lancerPluie($('pluie'), etoiles === 3 ? 70 : 35);
+      if (etoiles === 3) Sons.victoire(); else Sons.bravo();
+      window.Pom?.etoiles(etoiles);
+    }, 650);
+  }
+
+  function annuler() {
+    if (jeu.parcours.length < 2 || jeu.fini || jeu.anim) return;
+    jeu.parcours.pop();
+    dessiner(); // (la pomme croquée au dernier coup revient)
+    Sons.retire();
+  }
+  function montrerSolution() {
+    if (jeu.fini || jeu.anim) return;
+    jeu.solution = [...jeu.parcours, ...solution(jeu.enigme.piece, ici(), restantes())];
+    jeu.aide = true;
+    majMarques();
+  }
+
+  // ---------- Branchements ----------
+  plateau.addEventListener('click', (e) => {
+    const c = e.target.closest('.case-e');
+    if (c) toucher(numero(c.dataset.case));
+  });
+  window.Glisser({
+    plateau,
+    prendre: (n) => !jeu.fini && !jeu.anim && numero(n) === ici(),
+    demarrer: () => { jeu.voir = true; majMarques(); },
+    lacher: (de, vers) => {
+      const c = numero(vers);
+      if (jeu.fini || jeu.anim) return;
+      if (!permis(c)) { refuser(c); return; }
+      jouer(c, false);
+    },
+  });
+  $('btn-annuler').addEventListener('click', annuler);
+  $('btn-recommencer').addEventListener('click', () => { if (!jeu.anim) demarrer(); });
+  $('btn-solution').addEventListener('click', () => window.Pom?.eureka());
+  $('btn-solution').addEventListener('click', montrerSolution);
+  $('btn-nouveau').addEventListener('click', nouveau);
+  $('btn-res-nouveau').addEventListener('click', nouveau);
+  $('btn-res-rejouer').addEventListener('click', demarrer);
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea')) return;
+    if (!$('resultats').hidden) return;
+    if (e.key === 'Backspace' || e.key.toLowerCase() === 'z') { e.preventDefault(); annuler(); }
+  });
+
+  // ---------- Choix de la pièce et du niveau ----------
+  const boutonsPiece = [...$('choix-piece').querySelectorAll('button')];
+  const majPiece = () => boutonsPiece.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.valeur === reglages.piece)));
+  boutonsPiece.forEach(b => b.addEventListener('click', () => { reglages.piece = b.dataset.valeur; majPiece(); nouveau(); }));
+  const boutonsNiveau = [...$('choix-difficulte').querySelectorAll('button')];
+  const majNiveau = () => boutonsNiveau.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === reglages.niveau)));
+  boutonsNiveau.forEach(b => b.addEventListener('click', () => {
+    if (reglages.niveau === b.dataset.niveau) return;
+    reglages.niveau = b.dataset.niveau;
+    ecrireTexte('echecs.crok.niveau', reglages.niveau);
+    majNiveau();
+    nouveau();
+  }));
+
+  // ---------- Réglages ----------
+  brancherReglages($('btn-reglages'), $('panneau-reglages'));
+  brancherInterrupteur($('reg-possibles'), reglages.possibles, (v) => { reglages.possibles = v; Prefs.ecrire('echecs.crok.possibles', v); majMarques(); });
+  const appliquerCoord = () => document.body.classList.toggle('sans-coordonnees', !reglages.coordonnees);
+  brancherInterrupteur($('reg-coordonnees'), reglages.coordonnees, (v) => { reglages.coordonnees = v; Prefs.ecrire('echecs.crok.coordonnees', v); appliquerCoord(); });
+  brancherInterrupteur($('reg-son'), Sons.actif, (v) => { Sons.actif = v; });
+
+  // ---------- Démarrage ----------
+  window.Echecs.injecterSprite();
+  majPiece();
+  majNiveau();
+  appliquerCoord();
+  nouveau();
+  // pour les tests
+  window.Crok = { generer, compter, choix, solution, COUPS, nom, numero, etat: () => jeu, restantes };
+})();

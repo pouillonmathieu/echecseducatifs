@@ -1,0 +1,145 @@
+/* Jeu : Crok'Pom'
+   Le choix (pièce, niveau) au-dessus de l'échiquier ; à droite les compteurs et les outils (l'un sous l'autre sur
+   téléphone). Mise en page du labyrinthe. */
+.ecran-crok { max-width: 1060px; }
+
+.jeu-crok {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  align-items: center;
+  gap: 28px;
+}
+.plateau-crok {
+  width: min(100%, 560px, calc(100vh - 230px));
+  width: min(100%, 560px, calc(100dvh - 230px));
+}
+
+/* ---------- Échiquier ---------- */
+.plateau-crok .case-e { cursor: pointer; }
+.piece-crok { z-index: 2; cursor: grab; }
+
+/* les pommes (la tête de Pom', sans son chapeau) */
+.pomme {
+  position: absolute;
+  inset: 12%;
+  z-index: 1;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 .4cqi .5cqi rgba(0, 0, 0, .28));
+  animation: pomme-arrive .45s cubic-bezier(.2, 1.5, .4, 1) backwards;
+}
+/* chaque pomme a l'air de respirer un peu, pas toutes en même temps */
+.case-e:nth-child(3n) .pomme { animation: pomme-arrive .45s cubic-bezier(.2, 1.5, .4, 1) backwards, pomme-respire 3.2s ease-in-out .5s infinite; }
+.case-e:nth-child(3n + 1) .pomme { animation: pomme-arrive .45s cubic-bezier(.2, 1.5, .4, 1) .05s backwards, pomme-respire 3.6s ease-in-out 1.3s infinite; }
+@keyframes pomme-arrive { from { transform: scale(.2); opacity: 0; } }
+@keyframes pomme-respire { 50% { transform: scale(1.06) translateY(-2%); } }
+/* croquée : la pièce posée dessus, la pomme saute et disparaît */
+.plateau-crok .case-e .pomme.croquee { z-index: 3; animation: croquee .55s ease-in forwards; }
+@keyframes croquee {
+  0% { transform: scale(1); opacity: 1; }
+  30% { transform: scale(1.35) translateY(-18%); opacity: 1; }
+  100% { transform: scale(.1) translateY(-60%); opacity: 0; }
+}
+.case-e.avec-pomme:has(.piece-crok) .pomme:not(.croquee) { opacity: .45; }
+
+/* cases où la pièce peut aller */
+.case-e.possible::after { opacity: 1; background: radial-gradient(circle, rgba(24, 30, 40, .32) 0 16%, transparent 18%); }
+.case-e.possible.avec-pomme::after { background: transparent; box-shadow: inset 0 0 0 .55cqi rgba(24, 30, 40, .4); }
+.case-e.chemin::after { opacity: 1; background: rgba(47, 163, 107, .18); }
+.case-e.refus { animation: refus .45s; }
+@keyframes refus { 20%, 60% { box-shadow: inset 0 0 0 4cqi rgba(214, 69, 50, .55); } }
+
+/* numéros du chemin (joué, ou solution en pointillé) */
+.etape {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  min-width: 3.4cqi;
+  height: 3.4cqi;
+  padding: 0 .6cqi;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 2.3cqi;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+.etape.solution { background: #FFFFFF; color: var(--accent); box-shadow: inset 0 0 0 .35cqi var(--accent); }
+.case-e:has(.etape.solution)::after { opacity: 1; background: rgba(255, 255, 255, .28); box-shadow: inset 0 0 0 .5cqi rgba(47, 163, 107, .8); }
+
+/* ---------- Panneau ---------- */
+.panneau-crok { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.compteurs-crok { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.compteur {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 6px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  text-align: center;
+}
+.c-val { display: flex; align-items: center; gap: 4px; font-size: 34px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.c-lab { font-size: 13px; color: var(--encre-douce); line-height: 1.2; }
+.pomme-compteur { width: 1em; height: 1em; }
+.compteur.pommes .c-val { color: #C8323C; }
+.compteur.objectif .c-val { color: var(--accent); }
+.compteur.depasse .c-val { color: var(--alerte); }
+
+.actions-crok { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.outil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px 8px;
+  border: 2px solid var(--ligne);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--encre);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .15s, transform .1s, opacity .15s;
+}
+.outil:hover:not(:disabled) { border-color: var(--accent); }
+.outil:active:not(:disabled) { transform: scale(.96); }
+.outil:disabled { opacity: .4; cursor: default; }
+.outil svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.outil.principal { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+.res-actions svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* résultat */
+.res-crok { margin: 0 0 18px; font-size: 17px; line-height: 1.5; text-align: center; }
+.res-crok small { color: var(--encre-douce); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .jeu-crok { grid-template-columns: 1fr; gap: 14px; align-content: start; }
+  .plateau-crok { width: min(100%, 520px, calc(100dvh - 380px)); min-width: min(100%, 290px); }
+  .panneau-crok { width: min(100%, 520px); justify-self: center; gap: 10px; }
+  .compteur { flex-direction: row; justify-content: center; gap: 8px; padding: 8px; }
+  .c-val { font-size: 26px; }
+}
+
+/* téléphone : compteurs et outils plus petits, pour laisser toute la largeur à l'échiquier */
+@media (max-width: 560px) {
+  .panneau-crok { gap: 6px; }
+  .compteurs-crok { gap: 6px; }
+  .compteur { flex-direction: column; gap: 0; padding: 3px 4px; border-radius: 12px; }
+  .c-val { font-size: 20px; }
+  .c-lab { font-size: 11px; }
+  .actions-crok { gap: 6px; }
+  .actions-crok .outil { min-width: 0; gap: 1px; padding: 4px 0 3px; border-radius: 12px; font-size: 10.5px; letter-spacing: -.01em; white-space: nowrap; }
+  .actions-crok .outil svg { width: 18px; height: 18px; }
+}
