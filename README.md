@@ -173,6 +173,17 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   réagit pas pendant la partie (il est déjà sur l'échiquier) : la page a `data-pom="fin"`, et `js/pom.js` ne le met
   alors jamais à côté de l'échiquier, seulement dans la fenêtre des résultats. Fin quand plus aucun pion n'est en mer :
   5 arrivés ou plus 3 étoiles, 3 ou 4 deux, 1 ou 2 une.
+- **Tours contre fous** (`jeux/tours/`) : 4 tours blanches contre 4 fous noirs, posés au hasard (deux fous sur les
+  cases claires, deux sur les foncées) sans qu'aucune prise soit possible au départ, pour un camp comme pour l'autre.
+  Les tours commencent ; elles gagnent en prenant les 4 fous, les fous gagnent en prenant une seule tour. Le camp qui ne
+  peut plus bouger a perdu ; si les fous tiennent 40 coups des tours, match nul. On choisit son camp (les tours, les
+  fous : l'échiquier est alors vu côté noir, ou 2 joueurs) et le niveau de l'ordinateur : difficile, il cherche
+  plusieurs coups à l'avance (alpha-bêta, avec un budget de positions : 4 demi-coups pour les tours, 2 pour les fous ;
+  en simulant des parties ordinateur contre ordinateur, des fous qui cherchent 3 coups ou plus ne perdent presque
+  jamais, des fous bien joués se protégeant l'un l'autre) ; facile, il prend ce qui se présente et joue souvent au
+  hasard. Étoiles : 3 pour une victoire en 20 coups ou moins, 2 au-delà, 1 pour un match nul. Réglage « Cases
+  dangereuses » (pour un fou, une case n'est dangereuse que s'il n'y est pas protégé). Défis comme le cheval de la
+  reine (5 parties, chrono 15 s par coup), revoir les coups (`js/revoir.js`), clic-clic ou glisser.
 - **Crok'Pom'** (`jeux/crok/`) : une seule pièce (cavalier, fou, tour, dame ou roi ; au hasard par défaut) part d'une
   case au hasard et doit croquer toutes les pommes (`pomme.png` : la tête de Pom' sans son chapeau, avec sa tige et sa
   feuille, tirée du dessin de Pom') en le moins de coups possible. Une pomme est croquée quand la pièce s'arrête dessus ; elle ne bloque pas le

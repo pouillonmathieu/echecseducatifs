@@ -25,7 +25,7 @@
     ['mat', 'Mat ou pas mat ?', 'Mate or not mate?'], ['mat1', 'Mat en un', 'Mate in one'],
     ['cases', 'Trouve la case', 'Find the square'], ['notation', 'Note le coup', 'Write the move'],
     ['joue', 'Joue le coup', 'Play the move'], ['mots', 'Comment ça s\'appelle ?', 'What\'s it called?'],
-    ['balance', 'La balance', 'The scales'], ['cheval', 'Le cheval de la reine', 'The queen\'s horse'],
+    ['balance', 'La balance', 'The scales'], ['cheval', 'Le cheval de la reine', 'The queen\'s horse'], ['tours', 'Tours contre fous', 'Rooks vs bishops'],
     ['ouvertures', 'Quiz des ouvertures', 'Openings quiz'], ['mer', 'La mer rouge', 'The Red Sea'], ['aveugle', 'À l\'aveugle', 'Blindfold'], ['des', 'Dice chess', 'Dice chess'],
   ].map(([id, fr, en]) => ({ id, nom: EN ? en : fr }));
   const JEU = (location.pathname.match(/\/jeux\/([^/]+)\//) || [])[1] || null;

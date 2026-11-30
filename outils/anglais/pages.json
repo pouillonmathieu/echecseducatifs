@@ -152,6 +152,8 @@
   "Joue une partie contre l'ordinateur sans voir l'échiquier.": "Play a game against the computer without seeing the board.",
   "La mer rouge": "The Red Sea",
   "Croque toutes les pommes en le moins de coups possible.": "Munch all the apples in as few moves as possible.",
+  "Tours contre fous": "Rooks vs bishops",
+  "Les tours doivent prendre tous les fous, les fous une seule tour.": "The rooks must take every bishop, the bishops just one rook.",
   "Petit poisson, peut-on traverser ? Fais passer tes pions !": "Little fish, may we cross? Get your pawns across!"
  },
  "identiques": [
@@ -704,5 +706,36 @@
   "45 secondes par énigme": "45 seconds per puzzle",
   "Passer cette énigme": "Skip this puzzle",
   "Détail des énigmes": "Puzzle details"
+ },
+ "jeux/tours/index.html": {
+  "Cases dangereuses": "Dangerous squares",
+  "Départ": "Start",
+  "coup": "move",
+  "coups": "moves",
+  "Partie suivante": "Next game",
+  "Voir l'échiquier": "See the board",
+  "Revoir les coups": "Review the moves",
+  "Position de départ": "Starting position",
+  "Coup précédent": "Previous move",
+  "Coup suivant": "Next move",
+  "Dernier coup": "Last move",
+  "Reprendre la même position de départ": "Start again from the same position",
+  "Une nouvelle position au hasard": "A new random position",
+  "Détail des parties": "Games in detail",
+  "2 joueurs": "2 players",
+  "L'adversaire fait des erreurs": "The opponent makes mistakes",
+  "Aide : les cases où l'adversaire peut te prendre sont en rouge": "Help: the squares where the opponent can take you are red",
+  "Tours contre fous": "Rooks vs bishops",
+  "Tours": "Rooks",
+  "Fous": "Bishops",
+  "5 parties d'affilée, avec le camp et le niveau choisis : jusqu'à 15 étoiles.": "5 games in a row, with the side and level you chose: up to 15 stars.",
+  "15 secondes par coup": "15 seconds per move",
+  "Camp joué": "Side played",
+  "Tu joues les tours : prends les 4 fous": "You play the rooks: take all 4 bishops",
+  "Tu joues les fous : prends une tour": "You play the bishops: take one rook",
+  "Deux joueurs : l'un joue les tours, l'autre les fous": "Two players: one plays the rooks, the other the bishops",
+  "L'adversaire réfléchit plusieurs coups à l'avance": "The opponent thinks several moves ahead",
+  "4 tours": "4 rooks",
+  "4 fous": "4 bishops"
  }
 }
