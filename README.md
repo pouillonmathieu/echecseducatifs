@@ -174,8 +174,8 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   alors jamais à côté de l'échiquier, seulement dans la fenêtre des résultats. Fin quand plus aucun pion n'est en mer :
   5 arrivés ou plus 3 étoiles, 3 ou 4 deux, 1 ou 2 une.
 - **Crok'Pom'** (`jeux/crok/`) : une seule pièce (cavalier, fou, tour, dame ou roi ; au hasard par défaut) part d'une
-  case au hasard et doit croquer toutes les pommes (`pomme.png` : la tête de Pom' sans son chapeau, tirée du dessin de
-  Pom') en le moins de coups possible. Une pomme est croquée quand la pièce s'arrête dessus ; elle ne bloque pas le
+  case au hasard et doit croquer toutes les pommes (`pomme.png` : la tête de Pom' sans son chapeau, avec sa tige et sa
+  feuille, tirée du dessin de Pom') en le moins de coups possible. Une pomme est croquée quand la pièce s'arrête dessus ; elle ne bloque pas le
   passage. Les pommes sont posées en suivant un chemin de la pièce au hasard : un coup par pomme suffit toujours, le
   minimum est le nombre de pommes (facile 3, moyen 5, difficile 7). Aux niveaux moyen et difficile, la pièce a le choix
   entre plusieurs pommes au premier ou au deuxième coup (au premier et au deuxième en difficile) et une seule permet de
