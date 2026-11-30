@@ -661,7 +661,8 @@
   // flèches et cases colorées : celles de l'explication (position en cours) et celles que le joueur dessine
   // au clic droit (elles s'effacent quand la position change). Une entrée de 2 lettres (« e4 ») est une case.
   // cases colorées : un voile de couleur sur le fond de la case, sous la pièce
-  const VOILES = { menace: 'rgba(226, 98, 42, .62)', adversaire: 'rgba(90, 100, 116, .55)', suite: 'rgba(47, 163, 107, .6)', danger: 'rgba(200, 50, 60, .6)' };
+  // (le vert et le rouge suivent la couleur de l'échiquier, voir --e-vert et --e-rouge dans commun.css)
+  const VOILES = { menace: 'rgba(226, 98, 42, .62)', adversaire: 'rgba(90, 100, 116, .55)', suite: 'rgb(var(--e-vert) / .6)', danger: 'rgb(var(--e-rouge) / .6)' };
   function colorerCases(plateau, liste) {
     plateau.querySelectorAll('.case-e[data-voile]').forEach(c => { c.style.backgroundImage = ''; delete c.dataset.voile; });
     for (const [u, g] of liste.filter(f => f[0].length === 2)) {

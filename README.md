@@ -323,6 +323,13 @@ doucement pour qu'on le remarque. Dice chess ouvre ses règles illustrées, qui 
 - Vérifié : les jeux tiennent sans défiler sur 390 × 844, 360 × 740, 375 × 667 et sur ordinateur, avec l'échiquier
   en pleine largeur (sauf « Note le coup » sur 375 × 667, dont le clavier prend de la place).
 
+## Couleurs posées sur l'échiquier
+
+Les surlignages et les flèches (cases possibles, chemin, coup conseillé, flèches et rangées des leçons, illustrations
+de « Comment ça s'appelle »…) ne prennent jamais la couleur de l'échiquier : `commun.css` définit `--e-vert` (bleu vif
+sur l'échiquier vert, rouge ou bois ; vert sur le bleu) et `--e-rouge` (violet sur l'échiquier rouge), en « R V B »,
+utilisées en `rgb(var(--e-vert) / .5)` ; `js/echiquier.js` les lit pour les flèches (« suite », « danger »).
+
 ## Fenêtre des résultats
 
 Dans tous les jeux, toucher à côté de la fenêtre des résultats (fin de partie, de série ou de défi) la ferme : on

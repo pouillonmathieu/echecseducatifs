@@ -10,7 +10,7 @@
   --texte-cadre-noir: #F1F2F4;
   /* fond de la consigne : le blanc comme le noir y ressortent (contraste ≥ 4:1 pour les deux) */
   --pastille: #3A8A64;
-  --juste: rgba(47, 163, 107, .72);
+  --juste: rgb(var(--e-vert) / .72);
   --faux: rgba(210, 85, 63, .72);
   --indice: #F5C542;
 }

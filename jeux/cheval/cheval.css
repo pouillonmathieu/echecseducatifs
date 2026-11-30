@@ -39,11 +39,11 @@ body.presse #minuteur-barre { background: var(--alerte); }
 .plateau-cheval .case-e { cursor: default; }
 .plateau-cheval .case-e.possible, .plateau-cheval .case-e.possible-prise { cursor: pointer; }
 .case-e.possible::after { opacity: 1; background: radial-gradient(circle, rgba(24, 30, 40, .35) 0 15%, transparent 17%); }
-.case-e.possible-prise::after { opacity: 1; background: radial-gradient(circle, transparent 0 60%, rgba(47, 163, 107, .85) 62% 76%, transparent 78%); }
+.case-e.possible-prise::after { opacity: 1; background: radial-gradient(circle, transparent 0 60%, rgb(var(--e-vert) / .85) 62% 76%, transparent 78%); }
 .case-e.possible.dangereuse::after { background: radial-gradient(circle, rgba(200, 50, 60, .85) 0 17%, transparent 19%); }
-.case-e.possible:hover::after { background: radial-gradient(circle, rgba(24, 30, 40, .5) 0 19%, transparent 21%), rgba(47, 163, 107, .18); }
+.case-e.possible:hover::after { background: radial-gradient(circle, rgba(24, 30, 40, .5) 0 19%, transparent 21%), rgb(var(--e-vert) / .18); }
 .case-e.possible.dangereuse:hover::after { background: radial-gradient(circle, rgba(200, 50, 60, .95) 0 20%, transparent 22%), rgba(200, 50, 60, .15); }
-.case-e.ma-piece::after { opacity: 1; box-shadow: inset 0 0 0 4px rgba(47, 163, 107, .9); }
+.case-e.ma-piece::after { opacity: 1; box-shadow: inset 0 0 0 4px rgb(var(--e-vert) / .9); }
 
 /* panneau de droite */
 .panneau-cheval { display: flex; flex-direction: column; gap: 14px; min-width: 0; }

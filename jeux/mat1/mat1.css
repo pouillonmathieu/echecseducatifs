@@ -128,10 +128,10 @@ body.presse #minuteur-barre { background: var(--alerte); }
 /* l'échiquier : les pièces à jouer, la pièce choisie, ses coups, l'indice, l'erreur */
 .plateau-mat1.calme .case-e.arrivee { animation: none; }
 .plateau-mat1 .case-e.jouable { cursor: pointer; }
-.case-e.choisie::after { opacity: 1; box-shadow: inset 0 0 0 4px rgba(47, 163, 107, .9); background: rgba(47, 163, 107, .18); }
+.case-e.choisie::after { opacity: 1; box-shadow: inset 0 0 0 4px rgb(var(--e-vert) / .9); background: rgb(var(--e-vert) / .18); }
 .plateau-mat1 .case-e.possible, .plateau-mat1 .case-e.possible-prise { cursor: pointer; }
 .case-e.possible::after { opacity: 1; background: radial-gradient(circle, rgba(24, 30, 40, .35) 0 15%, transparent 17%); }
-.case-e.possible-prise::after { opacity: 1; background: radial-gradient(circle, transparent 0 60%, rgba(47, 163, 107, .85) 62% 76%, transparent 78%); }
+.case-e.possible-prise::after { opacity: 1; background: radial-gradient(circle, transparent 0 60%, rgb(var(--e-vert) / .85) 62% 76%, transparent 78%); }
 .case-e.indice::after { opacity: 1; box-shadow: inset 0 0 0 4px var(--e-coup); background: rgba(242, 184, 39, .35); animation: pulse-indice 1.1s ease-in-out infinite; }
 @keyframes pulse-indice { 50% { background: rgba(242, 184, 39, .12); } }
 .plateau-mat1.secoue { animation: secoue .35s; }

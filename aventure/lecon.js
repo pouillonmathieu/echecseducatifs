@@ -81,7 +81,9 @@
     if (f) f.remove();
   };
   // une flèche qui se dessine de `a` à `b`
-  function fleche(a, b, couleur = '#2FA36B', duree = 850) {
+  // (la couleur des flèches suit le réglage de l'échiquier : --e-vert, jamais celle de ses cases)
+  const vert = () => `rgb(${getComputedStyle(document.documentElement).getPropertyValue('--e-vert').trim().split(/\s+/).join(', ') || '29, 111, 232'})`;
+  function fleche(a, b, couleur = vert(), duree = 850) {
     let svg = plateau.querySelector('.fleches-lecon');
     const r0 = plateau.getBoundingClientRect();
     if (!svg) {
@@ -181,7 +183,7 @@
       { texte: t('Voici <b>le roi</b>, la pièce la plus importante du jeu ! Il porte une croix sur sa couronne.', 'This is <b>the king</b>, the most important piece in the game! It has a cross on its crown.'),
         async montrer() { dessiner({ e4: 'K' }); cellule('e4').classList.add('l-apparait'); } },
       { texte: t('Il avance d\'<b>une seule case</b> à la fois, dans toutes les directions.', 'It moves <b>one square</b> at a time, in every direction.'),
-        async montrer() { dessiner({ e4: 'K' }); for (const b of ['e5', 'f5', 'f4', 'f3', 'e3', 'd3', 'd4', 'd5']) await fleche('e4', b, '#2FA36B', 220); await attendre(200); marquer(portee('roi', 'e4', position)[0], 'l-point'); } },
+        async montrer() { dessiner({ e4: 'K' }); for (const b of ['e5', 'f5', 'f4', 'f3', 'e3', 'd3', 'd4', 'd5']) await fleche('e4', b, vert(), 220); await attendre(200); marquer(portee('roi', 'e4', position)[0], 'l-point'); } },
       { texte: t('Aux échecs, on gagne en <b>attrapant le roi</b> adverse. Dans « Capture le roi », c\'est toi le chasseur : avec tes pièces, attrape le roi noir !', 'In chess, you win by <b>catching the enemy king</b>. In “Capture the king”, you\'re the hunter: catch the black king with your pieces!'),
         async montrer() { dessiner({ e5: 'k', a1: 'R', h2: 'R' }); cellule('e5').classList.add('l-apparait'); await attendre(600); await glisser('a1', 'a4'); await attendre(300); await glisser('h2', 'h6'); } },
       { texte: t('Le roi noir ne va <b>jamais</b> sur une case attaquée par tes pièces : là, il serait pris. Les cases rouges lui sont interdites.', 'The black king <b>never</b> goes to a square attacked by your pieces: it would be caught there. The red squares are off limits.'),

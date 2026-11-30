@@ -65,8 +65,8 @@ body.presse #minuteur-barre { background: var(--alerte); }
 .plateau-mots { width: 100%; }
 @keyframes apparition { from { transform: scale(.94); opacity: .3; } }
 /* la case montrée (mot « case ») : un cadre qui pulse */
-.case-e.case-montree::after { opacity: 1; box-shadow: inset 0 0 0 5px #2FA36B; animation: pulse-case 1.4s ease-in-out infinite; }
-@keyframes pulse-case { 50% { box-shadow: inset 0 0 0 9px rgba(47, 163, 107, .55); } }
+.case-e.case-montree::after { opacity: 1; box-shadow: inset 0 0 0 5px rgb(var(--e-vert)); animation: pulse-case 1.4s ease-in-out infinite; }
+@keyframes pulse-case { 50% { box-shadow: inset 0 0 0 9px rgb(var(--e-vert) / .55); } }
 /* « + » (échec), « # » (échec et mat), « = » (pat), « ½ » (nulle) ou une pièce (promotion) dans un coin */
 .badge-illus {
   position: absolute;

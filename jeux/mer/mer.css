@@ -59,12 +59,12 @@
 }
 .plateau-mer .case-e { cursor: default; }
 .plateau-mer .case-e.jouable-mer { cursor: pointer; }
-.plateau-mer .case-e.jouable-mer::after { opacity: 1; box-shadow: inset 0 0 0 .6cqi rgba(47, 163, 107, .95); background: rgba(47, 163, 107, .18); }
+.plateau-mer .case-e.jouable-mer::after { opacity: 1; box-shadow: inset 0 0 0 .6cqi rgb(var(--e-vert) / .95); background: rgb(var(--e-vert) / .18); }
 .plateau-mer .case-e.jouable-mer .pion-mer { animation: sautille 1.4s ease-in-out infinite; }
 @keyframes sautille { 50% { transform: translateY(-5%); } }
-.plateau-mer .case-e.choisi-mer::after { opacity: 1; box-shadow: inset 0 0 0 .8cqi #2FA36B; background: rgba(47, 163, 107, .35); }
+.plateau-mer .case-e.choisi-mer::after { opacity: 1; box-shadow: inset 0 0 0 .8cqi rgb(var(--e-vert)); background: rgb(var(--e-vert) / .35); }
 .plateau-mer .case-e.cible-mer { cursor: pointer; }
-.plateau-mer .case-e.cible-mer::after { opacity: 1; background: radial-gradient(circle, rgba(47, 163, 107, .85) 0 18%, transparent 20%); }
+.plateau-mer .case-e.cible-mer::after { opacity: 1; background: radial-gradient(circle, rgb(var(--e-vert) / .85) 0 18%, transparent 20%); }
 .plateau-mer .case-e.danger-mer .pion-mer::before {
   content: "!"; position: absolute; left: -4%; top: -6%; z-index: 1; display: grid; place-items: center; width: 36%; height: 36%;
   border-radius: 50%; background: var(--alerte); color: #fff; font-size: 2.6cqi; font-weight: 800; box-shadow: 0 1px 3px rgba(0, 0, 0, .3);

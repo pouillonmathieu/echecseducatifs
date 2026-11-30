@@ -19,11 +19,11 @@
 .fleches-lecon { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100%; pointer-events: none; opacity: .9; }
 
 /* marques des leçons */
-.case-e.l-point::after { opacity: 1; background: radial-gradient(circle, rgba(47, 163, 107, .85) 0 17%, transparent 19%); }
-.case-e.l-prise::after { opacity: 1; box-shadow: inset 0 0 0 .7cqi rgba(214, 69, 50, .85); background: rgba(214, 69, 50, .16); }
-.case-e.l-ligne::after { opacity: 1; background: rgba(242, 184, 39, .45); }
-.case-e.l-danger::after { opacity: 1; background: rgba(214, 69, 50, .42); }
-.case-e.l-juste::after { opacity: 1; background: rgba(47, 163, 107, .55); box-shadow: inset 0 0 0 .7cqi #2FA36B; }
+.case-e.l-point::after { opacity: 1; background: radial-gradient(circle, rgb(var(--e-vert) / .85) 0 17%, transparent 19%); }
+.case-e.l-prise::after { opacity: 1; box-shadow: inset 0 0 0 .7cqi rgb(var(--e-rouge) / .85); background: rgb(var(--e-rouge) / .16); }
+.case-e.l-ligne::after { opacity: 1; background: rgb(var(--e-vert) / .35); box-shadow: inset 0 0 0 .4cqi rgb(var(--e-vert) / .7); }
+.case-e.l-danger::after { opacity: 1; background: rgb(var(--e-rouge) / .45); }
+.case-e.l-juste::after { opacity: 1; background: rgb(var(--e-vert) / .55); box-shadow: inset 0 0 0 .7cqi rgb(var(--e-vert)); }
 .case-e.l-faux { animation: refus-lecon .5s; }
 @keyframes refus-lecon { 20%, 60% { box-shadow: inset 0 0 0 4cqi rgba(214, 69, 50, .6); } }
 .case-e.l-apparait .piece-e { animation: apparait-piece .6s cubic-bezier(.2, 1.6, .4, 1) both; }

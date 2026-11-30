@@ -88,6 +88,11 @@
   // liste : [["g1f3", "suite"], ["e4", "menace"], …] (2 lettres = une case, 4 = une flèche).
   const TEINTES = { suite: '#2FA36B', menace: '#E2622A', danger: '#C8323C', adversaire: '#5A6474' };
   const VOILES = { suite: 'rgba(47, 163, 107, .6)', menace: 'rgba(226, 98, 42, .62)', danger: 'rgba(200, 50, 60, .6)', adversaire: 'rgba(90, 100, 116, .55)' };
+  // la flèche verte (« suite ») et le rouge du danger prennent les couleurs du réglage de l'échiquier (commun.css :
+  // --e-vert, --e-rouge), pour ne jamais se confondre avec ses cases
+  const rvb = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim().split(/\s+/).join(', ');
+  const teinte = (g) => (g === 'suite' && rvb('--e-vert') ? `rgb(${rvb('--e-vert')})` : g === 'danger' && rvb('--e-rouge') ? `rgb(${rvb('--e-rouge')})` : TEINTES[g]);
+  const voile = (g) => (g === 'suite' && rvb('--e-vert') ? `rgba(${rvb('--e-vert')}, .6)` : g === 'danger' && rvb('--e-rouge') ? `rgba(${rvb('--e-rouge')}, .6)` : VOILES[g]);
   const couleurTouche = (e) => (e.shiftKey ? 'menace' : e.ctrlKey || e.metaKey ? 'danger' : e.altKey ? 'adversaire' : 'suite');
   const r1 = (n) => Math.round(n * 10) / 10;
   function dessinerAnnotations(conteneur, liste) {
@@ -95,7 +100,7 @@
     conteneur.querySelectorAll('.case-e[data-voile]').forEach(c => { c.style.backgroundImage = ''; delete c.dataset.voile; });
     for (const [u, g] of liste.filter(f => f[0].length === 2)) {
       const c = conteneur.querySelector(`[data-case="${u}"]`);
-      if (c) { c.style.backgroundImage = `linear-gradient(${VOILES[g]}, ${VOILES[g]})`; c.dataset.voile = g; }
+      if (c) { c.style.backgroundImage = `linear-gradient(${voile(g)}, ${voile(g)})`; c.dataset.voile = g; }
     }
     // les flèches : un calque SVG au-dessus de l'échiquier
     const vieux = conteneur.querySelector(':scope > .annotations');
@@ -105,7 +110,7 @@
     if (getComputedStyle(conteneur).position === 'static') conteneur.style.position = 'relative';
     const r0 = conteneur.getBoundingClientRect();
     let h = `<svg class="annotations" viewBox="0 0 ${r1(r0.width)} ${r1(r0.height)}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none"><defs>`;
-    for (const [g, c] of Object.entries(TEINTES)) h += `<marker id="annot-${g}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="${c}"/></marker>`;
+    for (const g of Object.keys(TEINTES)) h += `<marker id="annot-${g}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="${teinte(g)}"/></marker>`;
     h += '</defs>';
     for (const [u, g] of fleches) {
       const a = conteneur.querySelector(`[data-case="${u.slice(0, 2)}"]`), b = conteneur.querySelector(`[data-case="${u.slice(2, 4)}"]`);
@@ -115,7 +120,7 @@
       let x2 = rb.left + rb.width / 2 - r0.left, y2 = rb.top + rb.height / 2 - r0.top;
       const d = Math.hypot(x2 - x1, y2 - y1) || 1;
       x2 -= (x2 - x1) / d * ra.width * 0.28; y2 -= (y2 - y1) / d * ra.width * 0.28;
-      h += `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="${TEINTES[g]}" stroke-width="${r1(ra.width * 0.15)}" stroke-linecap="round" opacity=".85"` +
+      h += `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="${teinte(g)}" stroke-width="${r1(ra.width * 0.15)}" stroke-linecap="round" opacity=".85"` +
         `${g === 'danger' ? ` stroke-dasharray="${r1(ra.width * 0.15)} ${r1(ra.width * 0.09)}"` : ''} marker-end="url(#annot-${g})"/>`;
     }
     conteneur.insertAdjacentHTML('beforeend', h + '</svg>');

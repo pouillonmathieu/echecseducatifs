@@ -7,7 +7,7 @@
   --e-texte: #2A2E38;
   --e-danger: rgba(214, 69, 50, .85);
   --e-attaque: #E8913A;
-  --e-solution: #2FA36B;
+  --e-solution: rgb(var(--e-vert));
   --e-coup: #F2B827;        /* coup joué : jaune, bien visible sur le vert comme sur le crème */
 }
 @media (prefers-color-scheme: dark) {
