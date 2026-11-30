@@ -6,7 +6,15 @@ const S = process.argv[2], sortie = process.argv[3];
 const M = JSON.parse(fs.readFileSync(S + '/logos2/morceaux.json', 'utf8'));
 const img = (k) => `<image x="${M[k].x}" y="${M[k].y}" width="${M[k].w}" height="${M[k].h}" href="${M[k].data}"/>`;
 const imgPlace = (k, x, y, s) => `<image x="${x}" y="${y}" width="${M[k].w * s}" height="${M[k].h * s}" href="${M[k].data}"/>`;
+const imgEchelle = (k, ox, oy, s) => `<image x="${ox + M[k].x * s}" y="${oy + M[k].y * s}" width="${M[k].w * s}" height="${M[k].h * s}" href="${M[k].data}"/>`;
 const recettes = {
+  aveugle: [
+    ['pom', 'pom-tete', 295, 515.6, 2.486, 415, 270, 0],
+    // le bandeau de l'élément, à l'échelle du brouillon (0,717)
+    ['brut', imgEchelle('bandeau', 163.8, 239.2, 0.717)],
+    ['pom', 'pom-chapeau', 450, 336.7, 2.2, 507, 160, -9.33],
+    ['img', 'main'],
+  ],
   roi: [
     ['img', 'tour'], ['img', 'traits'],
     ['pom', 'pom-corps', 750, 639, 1.06, 507, 440, 0],
@@ -66,8 +74,8 @@ const recettes = {
   const cellule = (src) => `<div style="display:inline-block;width:480px;height:480px;margin:8px;background:#fff;border:1px solid #ddd;background-image:url(${src});background-size:contain"></div>`;
   const svgCell = (n) => `<div style="display:inline-block;width:480px;height:480px;margin:8px;background:#fff;border:1px solid #ddd">${fs.readFileSync(`${sortie}/${n}.svg`, 'utf8').replace('width="1000" height="1000"', 'width="480" height="480"')}</div>`;
   const d64 = (f) => 'data:image/' + (f.endsWith('png') ? 'png' : 'webp') + ';base64,' + fs.readFileSync(f).toString('base64');
-  await p2.setViewportSize({ width: 1010, height: 1010 });
-  await p2.setContent(`<body style="margin:0;background:#eee">${cellule(d64(S + '/../images/2.png'))}${svgCell('roi')}${cellule(d64(S + '/../images/4.webp'))}${svgCell('labyrinthe')}</body>`);
+  await p2.setViewportSize({ width: 1010, height: 505 });
+  await p2.setContent(`<body style="margin:0;background:#eee">${cellule(d64(S + '/../images/6.png'))}${svgCell('aveugle')}</body>`);
   await p2.waitForTimeout(500);
   await p2.screenshot({ path: `${sortie}/comparaison.png` });
   await b.close();

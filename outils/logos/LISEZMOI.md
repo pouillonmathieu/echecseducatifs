@@ -15,3 +15,7 @@ dessin vectoriel (celui du site, `js/pom-moteur.js`), placé exactement comme da
 |---|---|
 | `jeux/roi/logo.svg` | `sources/roi-brouillon.png` (éléments : `sources/roi-elements.png`) |
 | `jeux/labyrinthe/logo.svg` | `sources/labyrinthe-brouillon.webp` (élément : `sources/labyrinthe-element.webp`) |
+| `jeux/aveugle/logo.svg` | `sources/aveugle-brouillon.png` (élément : `sources/aveugle-bandeau.png` ; la main est celle du brouillon) |
+
+Placements mesurés : « À l'aveugle » : la tête à l'échelle 2,49 (la pomme du brouillon est plus grosse, par rapport au
+chapeau, que celle de Pom'), le chapeau à 2,2 penché de −9,3° (recouvrement de 93 %), le bandeau à 0,717.
