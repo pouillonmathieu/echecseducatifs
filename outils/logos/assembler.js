@@ -17,7 +17,7 @@ const recettes = {
     // les barreaux (élément), espacés comme sur le brouillon
     ['brut', imgEchelle('barreaux', -55.6, -56, 1.112)],
     // les bras (traits noirs, comme sur le brouillon) et les poings du brouillon, devant les barreaux
-    ['brut', '<path d="M384 655C372 690 352 730 349 770C346 796 318 800 300 772C290 756 282 742 276 728M612 706C650 713 690 706 712 681C724 667 732 652 740 638" fill="none" stroke="#16181C" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'],
+    ['brut', '<path d="M380 700C368 724 352 746 349 772C346 798 318 802 300 774C290 756 282 742 276 728M612 706C650 713 690 706 712 681C724 667 732 652 740 638" fill="none" stroke="#16181C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>'],
     ['img', 'poing-g'], ['img', 'poing-d'],
   ],
   aveugle: [
