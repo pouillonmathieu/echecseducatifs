@@ -8,12 +8,12 @@ dessin vectoriel (celui du site, `js/pom-moteur.js`), placé exactement comme da
    (lancer un serveur à la racine du site : `python3 -m http.server 8765`).
 2. Découper les éléments (fond transparent, morceaux utiles) → `morceaux.json`.
 3. `assembler.js` : les morceaux + les parties de Pom' (corps, tête, chapeau), aux places mesurées sur le brouillon
-   (le chapeau du brouillon de « Capture le roi » est le vrai chapeau, à l'échelle 1,25, tourné de 19° : recouvrement
+   (le chapeau du brouillon de Crok'Pom' est le vrai chapeau, à l'échelle 1,25, tourné de 19° : recouvrement
    de 95 %) → `jeux/<jeu>/logo.svg` (1000 × 1000, fond transparent).
 
 | Logo | Brouillon |
 |---|---|
-| `jeux/roi/logo.svg` | `sources/roi-brouillon.png` (éléments : `sources/roi-elements.png`) |
+| `jeux/crok/logo.svg` | `sources/crok-brouillon.png` (éléments : `sources/crok-elements.png`) |
 | `jeux/labyrinthe/logo.svg` | `sources/labyrinthe-brouillon.webp` (élément : `sources/labyrinthe-element.webp`) |
 | `jeux/aveugle/logo.svg` | `sources/aveugle-brouillon.png` (élément : `sources/aveugle-bandeau.png` ; la main est celle du brouillon) |
 

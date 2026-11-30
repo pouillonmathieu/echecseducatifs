@@ -15,7 +15,7 @@ const recettes = {
     ['pom', 'pom-chapeau', 450, 336.7, 2.2, 507, 160, -9.33],
     ['img', 'main'],
   ],
-  roi: [
+  crok: [
     ['img', 'tour'], ['img', 'traits'],
     ['pom', 'pom-corps', 750, 639, 1.06, 507, 440, 0],
     ['pom', 'pom-tete', 624, 435, 1.25, 415, 270, 0, 'sansYeux'],

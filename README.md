@@ -451,7 +451,7 @@ téléphone). Si la page dépasse de l'écran, Pom' se fait plus petit.
 La page des mini-jeux (`jeux/index.html`) a la grille d'avant : une carte par jeu (icône simple en SVG, nom, une
 phrase), 7 colonnes sur ordinateur, 5 sur tablette, 2 colonnes sur téléphone (icône à gauche du nom, sans la phrase).
 Le bouton « maison » des jeux y ramène.
-Les jeux qui ont un logo dessiné (`jeux/<jeu>/logo.svg` : Capture le roi, le labyrinthe, à l'aveugle ; voir
+Les jeux qui ont un logo dessiné (`jeux/<jeu>/logo.svg` : Crok'Pom', le labyrinthe, à l'aveugle ; voir
 `outils/logos/LISEZMOI.md`) l'affichent à la place de l'icône, sur leur carte et sur les arrêts de l'aventure.
 
 ## L'aventure
