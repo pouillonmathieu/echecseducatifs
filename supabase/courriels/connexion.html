@@ -1,0 +1,15 @@
+<!-- Modèle d'e-mail Supabase (Authentication → Emails), envoyé par Brevo. Variables : {{ .Token }} le code,
+     {{ .ConfirmationURL }} le lien. Voir supabase/courriels/LISEZMOI.md. -->
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px 20px;color:#1f2430;line-height:1.5">
+  <p style="text-align:center;margin:0 0 4px"><img src="https://pomchess.app/supabase/courriels/pom.png" width="96" height="96" alt="Pom'" style="border-radius:20px"></p>
+  <p style="text-align:center;font-size:22px;font-weight:bold;margin:0 0 20px">Pom'chess</p>
+  <p style="margin:0 0 12px">Bonjour !</p>
+  <p style="margin:0 0 4px">Voici ton code pour te connecter à Pom'chess :</p>
+  <p style="text-align:center;font-size:34px;font-weight:bold;letter-spacing:8px;margin:12px 0 16px;color:#1f2430">{{ .Token }}</p>
+  <p style="margin:0 0 12px">Tape-le sur la page de connexion, ou clique sur ce bouton :</p>
+  <p style="text-align:center;margin:0 0 20px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#3C9450;color:#ffffff;text-decoration:none;padding:12px 26px;border-radius:24px;font-weight:bold">Me connecter</a></p>
+  <p style="font-size:13px;color:#5f6673;margin:0 0 16px">Le code et le bouton ne marchent qu'une fois, pendant une durée limitée. Si tu n'as rien demandé, ignore simplement cet e-mail : rien ne se passera.</p>
+  <hr style="border:none;border-top:1px solid #e2e4e9;margin:16px 0">
+  <p lang="en" style="font-size:13px;color:#5f6673;margin:0 0 16px">Your Pom'chess sign-in code is <b>{{ .Token }}</b>: type it on the sign-in page, or <a href="{{ .ConfirmationURL }}" style="color:#3C9450">click here to sign in</a>. If you didn't ask for it, just ignore this e-mail.</p>
+  <p style="font-size:12px;color:#8a909c;text-align:center;margin:0">Pom'chess · <a href="https://pomchess.app" style="color:#8a909c">pomchess.app</a></p>
+</div>

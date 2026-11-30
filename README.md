@@ -368,7 +368,7 @@ dans `js/compte.js` (elle est faite pour être publique : ce sont les règles de
   Supabase récents n'en donnent plus par défaut). Les règles ont été testées sur un PostgreSQL local avec une imitation
   du schéma `auth`, puis sur le vrai projet (dans une transaction annulée).
 - **Données personnelles** : `confidentialite.html` (RGPD) : données gardées, finalités, base légale, qui voit quoi,
-  sous-traitants (Supabase, fournisseurs de connexion, GitHub Pages, Google Fonts), durée, droits ; contact :
+  sous-traitants (Supabase, Brevo, fournisseurs de connexion, GitHub Pages, Google Fonts), durée, droits ; contact :
   pom.chess.7@gmail.com (adresse créée pour Pom'chess).
 - **Application Android** : la permission Internet ne sert qu'aux comptes (seul `*.supabase.co` est joint).
   « Continuer avec Google » ouvre la fenêtre de connexion de Google d'Android (Credential Manager,
@@ -384,11 +384,10 @@ dans `js/compte.js` (elle est faite pour être publique : ce sont les règles de
 
 Réglages à faire dans Supabase : *Authentication → URL Configuration* : Site URL `https://pomchess.app/`,
 Redirect URLs `https://pomchess.app/**`, `https://pouillonmathieu.github.io/echecseducatifs/**` (l'ancienne adresse,
-qui redirige maintenant vers le domaine) et `pomchess://connexion` ; *Authentication → Emails* : le code `{{ .Token }}` dans les modèles « Magic Link » et
-« Confirm signup » (pour se connecter en tapant le code). Sur l'offre gratuite, Supabase ne laisse modifier les
-modèles qu'avec un service d'envoi à soi (SMTP, par exemple Brevo) ; en attendant, la connexion par e-mail se fait par
-le lien (il revient à la page du compte, ou à l'application par `pomchess://connexion`). Le service d'e-mail intégré
-n'envoie que 2 e-mails par heure : brancher un SMTP avant d'ouvrir aux classes.
+qui redirige maintenant vers le domaine) et `pomchess://connexion` ; *Authentication → Emails* : envoi par Brevo (SMTP, `connexion@pomchess.app`, 300 e-mails par
+jour sur l'offre gratuite ; limite de Supabase montée à 100 e-mails par heure dans *Rate Limits*), et les modèles
+« Magic Link » et « Confirm signup » de `supabase/courriels/` (le code `{{ .Token }}` à taper, et le lien) : voir
+`supabase/courriels/LISEZMOI.md`.
 
 ## Réglages du site
 
