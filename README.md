@@ -5,6 +5,7 @@ Le site et l'application des petits jeux d'échecs éducatifs, avec Pom', leur p
 Créé par **Mathieu Pouillon**.
 
 En ligne : **https://pomchess.app** (GitHub Pages ; nom de domaine chez OVH, fichier `CNAME`).
+Copie de test (branche `test`, non visible du public) : **https://pomchess.app/test/** (voir « Copie de test »).
 
 Petits jeux pour faire découvrir les échecs aux enfants, en lien avec d'autres disciplines (calcul, repérage…).
 Le site est statique (HTML, CSS, JavaScript), sans framework et sans publicité ; les comptes sont facultatifs.
@@ -502,6 +503,7 @@ compte/               page « Mon compte » (connexion, création, enfants, donn
 enseignant/           page « Mes classes » des enseignants
 confidentialite.html  données personnelles (RGPD)
 supabase/schema.sql   la base de données des comptes (à coller dans l'éditeur SQL de Supabase)
+outils/copie-test.py  assemble le site publié : main à la racine, test dans test/ (voir « Copie de test »)
 jeux/<nom-du-jeu>/    un dossier par jeu (index.html + .css + .js ; le quiz des ouvertures a aussi fiche.html)
 ```
 
@@ -533,3 +535,20 @@ Le site est servi par GitHub Pages sous **pomchess.app** (domaine acheté chez O
 laisser d'autre A ou AAAA sur le domaine ou sur `www` : OVH remet parfois ceux de son hébergement (`213.186.33.x`,
 `2001:41d0:…`), et GitHub refuse alors le domaine. L'ancienne adresse `pouillonmathieu.github.io/echecseducatifs/`
 redirige vers le domaine.
+
+## Copie de test
+
+Les nouveautés se préparent sur la branche **`test`**, publiée sur **https://pomchess.app/test/** ; le site public
+(branche `main`) ne change pas tant qu'elles n'y sont pas fusionnées.
+
+- Publication : `.github/workflows/site.yml` (GitHub Pages, réglage du dépôt Settings → Pages → Source :
+  « GitHub Actions »). Il prend `main` pour la racine et `test` pour `test/`, et les assemble avec
+  `outils/copie-test.py`. Il tourne à chaque envoi sur `main` ; un envoi sur `test` le relance
+  (`.github/workflows/copie-test.yml`), car l'environnement `github-pages` ne déploie que depuis `main`.
+- Sur la copie, chaque page reçoit `noindex` (les moteurs de recherche ne la gardent pas), une fine bande rouge
+  « TEST » en haut de l'écran et « [Test] » devant le titre de l'onglet. Elle est cachée, pas protégée : qui a le lien
+  peut l'ouvrir.
+- Même adresse que le site public : la connexion marche telle quelle (Supabase accepte `https://pomchess.app/**`),
+  mais le compte, la progression et les réglages du navigateur sont partagés avec le site public.
+- L'application Android reste construite depuis `main` seulement.
+- Mettre en ligne : fusionner `test` dans `main` (puis `version.py` et `generer.py` comme d'habitude).

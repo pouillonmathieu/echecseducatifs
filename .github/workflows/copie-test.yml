@@ -1,0 +1,18 @@
+# Un envoi sur la branche test relance la publication du site (site.yml, depuis main), qui met à jour la copie de
+# test : https://pomchess.app/test/
+name: Copie de test
+
+on:
+  push:
+    branches: [test]
+
+permissions:
+  actions: write
+
+jobs:
+  relancer:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run site.yml --ref main --repo "${{ github.repository }}"
+        env:
+          GH_TOKEN: ${{ github.token }}

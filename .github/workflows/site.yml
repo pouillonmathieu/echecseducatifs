@@ -1,0 +1,46 @@
+# Le site, publié sur GitHub Pages :
+#   main → https://pomchess.app/        le site public
+#   test → https://pomchess.app/test/   la copie de test (non indexée, bande rouge « TEST » en haut)
+# Réglage du dépôt : Settings → Pages → Source : « GitHub Actions ».
+# Le déploiement se fait toujours depuis main (seule branche autorisée par l'environnement github-pages) : un envoi
+# sur test relance ce workflow sur main (voir copie-test.yml), qui reprend alors les deux branches.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Branche test (si elle existe)
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/${{ github.repository }}" test; then
+            git clone --depth 1 --branch test "https://github.com/${{ github.repository }}" copie-test
+          fi
+      - name: Assembler le site et la copie de test
+        run: python3 site/outils/copie-test.py site copie-test public
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploiement
+        uses: actions/deploy-pages@v4
