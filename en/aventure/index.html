@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Généré par outils/anglais/generer.py depuis aventure/index.html : ne pas modifier à la main. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Mathieu Pouillon">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The adventure · Pom'chess</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../css/commun.css?v=202611301903">
+<link rel="stylesheet" href="../../css/jeux.css?v=202611301903">
+<link rel="stylesheet" href="../../aventure/aventure.css?v=202611301903">
+<script src="../../js/commun.js?v=202611301903"></script>
+<script src="../../js/compte.js?v=202611301903"></script>
+</head>
+<body>
+<main class="ecran ecran-aventure">
+  <header class="barre">
+    <a class="bouton-icone" href="../index.html" aria-label="Back to home" title="Home" data-hors-artifact>
+      <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>
+    </a>
+    <h1 class="titre">The adventure</h1>
+    <div class="stats" aria-live="polite">
+      <span class="stat stat-niveau" title="Your level and experience (XP)">
+        <span class="niveau-rond" id="niveau">1</span>
+        <span class="xp-barre" aria-hidden="true"><span id="xp-plein"></span></span>
+        <span class="stat-texte"><b id="xp">0</b> XP</span>
+      </span>
+      <span class="stat stat-pieces" title="Your coins, for the shop">
+        <svg viewBox="0 0 24 24" class="ico-piece-or" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"/></svg>
+        <b id="pieces">0</b><span class="cache-visuel">coins</span>
+      </span>
+      <span class="stat stat-booster" id="booster" hidden title="Your experience booster"></span>
+    </div>
+    <button id="btn-boutique" class="bouton-icone bouton-boutique" type="button" aria-label="The shop" title="The shop" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24"><path d="M4 9.5h16l-1.2 9.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8Z"/><path d="M8.5 9.5V7.5a3.5 3.5 0 0 1 7 0v2"/></svg>
+    </button>
+  </header>
+
+  <div class="carte" id="carte">
+    <!-- les chapitres, leurs épreuves et leurs coffres : dessinés par carte.js -->
+    <button id="pom-accueil" class="pom-carte" type="button" aria-label="Pom': tap him, he dances!" title="Tap me!"></button>
+  </div>
+  <footer class="signature">Made by Mathieu Pouillon</footer>
+</main>
+
+<!-- une épreuve : ce qu'il faut faire, et le bouton pour jouer -->
+<div id="fiche" class="voile voile-fiche" hidden>
+  <div class="carte-fiche" role="dialog" aria-modal="true" aria-labelledby="fiche-titre">
+    <button class="fermer-fiche" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+    <div class="fiche-icone" id="fiche-icone" aria-hidden="true"></div>
+    <p class="fiche-etiquette" id="fiche-etiquette"></p>
+    <h2 id="fiche-titre" class="fiche-titre"></h2>
+    <p class="fiche-detail" id="fiche-detail"></p>
+    <p class="fiche-but" id="fiche-but"></p>
+    <div class="etoiles etoiles-fiche" id="fiche-etoiles" aria-hidden="true"></div>
+    <a class="bouton-principal" id="fiche-jouer" href="#">Play</a>
+    <p class="fiche-verrou" id="fiche-verrou" hidden>Pass the previous challenge first to unlock this one.</p>
+  </div>
+</div>
+
+<!-- un coffre qu'on ouvre -->
+<div id="coffre" class="voile" hidden>
+  <div class="pluie" id="pluie-coffre" aria-hidden="true"></div>
+  <div class="carte-resultats carte-coffre" role="dialog" aria-modal="true" aria-labelledby="coffre-titre">
+    <div class="coffre-grand" id="coffre-dessin" aria-hidden="true"></div>
+    <h2 id="coffre-titre" class="res-titre">A treasure!</h2>
+    <div class="gains" id="coffre-gains"></div>
+    <p class="coffre-detail" id="coffre-detail"></p>
+    <div class="res-actions">
+      <button id="btn-coffre-ok" class="bouton-principal" type="button">Great!</button>
+    </div>
+  </div>
+</div>
+
+<!-- la boutique -->
+<div id="boutique" class="voile" hidden>
+  <div class="carte-boutique" role="dialog" aria-modal="true" aria-labelledby="boutique-titre">
+    <button class="fermer-fiche" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+    <h2 id="boutique-titre" class="boutique-titre">The shop</h2>
+    <p class="boutique-intro">A booster multiplies the experience (XP) you earn for a few passed challenges. One at a time!</p>
+    <p class="boutique-solde"><span>You have</span> <svg viewBox="0 0 24 24" class="ico-piece-or" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"/></svg> <b id="solde">0</b> <span>coins</span></p>
+    <p class="boutique-actif" id="boutique-actif" hidden></p>
+    <div class="rayons" id="rayons"></div>
+    <div class="bientot">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34h32l-3-6H11Z"/><path d="M14 28c0-9 4-16 10-16s10 7 10 16"/><path d="M20 20h8"/></svg>
+      <p><b>Pom's hats</b><span>Coming soon: hats and accessories to dress Pom' up.</span></p>
+    </div>
+  </div>
+</div>
+
+<script src="../../js/pieces.js?v=202611301903"></script>
+<script src="../../js/ui.js?v=202611301903"></script>
+<script src="../../js/sons.js?v=202611301903"></script>
+<script src="../../js/pom.js?v=202611301903"></script>
+<script src="../../js/aventure.js?v=202611301903"></script>
+<script src="../../aventure/carte.js?v=202611301903"></script>
+</body>
+</html>

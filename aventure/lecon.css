@@ -1,0 +1,79 @@
+/* Les leçons de l'aventure (aventure/lecon.html) : l'échiquier à gauche, Pom' qui parle à droite (l'un sous l'autre
+   sur téléphone), les étapes en petits ronds au-dessus. */
+.ecran-lecon { max-width: 1000px; }
+.pas-lecon { display: flex; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pas-lecon li { width: 26px; height: 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--ligne); transition: background .3s; }
+.pas-lecon li.q { width: 12px; border-radius: 50%; height: 12px; margin-top: -2px; }
+.pas-lecon li.fait { background: var(--accent); border-color: var(--accent); }
+.pas-lecon li.actuel { background: var(--accent-doux); border-color: var(--accent); }
+
+.jeu-lecon {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  align-items: center;
+  gap: 28px;
+}
+.plateau-lecon { position: relative; width: min(100%, 540px, calc(100dvh - 220px)); justify-self: center; }
+.plateau-lecon .case-e { cursor: pointer; }
+.fleches-lecon { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100%; pointer-events: none; opacity: .9; }
+
+/* marques des leçons */
+.case-e.l-point::after { opacity: 1; background: radial-gradient(circle, rgba(47, 163, 107, .85) 0 17%, transparent 19%); }
+.case-e.l-prise::after { opacity: 1; box-shadow: inset 0 0 0 .7cqi rgba(214, 69, 50, .85); background: rgba(214, 69, 50, .16); }
+.case-e.l-ligne::after { opacity: 1; background: rgba(242, 184, 39, .45); }
+.case-e.l-danger::after { opacity: 1; background: rgba(214, 69, 50, .42); }
+.case-e.l-juste::after { opacity: 1; background: rgba(47, 163, 107, .55); box-shadow: inset 0 0 0 .7cqi #2FA36B; }
+.case-e.l-faux { animation: refus-lecon .5s; }
+@keyframes refus-lecon { 20%, 60% { box-shadow: inset 0 0 0 4cqi rgba(214, 69, 50, .6); } }
+.case-e.l-apparait .piece-e { animation: apparait-piece .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes apparait-piece { from { transform: scale(.1) translateY(-40%); opacity: 0; } }
+
+.panneau-lecon { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.parole { display: flex; align-items: flex-start; gap: 12px; }
+.avatar-pom { flex: none; width: 56px; height: 56px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .2)); }
+.texte-lecon {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--ligne);
+  border-radius: 18px;
+  background: var(--surface);
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: pretty;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .05);
+}
+.texte-lecon::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 20px;
+  width: 14px;
+  height: 14px;
+  border-left: 1px solid var(--ligne);
+  border-bottom: 1px solid var(--ligne);
+  background: var(--surface);
+  transform: rotate(45deg);
+}
+.texte-lecon b { color: var(--accent); }
+.retour-lecon { margin: 0; padding: 10px 14px; border-radius: 14px; font-weight: 600; animation: apparait .25s ease-out; }
+.retour-lecon.juste { background: var(--accent-doux); color: var(--accent); }
+.retour-lecon.faux { background: color-mix(in srgb, var(--alerte) 14%, transparent); color: var(--alerte); }
+.actions-lecon { display: flex; gap: 10px; }
+.actions-lecon button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.actions-lecon #btn-suivant { flex: 1; }
+.actions-lecon #btn-suivant:disabled { opacity: .45; cursor: default; }
+.actions-lecon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* téléphone : Pom' qui parle au-dessus de l'échiquier, les boutons dessous */
+@media (max-width: 860px) {
+  .jeu-lecon { grid-template-columns: 1fr; gap: 12px; align-content: start; }
+  .panneau-lecon { display: contents; }
+  .parole { order: -1; }
+  .plateau-lecon { width: min(100%, 520px, calc(100dvh - 330px)); min-width: min(100%, 260px); }
+  .texte-lecon { font-size: 16px; padding: 10px 13px; }
+  .avatar-pom { width: 44px; height: 44px; }
+  .retour-lecon, .actions-lecon { width: min(100%, 520px); justify-self: center; box-sizing: border-box; }
+}

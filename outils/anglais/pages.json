@@ -186,7 +186,8 @@
   "GPL v3",
   "pom.chess.7@gmail.com",
   "Koops",
-  "CC BY 4.0"
+  "CC BY 4.0",
+  "XP"
  ],
  "jeux/balance/index.html": {
   "La balance des pièces": "The piece scales",
@@ -861,5 +862,36 @@
   "Choisir un mini-jeu": "Choose a mini-game",
   "Choisis comment jouer": "Choose how to play",
   "Les mini-jeux · Pom'chess": "The mini-games · Pom'chess"
+ },
+ "aventure/index.html": {
+  "L'aventure · Pom'chess": "The adventure · Pom'chess",
+  "L'aventure": "The adventure",
+  "Ton niveau et ton expérience (XP)": "Your level and experience (XP)",
+  "Tes pièces, pour la boutique": "Your coins, for the shop",
+  "pièces": "coins",
+  "Ton booster d'expérience": "Your experience booster",
+  "La boutique": "The shop",
+  "Pom' : touche-le, il fait une danse !": "Pom': tap him, he dances!",
+  "Touche-moi !": "Tap me!",
+  "Fermer": "Close",
+  "Jouer": "Play",
+  "Réussis d'abord l'épreuve d'avant pour ouvrir celle-ci.": "Pass the previous challenge first to unlock this one.",
+  "Un trésor !": "A treasure!",
+  "Super !": "Great!",
+  "Un booster multiplie l'expérience (XP) gagnée pendant quelques épreuves réussies. Un seul à la fois !": "A booster multiplies the experience (XP) you earn for a few passed challenges. One at a time!",
+  "Tu as": "You have",
+  "Les chapeaux de Pom'": "Pom's hats",
+  "Bientôt : des chapeaux et des accessoires pour habiller Pom'.": "Coming soon: hats and accessories to dress Pom' up."
+ },
+ "aventure/lecon.html": {
+  "Leçon · Pom'chess": "Lesson · Pom'chess",
+  "La carte de l'aventure": "The adventure map",
+  "L'aventure": "The adventure",
+  "Leçon": "Lesson",
+  "Son": "Sound",
+  "Étapes de la leçon": "Lesson steps",
+  "Revoir l'animation": "Watch the animation again",
+  "Revoir": "Watch again",
+  "Suivant": "Next"
  }
 }

@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Généré par outils/anglais/generer.py depuis aventure/lecon.html : ne pas modifier à la main. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Mathieu Pouillon">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson · Pom'chess</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../css/commun.css?v=202611301903">
+<link rel="stylesheet" href="../../css/jeux.css?v=202611301903">
+<link rel="stylesheet" href="../../css/echiquier.css?v=202611301903">
+<link rel="stylesheet" href="../../aventure/lecon.css?v=202611301903">
+<script src="../../js/commun.js?v=202611301903"></script>
+<script src="../../js/compte.js?v=202611301903"></script>
+</head>
+<body>
+<main class="ecran ecran-lecon">
+  <header class="barre">
+    <a class="bouton-icone" href="index.html" aria-label="The adventure map" title="The adventure" data-hors-artifact>
+      <svg viewBox="0 0 24 24"><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2Z"/><path d="M9 4.5v13M15 6.5v13"/></svg>
+    </a>
+    <h1 class="titre" id="titre">Lesson</h1>
+    <div class="reglages">
+      <button id="btn-reglages" class="bouton-icone" type="button" aria-label="Settings" title="Settings" aria-controls="panneau-reglages" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+      </button>
+      <div id="panneau-reglages" class="panneau" hidden>
+        <button id="reg-son" class="ligne-reglage" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          <span>Sound</span><span class="interrupteur" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <ol class="pas-lecon" id="pas" aria-label="Lesson steps"></ol>
+
+  <section class="jeu-lecon">
+    <div data-ajuste id="echiquier" class="plateau-lecon"></div>
+    <div class="panneau-lecon">
+      <div class="parole">
+        <img class="avatar-pom" src="../../jeux/crok/pomme.png" alt="" aria-hidden="true">
+        <p class="texte-lecon" id="texte" aria-live="polite"></p>
+      </div>
+      <p class="retour-lecon" id="retour" aria-live="polite" hidden></p>
+      <div class="actions-lecon">
+        <button id="btn-revoir" class="bouton-secondaire" type="button" title="Watch the animation again">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/></svg>
+          <span>Watch again</span>
+        </button>
+        <button id="btn-suivant" class="bouton-principal" type="button">
+          <span>Next</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+  <footer class="signature">Made by Mathieu Pouillon</footer>
+</main>
+
+<script src="../../js/pieces.js?v=202611301903"></script>
+<script src="../../js/sons.js?v=202611301903"></script>
+<script src="../../js/ui.js?v=202611301903"></script>
+<script src="../../js/echiquier.js?v=202611301903"></script>
+<script src="../../js/pom.js?v=202611301903"></script>
+<script src="../../js/aventure.js?v=202611301903"></script>
+<script src="../../aventure/lecon.js?v=202611301903"></script>
+</body>
+</html>

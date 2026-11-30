@@ -444,9 +444,56 @@ couleurs d'échiquier ne montrent que leur dessin, et leur nom est en info-bulle
 
 ## Page d'accueil
 
-Pom' et sa bulle de bienvenue, puis une carte par jeu (icône simple en SVG, nom, une phrase), toutes visibles sans
-faire défiler (14 jeux) : 7 colonnes sur ordinateur (icônes plus petites sur un écran peu haut), 5 sur tablette, 2 colonnes sur
-téléphone (icône à gauche du nom, sans la phrase). Si la page dépasse quand même de l'écran, Pom' se fait plus petit.
+Pom' et sa bulle de bienvenue, puis deux grands blocs : **L'aventure** (avec, dès qu'on a commencé, le chapitre en
+cours, les épreuves réussies et l'expérience) et **Les mini-jeux** (côte à côte sur ordinateur, l'un sous l'autre sur
+téléphone). Si la page dépasse de l'écran, Pom' se fait plus petit.
+
+La page des mini-jeux (`jeux/index.html`) a la grille d'avant : une carte par jeu (icône simple en SVG, nom, une
+phrase), 7 colonnes sur ordinateur, 5 sur tablette, 2 colonnes sur téléphone (icône à gauche du nom, sans la phrase).
+Le bouton « maison » des jeux y ramène.
+
+## L'aventure
+
+Une initiation complète et progressive, avec les mini-jeux du site (à la manière des jeux éducatifs comme Duolingo).
+`aventure/index.html` (la carte, `aventure/carte.js`, `aventure/aventure.css`), `aventure/lecon.html` (les leçons,
+`aventure/lecon.js`, `aventure/lecon.css`) et `js/aventure.js` (le chemin, la progression, les récompenses, et la
+fenêtre de fin d'épreuve dans les jeux).
+
+- **Le chemin** (`CHAPITRES` dans `js/aventure.js`) : des chapitres (1. La tour, 2. Le fou, 3. Tours et fous), chacun
+  une suite d'épreuves et de coffres. Une épreuve s'ouvre quand celle d'avant est réussie ; on peut refaire les
+  épreuves réussies (pour plus d'étoiles). La dernière épreuve d'un chapitre a une couronne ; les révisions (épreuves
+  d'un chapitre précédent) une petite flèche.
+- **Les épreuves** : une leçon (la tour, le fou, le roi), ou un mini-jeu ouvert avec `?aventure=<id>` : ses réglages
+  sont imposés (pas enregistrés), les choix au-dessus de l'échiquier, les défis, « Solution » et le retour à l'accueil
+  disparaissent ; un bouton « carte » ramène à la carte. Crok'Pom' et le labyrinthe : un défi de 5 énigmes sans chrono
+  (réussi à partir de 3 ; 3, 4, 5 → 1, 2, 3 étoiles), avec la pièce et le niveau de l'épreuve. Comment ça s'appelle :
+  les mots de l'épreuve, dans la langue du site (réussi avec au moins la moitié des mots). Capture le roi : une partie
+  avec l'équipe et le niveau de l'épreuve (réussie si le roi est capturé ; étoiles du jeu). Tours contre fous : une
+  partie, camp et niveau imposés, contre un ordinateur plus doux (`debutant` au lieu de facile, `moyen` au lieu de
+  difficile : réglés par des parties simulées, l'ordinateur facile jouant l'enfant gagne environ 8 fois sur 10 contre
+  `debutant` et 1 fois sur 2 contre `moyen`). À la fin, le jeu appelle `Aventure.terminer({ reussi, etoiles })`.
+  Une épreuve pas encore ouverte renvoie à la carte.
+- **Les leçons** : quelques étapes animées (la pièce arrive, des flèches montrent ses directions, elle glisse, ses cases
+  s'allument, les obstacles, la prise ; la colonne et la rangée pour la tour, la diagonale et la couleur des cases pour
+  le fou ; pour le roi : une case dans tous les sens, le but de « Capture le roi », les cases attaquées, le coin), puis
+  2 ou 3 questions (« Touche une case où la tour peut aller »). Une erreur fait réessayer ; étoiles : 0 erreur 3, 1
+  erreur 2, sinon 1. « Revoir » rejoue l'animation.
+- **Les récompenses** : une épreuve réussie la première fois donne 10 XP par étoile + 10, et 5 pièces ; refaite, 5 XP
+  par étoile. Le niveau suit la même règle que les jeux (niveau 2 à 40 XP, 3 à 160, 4 à 360…). Les coffres
+  (ouverts quand on les a atteints) donnent 20 à 35 pièces, parfois 15 pièces et un booster ×1,5 pour 2 épreuves ; le
+  grand coffre de fin de chapitre : 60 pièces, un booster ×2 pour 3 épreuves (ou 40 pièces de plus si on en a déjà
+  un) et le badge du chapitre. La boutique vend les boosters ×1,5, ×2 et ×2,5 pour 1, 2 ou 3 épreuves (de 15 à 85
+  pièces), un seul à la fois ; un booster multiplie l'XP des épreuves réussies. Les chapeaux de Pom' sont annoncés
+  (à faire avec l'atelier des animations de Pom').
+- **La carte** : les chapitres l'un sous l'autre, leur bandeau reste en haut de l'écran ; le chemin serpente (courbe
+  pointillée, en couleur jusqu'où on est arrivé). Pom' (le vrai, `js/pom.js` le prend comme sur l'accueil) se tient à
+  côté de la prochaine épreuve ; en revenant d'une épreuve réussie (`?fait=<id>`), il saute d'arrêt en arrêt jusqu'à
+  la suivante et fait la fête. Toucher une épreuve ouvre sa fiche (ce qu'il faut faire, les étoiles, « Jouer ») ;
+  toucher un coffre atteint l'ouvre.
+- **La progression** est dans le navigateur (clé `echecs.aventure`) : comme tous les réglages, elle suit le compte
+  (ou le profil de l'enfant). L'XP gagnée est aussi notée dans la progression du compte, sous le jeu « aventure »
+  (`Compte.noter`) ; dans l'aventure, les réactions de Pom' ne donnent pas d'XP en plus. Les enseignants ouvrent
+  l'aventure comme un jeu.
 
 ## Version anglaise
 
@@ -474,7 +521,10 @@ modifiés au lieu de garder l'ancienne version.
 ## Organisation
 
 ```
-index.html            accueil
+index.html            accueil (l'aventure et les mini-jeux)
+jeux/index.html       la page des mini-jeux
+aventure/             l'aventure : la carte (index.html, carte.js), les leçons (lecon.html, lecon.js)
+js/aventure.js        l'aventure : le chemin, la progression, les récompenses, la fin d'une épreuve dans un jeu
 css/commun.css        couleurs (thèmes clair et sombre), typographie, boutons, réglages
 css/jeux.css          composants partagés des jeux : défis, progression, résultats, confettis
 css/accueil.css       page d'accueil
