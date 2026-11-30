@@ -183,6 +183,9 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   quelques millisecondes. Annuler (la pomme revient), recommencer, solution (parcours en largeur sur la case et les
   pommes qui restent, depuis la position du moment), nouveau. Étoiles comme le labyrinthe : 3 au minimum, 2 jusqu'à
   2 coups de plus, sinon 1 (1 au plus avec la solution). Clic-clic ou glisser (`js/glisser.js`).
+  Défis comme le labyrinthe : 10 énigmes (pièce au hasard, niveau choisi), réussies quand toutes les pommes sont
+  croquées en un coup chacune ; défi chrono de 30, 45 ou 60 secondes par énigme (facile, moyen, difficile). Chaque
+  pomme croquée fait « crac » (`Sons.croque` : un petit choc grave puis des éclats de bruit aigus, deux bouchées).
 - **À l'aveugle** (`jeux/aveugle/`) : une partie complète contre l'ordinateur, sans voir l'échiquier. Il est caché en
   permanence par un échiquier vide, vu du même côté, dont les lettres et les chiffres restent toujours affichés (pour se
   repérer dans les cases), avec l'étiquette « Échiquier masqué » au milieu ; le bouton « Coup d'œil », entre l'échiquier et la feuille de partie, le montre tant qu'on le garde

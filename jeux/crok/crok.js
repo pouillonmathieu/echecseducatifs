@@ -6,13 +6,17 @@
    est donc le nombre de pommes. Niveaux : 3, 5 ou 7 pommes. Aux niveaux moyen et difficile, la pièce a le choix entre
    plusieurs pommes au premier ou au deuxième coup (au premier et au deuxième en difficile), et un seul de ces choix
    permet de toutes les croquer sans coup de trop (vérifié en essayant tous les ordres possibles).
+   Mode libre, défi (10 énigmes, réussies quand toutes les pommes sont croquées en un coup chacune) et défi chrono
+   (30, 45 ou 60 secondes par énigme selon le niveau).
    La pièce se déplace en touchant une case ou en la faisant glisser (js/glisser.js). */
 (function () {
   const { EN, t, Prefs, brancherReglages, brancherInterrupteur } = window.Commun;
-  const { lancerPluie, allumerEtoiles } = window.UI;
+  const { lancerPluie, allumerEtoiles, compterJusqua, formaterDuree, ICONES } = window.UI;
   const Sons = window.Sons;
   const $ = (id) => document.getElementById(id);
   const plateau = $('echiquier');
+  const NB_DEFIS = 10;
+  const DUREES = { facile: 30, moyen: 45, difficile: 60 }; // secondes par énigme, au défi chrono
 
   // ---------- Échiquier et déplacements (une case = un nombre de 0 à 63 : rangée × 8 + colonne) ----------
   const COL = 'abcdefgh';
@@ -131,7 +135,8 @@
     coordonnees: Prefs.lire('echecs.crok.coordonnees', true),
   };
   if (!NIVEAUX[reglages.niveau]) reglages.niveau = 'moyen';
-  const jeu = { enigme: null, parcours: [], fini: false, aide: false, voir: false, anim: false, solution: null, partie: 0 };
+  const jeu = { mode: 'libre', enigme: null, parcours: [], fini: false, aide: false, voir: false, anim: false, solution: null, partie: 0 };
+  const defi = { chrono: false, numero: 0, resultats: [], debut: 0, fin: 0, duree: 45, raf: 0, dernierTic: 0, niveau: 'moyen' };
   const ici = () => jeu.parcours[jeu.parcours.length - 1];
   // les pommes qui restent : on rejoue le parcours (une pomme est croquée quand la pièce s'arrête dessus)
   const restantes = (parcours = jeu.parcours) => jeu.enigme.pommes.filter(a => !parcours.slice(1).includes(a));
@@ -179,12 +184,13 @@
     $('btn-annuler').disabled = joues < 1 || jeu.fini;
     $('btn-recommencer').disabled = joues < 1 && !jeu.solution;
     $('btn-solution').disabled = jeu.fini;
+    $('btn-passer').disabled = jeu.fini;
   }
 
   // ---------- Partie ----------
   function nouveau() {
-    const piece = reglages.piece === 'hasard' ? auHasard(PIECES) : reglages.piece;
-    jeu.enigme = generer(piece, reglages.niveau);
+    const piece = reglages.piece === 'hasard' || jeu.mode === 'defi' ? auHasard(PIECES) : reglages.piece;
+    jeu.enigme = generer(piece, jeu.mode === 'defi' ? defi.niveau : reglages.niveau);
     demarrer();
   }
   function demarrer() {
@@ -197,6 +203,7 @@
     jeu.solution = null;
     $('resultats').hidden = true;
     $('pluie').innerHTML = '';
+    $('retour').hidden = true;
     $('nb-optimal').textContent = jeu.enigme.optimal;
     dessiner();
   }
@@ -239,7 +246,7 @@
   }
   // la pomme est croquée : une bouchée, puis elle disparaît
   function croquer(c) {
-    Sons.juste();
+    Sons.croque();
     const el = cellule(c);
     const img = el.querySelector('.pomme');
     el.classList.remove('avec-pomme');
@@ -277,6 +284,7 @@
     majMarques();
     const n = jeu.parcours.length - 1;
     const opt = jeu.enigme.optimal;
+    if (jeu.mode === 'defi') { setTimeout(() => finEnigmeDefi(n, false), 350); return; }
     let etoiles = etoilesPour(n, opt);
     if (jeu.aide) etoiles = Math.min(etoiles, 1);
     const p = jeu.partie;
@@ -301,17 +309,148 @@
   }
 
   function annuler() {
-    if (jeu.parcours.length < 2 || jeu.fini || jeu.anim) return;
+    if (jeu.mode !== 'libre' || jeu.parcours.length < 2 || jeu.fini || jeu.anim) return;
     jeu.parcours.pop();
     dessiner(); // (la pomme croquée au dernier coup revient)
     Sons.retire();
   }
   function montrerSolution() {
-    if (jeu.fini || jeu.anim) return;
+    if (jeu.mode !== 'libre' || jeu.fini || jeu.anim) return;
     jeu.solution = [...jeu.parcours, ...solution(jeu.enigme.piece, ici(), restantes())];
     jeu.aide = true;
     majMarques();
   }
+
+  // ---------- Défis ----------
+  const ICONE_JUSTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const ICONE_FAUX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  function construirePoints() {
+    $('points').innerHTML = Array.from({ length: NB_DEFIS }, (_, i) => `<li aria-label="${t('Énigme', 'Puzzle')} ${i + 1}"></li>`).join('');
+  }
+  function majPoints() {
+    $('points').querySelectorAll('li').forEach((li, i) => {
+      const r = defi.resultats[i];
+      li.className = r ? (r.ok ? 'ok' : 'rate') : (i === defi.numero ? 'actuel' : '');
+    });
+  }
+  function lancerDefi(chrono) {
+    fermerChoix();
+    preparer('defi');
+    defi.chrono = chrono;
+    defi.niveau = reglages.niveau;
+    defi.duree = DUREES[defi.niveau];
+    document.body.dataset.chrono = chrono ? 'oui' : 'non';
+    defi.numero = 0;
+    defi.resultats = [];
+    $('minuteur-barre').style.transform = 'scaleX(1)';
+    construirePoints();
+    lancerEnigmeDefi();
+  }
+  function lancerEnigmeDefi() {
+    $('titre').textContent = t(`Énigme ${defi.numero + 1} sur ${NB_DEFIS}`, `Puzzle ${defi.numero + 1} of ${NB_DEFIS}`);
+    nouveau();
+    majPoints();
+    defi.debut = performance.now();
+    if (defi.chrono) demarrerChrono();
+  }
+  // n : coups joués (null si passé ou temps écoulé). Réussi = toutes les pommes, un coup par pomme.
+  function finEnigmeDefi(n, tempsEcoule) {
+    if (jeu.mode !== 'defi') return;
+    arreterChrono();
+    jeu.fini = true;
+    jeu.anim = false;
+    const opt = jeu.enigme.optimal;
+    const ok = n === opt;
+    defi.resultats.push({ ok, n, opt, temps: (performance.now() - defi.debut) / 1000 });
+    majPoints();
+    if (ok) Sons.juste(); else Sons.echec();
+    if (ok) window.Pom?.bonneReponse(); else if (n === null) window.Pom?.erreur();
+    $('verdict').innerHTML = (ok ? ICONE_JUSTE : ICONE_FAUX) +
+      `<span>${tempsEcoule ? t('Temps écoulé !', 'Time\'s up!') : n === null ? t('Passé', 'Skipped') : ok ? t('Parfait !', 'Perfect!') : t('Tout croqué !', 'All munched!')}</span>`;
+    $('retour-detail').innerHTML = EN
+      ? (n === null ? `It could be done in <b>${opt} moves</b>, one per apple (dotted line).`
+        : ok ? `${opt} moves, one per apple: you can't do better.` : `${n} moves, but it could be done in <b>${opt}</b>, one per apple.`)
+      : n === null ? `On pouvait le faire en <b>${opt} coups</b>, un par pomme (en pointillé).`
+        : ok ? `${opt} coups, un par pomme : impossible de faire mieux.` : `${n} coups, mais on pouvait le faire en <b>${opt}</b>, un par pomme.`;
+    $('retour').className = `retour ${ok ? 'juste' : 'faux'}`;
+    $('retour').hidden = false;
+    // pas fini : on montre le chemin le plus court depuis là où en est la pièce
+    if (n === null && restantes().length) jeu.solution = [...jeu.parcours, ...solution(jeu.enigme.piece, ici(), restantes())];
+    majMarques();
+    $('btn-suivant').firstChild.textContent = defi.numero === NB_DEFIS - 1 ? t('Voir le résultat ', 'See the result ') : t('Suivant ', 'Next ');
+    $('btn-suivant').focus({ preventScroll: true });
+  }
+  function suivant() {
+    if (jeu.mode !== 'defi' || !jeu.fini || $('retour').hidden) return;
+    defi.numero++;
+    if (defi.numero >= NB_DEFIS) { montrerResultats(); return; }
+    lancerEnigmeDefi();
+  }
+  function demarrerChrono() {
+    arreterChrono();
+    const barre = $('minuteur-barre');
+    defi.fin = performance.now() + defi.duree * 1000;
+    defi.dernierTic = 0;
+    const p = jeu.partie;
+    const boucle = (ms) => {
+      if (p !== jeu.partie || jeu.fini) return;
+      const reste = Math.max(0, defi.fin - ms) / 1000;
+      barre.style.transform = `scaleX(${(reste / defi.duree).toFixed(4)})`;
+      document.body.classList.toggle('presse', reste <= 5);
+      const sec = Math.ceil(reste);
+      if (reste <= 5 && sec > 0 && sec !== defi.dernierTic) { defi.dernierTic = sec; Sons.tic(); }
+      if (reste <= 0) { jeu.partie++; finEnigmeDefi(null, true); return; } // (une pièce en route s'arrête là)
+      defi.raf = requestAnimationFrame(boucle);
+    };
+    defi.raf = requestAnimationFrame(boucle);
+  }
+  function arreterChrono() {
+    cancelAnimationFrame(defi.raf);
+    document.body.classList.remove('presse');
+  }
+  function montrerResultats() {
+    arreterChrono();
+    const score = defi.resultats.filter(r => r.ok).length;
+    const etoiles = score === NB_DEFIS ? 3 : score >= 7 ? 2 : score >= 4 ? 1 : 0;
+    $('resd-titre').textContent = score === NB_DEFIS ? t('Parfait !', 'Perfect!') : score >= 7 ? t('Bravo !', 'Well done!') : score >= 4 ? t('Bien joué !', 'Nice work!') : t('Continue, tu progresses !', 'Keep going, you\'re getting better!');
+    allumerEtoiles($('etoiles-defi'), etoiles);
+    $('res-liste').innerHTML = defi.resultats.map((r, i) =>
+      `<li class="${r.ok ? 'ok' : 'rate'}" style="animation-delay:${700 + i * 70}ms" aria-label="${t('Énigme', 'Puzzle')} ${i + 1}${t(' : ', ': ')}${r.n === null ? t('pas fini', 'not finished') : EN ? `${r.n} moves, fewest ${r.opt}` : `${r.n} coups, le moins possible ${r.opt}`}">` +
+      `<span class="res-rond">${r.ok ? ICONES.ok : ICONES.rate}</span><span class="res-t">${r.n === null ? '–' : r.n} / ${r.opt}</span></li>`).join('');
+    const total = defi.resultats.reduce((x, r) => x + r.temps, 0);
+    $('res-temps').textContent = t('Temps total : ', 'Total time: ') + formaterDuree(total);
+    $('resultats-defi').hidden = false;
+    $('btn-rejouer-defi').focus({ preventScroll: true });
+    compterJusqua($('res-score'), score);
+    lancerPluie($('pluie-defi'), etoiles >= 1 ? 70 : 30);
+    Sons.victoire();
+    window.Pom?.resultat(etoiles);
+  }
+
+  // ---------- Modes ----------
+  function preparer(mode) {
+    jeu.partie++;
+    arreterChrono();
+    $('resultats').hidden = true;
+    $('resultats-defi').hidden = true;
+    $('pluie').innerHTML = '';
+    $('pluie-defi').innerHTML = '';
+    jeu.mode = mode;
+    document.body.dataset.mode = mode;
+  }
+  function lancerLibre() {
+    preparer('libre');
+    document.body.dataset.chrono = 'non';
+    $('titre').textContent = 'Crok\'Pom\'';
+    nouveau();
+  }
+  function ouvrirChoix() {
+    $('choix-niveau').textContent = EN ? `${{ facile: 'easy', moyen: 'medium', difficile: 'hard' }[reglages.niveau]} level` : `niveau ${reglages.niveau}`;
+    $('duree-chrono').textContent = t(`${DUREES[reglages.niveau]} secondes par énigme`, `${DUREES[reglages.niveau]} seconds per puzzle`);
+    $('choix-defi').hidden = false;
+    $('mode-defi').focus({ preventScroll: true });
+  }
+  function fermerChoix() { $('choix-defi').hidden = true; }
 
   // ---------- Branchements ----------
   plateau.addEventListener('click', (e) => {
@@ -336,16 +475,28 @@
   $('btn-nouveau').addEventListener('click', nouveau);
   $('btn-res-nouveau').addEventListener('click', nouveau);
   $('btn-res-rejouer').addEventListener('click', demarrer);
+  $('btn-passer').addEventListener('click', () => { if (jeu.mode === 'defi' && !jeu.fini) { jeu.partie++; finEnigmeDefi(null, false); } });
+  $('btn-suivant').addEventListener('click', suivant);
+  $('btn-defis').addEventListener('click', ouvrirChoix);
+  $('btn-fermer-choix').addEventListener('click', () => { fermerChoix(); $('btn-defis').focus(); });
+  $('choix-defi').addEventListener('click', (e) => { if (e.target === e.currentTarget) fermerChoix(); });
+  $('mode-defi').addEventListener('click', () => lancerDefi(false));
+  $('mode-chrono').addEventListener('click', () => lancerDefi(true));
+  $('btn-retour').addEventListener('click', lancerLibre);
+  $('btn-menu').addEventListener('click', lancerLibre);
+  $('btn-rejouer-defi').addEventListener('click', () => lancerDefi(defi.chrono));
   document.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea')) return;
-    if (!$('resultats').hidden) return;
+    if (!$('choix-defi').hidden) { if (e.key === 'Escape') fermerChoix(); return; }
+    if (!$('resultats').hidden || !$('resultats-defi').hidden) return;
     if (e.key === 'Backspace' || e.key.toLowerCase() === 'z') { e.preventDefault(); annuler(); }
+    if (e.key === 'Enter' && jeu.mode === 'defi' && jeu.fini && !e.target.closest('button')) { e.preventDefault(); suivant(); }
   });
 
   // ---------- Choix de la pièce et du niveau ----------
   const boutonsPiece = [...$('choix-piece').querySelectorAll('button')];
   const majPiece = () => boutonsPiece.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.valeur === reglages.piece)));
-  boutonsPiece.forEach(b => b.addEventListener('click', () => { reglages.piece = b.dataset.valeur; majPiece(); nouveau(); }));
+  boutonsPiece.forEach(b => b.addEventListener('click', () => { reglages.piece = b.dataset.valeur; majPiece(); if (jeu.mode === 'libre') nouveau(); }));
   const boutonsNiveau = [...$('choix-difficulte').querySelectorAll('button')];
   const majNiveau = () => boutonsNiveau.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === reglages.niveau)));
   boutonsNiveau.forEach(b => b.addEventListener('click', () => {
@@ -353,7 +504,7 @@
     reglages.niveau = b.dataset.niveau;
     ecrireTexte('echecs.crok.niveau', reglages.niveau);
     majNiveau();
-    nouveau();
+    if (jeu.mode === 'libre') nouveau();
   }));
 
   // ---------- Réglages ----------
@@ -368,7 +519,7 @@
   majPiece();
   majNiveau();
   appliquerCoord();
-  nouveau();
+  lancerLibre();
   // pour les tests
-  window.Crok = { generer, compter, choix, solution, COUPS, nom, numero, etat: () => jeu, restantes };
+  window.Crok = { generer, compter, choix, solution, COUPS, nom, numero, etat: () => jeu, defi: () => defi, restantes };
 })();

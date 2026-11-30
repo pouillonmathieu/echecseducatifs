@@ -698,6 +698,11 @@
   "Recommencer avec les mêmes pommes": "Restart with the same apples",
   "Montrer le chemin le plus court": "Show the shortest path",
   "Nouvelles pommes": "New apples",
-  "Rejouer avec les mêmes pommes": "Replay with the same apples"
+  "Rejouer avec les mêmes pommes": "Replay with the same apples",
+  "10 énigmes, un coup par pomme —": "10 puzzles, one move per apple —",
+  "niveau moyen": "medium level",
+  "45 secondes par énigme": "45 seconds per puzzle",
+  "Passer cette énigme": "Skip this puzzle",
+  "Détail des énigmes": "Puzzle details"
  }
 }

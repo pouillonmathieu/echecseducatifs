@@ -143,3 +143,42 @@
   .actions-crok .outil { min-width: 0; gap: 1px; padding: 4px 0 3px; border-radius: 12px; font-size: 10.5px; letter-spacing: -.01em; white-space: nowrap; }
   .actions-crok .outil svg { width: 18px; height: 18px; }
 }
+
+/* ---------- Défis (comme le labyrinthe) ---------- */
+body[data-chrono="oui"] .seulement-sans-chrono,
+body:not([data-chrono="oui"]) .seulement-chrono { display: none !important; }
+.minuteur { flex: 1; height: 14px; border: 1px solid var(--ligne); border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+#minuteur-barre { height: 100%; border-radius: 7px; background: var(--accent); transform-origin: left center; transition: background .3s; }
+body.presse #minuteur-barre { background: var(--alerte); }
+.bandeau-defi .points { flex: none; }
+#actions-defi { grid-template-columns: 1fr; }
+.retour {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 2px solid var(--ligne);
+  animation: nouvelle .35s cubic-bezier(.2, 1.3, .4, 1);
+}
+@keyframes nouvelle { from { transform: scale(.94); opacity: .3; } }
+.retour.juste { border-color: var(--accent); }
+.retour.faux { border-color: var(--alerte); }
+.verdict { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 20px; font-weight: 700; }
+.verdict svg { flex: none; width: 30px; height: 30px; padding: 5px; border-radius: 50%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; box-sizing: border-box; }
+.retour.juste .verdict { color: var(--accent); }
+.retour.juste .verdict svg { background: var(--accent-doux); }
+.retour.faux .verdict { color: var(--alerte); }
+.retour.faux .verdict svg { background: color-mix(in srgb, var(--alerte) 16%, transparent); }
+.retour-detail { margin: 0 0 4px; line-height: 1.45; }
+#btn-suivant svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+body[data-mode="defi"] .retour:not([hidden]) ~ #actions-defi { display: none; }
+@media (max-width: 560px) {
+  /* le résultat de l'énigme redit les coups : les compteurs laissent leur place */
+  body[data-mode="defi"] .panneau-crok:has(.retour:not([hidden])) .compteurs-crok { display: none; }
+  .retour { gap: 4px; padding: 8px 12px 10px; }
+  .verdict { font-size: 17px; }
+  .verdict svg { width: 24px; height: 24px; padding: 4px; }
+  .retour-detail { font-size: 14px; line-height: 1.35; }
+}
