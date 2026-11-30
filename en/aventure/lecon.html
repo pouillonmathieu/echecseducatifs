@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../../css/commun.css?v=202611302323">
-<link rel="stylesheet" href="../../css/jeux.css?v=202611302323">
-<link rel="stylesheet" href="../../css/echiquier.css?v=202611302323">
-<link rel="stylesheet" href="../../aventure/lecon.css?v=202611302323">
-<script src="../../js/commun.js?v=202611302323"></script>
-<script src="../../js/compte.js?v=202611302323"></script>
+<link rel="stylesheet" href="../../css/commun.css?v=202611302346">
+<link rel="stylesheet" href="../../css/jeux.css?v=202611302346">
+<link rel="stylesheet" href="../../css/echiquier.css?v=202611302346">
+<link rel="stylesheet" href="../../aventure/lecon.css?v=202611302346">
+<script src="../../js/commun.js?v=202611302346"></script>
+<script src="../../js/compte.js?v=202611302346"></script>
 </head>
 <body>
 <main class="ecran ecran-lecon">
@@ -28,6 +28,10 @@
         <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
       </button>
       <div id="panneau-reglages" class="panneau" hidden>
+        <button id="reg-lecture" class="ligne-reglage" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/></svg>
+          <span>Read the texts aloud<small>For children who can't read yet</small></span><span class="interrupteur" aria-hidden="true"></span>
+        </button>
         <button id="reg-son" class="ligne-reglage" type="button">
           <svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
           <span>Sound</span><span class="interrupteur" aria-hidden="true"></span>
@@ -44,6 +48,9 @@
       <div class="parole">
         <img class="avatar-pom" src="../../jeux/crok/pomme.png" alt="" aria-hidden="true">
         <p class="texte-lecon" id="texte" aria-live="polite"></p>
+        <button id="btn-ecouter" class="btn-ecouter" type="button" aria-label="Listen to the text" title="Listen to the text">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>
+        </button>
       </div>
       <p class="retour-lecon" id="retour" aria-live="polite" hidden></p>
       <div class="actions-lecon">
@@ -61,12 +68,13 @@
   <footer class="signature">Made by Mathieu Pouillon</footer>
 </main>
 
-<script src="../../js/pieces.js?v=202611302323"></script>
-<script src="../../js/sons.js?v=202611302323"></script>
-<script src="../../js/ui.js?v=202611302323"></script>
-<script src="../../js/echiquier.js?v=202611302323"></script>
-<script src="../../js/pom.js?v=202611302323"></script>
-<script src="../../js/aventure.js?v=202611302323"></script>
-<script src="../../aventure/lecon.js?v=202611302323"></script>
+<script src="../../js/pieces.js?v=202611302346"></script>
+<script src="../../js/sons.js?v=202611302346"></script>
+<script src="../../js/ui.js?v=202611302346"></script>
+<script src="../../js/echiquier.js?v=202611302346"></script>
+<script src="../../js/pom.js?v=202611302346"></script>
+<script src="../../js/aventure.js?v=202611302346"></script>
+<script src="../../js/parole.js?v=202611302346"></script>
+<script src="../../aventure/lecon.js?v=202611302346"></script>
 </body>
 </html>

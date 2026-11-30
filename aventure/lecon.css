@@ -77,3 +77,24 @@
   .avatar-pom { width: 44px; height: 44px; }
   .retour-lecon, .actions-lecon { width: min(100%, 520px); justify-self: center; box-sizing: border-box; }
 }
+
+/* le haut-parleur : relire le texte de Pom' */
+.parole { position: relative; }
+.btn-ecouter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 6px;
+  padding: 0;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent-doux);
+  color: var(--accent);
+  cursor: pointer;
+}
+.btn-ecouter svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+html.parole-en-cours .btn-ecouter { background: var(--accent); color: var(--sur-accent); animation: bat-parole 1s ease-in-out infinite; }
+@keyframes bat-parole { 50% { transform: scale(1.1); } }
+@media (max-width: 860px) { .btn-ecouter { width: 38px; height: 38px; } }

@@ -95,7 +95,8 @@
           const pret = !ouvert && A.ouverte(x.coffre, e);
           b.className = `arret arret-coffre${x.grand ? ' grand' : ''}${ouvert ? ' ouvert' : pret ? ' pret' : ' ferme'}`;
           b.dataset.coffre = x.coffre;
-          b.innerHTML = `<span class="rond">${coffre(ouvert, x.grand)}</span>`;
+          // le prochain arrêt est ce coffre : il faut l'ouvrir pour continuer
+          b.innerHTML = `<span class="rond">${coffre(ouvert, x.grand)}</span>` + (pret ? `<span class="bulle-depart">${t('Ouvre-moi !', 'Open me!')}</span>` : '');
           b.setAttribute('aria-label', ouvert ? t('Coffre ouvert', 'Opened chest') : pret ? t('Un coffre à ouvrir !', 'A chest to open!') : t('Un coffre, plus loin', 'A chest, further on'));
           noeuds.set(x.coffre, b);
         } else {
@@ -115,13 +116,13 @@
       });
       carte.insertBefore(sec, pom);
     });
-    if (!prochaine) {
-      const fin = document.createElement('p');
-      fin.className = 'fin-aventure-carte';
-      fin.innerHTML = t('Bravo, tu as fini les trois premiers chapitres ! La suite arrive bientôt…', 'Well done, you\'ve finished the first three chapters! More is coming soon…');
-      carte.insertBefore(fin, pom);
-    }
-    majEntete(e);
+    // la suite du parcours : en construction
+    const suite = document.createElement('div');
+    suite.className = 'fin-aventure-carte en-construction';
+    suite.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54h44" class="sol"/><path d="M18 54V30M46 54V30" class="pied"/><rect x="8" y="18" width="48" height="14" rx="3" class="chantier"/><path d="M14 18l8 14M26 18l8 14M38 18l8 14M50 18l6 10" class="rayures"/><path d="M28 54l4-14 4 14Z" class="cone"/><path d="M29.4 49h5.2M30.6 45h2.8" class="cone-bande"/></svg>` +
+      `<p>${!prochaine ? t('<b>Bravo, tu as fini les trois premiers chapitres !</b>', '<b>Well done, you\'ve finished the first three chapters!</b>') + '<br>' : ''}${t('La suite du parcours est en construction : de nouveaux chapitres arrivent bientôt !', 'The rest of the path is under construction: new chapters are coming soon!')}</p>`;
+    carte.insertBefore(suite, pom);
+    majEntete(e, affichage);
     requestAnimationFrame(tracer);
   }
 
@@ -149,17 +150,25 @@
       svg.querySelector('.trace-fond').setAttribute('d', d(pts));
       svg.querySelector('.trace-faite').setAttribute('d', jusqua > 0 ? d(pts.slice(0, jusqua + 1)) : '');
     });
-    placerPom(depart || (A.prochaine() || {}).id);
+    placerPom(depart || (A.prochaine() || {}).cle);
+    // le bandeau du chapitre se colle sous la barre du haut (elle aussi collée en haut de l'écran)
+    const barre = document.querySelector('.ecran-aventure > .barre');
+    if (barre) document.documentElement.style.setProperty('--haut-barre', barre.getBoundingClientRect().height + 'px');
   }
 
   // ---------- En-tête ----------
-  function majEntete(e = A.lire()) {
-    const n = A.niveau(e.xp);
+  // affichage : { xp, pieces } montrés à la place des vrais (le temps que les gains s'envolent vers les compteurs)
+  let affichage = null;
+  function majXp(xp) {
+    const n = A.niveau(xp);
     $('niveau').textContent = n;
-    $('xp').textContent = e.xp;
-    $('xp-plein').style.width = `${Math.round(100 * (e.xp - A.seuil(n)) / (A.seuil(n + 1) - A.seuil(n)))}%`;
-    $('niveau').parentElement.title = t(`Niveau ${n} : ${e.xp} XP (niveau ${n + 1} à ${A.seuil(n + 1)} XP)`, `Level ${n}: ${e.xp} XP (level ${n + 1} at ${A.seuil(n + 1)} XP)`);
-    $('pieces').textContent = e.pieces;
+    $('xp').textContent = xp;
+    $('xp-plein').style.width = `${Math.round(100 * (xp - A.seuil(n)) / (A.seuil(n + 1) - A.seuil(n)))}%`;
+    $('niveau').parentElement.title = t(`Niveau ${n} : ${xp} XP (niveau ${n + 1} à ${A.seuil(n + 1)} XP)`, `Level ${n}: ${xp} XP (level ${n + 1} at ${A.seuil(n + 1)} XP)`);
+  }
+  function majEntete(e = A.lire(), aff = affichage) {
+    majXp(aff ? aff.xp : e.xp);
+    $('pieces').textContent = aff ? aff.pieces : e.pieces;
     const b = $('booster');
     b.hidden = !e.booster;
     if (e.booster) {
@@ -191,8 +200,8 @@
   }
   // de l'épreuve réussie à la suivante : il saute d'arrêt en arrêt (coffres compris)
   async function avancer(de) {
-    const vers = (A.prochaine() || {}).id;
-    const ids = A.CHEMIN.map((x) => x.id || x.coffre);
+    const vers = (A.prochaine() || {}).cle;
+    const ids = A.CHEMIN.map((x) => x.cle);
     const i = ids.indexOf(de), j = vers ? ids.indexOf(vers) : ids.length - 1;
     if (i < 0 || j <= i) { depart = null; tracer(); return; }
     depart = null;
@@ -266,8 +275,12 @@
       return;
     }
     if (b.classList.contains('ouvert')) { dire(b, t('Déjà ouvert', 'Already opened')); return; }
+    const e0 = A.lire();
     const g = A.ouvrirCoffre(id);
     if (!g) return;
+    // le trésor gagné s'envolera vers les compteurs quand on fermera la fenêtre ; Pom' passe ensuite à la suite
+    affichage = { xp: e0.xp, pieces: e0.pieces };
+    apresCoffre = { id, g, b };
     const x = A.CHEMIN.find((y) => y.coffre === id);
     $('coffre-dessin').innerHTML = coffre(false, x.grand);
     $('coffre-titre').textContent = x.grand ? t('Le grand trésor du chapitre !', 'The chapter\'s great treasure!') : t('Un trésor !', 'A treasure!');
@@ -290,8 +303,24 @@
     }, 450);
     construire();
   }
-  $('btn-coffre-ok').addEventListener('click', () => fermer(voileCoffre));
-  voileCoffre.addEventListener('click', (ev) => { if (ev.target === voileCoffre) fermer(voileCoffre); });
+  let apresCoffre = null;
+  async function coffreFerme() {
+    fermer(voileCoffre);
+    const a = apresCoffre;
+    apresCoffre = null;
+    if (!a) return;
+    const e = A.lire();
+    const depuis = noeuds.get(a.id) || a.b;
+    await voler(depuis, `${ICONE_PIECE}<b>+${a.g.pieces}</b>`, document.querySelector('.stat-pieces'), 'volant-pieces');
+    compter($('pieces'), affichage ? affichage.pieces : e.pieces - a.g.pieces, e.pieces);
+    affichage = null;
+    majEntete(e);
+    if (a.g.booster) { const bo = $('booster'); bo.classList.remove('nouveau'); void bo.offsetWidth; bo.classList.add('nouveau'); }
+    await attendre(500);
+    await avancer(a.id);
+  }
+  $('btn-coffre-ok').addEventListener('click', coffreFerme);
+  voileCoffre.addEventListener('click', (ev) => { if (ev.target === voileCoffre) coffreFerme(); });
 
   // une petite bulle au-dessus d'un arrêt
   function dire(b, texte) {
@@ -336,7 +365,8 @@
   });
   document.addEventListener('keydown', (ev) => {
     if (ev.key !== 'Escape') return;
-    [fiche, voileCoffre, boutique].forEach((v) => { if (!v.hidden) fermer(v); });
+    [fiche, boutique].forEach((v) => { if (!v.hidden) fermer(v); });
+    if (!voileCoffre.hidden) coffreFerme();
   });
 
   // ---------- Réglages : le son ; recommencer l'aventure ----------
@@ -360,7 +390,7 @@
     $('panneau-reglages').hidden = true;
     $('btn-reglages').setAttribute('aria-expanded', 'false');
     construire();
-    centrer((A.prochaine() || {}).id, true);
+    centrer((A.prochaine() || {}).cle, true);
     window.Pom && window.Pom.jouer('vague');
   });
 
@@ -375,19 +405,81 @@
   document.fonts?.ready.then(tracer);
   // les réglages et la progression peuvent arriver du compte (un autre appareil) : la page se recharge alors (compte.js)
 
+  // ---------- Les gains qui s'envolent vers les compteurs ----------
+  // une étiquette apparaît sur l'arrêt, grossit, puis file vers son compteur, qui sursaute et compte jusqu'au total
+  async function voler(depuis, html, cible, classe) {
+    if (!depuis || !cible) return;
+    const a = (depuis.querySelector('.rond') || depuis).getBoundingClientRect(), b = cible.getBoundingClientRect();
+    const el = document.createElement('span');
+    el.className = 'gain gain-volant ' + classe;
+    el.innerHTML = html;
+    document.body.appendChild(el);
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const x0 = a.left + a.width / 2 - w / 2, y0 = a.top + a.height / 2 - h / 2;
+    const x1 = b.left + b.width / 2 - w / 2, y1 = b.top + b.height / 2 - h / 2;
+    el.style.left = x0 + 'px';
+    el.style.top = y0 + 'px';
+    if (!reduit() && el.animate) {
+      Sons.juste && Sons.juste();
+      await el.animate([
+        { transform: 'translate(0, 0) scale(.3)', opacity: 0 },
+        { transform: 'translate(0, -40px) scale(1.2)', opacity: 1, offset: 0.22 },
+        { transform: 'translate(0, -40px) scale(1)', opacity: 1, offset: 0.5 },
+        { transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(.55)`, opacity: 0.85 },
+      ], { duration: 1500, easing: 'ease-in-out' }).finished.catch(() => {});
+    }
+    el.remove();
+    cible.classList.remove('bondit'); void cible.offsetWidth; cible.classList.add('bondit');
+  }
+  function compter(el, de, a, duree = 700, maj = null) {
+    if (reduit()) { el.textContent = a; if (maj) maj(a); return; }
+    const t0 = performance.now();
+    (function pas(t1) {
+      const p = Math.min(1, (t1 - t0) / duree);
+      const v = Math.round(de + (a - de) * (1 - Math.pow(1 - p, 3)));
+      if (maj) maj(v); else el.textContent = v;
+      if (p < 1) requestAnimationFrame(pas);
+    })(t0);
+  }
+  // au retour d'une épreuve réussie : l'XP, puis les pièces
+  async function animerGains(id) {
+    let g = null;
+    try { g = JSON.parse(sessionStorage.getItem('aventure-gains') || 'null'); sessionStorage.removeItem('aventure-gains'); } catch (err) { /* rien */ }
+    if (!g || g.id !== id || (!g.xp && !g.pieces)) { affichage = null; majEntete(); return; }
+    const b = noeuds.get(id);
+    centrer(id, false);
+    await attendre(350);
+    if (g.xp) {
+      await voler(b, `<b>+${g.xp}</b> XP`, document.querySelector('.stat-niveau'), 'volant-xp');
+      compter($('xp'), g.xpAvant, g.xpAvant + g.xp, 700, majXp);
+      await attendre(450);
+    }
+    if (g.pieces) {
+      await voler(b, `${ICONE_PIECE}<b>+${g.pieces}</b>`, document.querySelector('.stat-pieces'), 'volant-pieces');
+      compter($('pieces'), g.piecesAvant, g.piecesAvant + g.pieces);
+      await attendre(450);
+    }
+    affichage = null;
+    setTimeout(() => majEntete(), 800);
+  }
+
   // ---------- Démarrage ----------
   window.Echecs.injecterSprite();
   depart = fait && A.CHEMIN.some((x) => x.id === fait) ? fait : null;
+  if (depart) {
+    // les gains de l'épreuve ne sont pas encore comptés : ils vont s'envoler vers les compteurs
+    try { const g = JSON.parse(sessionStorage.getItem('aventure-gains') || 'null'); if (g && g.id === depart) affichage = { xp: g.xpAvant, pieces: g.piecesAvant }; } catch (err) { /* rien */ }
+  }
   construire();
   const debut = depart;
   if (debut) {
-    // il saute quand il est prêt (ou tout de suite, s'il ne vient pas)
+    // il saute quand il est prêt (ou tout de suite, s'il ne vient pas), après l'envol des gains
     let parti = false;
-    const go = () => { if (!parti) { parti = true; avancer(debut); } };
+    const go = async () => { if (!parti) { parti = true; await animerGains(debut); await avancer(debut); } };
     document.addEventListener('pom-pret', () => setTimeout(go, 200));
     setTimeout(go, 1500);
   } else {
-    requestAnimationFrame(() => centrer((A.prochaine() || {}).id, false));
+    requestAnimationFrame(() => centrer((A.prochaine() || {}).cle, false));
   }
   window.CarteAventure = { construire, tracer };
 })();

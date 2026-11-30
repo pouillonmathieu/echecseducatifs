@@ -5,6 +5,16 @@
 
 /* ---------- En-tête : niveau, XP, pièces, booster, boutique ---------- */
 .ecran-aventure .barre { flex-wrap: nowrap; }
+/* la barre du haut (niveau, XP, pièces) reste visible quand on fait défiler ; le bandeau du chapitre se colle dessous */
+.ecran-aventure > .barre {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  margin: -6px -8px 0;
+  padding: 6px 8px;
+  background: color-mix(in srgb, var(--fond) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
 .ecran-aventure .titre { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .stats { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .stat {
@@ -53,7 +63,7 @@
 .chapitre.pas-encore { filter: saturate(.55); }
 .bandeau-chapitre {
   position: sticky;
-  top: 6px;
+  top: calc(var(--haut-barre, 56px) + 4px);
   z-index: 4;
   display: flex;
   align-items: center;
@@ -401,3 +411,21 @@
 
 /* les logos dessinés des mini-jeux (le labyrinthe, Capture le roi) : sur un disque blanc, dans le rond */
 .arret .rond > img.ico-logo, .fiche-icone > img.ico-logo { width: 84%; height: 84%; padding: 4%; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; object-fit: contain; }
+
+/* ---------- Les gains qui s'envolent vers les compteurs ---------- */
+.gain-volant { position: fixed; z-index: 70; left: 0; top: 0; pointer-events: none; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); animation: none; }
+.volant-xp { background: var(--accent); color: var(--sur-accent); }
+.volant-pieces { background: #FFF4D6; color: #7A5A00; }
+.stat.bondit { animation: bondit .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes bondit { 40% { transform: scale(1.18); } }
+
+/* ---------- La suite du parcours : en construction ---------- */
+.en-construction { display: flex; align-items: center; gap: 14px; text-align: left; font-weight: 500; border: 2px dashed var(--ligne); background: var(--surface); }
+.en-construction p { margin: 0; line-height: 1.4; }
+.en-construction svg { flex: none; width: 64px; height: 64px; }
+.en-construction .sol { stroke: var(--encre-douce); stroke-width: 3; stroke-linecap: round; }
+.en-construction .pied { stroke: #8A6A3A; stroke-width: 4; stroke-linecap: round; }
+.en-construction .chantier { fill: #FFFFFF; stroke: #2A2E38; stroke-width: 2; }
+.en-construction .rayures { stroke: #E8913A; stroke-width: 5; }
+.en-construction .cone { fill: #E8913A; stroke: #A85A14; stroke-width: 1.5; stroke-linejoin: round; }
+.en-construction .cone-bande { stroke: #FFFFFF; stroke-width: 2; }

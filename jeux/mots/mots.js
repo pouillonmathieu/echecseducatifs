@@ -231,6 +231,8 @@
   }
   if (parole) parole.addEventListener?.('voiceschanged', majBoutonLire);
   $('btn-lire').addEventListener('click', lireMot);
+  $('btn-lire').classList.add('a-decouvrir');
+  $('btn-lire').addEventListener('click', () => $('btn-lire').classList.remove('a-decouvrir'), { once: true });
 
   // ---------- Le clavier ----------
   function construireClavier() {
@@ -291,7 +293,7 @@
     jeu.mode = mode;
     document.body.dataset.mode = mode;
     jeu.numero = 0;
-    jeu.parfaits = 0; jeu.aides = 0; jeu.solutions = 0;
+    jeu.parfaits = 0; jeu.aides = 0; jeu.solutions = 0; jeu.bloquages = 0;
     $('resultats').hidden = true;
     $('pluie').innerHTML = '';
   }
@@ -413,7 +415,7 @@
     if (touche) { touche.classList.remove('mauvaise'); void touche.offsetWidth; touche.classList.add('mauvaise'); }
     Sons.refus();
     if (jeu.erreursIci >= 3) { b.textContent = attendu.c; b.classList.add('fantome'); }
-    if (jeu.erreursIci === 3) window.Pom?.erreur(); // (Pom' ne réagit qu'à la 3e lettre fausse : la lettre est alors montrée)
+    if (jeu.erreursIci === 3) { window.Pom?.erreur(); jeu.bloquages++; } // (Pom' ne réagit qu'à la 3e lettre fausse : la lettre est alors montrée)
   }
 
   function terminer() {
@@ -472,7 +474,8 @@
     const part = jeu.parfaits / total;
     const etoiles = jeu.solutions === 0 && part >= 0.8 ? 3 : part >= 0.5 ? 2 : trouves >= total / 2 ? 1 : 0;
     if (AV) {
-      window.Aventure.terminer({ reussi: etoiles >= 1, etoiles,
+      // l'aventure est plus généreuse : une étoile ne s'en va que pour 3 lettres fausses de suite (au même endroit)
+      window.Aventure.terminer({ reussi: true, etoiles: Math.max(1, 3 - jeu.bloquages),
         resume: t(`<b>${trouves}</b> mot${trouves > 1 ? 's' : ''} trouvé${trouves > 1 ? 's' : ''} sur ${total}, dont ${jeu.parfaits} du premier coup.`, `<b>${trouves}</b> word${trouves > 1 ? 's' : ''} found out of ${total}, ${jeu.parfaits} on the first try.`) });
       return;
     }

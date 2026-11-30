@@ -114,12 +114,30 @@ body.presse #minuteur-barre { background: var(--alerte); }
   border: 1px solid var(--ligne);
   position: relative;
 }
-/* bouton « écouter », sur la ligne de la consigne */
-.btn-lire { flex: none; width: 38px; height: 38px; }
+/* bouton « écouter » : bien visible (vert, avec son mot), il bat doucement tant qu'on ne l'a pas touché */
+.btn-lire {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: 40px;
+  padding: 0 14px 0 10px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--sur-accent);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+}
+.btn-lire:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-lire.a-decouvrir { animation: appel-ecoute 1.6s ease-in-out infinite; }
+@keyframes appel-ecoute { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 50% { box-shadow: 0 0 0 9px transparent; transform: scale(1.06); } }
 /* en haut de la carte du mot : le compteur de la série à gauche, le haut-parleur à droite */
 .tete-mot { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -8px -4px 0; min-height: 38px; }
 .tete-mot .progres { order: -1; }
-.btn-lire svg { width: 22px; height: 22px; }
+.btn-lire svg { width: 22px; height: 22px; fill: none; stroke: currentColor; }
 .btn-lire.parle { border-color: var(--accent); background: var(--accent-doux); color: var(--accent); }
 .btn-lire:disabled { opacity: .35; cursor: default; }
 .btn-lire[hidden] { display: none; }
@@ -257,7 +275,7 @@ body.presse #minuteur-barre { background: var(--alerte); }
   .choix-langue select { height: 36px; font-size: 14px; }
   .carte-mot { gap: 4px; padding: 6px 8px 4px; border-radius: 14px; }
   .tete-mot { margin: 0; min-height: 0; }
-  .btn-lire { width: 30px; height: 30px; border-radius: 9px; }
+  .btn-lire { height: 34px; padding: 0 11px 0 8px; font-size: 14px; }
   .btn-lire svg { width: 18px; height: 18px; }
   .progres { padding: 2px 8px; font-size: 12px; }
   .mot { --taille: 34px; }

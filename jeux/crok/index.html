@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../../css/commun.css?v=202611302323">
-<link rel="stylesheet" href="../../css/jeux.css?v=202611302323">
-<link rel="stylesheet" href="../../css/echiquier.css?v=202611302323">
-<link rel="stylesheet" href="crok.css?v=202611302323">
-<script src="../../js/commun.js?v=202611302323"></script>
-<script src="../../js/compte.js?v=202611302323"></script>
+<link rel="stylesheet" href="../../css/commun.css?v=202611302346">
+<link rel="stylesheet" href="../../css/jeux.css?v=202611302346">
+<link rel="stylesheet" href="../../css/echiquier.css?v=202611302346">
+<link rel="stylesheet" href="crok.css?v=202611302346">
+<script src="../../js/commun.js?v=202611302346"></script>
+<script src="../../js/compte.js?v=202611302346"></script>
 </head>
 <body data-mode="libre" data-chrono="non">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -121,7 +121,7 @@
           <span class="c-lab">le moins possible</span>
         </div>
       </div>
-      <!-- défi : résultat de l'énigme -->
+      <!-- défi : résultat de la partie -->
       <div class="retour" id="retour" hidden aria-live="polite">
         <p class="verdict" id="verdict"></p>
         <p class="retour-detail" id="retour-detail"></p>
@@ -149,7 +149,7 @@
         </button>
       </div>
       <div class="actions-crok seulement-defi" id="actions-defi">
-        <button id="btn-passer" class="outil" type="button" aria-label="Passer cette énigme" title="Passer">
+        <button id="btn-passer" class="outil" type="button" aria-label="Passer cette partie" title="Passer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg>
           <span>Passer</span>
         </button>
@@ -171,7 +171,7 @@
         <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <p class="carte-choix-intro">10 énigmes, un coup par pomme — <span id="choix-niveau">niveau moyen</span></p>
+    <p class="carte-choix-intro">10 parties, un coup par pomme — <span id="choix-niveau">niveau moyen</span></p>
     <div class="tuiles">
       <button id="mode-defi" class="tuile" type="button">
         <svg class="illus" viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-defi"/></svg>
@@ -181,7 +181,7 @@
       <button id="mode-chrono" class="tuile" type="button">
         <svg class="illus" viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-chrono"/></svg>
         <span class="tuile-titre">Chrono</span>
-        <span class="tuile-sous" id="duree-chrono">45 secondes par énigme</span>
+        <span class="tuile-sous" id="duree-chrono">45 secondes par partie</span>
       </button>
     </div>
   </div>
@@ -198,7 +198,7 @@
     </div>
     <h2 id="resd-titre" class="res-titre">Bravo !</h2>
     <p class="res-score"><span id="res-score">0</span><span class="res-sur">/ 10</span></p>
-    <ol id="res-liste" class="res-liste" aria-label="Détail des énigmes"></ol>
+    <ol id="res-liste" class="res-liste" aria-label="Détail des parties"></ol>
     <p id="res-temps" class="res-temps"></p>
     <div class="res-actions">
       <button id="btn-rejouer-defi" class="bouton-principal" type="button">
@@ -237,14 +237,15 @@
   </div>
 </div>
 
-<script src="../../js/pieces.js?v=202611302323"></script>
-<script src="../../js/sons.js?v=202611302323"></script>
-<script src="../../js/ui.js?v=202611302323"></script>
-<script src="../../js/echiquier.js?v=202611302323"></script>
-<script src="../../js/glisser.js?v=202611302323"></script>
-<script src="../../js/aide.js?v=202611302323"></script>
-<script src="../../js/pom.js?v=202611302323"></script>
-<script src="../../js/aventure.js?v=202611302323"></script>
-<script src="crok.js?v=202611302323"></script>
+<script src="../../js/pieces.js?v=202611302346"></script>
+<script src="../../js/sons.js?v=202611302346"></script>
+<script src="../../js/ui.js?v=202611302346"></script>
+<script src="../../js/echiquier.js?v=202611302346"></script>
+<script src="../../js/glisser.js?v=202611302346"></script>
+<script src="../../js/aide.js?v=202611302346"></script>
+<script src="../../js/pom.js?v=202611302346"></script>
+<script src="../../js/parole.js?v=202611302346"></script>
+<script src="../../js/aventure.js?v=202611302346"></script>
+<script src="crok.js?v=202611302346"></script>
 </body>
 </html>

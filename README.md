@@ -468,23 +468,35 @@ Une initiation complète et progressive, avec les mini-jeux du site (à la mani�
 fenêtre de fin d'épreuve dans les jeux).
 
 - **Le chemin** (`CHAPITRES` dans `js/aventure.js`) : des chapitres (1. La tour, 2. Le fou, 3. Tours et fous), chacun
-  une suite d'épreuves et de coffres. Une épreuve s'ouvre quand celle d'avant est réussie ; on peut refaire les
+  une suite d'épreuves et de coffres. Une épreuve s'ouvre quand celle d'avant est réussie et que les coffres d'avant
+  sont ouverts (Pom' s'arrête devant un coffre, « Ouvre-moi ! ») ; on peut refaire les
   épreuves réussies (pour plus d'étoiles). La dernière épreuve d'un chapitre a une couronne ; les révisions (épreuves
   d'un chapitre précédent) une petite flèche.
 - **Les épreuves** : une leçon (la tour, le fou, le roi), ou un mini-jeu ouvert avec `?aventure=<id>` : ses réglages
   sont imposés (pas enregistrés), les choix au-dessus de l'échiquier, les défis, « Solution » et le retour à l'accueil
-  disparaissent ; un bouton « carte » ramène à la carte. Crok'Pom' et le labyrinthe : un défi de 5 énigmes sans chrono
+  disparaissent ; un bouton « carte » ramène à la carte. Crok'Pom' et le labyrinthe : un défi de 5 parties (ou labyrinthes) sans chrono
   (réussi à partir de 3 ; 3, 4, 5 → 1, 2, 3 étoiles), avec la pièce et le niveau de l'épreuve. Comment ça s'appelle :
-  les mots de l'épreuve, dans la langue du site (réussi avec au moins la moitié des mots). Capture le roi : une partie
+  les mots de l'épreuve, dans la langue du site (toujours réussi ; une étoile ne s'en va que pour 3 lettres fausses
+  de suite). Capture le roi : une partie
   avec l'équipe et le niveau de l'épreuve (réussie si le roi est capturé ; étoiles du jeu). Tours contre fous : une
   partie, camp et niveau imposés, contre un ordinateur plus doux (`debutant` au lieu de facile, `moyen` au lieu de
   difficile : réglés par des parties simulées, l'ordinateur facile jouant l'enfant gagne environ 8 fois sur 10 contre
   `debutant` et 1 fois sur 2 contre `moyen`). À la fin, le jeu appelle `Aventure.terminer({ reussi, etoiles })`.
   Une épreuve pas encore ouverte renvoie à la carte.
+- **Les tutoriels** : la première fois qu'un jeu apparaît dans l'aventure (Crok'Pom', le labyrinthe, Comment ça
+  s'appelle, Capture le roi, Tours contre fous), Pom' le présente en 4 étapes : la zone dont il parle est mise en
+  lumière, le texte est lu à voix haute, et il fait une démonstration sur le vrai plateau (il joue un coup, touche
+  une pièce, écoute le mot, tape une lettre) ; « Passer » arrête. Ensuite l'épreuve repart de zéro (la page se
+  recharge). Les jeux vus sont dans `tutos` (progression).
+- **La lecture à voix haute** (`js/parole.js`, synthèse vocale du navigateur ou du téléphone) : les textes des
+  leçons et des tutoriels sont lus, pour les enfants qui ne lisent pas encore ; réglage « Lire les textes à voix
+  haute » (clé `echecs.lecture`, oui par défaut), et un haut-parleur pour relire. Si le navigateur refuse de parler
+  avant un premier toucher, la phrase est redite au premier toucher.
 - **Les leçons** : quelques étapes animées (la pièce arrive, des flèches montrent ses directions, elle glisse, ses cases
   s'allument, les obstacles, la prise ; la colonne et la rangée pour la tour, la diagonale et la couleur des cases pour
   le fou ; pour le roi : une case dans tous les sens, le but de « Capture le roi », les cases attaquées, le coin), puis
-  2 ou 3 questions (« Touche une case où la tour peut aller »). Une erreur fait réessayer ; étoiles : 0 erreur 3, 1
+  2 ou 3 questions (« Touche une case où la tour peut aller » ; jamais de pion sur la première ni la dernière
+  rangée, et la pièce à prendre n'est jamais défendue). Les animations sont lentes (1,6 fois les durées écrites). Une erreur fait réessayer ; étoiles : 0 erreur 3, 1
   erreur 2, sinon 1. « Revoir » rejoue l'animation.
 - **Les récompenses** : une épreuve réussie la première fois donne 10 XP par étoile + 10, et 5 pièces ; refaite, 5 XP
   par étoile. Le niveau suit la même règle que les jeux (niveau 2 à 40 XP, 3 à 160, 4 à 360…). Les coffres
@@ -497,7 +509,10 @@ fenêtre de fin d'épreuve dans les jeux).
   pointillée, en couleur jusqu'où on est arrivé). Pom' (le vrai, `js/pom.js` le prend comme sur l'accueil) se tient à
   côté de la prochaine épreuve ; en revenant d'une épreuve réussie (`?fait=<id>`), il saute d'arrêt en arrêt jusqu'à
   la suivante et fait la fête. Toucher une épreuve ouvre sa fiche (ce qu'il faut faire, les étoiles, « Jouer ») ;
-  toucher un coffre atteint l'ouvre.
+  toucher un coffre atteint l'ouvre. La barre du haut (niveau, XP, pièces, boosters) reste collée en haut de
+  l'écran, le bandeau du chapitre dessous. Au retour d'une épreuve réussie, l'XP puis les pièces gagnées
+  s'envolent vers leurs compteurs (mémorisées dans sessionStorage par la fenêtre de fin d'épreuve) ; de même les
+  pièces d'un coffre. Après le dernier chapitre : « La suite du parcours est en construction ».
 - **La progression** est dans le navigateur (clé `echecs.aventure`) : comme tous les réglages, elle suit le compte
   (ou le profil de l'enfant). L'XP gagnée est aussi notée dans la progression du compte, sous le jeu « aventure »
   (`Compte.noter`) ; dans l'aventure, les réactions de Pom' ne donnent pas d'XP en plus. Les enseignants ouvrent

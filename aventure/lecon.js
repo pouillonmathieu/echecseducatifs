@@ -81,7 +81,7 @@
     if (f) f.remove();
   };
   // une flèche qui se dessine de `a` à `b`
-  function fleche(a, b, couleur = '#2FA36B', duree = 500) {
+  function fleche(a, b, couleur = '#2FA36B', duree = 850) {
     let svg = plateau.querySelector('.fleches-lecon');
     const r0 = plateau.getBoundingClientRect();
     if (!svg) {
@@ -115,7 +115,7 @@
       cellule(a).style.zIndex = 5;
       const cases = Math.max(Math.abs(rb.left - ra.left), Math.abs(rb.top - ra.top)) / ra.width;
       await piece.animate([{ transform: 'translate(0, 0)' }, { transform: `translate(${rb.left - ra.left}px, ${rb.top - ra.top}px)` }],
-        { duration: 250 + cases * 90, easing: 'ease-in-out', fill: 'forwards' }).finished.catch(() => {});
+        { duration: 450 + cases * 150, easing: 'ease-in-out', fill: 'forwards' }).finished.catch(() => {});
     }
     if (j !== jeton) throw ANNULEE;
     const prise = !!position[b];
@@ -128,7 +128,9 @@
   }
   // (on change d'étape pendant une animation : elle s'arrête là)
   const ANNULEE = new Error('annulée');
-  const attendre = (ms) => { const j = jeton; return new Promise((r) => setTimeout(r, reduit() ? Math.min(ms, 60) : ms)).then(() => { if (j !== jeton) throw ANNULEE; }); };
+  // (tout est 1,6 fois plus lent que les durées écrites dans les leçons : les enfants ont le temps de suivre)
+  const LENT = 1.6;
+  const attendre = (ms) => { const j = jeton; return new Promise((r) => setTimeout(r, reduit() ? Math.min(ms, 60) : ms * LENT)).then(() => { if (j !== jeton) throw ANNULEE; }); };
 
   // ---------- Les leçons ----------
   // une étape : { texte, montrer() (une animation, qui peut être rejouée) } ; une question : { question, pos,
@@ -197,6 +199,29 @@
   // ---------- Les questions ----------
   const auHasard = (l) => l[Math.floor(Math.random() * l.length)];
   const toutes = () => { const l = []; for (let x = 0; x < 8; x++) for (let y = 0; y < 8; y++) l.push(nomCase(x, y)); return l; };
+  // un pion n'est jamais sur la première ni sur la dernière rangée
+  const placeOk = (c, p) => !/[pP]/.test(p) || (xy(c)[1] > 0 && xy(c)[1] < 7);
+  // une pièce noire en c est-elle défendue par une autre pièce noire ? (sans la pièce blanche qui part de `de`)
+  function defendue(c, pos, de) {
+    const [x, y] = xy(c);
+    const occ = { ...pos };
+    delete occ[de];
+    for (const [d, p] of Object.entries(occ)) {
+      if (d === c || p !== p.toLowerCase()) continue;
+      const [dx, dy] = xy(d), ax = x - dx, ay = y - dy;
+      if (p === 'n' && ((Math.abs(ax) === 1 && Math.abs(ay) === 2) || (Math.abs(ax) === 2 && Math.abs(ay) === 1))) return true;
+      if (p === 'p' && Math.abs(ax) === 1 && ay === -1) return true; // un pion noir prend en descendant
+      if (p === 'k' && Math.max(Math.abs(ax), Math.abs(ay)) === 1) return true;
+      const ligne = ax === 0 || ay === 0, diag = Math.abs(ax) === Math.abs(ay);
+      if ((p === 'r' && ligne) || (p === 'b' && diag) || (p === 'q' && (ligne || diag))) {
+        const sx = Math.sign(ax), sy = Math.sign(ay);
+        let cx = dx + sx, cy = dy + sy, libre = true;
+        while (cx !== x || cy !== y) { if (occ[nomCase(cx, cy)]) { libre = false; break; } cx += sx; cy += sy; }
+        if (libre) return true;
+      }
+    }
+    return false;
+  }
   // la pièce au hasard (pas collée au bord), et `n` pièces en travers (blanches ou noires) sur ses lignes
   function questionPortee(piece, texte, n) {
     for (;;) {
@@ -204,8 +229,9 @@
       const pos = { [de]: LETTRE[piece] };
       const surLigne = portee(piece, de, pos)[0];
       for (let i = 0; i < n; i++) {
-        const c = auHasard(surLigne.filter((x) => !pos[x]));
-        pos[c] = i % 2 ? 'n' : 'P';
+        const p = i % 2 ? 'n' : 'P';
+        const c = auHasard(surLigne.filter((x) => !pos[x] && placeOk(x, p)));
+        if (c) pos[c] = p;
       }
       const [v, p] = portee(piece, de, pos);
       if (v.length < 3) continue;
@@ -221,11 +247,15 @@
       const pos = { [de]: LETTRE[piece] };
       const [v] = portee(piece, de, pos);
       const cible = auHasard(v);
-      pos[cible] = auHasard(['n', 'p', 'q']);
+      pos[cible] = auHasard(['n', 'p', 'q'].filter((p) => placeOk(cible, p)));
       const autres = toutes().filter((c) => !pos[c] && !v.includes(c));
-      for (let i = 0; i < 2; i++) pos[auHasard(autres.filter((c) => !pos[c]))] = auHasard(['n', 'p', 'r']);
+      for (let i = 0; i < 2; i++) {
+        const p = auHasard(['n', 'p', 'r']);
+        pos[auHasard(autres.filter((c) => !pos[c] && placeOk(c, p)))] = p;
+      }
       const p = portee(piece, de, pos)[1];
-      if (p.length !== 1) continue;
+      // une seule pièce à portée, et elle n'est pas défendue (sinon, la prendre ne serait pas une bonne idée)
+      if (p.length !== 1 || defendue(p[0], pos, de)) continue;
       return { question: t('Une seule de ces pièces noires peut être prise. Touche-la !', 'Only one of these black pieces can be captured. Tap it!'), pos, bonnes: p, prise: true, piece, de };
     }
   }
@@ -248,6 +278,8 @@
     }
   }
 
+  const parler = (html) => { if (window.Parole) window.Parole.dire(html); };
+
   // ---------- Déroulé ----------
   const L = LECONS[nomLecon] || TOUR;
   const QUESTIONS = L.questions();
@@ -269,6 +301,7 @@
     if (numero < L.etapes.length) {
       const e = L.etapes[numero];
       $('texte').innerHTML = e.texte;
+      parler(e.texte);
       $('btn-revoir').hidden = false;
       $('btn-suivant').disabled = false;
       $('btn-suivant').querySelector('span').textContent = numero === L.etapes.length - 1 ? t('À toi !', 'Your turn!') : t('Suivant', 'Next');
@@ -280,6 +313,7 @@
     trouve = false;
     dessiner(question.pos);
     $('texte').innerHTML = `<b>${t('Question', 'Question')} ${numero - L.etapes.length + 1}/${QUESTIONS.length}</b> · ${question.question}`;
+    parler(question.question);
     $('btn-revoir').hidden = true;
     $('btn-suivant').disabled = true;
     $('btn-suivant').querySelector('span').textContent = numero === total - 1 ? t('Terminer', 'Finish') : t('Suivant', 'Next');
@@ -299,6 +333,7 @@
       $('retour').innerHTML = question.prise || question.bonnes.length === 1 ? t('Bravo !', 'Well done!')
         : t(`Bravo ! Il y avait ${question.bonnes.length} cases possibles : les voici.`, `Well done! There were ${question.bonnes.length} possible squares: here they are.`);
       $('retour').hidden = false;
+      parler($('retour').innerHTML);
       $('btn-suivant').disabled = false;
       $('btn-suivant').focus({ preventScroll: true });
       return;
@@ -310,6 +345,7 @@
     $('retour').className = 'retour-lecon faux';
     $('retour').textContent = question.explication || (question.prise ? t('Pas celle-là : elle est hors de portée. Essaie encore !', 'Not that one: it\'s out of reach. Try again!') : t('Pas là ! Essaie encore.', 'Not there! Try again.'));
     $('retour').hidden = false;
+    parler($('retour').textContent);
   }
   function suivant() {
     if ($('btn-suivant').disabled) return;
@@ -335,6 +371,12 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.target.closest('button, a') && !$('btn-suivant').disabled) suivant(); });
   window.Commun.brancherReglages($('btn-reglages'), $('panneau-reglages'));
   window.Commun.brancherInterrupteur($('reg-son'), Sons.actif, (v) => { Sons.actif = v; });
+  // la lecture à voix haute (js/parole.js) : par défaut ; le bouton haut-parleur relit le texte
+  const P = window.Parole;
+  window.Commun.brancherInterrupteur($('reg-lecture'), P.actif, (v) => { P.actif = v; if (v) P.dire($('texte').innerHTML); });
+  $('reg-lecture').hidden = !P.dispo;
+  $('btn-ecouter').hidden = !P.dispo;
+  $('btn-ecouter').addEventListener('click', () => P.dire($('texte').innerHTML, { force: true }));
   let largeur = window.innerWidth;
   window.addEventListener('resize', () => { if (window.innerWidth !== largeur && numero < L.etapes.length) { largeur = window.innerWidth; etape(); } });
 
@@ -342,5 +384,5 @@
   window.Echecs.injecterSprite();
   etape();
   // pour les tests
-  window.Lecon = { etat: () => ({ numero, total, erreurs, question }), suivant, repondre };
+  window.Lecon = { etat: () => ({ numero, total, erreurs, question }), suivant, repondre, questionPortee, questionPrise, defendue };
 })();

@@ -387,7 +387,8 @@
   "Prends ton temps": "Take your time",
   "Chrono": "Timer",
   "30 secondes par mot": "30 seconds per word",
-  "Détail des mots": "Words in detail"
+  "Détail des mots": "Words in detail",
+  "Écouter": "Listen"
  },
  "jeux/cheval/index.html": {
   "Le cheval de la reine": "The queen's horse",
@@ -716,13 +717,13 @@
   "Montrer le chemin le plus court": "Show the shortest path",
   "Nouvelles pommes": "New apples",
   "Rejouer avec les mêmes pommes": "Replay with the same apples",
-  "10 énigmes, un coup par pomme —": "10 puzzles, one move per apple —",
   "niveau moyen": "medium level",
-  "45 secondes par énigme": "45 seconds per puzzle",
-  "Passer cette énigme": "Skip this puzzle",
-  "Détail des énigmes": "Puzzle details",
   "Bruits de pomme :": "Apple sounds:",
-  "(Freesound), licence": "(Freesound), licence"
+  "(Freesound), licence": "(Freesound), licence",
+  "10 parties, un coup par pomme —": "10 rounds, one move per apple —",
+  "45 secondes par partie": "45 seconds per round",
+  "Passer cette partie": "Skip this round",
+  "Détail des parties": "Round details"
  },
  "jeux/tours/index.html": {
   "Cases dangereuses": "Dangerous squares",
@@ -900,6 +901,10 @@
   "Étapes de la leçon": "Lesson steps",
   "Revoir l'animation": "Watch the animation again",
   "Revoir": "Watch again",
-  "Suivant": "Next"
+  "Suivant": "Next",
+  "Lire les textes à voix haute": "Read the texts aloud",
+  "Pour les enfants qui ne lisent pas encore": "For children who can't read yet",
+  "Écouter le texte": "Listen to the text",
+  "Réglages": "Settings"
  }
 }

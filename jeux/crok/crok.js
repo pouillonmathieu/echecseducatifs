@@ -6,8 +6,8 @@
    est donc le nombre de pommes. Niveaux : 3, 5 ou 7 pommes. Aux niveaux moyen et difficile, la pièce a le choix entre
    plusieurs pommes au premier ou au deuxième coup (au premier et au deuxième en difficile), et un seul de ces choix
    permet de toutes les croquer sans coup de trop (vérifié en essayant tous les ordres possibles).
-   Mode libre, défi (10 énigmes, réussies quand toutes les pommes sont croquées en un coup chacune) et défi chrono
-   (30, 45 ou 60 secondes par énigme selon le niveau).
+   Mode libre, défi (10 parties, réussies quand toutes les pommes sont croquées en un coup chacune) et défi chrono
+   (30, 45 ou 60 secondes par partie selon le niveau).
    La pièce se déplace en touchant une case ou en la faisant glisser (js/glisser.js). */
 (function () {
   const { EN, t, Prefs, brancherReglages, brancherInterrupteur } = window.Commun;
@@ -333,7 +333,7 @@
   const ICONE_JUSTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const ICONE_FAUX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
   function construirePoints() {
-    $('points').innerHTML = Array.from({ length: NB_DEFIS }, (_, i) => `<li aria-label="${t('Énigme', 'Puzzle')} ${i + 1}"></li>`).join('');
+    $('points').innerHTML = Array.from({ length: NB_DEFIS }, (_, i) => `<li aria-label="${t('Partie', 'Round')} ${i + 1}"></li>`).join('');
   }
   function majPoints() {
     $('points').querySelectorAll('li').forEach((li, i) => {
@@ -355,7 +355,7 @@
     lancerEnigmeDefi();
   }
   function lancerEnigmeDefi() {
-    $('titre').textContent = t(`Énigme ${defi.numero + 1} sur ${NB_DEFIS}`, `Puzzle ${defi.numero + 1} of ${NB_DEFIS}`);
+    $('titre').textContent = t(`Partie ${defi.numero + 1} sur ${NB_DEFIS}`, `Round ${defi.numero + 1} of ${NB_DEFIS}`);
     nouveau();
     majPoints();
     defi.debut = performance.now();
@@ -421,14 +421,14 @@
     const score = defi.resultats.filter(r => r.ok).length;
     if (AV) {
       window.Aventure.terminer({ reussi: score >= AV.reussite, etoiles: score - AV.reussite + 1,
-        resume: t(`<b>${score}</b> énigme${score > 1 ? 's' : ''} réussie${score > 1 ? 's' : ''} sur ${NB_DEFIS}.`, `<b>${score}</b> puzzle${score > 1 ? 's' : ''} solved out of ${NB_DEFIS}.`) });
+        resume: t(`<b>${score}</b> partie${score > 1 ? 's' : ''} réussie${score > 1 ? 's' : ''} sur ${NB_DEFIS}.`, `<b>${score}</b> round${score > 1 ? 's' : ''} won out of ${NB_DEFIS}.`) });
       return;
     }
     const etoiles = score === NB_DEFIS ? 3 : score >= 7 ? 2 : score >= 4 ? 1 : 0;
     $('resd-titre').textContent = score === NB_DEFIS ? t('Parfait !', 'Perfect!') : score >= 7 ? t('Bravo !', 'Well done!') : score >= 4 ? t('Bien joué !', 'Nice work!') : t('Continue, tu progresses !', 'Keep going, you\'re getting better!');
     allumerEtoiles($('etoiles-defi'), etoiles);
     $('res-liste').innerHTML = defi.resultats.map((r, i) =>
-      `<li class="${r.ok ? 'ok' : 'rate'}" style="animation-delay:${700 + i * 70}ms" aria-label="${t('Énigme', 'Puzzle')} ${i + 1}${t(' : ', ': ')}${r.n === null ? t('pas fini', 'not finished') : EN ? `${r.n} moves, fewest ${r.opt}` : `${r.n} coups, le moins possible ${r.opt}`}">` +
+      `<li class="${r.ok ? 'ok' : 'rate'}" style="animation-delay:${700 + i * 70}ms" aria-label="${t('Partie', 'Round')} ${i + 1}${t(' : ', ': ')}${r.n === null ? t('pas fini', 'not finished') : EN ? `${r.n} moves, fewest ${r.opt}` : `${r.n} coups, le moins possible ${r.opt}`}">` +
       `<span class="res-rond">${r.ok ? ICONES.ok : ICONES.rate}</span><span class="res-t">${r.n === null ? '–' : r.n} / ${r.opt}</span></li>`).join('');
     const total = defi.resultats.reduce((x, r) => x + r.temps, 0);
     $('res-temps').textContent = t('Temps total : ', 'Total time: ') + formaterDuree(total);
@@ -459,7 +459,7 @@
   }
   function ouvrirChoix() {
     $('choix-niveau').textContent = EN ? `${{ facile: 'easy', moyen: 'medium', difficile: 'hard' }[reglages.niveau]} level` : `niveau ${reglages.niveau}`;
-    $('duree-chrono').textContent = t(`${DUREES[reglages.niveau]} secondes par énigme`, `${DUREES[reglages.niveau]} seconds per puzzle`);
+    $('duree-chrono').textContent = t(`${DUREES[reglages.niveau]} secondes par partie`, `${DUREES[reglages.niveau]} seconds per round`);
     $('choix-defi').hidden = false;
     $('mode-defi').focus({ preventScroll: true });
   }

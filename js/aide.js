@@ -191,8 +191,8 @@
         t('Facile : 3 pommes. Moyen : 5 pommes. Difficile : 7 pommes. « Solution » montre le chemin le plus court, « Recommencer » remet les mêmes pommes.',
           'Easy: 3 apples. Medium: 5 apples. Hard: 7 apples. “Solution” shows the shortest path, “Restart” brings back the same apples.')],
       [t('Les défis', 'Challenges'),
-        t('Avec « Défis » : 10 énigmes à réussir avec un coup par pomme, ou le défi chrono (30, 45 ou 60 secondes par énigme selon le niveau).',
-          'With “Challenges”: 10 puzzles to solve with one move per apple, or the timed challenge (30, 45 or 60 seconds per puzzle depending on the level).')],
+        t('Avec « Défis » : 10 parties à réussir avec un coup par pomme, ou le défi chrono (30, 45 ou 60 secondes par partie selon le niveau).',
+          'With “Challenges”: 10 rounds to win with one move per apple, or the timed challenge (30, 45 or 60 seconds per round depending on the level).')],
     ],
     aveugle: [
       [t('À l\'aveugle', 'Blindfold'),
