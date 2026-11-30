@@ -173,7 +173,9 @@
   "Pom'chess",
   "p",
   "GPL v3",
-  "pom.chess.7@gmail.com"
+  "pom.chess.7@gmail.com",
+  "Koops",
+  "CC BY 4.0"
  ],
  "jeux/balance/index.html": {
   "La balance des pièces": "The piece scales",
@@ -705,7 +707,9 @@
   "niveau moyen": "medium level",
   "45 secondes par énigme": "45 seconds per puzzle",
   "Passer cette énigme": "Skip this puzzle",
-  "Détail des énigmes": "Puzzle details"
+  "Détail des énigmes": "Puzzle details",
+  "Bruits de pomme :": "Apple sounds:",
+  "(Freesound), licence": "(Freesound), licence"
  },
  "jeux/tours/index.html": {
   "Cases dangereuses": "Dangerous squares",

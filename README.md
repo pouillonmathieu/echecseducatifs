@@ -202,7 +202,10 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   2 coups de plus, sinon 1 (1 au plus avec la solution). Clic-clic ou glisser (`js/glisser.js`).
   Défis comme le labyrinthe : 10 énigmes (pièce au hasard, niveau choisi), réussies quand toutes les pommes sont
   croquées en un coup chacune ; défi chrono de 30, 45 ou 60 secondes par énigme (facile, moyen, difficile). Chaque
-  pomme croquée fait « crac » (`Sons.croque` : un petit choc grave puis des éclats de bruit aigus, deux bouchées).
+  pomme croquée fait « crac » : une vraie bouchée enregistrée, tirée au hasard parmi six (`jeux/crok/sons/`, de
+  Koops sur Freesound, licence CC BY 4.0, crédit en bas de la page et dans `sons/LISEZMOI.md`), jamais deux fois de
+  suite la même, un peu plus aiguë ou plus grave à chaque fois. Les fichiers sont annoncés par `Sons.annoncer` et
+  décodés au premier geste ; tant qu'ils ne sont pas prêts, `Sons.croque` joue une bouchée synthétisée.
 - **À l'aveugle** (`jeux/aveugle/`) : une partie complète contre l'ordinateur, sans voir l'échiquier. Il est caché en
   permanence par un échiquier vide, vu du même côté, dont les lettres et les chiffres restent toujours affichés (pour se
   repérer dans les cases), avec l'étiquette « Échiquier masqué » au milieu ; le bouton « Coup d'œil », entre l'échiquier et la feuille de partie, le montre tant qu'on le garde
@@ -473,7 +476,7 @@ css/jeux.css          composants partagés des jeux : défis, progression, résu
 css/accueil.css       page d'accueil
 js/commun.js          préférences, thème clair/sombre, panneau de réglages, interrupteurs
 js/pieces.js          pièces : valeurs, noms, deux dessins au choix (classiques Cburnett ou simples)
-js/sons.js            petits sons synthétisés (aucun fichier audio)
+js/sons.js            petits sons synthétisés, et sons enregistrés annoncés par un jeu (Sons.annoncer)
 js/ui.js              confettis, compteur animé, durées, étoiles
 js/tout-petits.js     dessins des animaux (a à h) et des mains (1 à 8)
 js/echiquier.js       échiquier partagé : affichage d'une position (FEN) et surlignage de cases

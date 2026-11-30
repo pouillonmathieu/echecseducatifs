@@ -13,6 +13,12 @@
   const { EN, t, Prefs, brancherReglages, brancherInterrupteur } = window.Commun;
   const { lancerPluie, allumerEtoiles, compterJusqua, formaterDuree, ICONES } = window.UI;
   const Sons = window.Sons;
+  // les fichiers du jeu sont à côté de ce script (la page anglaise est dans en/jeux/crok/, sans copie des fichiers)
+  const ICI = (document.currentScript && document.currentScript.src) || location.href;
+  const fichier = (nom) => new URL(nom, ICI).href;
+  const POMME = fichier('pomme.png');
+  // six vraies bouchées de pomme (Koops, Freesound, CC BY 4.0 : voir sons/LISEZMOI.md)
+  Sons.annoncer('croque', [1, 2, 3, 4, 5, 6].map((n) => fichier(`sons/croque-${n}.mp3`)));
   const $ = (id) => document.getElementById(id);
   const plateau = $('echiquier');
   const NB_DEFIS = 10;
@@ -153,7 +159,7 @@
   }
   function poserPomme(a) {
     const el = cellule(a);
-    el.insertAdjacentHTML('beforeend', '<img class="pomme" src="pomme.png" alt="" draggable="false">');
+    el.insertAdjacentHTML('beforeend', `<img class="pomme" src="${POMME}" alt="" draggable="false">`);
     el.classList.add('avec-pomme');
     el.setAttribute('aria-label', `${nom(a)}${t(' : une pomme', ': an apple')}`);
   }

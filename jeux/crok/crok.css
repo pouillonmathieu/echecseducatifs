@@ -182,3 +182,7 @@ body[data-mode="defi"] .retour:not([hidden]) ~ #actions-defi { display: none; }
   .verdict svg { width: 24px; height: 24px; padding: 4px; }
   .retour-detail { font-size: 14px; line-height: 1.35; }
 }
+
+/* crédit des bruits de pomme, sous la signature */
+.credit-sons { display: block; margin-top: 2px; font-size: 11px; }
+.credit-sons a { color: inherit; }

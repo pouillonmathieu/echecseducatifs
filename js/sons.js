@@ -1,4 +1,4 @@
-/* Petits sons synthétisés (aucun fichier audio à télécharger).
+/* Petits sons synthétisés, et quelques sons enregistrés (fichiers MP3) qu'un jeu annonce avec Sons.annoncer.
    Le son ne démarre qu'après un premier geste de l'enfant, comme l'exigent les navigateurs. */
 (function () {
   let ctx = null;
@@ -31,7 +31,57 @@
     o.stop(t + duree + 0.05);
   }
 
+  // Sons enregistrés : téléchargés dès qu'un jeu les annonce, décodés au premier son joué. Une famille a plusieurs
+  // variantes, jouées au hasard sans répéter la dernière. Tant qu'aucune n'est prête, le son synthétisé les remplace.
+  const familles = {};
+  function decoder(v) {
+    if (!ctx || v.tampon || v.enCours || !v.donnees) return;
+    v.enCours = true;
+    try {
+      const p = ctx.decodeAudioData(v.donnees.slice(0), (t) => { v.tampon = t; }, () => { /* fichier illisible */ });
+      if (p && p.catch) p.catch(() => { /* rien */ });
+    } catch (e) { /* rien */ }
+  }
+  // le décodage demande le contexte audio, qu'on ne peut ouvrir qu'après un geste : on le prépare au premier contact
+  // avec la page, pour que la toute première bouchée soit déjà la vraie
+  function preparer() {
+    ['pointerdown', 'keydown'].forEach((t) => window.removeEventListener(t, preparer, true));
+    if (!actif || !contexte()) return;
+    Object.values(familles).forEach((f) => f.variantes.forEach(decoder));
+  }
+  function enregistre(nom, volume) {
+    const f = familles[nom];
+    const c = f && contexte();
+    if (!c) return false;
+    f.variantes.forEach(decoder);
+    const pretes = f.variantes.map((v, i) => (v.tampon ? i : -1)).filter((i) => i >= 0 && i !== f.derniere);
+    if (!pretes.length) return false;
+    const i = pretes[Math.floor(Math.random() * pretes.length)];
+    f.derniere = i;
+    const src = c.createBufferSource();
+    src.buffer = f.variantes[i].tampon;
+    src.playbackRate.value = 0.94 + Math.random() * 0.12; // un peu plus aigu ou plus grave à chaque fois
+    const g = c.createGain();
+    g.gain.value = volume;
+    src.connect(g).connect(c.destination);
+    src.start();
+    return true;
+  }
+
   window.Sons = {
+    // un jeu annonce ses sons enregistrés : Sons.annoncer('croque', [adresses des fichiers])
+    annoncer(nom, adresses) {
+      if (familles[nom] || !window.fetch) return;
+      if (!Object.keys(familles).length) ['pointerdown', 'keydown'].forEach((t) => window.addEventListener(t, preparer, true));
+      familles[nom] = {
+        derniere: -1,
+        variantes: adresses.map((a) => {
+          const v = {};
+          fetch(a).then((r) => (r.ok ? r.arrayBuffer() : null)).then((d) => { v.donnees = d; decoder(v); }).catch(() => { /* hors ligne */ });
+          return v;
+        }),
+      };
+    },
     get actif() { return actif; },
     set actif(v) {
       actif = !!v;
@@ -65,10 +115,10 @@
         src.start(t);
       }
     },
-    // une pomme croquée : un coup de dents sec, puis la chair qui craque (petits éclats de bruit aigus), et une
-    // deuxième bouchée plus douce
+    // une pomme croquée : une vraie bouchée enregistrée (jeux/crok/sons), et, en attendant qu'elles soient prêtes,
+    // un coup de dents synthétisé suivi de la chair qui craque (petits éclats de bruit aigus) et d'une deuxième bouchée
     croque() {
-      if (!actif) return;
+      if (!actif || enregistre('croque', 0.8)) return;
       const c = contexte();
       if (!c) return;
       const bouchee = (debut, force) => {
