@@ -1,5 +1,6 @@
 // Pom' dans une pose choisie, figé (styles recopiés), posé sur une illustration :
 //   node pom-pose.js <S> <fond.png> <sortie.png> '<pose json>' '<placement json>' [premier-plan.png (par-dessus Pom')]
+// (pose.dos : Pom' de dos, sans visage)
 const { chromium } = require('playwright'); const fs = require('fs');
 (async () => {
   const [S, fond, sortie, poseJ, placeJ, premierPlan] = process.argv.slice(2);
@@ -15,6 +16,8 @@ const { chromium } = require('playwright'); const fs = require('fs');
     all.forEach((el, i) => { const cs = getComputedStyle(el); call[i].setAttribute('style', ['fill', 'stroke', 'stroke-width', 'opacity', 'display', 'visibility', 'stroke-linecap', 'stroke-linejoin', 'fill-opacity', 'transform', 'transform-origin', 'transform-box'].map(k => `${k}:${cs.getPropertyValue(k)}`).join(';')); });
     // sans l'ombre au sol (on garde celle de l'illustration)
     clone.querySelectorAll('#pom-ombre').forEach(e => e.remove());
+    // de dos (pose.dos) : sans visage, ni goutte, ni reflet de la pomme
+    if (pose.dos) clone.querySelectorAll('#pom-visage, #pom-goutte-gene, #pom-question, #pom-tete .eclat').forEach(e => e.remove());
     return clone.innerHTML;
   }, pose);
   const d64 = 'data:image/png;base64,' + fs.readFileSync(fond).toString('base64');

@@ -41,3 +41,10 @@ plan : `mat1-premier-plan.py`, tout ce qui n'est pas le sable du sentier, d'un s
 Pose `{ joie: 1, derriereG: 1, derriereD: 1, teteRot: 8, chapRot: 6, pli: 4 }` (les mains dans le dos, les yeux
 fermés de contentement, la tête penchée), placement `{ x: 255, y: 300, s: 0.66 }`, ombre en (255, 846) ; puis
 `illustration.py` → `jeux/mat1/logo.webp`.
+
+Note le coup : l'illustration de Mathieu sans Pom' (`sources/notation-logo.jpg` : la machine à écrire sur la table ;
+son brouillon avec un faux Pom' : `sources/notation-brouillon.jpg`), avec le vrai Pom' **de dos** (`pose.dos` dans
+`pom-pose.js` : sans visage, ni reflet) qui tape à la machine. Les mains visent deux touches du clavier (la formule de
+`viserBras` du moteur : épaule, longueur du bras, sens de la main) ; le bras gauche passe derrière le corps
+(`derriereG`), comme vu de dos. Pose `{"dos": 1, "derriereG": 1, "mainG": "pendante", "mainD": "pendante", "aG": 9.6, "bG": -18, "lgG": 1.335, "pG": -80.6, "aD": 19.8, "bD": 18, "lgD": 1.192, "pD": -57.5}`, placement
+`{ x: 395, y: 95, s: 0.9 }` (sans ombre ajoutée), puis `illustration.py` → `jeux/notation/logo.webp`.
