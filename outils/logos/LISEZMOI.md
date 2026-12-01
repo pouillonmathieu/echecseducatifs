@@ -33,3 +33,10 @@ Mat ou pas mat ? : le Pom' de l'illustration est remplacé par le vrai Pom' dans
   puis remet la tour et la reine devant lui (calque de premier plan) : sa main passe derrière la tour.
   Pose `{ aG: 165, bG: -20, mainG: 'paume', aD: -62, bD: 24, mainD: 'paume', sourcils: 14, goutteGene: 1, regardX: 3 }`
   (un bras écarté, l'autre levé, les mains ouvertes, inquiet, une goutte), échelle 0,6, croix du chapeau en (497, 262).
+
+Mat en un : l'illustration de Mathieu (`sources/mat1-logo.jpg` : le cheval blanc caché derrière un arbre tient la
+corde d'un filet posé sur le sentier) avec le vrai Pom' qui se promène innocemment sur le sentier, vers le piège
+(`pom-pose.js`, sans calque de premier plan).
+Pose `{ joie: 1, derriereG: 1, derriereD: 1, teteRot: 8, chapRot: 6, pli: 4 }` (les mains dans le dos, les yeux
+fermés de contentement, la tête penchée), placement `{ x: 235, y: 515, s: 0.31 }`, ombre en (235, 772) ; puis
+`illustration.py` → `jeux/mat1/logo.webp`.
