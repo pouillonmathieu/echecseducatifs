@@ -20,3 +20,6 @@ dessin vectoriel (celui du site, `js/pom-moteur.js`), placé exactement comme da
 
 Placements mesurés : « À l'aveugle » : la tête à l'échelle 2,49 (la pomme du brouillon est plus grosse, par rapport au
 chapeau, que celle de Pom'), le chapeau à 2,2 penché de −9,3° (recouvrement de 93 %), le bandeau à 0,717.
+
+Le cheval de la reine : `jeux/cheval/logo.webp`, l'illustration de Mathieu telle quelle (`sources/cheval-logo.jpg`),
+coins blancs rendus transparents, réduite à 512 × 512.
