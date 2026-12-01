@@ -1,0 +1,26 @@
+# La voix de Pom'
+
+Dans l'aventure, Pom' lit à voix haute ce qu'il dit, pour les enfants qui ne lisent pas encore : les leçons
+(`aventure/lecon.js`) et les tutoriels des jeux (`tutoriel()` dans `js/aventure.js`).
+
+Chaque phrase est enregistrée une fois pour toutes avec la voix « Benjamin » d'ElevenLabs (modèle `eleven_v4`,
+offre gratuite : usage non commercial, crédit « Voix de Pom' : ElevenLabs » en bas de la carte et des leçons). Les
+fichiers sont dans `aventure/voix/<langue>/<clé>.mp3`. La clé vient du texte lui-même : le texte sans balises ni
+émojis, espaces réduits, passé dans fnv1a 32 bits. `aventure/voix/<langue>/voix.json` liste les clés enregistrées.
+
+`js/parole.js` calcule la clé de chaque phrase à dire. Si elle est dans `voix.json`, il joue le fichier ; sinon, il
+se rabat sur la synthèse vocale du navigateur (ou la voix du téléphone dans l'application Android). Une phrase
+modifiée sans être réenregistrée est donc toujours lue, mais avec l'ancienne voix.
+
+## Après avoir changé un texte de Pom'
+
+1. `python3 outils/voix/phrases.py` (ou `… en` pour l'anglais) réécrit `phrases-fr.json` : toutes les phrases à
+   enregistrer, avec leur clé. Les variables (`${DEFIS}`, `${moi}`…) sont remplacées par leurs valeurs possibles.
+2. Enregistre les phrases nouvelles (celles dont la clé n'a pas de fichier) avec la voix Benjamin
+   (`F9KUTOne5xOKqAbIU7yg`), et range chaque prise brute sous le nom `<clé>.mp3` dans un dossier.
+3. `outils/voix/preparer.sh <ce dossier> fr` coupe les silences, égalise le volume, compresse (mono 56 kb/s) vers
+   `aventure/voix/fr/` et réécrit `voix.json`. Il dit s'il manque des phrases ou s'il y a des fichiers en trop
+   (ceux d'une phrase qui n'existe plus : on peut les supprimer).
+
+Une réponse dont le texte affiché change (« Il y avait 7 cases possibles ») se dit avec une phrase fixe
+(« Bravo ! Voici toutes les cases possibles. ») : une seule prise suffit.

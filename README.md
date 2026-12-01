@@ -495,10 +495,13 @@ fenêtre de fin d'épreuve dans les jeux).
   lumière, le texte est lu à voix haute, et il fait une démonstration sur le vrai plateau (il joue un coup, touche
   une pièce, écoute le mot, tape une lettre) ; « Passer » arrête. Ensuite l'épreuve repart de zéro (la page se
   recharge). Les jeux vus sont dans `tutos` (progression).
-- **La lecture à voix haute** (`js/parole.js`, synthèse vocale du navigateur ou du téléphone) : les textes des
-  leçons et des tutoriels sont lus, pour les enfants qui ne lisent pas encore ; réglage « Lire les textes à voix
-  haute » (clé `echecs.lecture`, oui par défaut), et un haut-parleur pour relire. Si le navigateur refuse de parler
-  avant un premier toucher, la phrase est redite au premier toucher.
+- **La lecture à voix haute** (`js/parole.js`) : les textes des leçons et des tutoriels sont lus, pour les enfants
+  qui ne lisent pas encore, avec la voix de Pom' : chaque phrase est enregistrée une fois pour toutes (voix
+  « Benjamin » d'ElevenLabs, `aventure/voix/fr/<clé>.mp3`, la clé venant du texte ; crédit en bas de la carte et des
+  leçons). Une phrase sans enregistrement (texte modifié depuis, ou en anglais pour l'instant) est lue par la synthèse
+  vocale du navigateur ou du téléphone. Pour réenregistrer après un changement de texte : `outils/voix/LISEZMOI.md`.
+  Réglage « Lire les textes à voix haute » (clé `echecs.lecture`, oui par défaut), et un haut-parleur pour relire. Si
+  le navigateur refuse de jouer un son avant un premier toucher, la phrase est redite au premier toucher.
 - **Les leçons** : quelques étapes animées (la pièce arrive, des flèches montrent ses directions, elle glisse, ses cases
   s'allument, les obstacles, la prise ; la colonne et la rangée pour la tour, la diagonale et la couleur des cases pour
   le fou ; pour le roi : une case dans tous les sens, le but de « Capture le roi », les cases attaquées, le coin), puis

@@ -1,0 +1,202 @@
+[
+ {
+  "cle": "9c8e34ca",
+  "texte": "Voici la tour ! Elle ressemble au donjon d'un château fort."
+ },
+ {
+  "cle": "875b5552",
+  "texte": "La tour se déplace tout droit : vers le haut, vers le bas, à gauche ou à droite."
+ },
+ {
+  "cle": "17c61cc4",
+  "texte": "Elle va aussi loin qu'elle veut, en un seul coup ! Toutes ces cases sont à sa portée."
+ },
+ {
+  "cle": "2473e044",
+  "texte": "Une colonne va de haut en bas, une rangée de gauche à droite. La tour glisse sur sa colonne et sur sa rangée."
+ },
+ {
+  "cle": "51089e97",
+  "texte": "Elle ne saute jamais par-dessus une pièce : elle s'arrête avant ses amies… mais elle peut prendre une pièce adverse, en se posant à sa place."
+ },
+ {
+  "cle": "d56671c2",
+  "texte": "Touche une case où la tour peut aller."
+ },
+ {
+  "cle": "5447d979",
+  "texte": "Attention aux autres pièces ! Touche une case où la tour peut aller."
+ },
+ {
+  "cle": "dbda6a45",
+  "texte": "Voici le fou ! Il porte un chapeau pointu, avec une petite fente."
+ },
+ {
+  "cle": "5da3dca6",
+  "texte": "Le fou se déplace en diagonale : en biais, comme une glissade sur un toit."
+ },
+ {
+  "cle": "46148f74",
+  "texte": "Lui aussi va aussi loin qu'il veut, en un seul coup."
+ },
+ {
+  "cle": "7ac748c2",
+  "texte": "Regarde : toutes ses cases ont la même couleur ! Une diagonale, c'est une ligne de cases en biais. Un fou né sur une case foncée reste toujours sur les cases foncées."
+ },
+ {
+  "cle": "52028f29",
+  "texte": "Comme la tour, il ne saute jamais par-dessus une pièce, et il prend une pièce adverse en se posant à sa place."
+ },
+ {
+  "cle": "7c29d5ba",
+  "texte": "Touche une case où le fou peut aller."
+ },
+ {
+  "cle": "4e44c46b",
+  "texte": "Attention aux autres pièces ! Touche une case où le fou peut aller."
+ },
+ {
+  "cle": "b7b8a75f",
+  "texte": "Voici le roi, la pièce la plus importante du jeu ! Il porte une croix sur sa couronne."
+ },
+ {
+  "cle": "64c747c3",
+  "texte": "Il avance d'une seule case à la fois, dans toutes les directions."
+ },
+ {
+  "cle": "242f39e0",
+  "texte": "Aux échecs, on gagne en attrapant le roi adverse. Dans « Capture le roi », c'est toi le chasseur : avec tes pièces, attrape le roi noir !"
+ },
+ {
+  "cle": "defb2a4e",
+  "texte": "Le roi noir ne va jamais sur une case attaquée par tes pièces : là, il serait pris. Les cases rouges lui sont interdites."
+ },
+ {
+  "cle": "eddda287",
+  "texte": "Pour l'attraper, coince-le contre un bord : plus il a peu de cases, plus il est facile à prendre !"
+ },
+ {
+  "cle": "d9e5a015",
+  "texte": "Touche une case où ce roi peut aller."
+ },
+ {
+  "cle": "50597bbf",
+  "texte": "Elle s'arrête avant ses amies, et peut prendre une pièce adverse."
+ },
+ {
+  "cle": "2b0f09be",
+  "texte": "Une seule de ces pièces noires peut être prise. Touche-la !"
+ },
+ {
+  "cle": "5f44c2d1",
+  "texte": "Le roi noir ne veut pas être pris. Touche une case où il peut aller sans danger."
+ },
+ {
+  "cle": "dee845d4",
+  "texte": "Les tours attaquent toute leur colonne et toute leur rangée."
+ },
+ {
+  "cle": "b70e7308",
+  "texte": "Bravo !"
+ },
+ {
+  "cle": "3ce73fc3",
+  "texte": "Bravo ! Voici toutes les cases possibles."
+ },
+ {
+  "cle": "653a42c8",
+  "texte": "Pas celle-là : elle est hors de portée. Essaie encore !"
+ },
+ {
+  "cle": "c8d638fe",
+  "texte": "Pas là ! Essaie encore."
+ },
+ {
+  "cle": "42c8059c",
+  "texte": "Voici Crok'Pom' ! Ta pièce a très faim : elle doit croquer toutes les pommes."
+ },
+ {
+  "cle": "5cdd179a",
+  "texte": "Touche une case pour déplacer la pièce. Quand elle s'arrête sur une pomme, crac, elle la croque ! Regarde."
+ },
+ {
+  "cle": "350cb184",
+  "texte": "Le but : un seul coup par pomme. Ici, tu vois les pommes qui restent, tes coups, et le moins possible."
+ },
+ {
+  "cle": "63cbc787",
+  "texte": "Tu vas jouer 5 parties. Réussis-en 3 pour gagner l'épreuve. À toi !"
+ },
+ {
+  "cle": "c2ae0e06",
+  "texte": "Voici le labyrinthe ! Ta pièce doit rentrer à sa maison."
+ },
+ {
+  "cle": "72dcf7fb",
+  "texte": "Les obstacles lui barrent la route : elle doit les contourner. Touche une case pour l'avancer. Regarde."
+ },
+ {
+  "cle": "cafd10db",
+  "texte": "Arrive par le chemin le plus court : le compteur te dit combien de coups il faut."
+ },
+ {
+  "cle": "0948ffe6",
+  "texte": "5 labyrinthes : réussis-en 3 pour gagner l'épreuve. À toi !"
+ },
+ {
+  "cle": "6f7d4ee9",
+  "texte": "Regarde le dessin. Comment ça s'appelle ?"
+ },
+ {
+  "cle": "01c885b2",
+  "texte": "Touche Écouter pour entendre le mot. Regarde."
+ },
+ {
+  "cle": "497aefd9",
+  "texte": "Puis écris-le avec les lettres du clavier. Regarde."
+ },
+ {
+  "cle": "317d06c7",
+  "texte": "Une lettre fausse ? La case tremble : essaie une autre lettre. À toi !"
+ },
+ {
+  "cle": "4efd6d50",
+  "texte": "Capture le roi ! Avec tes pièces blanches, tu dois attraper le roi noir."
+ },
+ {
+  "cle": "3d8862bf",
+  "texte": "Touche une de tes pièces : ses cases s'allument. Puis touche la case où tu veux la jouer. Regarde."
+ },
+ {
+  "cle": "f6bc48e4",
+  "texte": "Le roi noir bouge à chaque coup. Coince-le contre un bord : quand il ne peut plus bouger, prends-le !"
+ },
+ {
+  "cle": "73479268",
+  "texte": "Moins tu joues de coups, plus tu gagnes d'étoiles. À toi !"
+ },
+ {
+  "cle": "70cf21fe",
+  "texte": "Tours contre fous ! Tu joues les tours : prends 3 fous avant qu'ils prennent 2 de tes tours."
+ },
+ {
+  "cle": "b9c96595",
+  "texte": "Tours contre fous ! Tu joues les fous : prends 2 tours avant qu'elles prennent 3 de tes fous."
+ },
+ {
+  "cle": "f62cdd34",
+  "texte": "Touche une de tes pièces : ses cases s'allument. Puis touche la case où la jouer. Regarde."
+ },
+ {
+  "cle": "96c677c6",
+  "texte": "Attention : une pièce sur une case rouge peut être prise. Garde tes pièces ensemble, pour qu'elles se protègent !"
+ },
+ {
+  "cle": "cf0d672c",
+  "texte": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les tours !"
+ },
+ {
+  "cle": "8a45da10",
+  "texte": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les fous !"
+ }
+]

@@ -335,7 +335,8 @@
       $('retour').innerHTML = question.prise || question.bonnes.length === 1 ? t('Bravo !', 'Well done!')
         : t(`Bravo ! Il y avait ${question.bonnes.length} cases possibles : les voici.`, `Well done! There were ${question.bonnes.length} possible squares: here they are.`);
       $('retour').hidden = false;
-      parler($('retour').innerHTML);
+      // à voix haute, sans le nombre (une phrase enregistrée une fois pour toutes : outils/voix/)
+      parler(question.prise || question.bonnes.length === 1 ? $('retour').innerHTML : t('Bravo ! Voici toutes les cases possibles.', 'Well done! Here are all the possible squares.'));
       $('btn-suivant').disabled = false;
       $('btn-suivant').focus({ preventScroll: true });
       return;

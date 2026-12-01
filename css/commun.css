@@ -449,3 +449,4 @@ html.jeu-verrouille body > main { filter: blur(6px); pointer-events: none; user-
 .carte-verrou .cadenas { width: 52px; height: 52px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
 .carte-verrou .res-actions a { text-decoration: none; }
 .signature a { color: inherit; }
+.signature .credit-voix { display: block; margin-top: 2px; font-size: 11px; }
