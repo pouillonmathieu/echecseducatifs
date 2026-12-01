@@ -47,6 +47,13 @@ et son brouillon avec un faux Pom' (`sources/notation-brouillon.jpg`). Le vrai P
 (`pose.dos` et `pose.sansBras` dans `pom-pose.js` : ni visage, ni reflet), à la taille et à la place du faux Pom'
 (placement `{ x: 392, y: 85.4, s: 0.955 }`) ; les bras et les gants qui tapent à la machine sont ceux du brouillon
 (`mains-brouillon.py` : le faux Pom' est ce qui change entre le brouillon et l'illustration sans Pom' ; on garde, entre
-y = 520 et 720 (à gauche de x = 392, jusqu'à y = 636 : le coude, sans le bord du corps du faux Pom', plus large),
+y = 520 et 720 (zones `0,520,392,636;392,520,1024,720` : à gauche, le coude seul, sans le bord du corps du faux Pom', plus large),
 ce qui dépasse de la silhouette du vrai Pom', rendu aussi sur fond magenta pour l'avoir nette). Puis
 `illustration.py` → `jeux/notation/logo.webp`.
+
+Trouve la case : même travail. L'illustration sans Pom' (`sources/cases-logo.jpg` : le tableau-échiquier sur son
+chevalet) et le brouillon (`sources/cases-brouillon.jpg` : le faux Pom' montre le tableau avec une baguette). Le vrai
+Pom' de face, sans bras, les yeux vers le tableau (pose `{ sansBras: 1, regardX: 7, regardY: 1 }`), au même placement
+que pour Note le coup (le faux Pom' est le même) ; les bras, les gants et la baguette du brouillon (zones `0,500,240,742;0,500,262,700;0,500,320,560;0,560,296,622;500,340,1024,620;540,620,1024,720` :
+le bras et le gant de gauche, le bras droit et la baguette, sans les bords du corps du faux Pom'). Puis `illustration.py`
+→ `jeux/cases/logo.webp`.
