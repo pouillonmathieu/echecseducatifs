@@ -24,3 +24,9 @@ chapeau, que celle de Pom'), le chapeau à 2,2 penché de −9,3° (recouvrement
 Les illustrations de Mathieu prises telles quelles (coins blancs rendus transparents, réduites à 512 × 512) :
 `python3 outils/logos/illustration.py <image> <jeu>` → `jeux/<jeu>/logo.webp` (original : `sources/<jeu>-logo.*`).
 Le cheval de la reine (`jeux/cheval/logo.webp`), Mat ou pas mat ? (`jeux/mat/logo.webp`).
+
+Mat ou pas mat ? : le Pom' de l'illustration est remplacé par le vrai Pom' dans une pose choisie. Le Pom' dessiné est
+effacé (le mur de briques est recopié d'au-dessus, avec une période de 130 px ; le sol est comblé par diffusion), puis
+`pom-pose.js` dessine le vrai Pom' (moteur du site, `Pom.moteur.dessiner(pose)`), figé, par-dessus, avec une ombre :
+pose `{ aG: 165, bG: -20, mainG: 'paume', aD: -40, bD: 30, mainD: 'paume', sourcils: 14, goutteGene: 1, regardX: 3 }`
+(un bras écarté, l'autre levé, les mains ouvertes, inquiet, une goutte), échelle 0,6, croix du chapeau en (497, 262).
