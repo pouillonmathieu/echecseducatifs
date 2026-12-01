@@ -36,7 +36,8 @@ Mat ou pas mat ? : le Pom' de l'illustration est remplacé par le vrai Pom' dans
 
 Mat en un : l'illustration de Mathieu (`sources/mat1-logo.jpg` : le cheval blanc caché derrière un arbre tient la
 corde d'un filet posé sur le sentier) avec le vrai Pom' qui se promène innocemment sur le sentier, vers le piège
-(`pom-pose.js`, sans calque de premier plan).
+(`pom-pose.js`), derrière les fleurs du coin en bas à gauche : elles sont remises devant lui (calque de premier
+plan : `mat1-premier-plan.py`, tout ce qui n'est pas le sable du sentier, d'un seul tenant avec le coin).
 Pose `{ joie: 1, derriereG: 1, derriereD: 1, teteRot: 8, chapRot: 6, pli: 4 }` (les mains dans le dos, les yeux
-fermés de contentement, la tête penchée), placement `{ x: 245, y: 390, s: 0.5 }`, ombre en (245, 804) ; puis
+fermés de contentement, la tête penchée), placement `{ x: 255, y: 300, s: 0.66 }`, ombre en (255, 846) ; puis
 `illustration.py` → `jeux/mat1/logo.webp`.
