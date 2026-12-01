@@ -257,7 +257,8 @@
   // ---------- Le tutoriel d'un jeu, la première fois qu'il apparaît dans l'aventure ----------
   // Pom' présente le jeu en quelques étapes : la zone dont il parle est mise en lumière, le texte est lu à voix haute
   // (js/parole.js), et il fait une petite démonstration sur le vrai échiquier (il joue un coup, touche une pièce…).
-  // Ensuite, l'épreuve repart de zéro (la page se recharge) ; le jeu est noté dans e.tutos.
+  // Ensuite, l'épreuve repart de zéro (la page se recharge) ; le jeu est noté dans e.tutos. Pendant le tutoriel, le
+  // plateau reste jouable « pour du beurre » (rien n'est compté : terminer() ne fait rien). Le bouton « ? » le relance.
   const COL = 'abcdefgh';
   const caseDe = (n) => COL[n & 7] + ((n >> 3) + 1);
   const cliquer = (sel) => { const el = document.querySelector(sel); if (el) el.click(); };
@@ -266,14 +267,14 @@
     const moi = x.jeu === 'tours' ? (x.camp === 'tours' ? 'les tours' : 'les fous') : '';
     switch (x.jeu) {
       case 'crok': return [
-        { cible: '#echiquier', texte: t('Voici Crok\'Pom\' ! Ta pièce a très faim : elle doit croquer <b>toutes les pommes</b>.', 'This is Chomp\'Pom\'! Your piece is very hungry: it has to munch <b>all the apples</b>.') },
+        { cible: '#echiquier', texte: t('Voici Crok\'Pom\'. Ta pièce a très faim : elle doit croquer <b>toutes les pommes</b>.', 'This is Chomp\'Pom\'. Your piece is very hungry: it has to munch <b>all the apples</b>.') },
         { cible: '#echiquier', texte: t('Touche une case pour déplacer la pièce. Quand elle <b>s\'arrête</b> sur une pomme, crac, elle la croque ! Regarde.', 'Tap a square to move the piece. When it <b>stops</b> on an apple, crunch, it eats it! Watch.'),
           demo: async () => { const C = window.Crok; const e = C.etat(); const ici = e.parcours[e.parcours.length - 1]; const sol = C.solution(e.enigme.piece, ici, C.restantes()); if (sol.length) cliquer(`#echiquier [data-case="${C.nom(sol[0])}"]`); await attendre(1400); } },
         { cible: '.compteurs-crok', texte: t('Le but : <b>un seul coup par pomme</b>. Ici, tu vois les pommes qui restent, tes coups, et le moins possible.', 'The goal: <b>one move per apple</b>. Here you see the apples left, your moves, and the fewest possible.') },
         { cible: '#points', texte: t(`Tu vas jouer ${DEFIS} parties. Réussis-en ${REUSSITE} pour gagner l'épreuve. À toi !`, `You'll play ${DEFIS} rounds. Win ${REUSSITE} to pass the challenge. Your turn!`) },
       ];
       case 'labyrinthe': return [
-        { cible: '#echiquier', texte: t('Voici le labyrinthe ! Ta pièce doit rentrer à <b>sa maison</b>.', 'This is the maze! Your piece has to get back to <b>its house</b>.') },
+        { cible: '#echiquier', texte: t('Voici le labyrinthe. Ta pièce doit rentrer à <b>sa maison</b>.', 'This is the maze. Your piece has to get back to <b>its house</b>.') },
         { cible: '#echiquier', texte: t('Les obstacles lui barrent la route : elle doit les contourner. Touche une case pour l\'avancer. Regarde.', 'Obstacles are in the way: it has to go around them. Tap a square to move it. Watch.'),
           demo: async () => { const L = window.Labyrinthe; const e = L.etat(); const ici = e.parcours[e.parcours.length - 1]; const ch = L.chemin(e.laby.piece, ici, e.laby.maison, e.laby.obstacles); if (ch && ch[1]) cliquer(`#echiquier [data-case="${ch[1]}"]`); await attendre(1400); } },
         { cible: '.compteurs', texte: t('Arrive par le <b>chemin le plus court</b> : le compteur te dit combien de coups il faut.', 'Get there by the <b>shortest path</b>: the counter tells you how many moves it takes.') },
@@ -314,9 +315,11 @@
       default: return null;
     }
   }
+  let enVisite = false;
   function visite(x) {
     const etapes = tutoriel(x);
-    if (!etapes) return;
+    if (!etapes || enVisite) return;
+    enVisite = true;
     const P = window.Parole;
     let n = 0, demoFaite = false, finie = false;
     const v = document.createElement('div');
@@ -373,6 +376,8 @@
       if (finie) return;
       finie = true;
       if (P) P.arreter();
+      enVisite = false;
+      document.removeEventListener('pointerdown', essai, true);
       const e = lire();
       e.tutos = [...new Set([...(e.tutos || []), x.jeu])];
       ecrire(e);
@@ -381,6 +386,10 @@
       // (la démonstration a joué un coup : l'épreuve repart de zéro)
       if (demoFaite) location.reload();
     }
+    // pendant le tutoriel, on peut jouer « pour du beurre » : le plateau reste jouable (la bulle seule arrête les
+    // touchers), et l'épreuve repart de zéro à la fin
+    const essai = (ev) => { if (!ev.target.closest('.visite-bulle')) demoFaite = true; };
+    document.addEventListener('pointerdown', essai, true);
     v.querySelector('.visite-suivant').addEventListener('click', () => { if (n < etapes.length - 1) { n++; montrer(); } else finir(); });
     v.querySelector('.visite-passer').addEventListener('click', finir);
     const ec = v.querySelector('.visite-ecouter');
@@ -413,7 +422,7 @@
   // la fin de l'épreuve : r = { reussi, etoiles (1 à 3 si réussi), resume (une phrase : le score) }
   let termine = false;
   function terminer(r) {
-    if (!epreuve || termine) return;
+    if (!epreuve || termine || enVisite) return; // (pendant le tutoriel, on joue pour du beurre)
     termine = true;
     const etoiles = r.reussi ? Math.max(1, Math.min(3, r.etoiles | 0)) : 0;
     const avant = lire();
@@ -460,6 +469,8 @@
   window.Aventure = {
     CHAPITRES, CHEMIN, DEFIS, REUSSITE, BOUTIQUE,
     get epreuve() { return epreuve; },
+    // le bouton « ? » d'un jeu, dans l'aventure : le tutoriel de Pom' (js/aide.js)
+    revoirTutoriel: () => { if (epreuve && epreuve.jeu !== 'lecon' && tutoriel(epreuve)) { visite(epreuve); return true; } return false; },
     lire, ecrire, ouverte, prochaine, niveau, seuil, fait, recompenser, ouvrirCoffre, acheter, fois,
     carte, adresse, nomEpreuve, detailEpreuve, butEpreuve, terminer, t, EN, RACINE,
     // pour les tests : tout effacer

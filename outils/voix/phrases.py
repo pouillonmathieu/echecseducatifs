@@ -90,7 +90,7 @@ def principal():
     REUSSITE = re.search(r'const REUSSITE = (\d+)', aventure).group(1)
 
     textes = []
-    textes += chaines(lecon, [r'texte: t\(', r"questionPortee\('", r'question: t\(', r'explication', r"\$\('retour'\)\.(innerHTML|textContent) =", r'parler\('])
+    textes += chaines(lecon, [r'texte: t\(', r"questionAller\('", r'question: t\(', r'explication', r"\$\('retour'\)\.(innerHTML|textContent) =", r'parler\(', r'bravo: t\(', r'question: piece', r"^\s*:\s*t\('", r'PAS_LA = '])
     textes += chaines(tuto, [r'\bt\('])  # dans le tutoriel, tout est dit
     valeurs = {'DEFIS': [DEFIS], 'REUSSITE': [REUSSITE], 'moi': ['les tours', 'les fous'] if not EN else ['']}
     vus, phrases = set(), []

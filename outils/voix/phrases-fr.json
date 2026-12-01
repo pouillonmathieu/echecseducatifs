@@ -1,8 +1,8 @@
 [
  {
-  "cle": "9c8e34ca",
-  "texte": "Voici la tour ! Elle ressemble au donjon d'un château fort.",
-  "dit": "Voici la tour ! Elle ressemble au donjon d'un château fort."
+  "cle": "823972d3",
+  "texte": "Voici la tour. Elle ressemble au donjon d'un château fort.",
+  "dit": "Voici la tour. Elle ressemble au donjon d'un château fort."
  },
  {
   "cle": "875b5552",
@@ -10,19 +10,14 @@
   "dit": "La tour se déplace tout droit : vers le haut, vers le bas, à gauche ou à droite."
  },
  {
-  "cle": "17c61cc4",
-  "texte": "Elle va aussi loin qu'elle veut, en un seul coup ! Toutes ces cases sont à sa portée.",
-  "dit": "Elle va aussi loin qu'elle veut, en un seul coup ! Toutes ces cases sont à sa portée."
+  "cle": "5f4e3f03",
+  "texte": "Elle va aussi loin qu'elle veut, en un seul coup !",
+  "dit": "Elle va aussi loin qu'elle veut, en un seul coup !"
  },
  {
-  "cle": "2473e044",
-  "texte": "Une colonne va de haut en bas, une rangée de gauche à droite. La tour glisse sur sa colonne et sur sa rangée.",
-  "dit": "Une colonne va de haut en bas, une rangée de gauche à droite. La tour glisse sur sa colonne et sur sa rangée."
- },
- {
-  "cle": "51089e97",
-  "texte": "Elle ne saute jamais par-dessus une pièce : elle s'arrête avant ses amies… mais elle peut prendre une pièce adverse, en se posant à sa place.",
-  "dit": "Elle ne saute jamais par-dessus une pièce : elle s'arrête avant ses amies… mais elle peut prendre une pièce adverse, en se posant à sa place."
+  "cle": "6a87fa90",
+  "texte": "Toutes ces cases sont à sa portée.",
+  "dit": "Toutes ces cases sont à sa portée."
  },
  {
   "cle": "d56671c2",
@@ -30,14 +25,24 @@
   "dit": "Touche une case où la tour peut aller."
  },
  {
-  "cle": "5447d979",
-  "texte": "Attention aux autres pièces ! Touche une case où la tour peut aller.",
-  "dit": "Attention aux autres pièces ! Touche une case où la tour peut aller."
+  "cle": "2473e044",
+  "texte": "Une colonne va de haut en bas, une rangée de gauche à droite. La tour glisse sur sa colonne et sur sa rangée.",
+  "dit": "Une colonne va de haut en bas, une rangée de gauche à droite. La tour glisse sur sa colonne et sur sa rangée."
  },
  {
-  "cle": "dbda6a45",
-  "texte": "Voici le fou ! Il porte un chapeau pointu, avec une petite fente.",
-  "dit": "Voici le fou ! Il porte un chapeau pointu, avec une petite fente."
+  "cle": "4210f338",
+  "texte": "La tour ne saute jamais par-dessus une pièce : elle s'arrête devant ses amies…",
+  "dit": "La tour ne saute jamais par-dessus une pièce : elle s'arrête devant ses amies…"
+ },
+ {
+  "cle": "4b6c46db",
+  "texte": "La tour peut prendre une pièce adverse, en se posant à sa place. C'est ce qu'on appelle une capture.",
+  "dit": "La tour peut prendre une pièce adverse, en se posant à sa place. C'est ce qu'on appelle une capture."
+ },
+ {
+  "cle": "33f33a56",
+  "texte": "Voici le fou. Il porte un chapeau pointu, avec une petite fente.",
+  "dit": "Voici le fou. Il porte un chapeau pointu, avec une petite fente."
  },
  {
   "cle": "5da3dca6",
@@ -45,19 +50,9 @@
   "dit": "Le fou se déplace en diagonale : en biais, comme une glissade sur un toit."
  },
  {
-  "cle": "46148f74",
-  "texte": "Lui aussi va aussi loin qu'il veut, en un seul coup.",
-  "dit": "Lui aussi va aussi loin qu'il veut, en un seul coup."
- },
- {
-  "cle": "7ac748c2",
-  "texte": "Regarde : toutes ses cases ont la même couleur ! Une diagonale, c'est une ligne de cases en biais. Un fou né sur une case foncée reste toujours sur les cases foncées.",
-  "dit": "Regarde : toutes ses cases ont la même couleur ! Une diagonale, c'est une ligne de cases en biais. Un fou né sur une case foncée reste toujours sur les cases foncées."
- },
- {
-  "cle": "52028f29",
-  "texte": "Comme la tour, il ne saute jamais par-dessus une pièce, et il prend une pièce adverse en se posant à sa place.",
-  "dit": "Comme la tour, il ne saute jamais par-dessus une pièce, et il prend une pièce adverse en se posant à sa place."
+  "cle": "2b44dab5",
+  "texte": "Lui aussi va aussi loin qu'il veut, en un seul coup !",
+  "dit": "Lui aussi va aussi loin qu'il veut, en un seul coup !"
  },
  {
   "cle": "7c29d5ba",
@@ -65,14 +60,34 @@
   "dit": "Touche une case où le fou peut aller."
  },
  {
-  "cle": "4e44c46b",
-  "texte": "Attention aux autres pièces ! Touche une case où le fou peut aller.",
-  "dit": "Attention aux autres pièces ! Touche une case où le fou peut aller."
+  "cle": "d00c3351",
+  "texte": "Une diagonale, c'est une ligne de cases en biais.",
+  "dit": "Une diagonale, c'est une ligne de cases en biais."
  },
  {
-  "cle": "b7b8a75f",
-  "texte": "Voici le roi, la pièce la plus importante du jeu ! Il porte une croix sur sa couronne.",
-  "dit": "Voici le roi, la pièce la plus importante du jeu ! Il porte une croix sur sa couronne."
+  "cle": "16c528dc",
+  "texte": "Regarde : toutes ses cases ont la même couleur !",
+  "dit": "Regarde : toutes ses cases ont la même couleur !"
+ },
+ {
+  "cle": "1f7600ab",
+  "texte": "Un fou né sur une case foncée reste toujours sur les cases foncées.",
+  "dit": "Un fou né sur une case foncée reste toujours sur les cases foncées."
+ },
+ {
+  "cle": "44b9bf87",
+  "texte": "Comme la tour, il ne saute jamais par-dessus une pièce : il s'arrête devant ses amies…",
+  "dit": "Comme la tour, il ne saute jamais par-dessus une pièce : il s'arrête devant ses amies…"
+ },
+ {
+  "cle": "527f4aea",
+  "texte": "Il peut prendre une pièce adverse, en se posant à sa place : c'est une capture.",
+  "dit": "Il peut prendre une pièce adverse, en se posant à sa place : c'est une capture."
+ },
+ {
+  "cle": "2c92a570",
+  "texte": "Voici le roi, la pièce la plus importante du jeu. Il porte une croix sur sa couronne.",
+  "dit": "Voici le roi, la pièce la plus importante du jeu. Il porte une croix sur sa couronne."
  },
  {
   "cle": "64c747c3",
@@ -80,14 +95,29 @@
   "dit": "Il avance d'une seule case à la fois, dans toutes les directions."
  },
  {
-  "cle": "242f39e0",
-  "texte": "Aux échecs, on gagne en attrapant le roi adverse. Dans « Capture le roi », c'est toi le chasseur : avec tes pièces, attrape le roi noir !",
-  "dit": "Aux échecs, on gagne en attrapant le roi adverse. Dans « Capture le roi », c'est toi le chasseur : avec tes pièces, attrape le roi noir !"
+  "cle": "d9e5a015",
+  "texte": "Touche une case où ce roi peut aller.",
+  "dit": "Touche une case où ce roi peut aller."
  },
  {
-  "cle": "defb2a4e",
-  "texte": "Le roi noir ne va jamais sur une case attaquée par tes pièces : là, il serait pris. Les cases rouges lui sont interdites.",
-  "dit": "Le roi noir ne va jamais sur une case attaquée par tes pièces : là, il serait pris. Les cases rouges lui sont interdites."
+  "cle": "7e9134de",
+  "texte": "Aux échecs, on gagne en attrapant le roi adverse.",
+  "dit": "Aux échecs, on gagne en attrapant le roi adverse."
+ },
+ {
+  "cle": "0a009fd1",
+  "texte": "Dans « Capture le roi », c'est toi le chasseur : avec tes pièces, attrape le roi noir !",
+  "dit": "Dans « Capture le roi », c'est toi le chasseur : avec tes pièces, attrape le roi noir !"
+ },
+ {
+  "cle": "5f534e13",
+  "texte": "Le roi noir ne va jamais sur une case attaquée par tes pièces : là, il serait pris.",
+  "dit": "Le roi noir ne va jamais sur une case attaquée par tes pièces : là, il serait pris."
+ },
+ {
+  "cle": "1896627a",
+  "texte": "Les cases rouges lui sont interdites.",
+  "dit": "Les cases rouges lui sont interdites."
  },
  {
   "cle": "eddda287",
@@ -95,14 +125,59 @@
   "dit": "Pour l'attraper, coince-le contre un bord : plus il a peu de cases, plus il est facile à prendre !"
  },
  {
-  "cle": "d9e5a015",
-  "texte": "Touche une case où ce roi peut aller.",
-  "dit": "Touche une case où ce roi peut aller."
+  "cle": "e87b23fa",
+  "texte": "Déplace cette tour sur sa colonne.",
+  "dit": "Déplace cette tour sur sa colonne."
  },
  {
-  "cle": "50597bbf",
-  "texte": "Elle s'arrête avant ses amies, et peut prendre une pièce adverse.",
-  "dit": "Elle s'arrête avant ses amies, et peut prendre une pièce adverse."
+  "cle": "e3f6c720",
+  "texte": "Ce n'est pas sa colonne. Essaie encore.",
+  "dit": "Ce n'est pas sa colonne. Essaie encore."
+ },
+ {
+  "cle": "a275fe34",
+  "texte": "Déplace cette tour sur sa rangée.",
+  "dit": "Déplace cette tour sur sa rangée."
+ },
+ {
+  "cle": "59a80dae",
+  "texte": "Ce n'est pas sa rangée. Essaie encore.",
+  "dit": "Ce n'est pas sa rangée. Essaie encore."
+ },
+ {
+  "cle": "c055b6a7",
+  "texte": "Déplace cette tour jusqu'en haut de l'échiquier.",
+  "dit": "Déplace cette tour jusqu'en haut de l'échiquier."
+ },
+ {
+  "cle": "875f7bd6",
+  "texte": "Déplace ce fou jusqu'en haut de l'échiquier.",
+  "dit": "Déplace ce fou jusqu'en haut de l'échiquier."
+ },
+ {
+  "cle": "2f60cbb7",
+  "texte": "Elle ne saute pas par-dessus ses amies : essaie un autre chemin.",
+  "dit": "Elle ne saute pas par-dessus ses amies : essaie un autre chemin."
+ },
+ {
+  "cle": "6d0de384",
+  "texte": "Il ne saute pas par-dessus ses amies : essaie un autre chemin.",
+  "dit": "Il ne saute pas par-dessus ses amies : essaie un autre chemin."
+ },
+ {
+  "cle": "d05bf0b9",
+  "texte": "Touche une case que ce fou ne pourra jamais atteindre.",
+  "dit": "Touche une case que ce fou ne pourra jamais atteindre."
+ },
+ {
+  "cle": "78880d50",
+  "texte": "Bravo ! Il ne pourra jamais aller sur ces cases.",
+  "dit": "Bravo ! Il ne pourra jamais aller sur ces cases."
+ },
+ {
+  "cle": "b8d2b99d",
+  "texte": "Il peut y aller : regarde la couleur de la case.",
+  "dit": "Il peut y aller : regarde la couleur de la case."
  },
  {
   "cle": "2b0f09be",
@@ -125,9 +200,9 @@
   "dit": "Bravo !"
  },
  {
-  "cle": "3ce73fc3",
-  "texte": "Bravo ! Voici toutes les cases possibles.",
-  "dit": "Bravo ! Voici toutes les cases possibles."
+  "cle": "c8d638fe",
+  "texte": "Pas là ! Essaie encore.",
+  "dit": "Pas là ! Essaie encore."
  },
  {
   "cle": "653a42c8",
@@ -135,14 +210,9 @@
   "dit": "Pas celle-là : elle est hors de portée. Essaie encore !"
  },
  {
-  "cle": "c8d638fe",
-  "texte": "Pas là ! Essaie encore.",
-  "dit": "Pas là ! Essaie encore."
- },
- {
-  "cle": "42c8059c",
-  "texte": "Voici Crok'Pom' ! Ta pièce a très faim : elle doit croquer toutes les pommes.",
-  "dit": "Voici Crok'Pom' ! Ta pièce a très faim : elle doit croquer toutes les pommes."
+  "cle": "183834f5",
+  "texte": "Voici Crok'Pom'. Ta pièce a très faim : elle doit croquer toutes les pommes.",
+  "dit": "Voici Crok'Pom'. Ta pièce a très faim : elle doit croquer toutes les pommes."
  },
  {
   "cle": "5cdd179a",
@@ -160,9 +230,9 @@
   "dit": "Tu vas jouer cinq parties. Réussis-en trois pour gagner l'épreuve. À toi !"
  },
  {
-  "cle": "c2ae0e06",
-  "texte": "Voici le labyrinthe ! Ta pièce doit rentrer à sa maison.",
-  "dit": "Voici le labyrinthe ! Ta pièce doit rentrer à sa maison."
+  "cle": "9669c555",
+  "texte": "Voici le labyrinthe. Ta pièce doit rentrer à sa maison.",
+  "dit": "Voici le labyrinthe. Ta pièce doit rentrer à sa maison."
  },
  {
   "cle": "72dcf7fb",

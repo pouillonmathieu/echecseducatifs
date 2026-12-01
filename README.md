@@ -481,7 +481,10 @@ fenêtre de fin d'épreuve dans les jeux).
   une suite d'épreuves et de coffres. Une épreuve s'ouvre quand celle d'avant est réussie et que les coffres d'avant
   sont ouverts (Pom' s'arrête devant un coffre, « Ouvre-moi ! ») ; on peut refaire les
   épreuves réussies (pour plus d'étoiles). La dernière épreuve d'un chapitre a une couronne ; les révisions (épreuves
-  d'un chapitre précédent) une petite flèche.
+  d'un chapitre précédent) une petite flèche. Toucher une épreuve ouverte lance directement le jeu (pas de fenêtre
+  intermédiaire) ; une épreuve fermée le dit dans une bulle. En revenant d'une épreuve, Pom' saute jusqu'à l'arrêt
+  suivant ; s'il est plus loin (une épreuve rejouée), il se téléporte : il tourne sur lui-même en rapetissant dans un
+  éclair doré, la carte file jusqu'à l'arrivée, et il réapparaît en grandissant (`Sons.teleporte`).
 - **Les épreuves** : une leçon (la tour, le fou, le roi), ou un mini-jeu ouvert avec `?aventure=<id>` : ses réglages
   sont imposés (pas enregistrés), les choix au-dessus de l'échiquier, les défis, « Solution » et le retour à l'accueil
   disparaissent ; un bouton « carte » ramène à la carte. Crok'Pom' et le labyrinthe : un défi de 5 parties (ou labyrinthes) sans chrono
@@ -496,8 +499,10 @@ fenêtre de fin d'épreuve dans les jeux).
 - **Les tutoriels** : la première fois qu'un jeu apparaît dans l'aventure (Crok'Pom', le labyrinthe, Comment ça
   s'appelle, Capture le roi, Tours contre fous), Pom' le présente en 4 étapes : la zone dont il parle est mise en
   lumière, le texte est lu à voix haute, et il fait une démonstration sur le vrai plateau (il joue un coup, touche
-  une pièce, écoute le mot, tape une lettre) ; « Passer » arrête. Ensuite l'épreuve repart de zéro (la page se
-  recharge). Les jeux vus sont dans `tutos` (progression).
+  une pièce, écoute le mot, tape une lettre) ; « Passer » arrête. Pendant le tutoriel, le plateau reste jouable « pour
+  du beurre » : rien n'est compté (`Aventure.terminer` ne fait rien), et l'épreuve repart de zéro à la fin (la page se
+  recharge). Les jeux vus sont dans `tutos` (progression). Dans l'aventure, le bouton « ? » d'un jeu relance ce
+  tutoriel (et non l'aide du mini-jeu).
 - **La lecture à voix haute** (`js/parole.js`) : les textes des leçons et des tutoriels sont lus, pour les enfants
   qui ne lisent pas encore, avec la voix de Pom' : chaque phrase est enregistrée une fois pour toutes (voix
   « Benjamin » d'ElevenLabs, `aventure/voix/fr/<clé>.mp3`, la clé venant du texte ; crédit en bas de la carte et des
@@ -505,11 +510,14 @@ fenêtre de fin d'épreuve dans les jeux).
   vocale du navigateur ou du téléphone. Pour réenregistrer après un changement de texte : `outils/voix/LISEZMOI.md`.
   Réglage « Lire les textes à voix haute » (clé `echecs.lecture`, oui par défaut), et un haut-parleur pour relire. Si
   le navigateur refuse de jouer un son avant un premier toucher, la phrase est redite au premier toucher.
-- **Les leçons** : quelques étapes animées (la pièce arrive, des flèches montrent ses directions, elle glisse, ses cases
-  s'allument, les obstacles, la prise ; la colonne et la rangée pour la tour, la diagonale et la couleur des cases pour
-  le fou ; pour le roi : une case dans tous les sens, le but de « Capture le roi », les cases attaquées, le coin), puis
-  2 ou 3 questions (« Touche une case où la tour peut aller » ; jamais de pion sur la première ni la dernière
-  rangée, et la pièce à prendre n'est jamais défendue). Les animations sont lentes (1,6 fois les durées écrites). Une erreur fait réessayer ; étoiles : 0 erreur 3, 1
+- **Les leçons** : une info à la fois (la pièce arrive, des flèches montrent ses directions, elle glisse, ses cases
+  s'allument, les amies qui l'arrêtent, la capture…), avec des exercices aux bons moments. La tour : « Touche une case
+  où la tour peut aller » (et elle y va), « Déplace cette tour sur sa colonne », « … sur sa rangée », « … jusqu'en haut
+  de l'échiquier » (la rangée 8 en surbrillance, plusieurs coups parmi 10 à 13 pièces blanches : un chemin existe, en
+  2 à 4 coups), « Une seule de ces pièces noires peut être prise » (et elle la prend). Le fou : pareil, avec « Touche
+  une case que ce fou ne pourra jamais atteindre » (l'autre couleur). Le roi : une case où il peut aller, le but de
+  « Capture le roi », les cases attaquées, une case sûre pour le roi noir (il y va), le bord. Jamais de pion sur la
+  première ni la dernière rangée, et la pièce à prendre n'est jamais défendue. Les animations sont lentes (1,6 fois les durées écrites). Une erreur fait réessayer ; étoiles : 0 erreur 3, 1
   erreur 2, sinon 1. « Revoir » rejoue l'animation.
 - **Les récompenses** : une épreuve réussie la première fois donne 10 XP par étoile + 10, et 5 pièces ; refaite, 5 XP
   par étoile. Le niveau suit la même règle que les jeux (niveau 2 à 40 XP, 3 à 160, 4 à 360…). Les coffres

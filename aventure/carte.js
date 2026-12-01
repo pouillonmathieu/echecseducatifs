@@ -1,7 +1,7 @@
 /* La carte de l'aventure (aventure/index.html) : les chapitres l'un sous l'autre, chacun avec son chemin qui serpente
    d'épreuve en épreuve (et de coffre en coffre). Pom' se tient à côté de la prochaine épreuve ; en revenant d'une
-   épreuve réussie (?fait=<id>), il saute jusqu'à la suivante. Toucher une épreuve ouvre sa fiche (et le bouton pour
-   jouer) ; toucher un coffre qu'on a atteint l'ouvre. En haut : le niveau, l'expérience, les pièces, le booster et la
+   épreuve réussie (?fait=<id>), il saute jusqu'à la suivante (ou s'y téléporte, si elle est loin : une épreuve
+   rejouée). Toucher une épreuve ouverte lance le jeu ; toucher un coffre qu'on a atteint l'ouvre. En haut : le niveau, l'expérience, les pièces, le booster et la
    boutique. Le chemin et la progression sont dans js/aventure.js. */
 (function () {
   const A = window.Aventure;
@@ -37,7 +37,6 @@
   const CADENAS = '<svg viewBox="0 0 24 24" class="cadenas-mini" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
   const COURONNE = '<svg viewBox="0 0 24 24" class="couronne" aria-hidden="true"><path d="M3 18 4.5 7l5 5L12 5l2.5 7 5-5L21 18Z"/></svg>';
   const REVISION = '<svg viewBox="0 0 24 24" class="pastille-revision" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2-4.9"/><path d="M5 4.5V8h3.5"/></svg>';
-  const ETOILE = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8Z"/></svg>';
   // les coffres et leur ouverture animée : aventure/coffre.js
   const { coffre, ouverture } = window.Coffre;
   const ICONE_PIECE = '<svg viewBox="0 0 24 24" class="ico-piece-or" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"/></svg>';
@@ -194,6 +193,28 @@
     await attendre(500);
     const etapes = ids.slice(i, j + 1).map(positionPres).filter(Boolean);
     if (reduit() || !pom.animate) { placerPom(vers); centrer(vers, true); return; }
+    if (etapes.length > 2) {
+      // loin (une épreuve rejouée) : il se téléporte. Il tourne sur lui-même en rapetissant dans un éclair, la carte
+      // file jusqu'à l'arrivée, et il réapparaît en grandissant, avec un petit rebond.
+      const [a, b] = [etapes[0], etapes[etapes.length - 1]];
+      const en = (p, s, r = 0) => `translate(${p.x}px, ${p.y}px) scale(${s}) rotate(${r}deg)`;
+      Sons.teleporte ? Sons.teleporte() : Sons.pose && Sons.pose(3);
+      pom.classList.add('teleporte');
+      await pom.animate([
+        { transform: en(a, 1) }, { transform: en({ x: a.x, y: a.y - 30 }, 1.15, -20), offset: 0.3 }, { transform: en({ x: a.x, y: a.y - 60 }, 0, 360), opacity: 0 },
+      ], { duration: 520, easing: 'ease-in', fill: 'forwards' }).finished;
+      centrer(vers, true);
+      await attendre(700);
+      Sons.pose && Sons.pose(2);
+      await pom.animate([
+        { transform: en({ x: b.x, y: b.y - 60 }, 0, -360), opacity: 0 }, { transform: en({ x: b.x, y: b.y - 10 }, 1.2, 0), opacity: 1, offset: 0.6 }, { transform: en(b, 0.92) , offset: 0.8 }, { transform: en(b, 1) },
+      ], { duration: 560, easing: 'ease-out', fill: 'forwards' }).finished;
+      pom.classList.remove('teleporte');
+      pom.getAnimations().forEach((x) => x.cancel());
+      placerPom(vers);
+      window.Pom && window.Pom.jouer(window.Pom.auHasard(2) || 'hourra');
+      return;
+    }
     for (let k = 1; k < etapes.length; k++) {
       const [a, b] = [etapes[k - 1], etapes[k]];
       Sons.pose && Sons.pose(2);
@@ -220,34 +241,7 @@
     P.jouer(P.auHasard(1 + Math.floor(Math.random() * 3)));
   });
 
-  // ---------- La fiche d'une épreuve ----------
-  const fiche = $('fiche');
-  function ouvrirFiche(id) {
-    const x = A.CHEMIN.find((y) => y.id === id);
-    const e = A.lire();
-    const ouverte = A.ouverte(id, e);
-    const etoiles = e.etapes[id] || 0;
-    const ch = A.CHAPITRES[x.numChapitre];
-    const rang = ch.etapes.filter((y) => y.id).findIndex((y) => y.id === id) + 1;
-    fiche.querySelector('.carte-fiche').style.setProperty('--c', COULEURS[ch.id]);
-    $('fiche-icone').innerHTML = icone(x);
-    $('fiche-etiquette').textContent = `${t('Chapitre', 'Chapter')} ${x.numChapitre + 1} · ${x.boss ? t('Épreuve finale', 'Final challenge') : x.revision ? t('Révision', 'Review') : `${t('Épreuve', 'Challenge')} ${rang}`}`;
-    $('fiche-titre').textContent = A.nomEpreuve(x);
-    $('fiche-detail').textContent = A.detailEpreuve(x);
-    $('fiche-but').textContent = A.butEpreuve(x);
-    $('fiche-etoiles').innerHTML = ETOILE.repeat(3);
-    $('fiche-etoiles').hidden = !etoiles;
-    $('fiche-etoiles').querySelectorAll('svg').forEach((s, i) => s.classList.toggle('pleine', i < etoiles));
-    const jouer = $('fiche-jouer');
-    jouer.hidden = !ouverte;
-    jouer.href = A.adresse(x);
-    jouer.textContent = etoiles ? (etoiles < 3 ? t('Rejouer pour plus d\'étoiles', 'Replay for more stars') : t('Rejouer', 'Replay')) : t('Jouer', 'Play');
-    $('fiche-verrou').hidden = ouverte;
-    fiche.hidden = false;
-    (ouverte ? jouer : fiche.querySelector('.fermer-fiche')).focus({ preventScroll: true });
-  }
   const fermer = (v) => { v.hidden = true; };
-  fiche.addEventListener('click', (ev) => { if (ev.target === fiche || ev.target.closest('.fermer-fiche')) fermer(fiche); });
 
   // ---------- Les coffres ----------
   const voileCoffre = $('coffre');
@@ -344,7 +338,7 @@
   });
   document.addEventListener('keydown', (ev) => {
     if (ev.key !== 'Escape') return;
-    [fiche, boutique].forEach((v) => { if (!v.hidden) fermer(v); });
+    [boutique].forEach((v) => { if (!v.hidden) fermer(v); });
     if (!voileCoffre.hidden) coffreFerme();
   });
 
@@ -377,7 +371,13 @@
   carte.addEventListener('click', (ev) => {
     const b = ev.target.closest('.arret');
     if (!b) return;
-    if (b.dataset.coffre) toucherCoffre(b); else ouvrirFiche(b.dataset.id);
+    if (b.dataset.coffre) { toucherCoffre(b); return; }
+    // une épreuve ouverte : on y va tout de suite ; fermée : Pom' le dit
+    const x = A.CHEMIN.find((y) => y.id === b.dataset.id);
+    if (x && A.ouverte(x.id)) { location.href = A.adresse(x); return; }
+    Sons.refus && Sons.refus();
+    b.classList.remove('refus'); void b.offsetWidth; b.classList.add('refus');
+    dire(b, t('Réussis d\'abord l\'épreuve d\'avant !', 'Pass the challenge before first!'));
   });
   let largeur = window.innerWidth;
   window.addEventListener('resize', () => { if (window.innerWidth !== largeur) { largeur = window.innerWidth; tracer(); } });

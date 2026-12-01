@@ -89,6 +89,8 @@
     },
     // plus la pièce est lourde, plus le son est grave
     pose(valeur) { if (actif) note(700 - valeur * 48, 0, 0.2, 'triangle', 0.25); },
+    // Pom' se téléporte sur la carte de l'aventure : une petite gamme qui file vers l'aigu, scintillante
+    teleporte() { if (actif) [0, 1, 2, 3, 4, 5, 6].forEach((i) => note(520 * Math.pow(2, i / 4), i * 0.045, 0.16, 'sine', 0.16)); },
     retire() { if (actif) { note(520, 0, 0.08, 'sine', 0.15); note(390, 0.06, 0.1, 'sine', 0.12); } },
     bravo() { if (actif) [523, 659, 784, 1047].forEach((f, i) => note(f, i * 0.09, 0.32, 'triangle', 0.2)); },
     refus() { if (actif) note(170, 0, 0.16, 'square', 0.06); },

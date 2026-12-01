@@ -326,7 +326,8 @@ html[data-aventure] header.barre > a.bouton-icone:not(#btn-carte) { display: non
 .fin-aventure .res-actions svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Le tutoriel d'un jeu dans l'aventure (js/aventure.js) : Pom' montre une zone et explique ---------- */
-.visite { position: fixed; inset: 0; z-index: 80; }
+.visite { position: fixed; inset: 0; z-index: 80; pointer-events: none; } /* le jeu reste jouable dessous */
+.visite-bulle { pointer-events: auto; }
 .visite-trou {
   position: fixed;
   border-radius: 18px;

@@ -236,6 +236,8 @@
 }
 @keyframes tremble { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-8deg); } 80% { transform: rotate(8deg); } 85% { transform: rotate(-6deg); } 90% { transform: rotate(4deg); } }
 .arret.refus .rond { animation: secoue .35s; }
+/* Pom' se téléporte d'une épreuve rejouée jusqu'à la prochaine : il brille en disparaissant et en réapparaissant */
+.pom-carte.teleporte { filter: drop-shadow(0 0 10px #ffe27a) drop-shadow(0 0 22px #fff3b0); }
 .bulle-arret {
   position: absolute;
   z-index: 5;

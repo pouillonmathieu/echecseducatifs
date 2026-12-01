@@ -267,6 +267,8 @@
     try { localStorage.setItem('echecs.aide.' + jeu, 'vu'); } catch (e) { /* rien */ }
     const bouton = document.getElementById('btn-aide');
     if (bouton) bouton.classList.remove('a-voir');
+    // dans l'aventure : le tutoriel de Pom' (js/aventure.js), plutôt que l'aide du mini-jeu
+    if (window.Aventure && window.Aventure.revoirTutoriel && window.Aventure.revoirTutoriel()) return;
     // Dice chess : ses règles illustrées
     if (jeu === 'des') { const r = document.getElementById('btn-regles'); if (r) r.click(); return; }
     etapes = (TUTORIELS[jeu] || []).slice();
