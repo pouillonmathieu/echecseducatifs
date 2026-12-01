@@ -18,6 +18,8 @@ const { chromium } = require('playwright'); const fs = require('fs');
     clone.querySelectorAll('#pom-ombre').forEach(e => e.remove());
     // de dos (pose.dos) : sans visage, ni goutte, ni reflet de la pomme
     if (pose.dos) clone.querySelectorAll('#pom-visage, #pom-goutte-gene, #pom-question, #pom-tete .eclat').forEach(e => e.remove());
+    // sans bras (pose.sansBras) : on colle d'autres bras par-dessus (les mains d'un brouillon)
+    if (pose.sansBras) clone.querySelectorAll('#pom-bras-g, #pom-bras-d').forEach(e => e.remove());
     return clone.innerHTML;
   }, pose);
   const d64 = 'data:image/png;base64,' + fs.readFileSync(fond).toString('base64');
