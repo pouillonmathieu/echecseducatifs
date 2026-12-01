@@ -2,7 +2,7 @@
 # Le faux Pom' est ce qui change entre le brouillon et l'illustration sans Pom' ; on garde, dans une bande de hauteur,
 # ce qui dépasse de la silhouette du vrai Pom' : les bras et les gants.
 #   python3 mains-brouillon.py <brouillon> <fond sans Pom'> <vrai Pom' sans bras.png> <le même, sur fond magenta.png>
-#                              <ymin> <ymax> <sortie.png>
+#                              <ymin> <ymax> <sortie.png> [x:ymax : à gauche de x, la bande s'arrête plus haut]
 import sys
 import numpy as np
 from PIL import Image, ImageFilter
@@ -16,6 +16,9 @@ faux = lisse(np.abs(B - F).max(axis=2) > 40, 5)        # le faux Pom' du brouill
 M = np.array(Image.open(masque).convert('RGB')).astype(int)
 vrai = np.abs(M - [255, 0, 255]).max(axis=2) > 60        # le vrai Pom' (rendu sur fond magenta)
 bande = np.zeros_like(faux); bande[ymin:ymax] = True
+if len(sys.argv) > 8:  # à gauche, on ne garde que le coude (pas le bord du corps du faux Pom', plus large)
+    xg, yg = map(int, sys.argv[8].split(':'))
+    bande[yg:, :xg] = False
 garde = faux & bande & ~vrai
 # on déborde un peu sur le vrai Pom' (les bras partent de son corps), et on adoucit le bord
 m = Image.fromarray((garde * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1))

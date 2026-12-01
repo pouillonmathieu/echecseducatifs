@@ -47,5 +47,6 @@ et son brouillon avec un faux Pom' (`sources/notation-brouillon.jpg`). Le vrai P
 (`pose.dos` et `pose.sansBras` dans `pom-pose.js` : ni visage, ni reflet), à la taille et à la place du faux Pom'
 (placement `{ x: 392, y: 85.4, s: 0.955 }`) ; les bras et les gants qui tapent à la machine sont ceux du brouillon
 (`mains-brouillon.py` : le faux Pom' est ce qui change entre le brouillon et l'illustration sans Pom' ; on garde, entre
-y = 520 et 720, ce qui dépasse de la silhouette du vrai Pom', rendu aussi sur fond magenta pour l'avoir nette). Puis
+y = 520 et 720 (à gauche de x = 392, jusqu'à y = 636 : le coude, sans le bord du corps du faux Pom', plus large),
+ce qui dépasse de la silhouette du vrai Pom', rendu aussi sur fond magenta pour l'avoir nette). Puis
 `illustration.py` → `jeux/notation/logo.webp`.
