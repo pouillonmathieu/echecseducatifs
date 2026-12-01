@@ -38,5 +38,5 @@ Mat en un : l'illustration de Mathieu (`sources/mat1-logo.jpg` : le cheval blanc
 corde d'un filet posé sur le sentier) avec le vrai Pom' qui se promène innocemment sur le sentier, vers le piège
 (`pom-pose.js`, sans calque de premier plan).
 Pose `{ joie: 1, derriereG: 1, derriereD: 1, teteRot: 8, chapRot: 6, pli: 4 }` (les mains dans le dos, les yeux
-fermés de contentement, la tête penchée), placement `{ x: 235, y: 515, s: 0.31 }`, ombre en (235, 772) ; puis
+fermés de contentement, la tête penchée), placement `{ x: 245, y: 390, s: 0.5 }`, ombre en (245, 804) ; puis
 `illustration.py` → `jeux/mat1/logo.webp`.
