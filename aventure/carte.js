@@ -30,7 +30,7 @@
       case 'labyrinthe': return `<img src="${A.RACINE}jeux/labyrinthe/logo.svg" alt="" class="ico-logo" draggable="false">`;
       case 'mots': return '<span class="ico-mots" aria-hidden="true">Abc</span>';
       case 'roi': return `<img src="${A.RACINE}jeux/roi/logo.svg" alt="" class="ico-logo" draggable="false">`;
-      case 'tours': return `<span class="ico-duo" aria-hidden="true">${piece('tour', 'blanc')}${piece('fou', 'noir')}</span>`;
+      case 'tours': return `<img src="${A.RACINE}jeux/tours/logo.webp" alt="" class="ico-logo ico-illus" draggable="false">`;
       default: return '';
     }
   }
