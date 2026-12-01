@@ -159,29 +159,32 @@
     },
     juste() { if (actif) { note(784, 0, 0.12, 'triangle', 0.18); note(1175, 0.07, 0.22, 'triangle', 0.16); } },
     tic() { if (actif) note(1250, 0, 0.04, 'square', 0.035); },
-    // un coffre s'ouvre : un « aaah » lumineux (un petit chœur : l'accord do-mi-sol-do, chaque note chantée par trois
-    // voix un peu désaccordées, avec vibrato et la couleur de la voyelle « a »), des clochettes qui montent, et un écho
-    grace() {
+    // un coffre s'ouvre : un « aaah » lumineux (un petit chœur : chaque note chantée par trois voix un peu désaccordées,
+    // avec vibrato et la couleur de la voyelle « a »), des clochettes qui montent, et un écho.
+    // grand : le grand coffre de fin de chapitre, plus « waouh » : un coup de timbale et une cymbale qui monte, puis le
+    // chœur chante deux accords (fa majeur, puis do majeur : « A-men »), sur trois octaves, une cascade d'étincelles et
+    // de grandes cloches (le roulement de tambour qui précède : Sons.roulement)
+    grace(grand) {
       if (!actif) return;
       const c = contexte();
       if (!c) return;
       const t0 = c.currentTime + 0.03;
       const sortie = c.createGain();
-      sortie.gain.value = 0.9;
+      sortie.gain.value = grand ? 0.85 : 0.9;
       sortie.connect(c.destination);
-      // l'écho : une réverbération faite d'un bruit qui s'éteint en 2,5 s
-      const duree = Math.floor(c.sampleRate * 2.5);
-      const ir = c.createBuffer(2, duree, c.sampleRate);
-      for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); for (let i = 0; i < duree; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / duree, 3); }
+      // l'écho : une réverbération faite d'un bruit qui s'éteint
+      const longueur = Math.floor(c.sampleRate * (grand ? 3.5 : 2.5));
+      const ir = c.createBuffer(2, longueur, c.sampleRate);
+      for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); for (let i = 0; i < longueur; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / longueur, 3); }
       const echo = c.createConvolver();
       echo.buffer = ir;
       const mouille = c.createGain();
-      mouille.gain.value = 0.5;
+      mouille.gain.value = grand ? 0.6 : 0.5;
       sortie.connect(echo).connect(mouille).connect(c.destination);
-      // le chœur
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, k) => {
+      // une voix du chœur (trois chanteurs par note)
+      const choeur = (freqs, debut, monte, tient, eteint, vol) => freqs.forEach((f, k) => {
         for (const ecart of [-7, 0, 7]) {
-          const tk = t0 + k * 0.07;
+          const tk = debut + k * 0.04;
           const o = c.createOscillator();
           o.type = 'sawtooth';
           o.frequency.value = f;
@@ -193,36 +196,105 @@
           vib.connect(vibG).connect(o.detune);
           const doux = c.createBiquadFilter();
           doux.type = 'lowpass';
-          doux.frequency.value = 2200;
+          doux.frequency.value = f < 300 ? 1200 : 2400;
           const a1 = c.createBiquadFilter();
           a1.type = 'peaking'; a1.frequency.value = 800; a1.Q.value = 2; a1.gain.value = 9;
           const a2 = c.createBiquadFilter();
           a2.type = 'peaking'; a2.frequency.value = 1150; a2.Q.value = 2.5; a2.gain.value = 6;
           const g = c.createGain();
           g.gain.setValueAtTime(0.0001, tk);
-          g.gain.exponentialRampToValueAtTime(0.022, tk + 0.45);
-          g.gain.setValueAtTime(0.022, tk + 1.2);
-          g.gain.exponentialRampToValueAtTime(0.0001, tk + 2.9);
+          g.gain.exponentialRampToValueAtTime(vol, tk + monte);
+          g.gain.setValueAtTime(vol, tk + monte + tient);
+          g.gain.exponentialRampToValueAtTime(0.0001, tk + monte + tient + eteint);
           o.connect(doux).connect(a1).connect(a2).connect(g).connect(sortie);
-          o.start(tk); o.stop(tk + 3);
-          vib.start(tk); vib.stop(tk + 3);
+          const fin = tk + monte + tient + eteint + 0.1;
+          o.start(tk); o.stop(fin);
+          vib.start(tk); vib.stop(fin);
         }
       });
-      // les clochettes qui montent (son pur, plus un partiel de cloche)
-      [1046.5, 1318.5, 1568, 2093, 2637, 3136, 4186].forEach((f, i) => {
-        const tb = t0 + 0.3 + i * 0.08;
-        for (const [mult, vol] of [[1, 0.06], [2.76, 0.018]]) {
+      // une clochette (son pur, plus un partiel de cloche)
+      const cloche = (f, tb, vol, duree) => {
+        for (const [mult, v] of [[1, vol], [2.76, vol * 0.3], [5.4, vol * 0.12]]) {
+          if (f * mult > 16000) continue; // (inaudible, et hors de portée de certains appareils)
           const o = c.createOscillator();
           o.type = 'sine';
           o.frequency.value = f * mult;
           const g = c.createGain();
           g.gain.setValueAtTime(0.0001, tb);
-          g.gain.exponentialRampToValueAtTime(vol, tb + 0.01);
-          g.gain.exponentialRampToValueAtTime(0.0001, tb + 1.3);
+          g.gain.exponentialRampToValueAtTime(v, tb + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, tb + duree);
           o.connect(g).connect(sortie);
-          o.start(tb); o.stop(tb + 1.4);
+          o.start(tb); o.stop(tb + duree + 0.1);
         }
-      });
+      };
+      const bruit = (duree) => {
+        const b = c.createBuffer(1, Math.floor(c.sampleRate * duree), c.sampleRate);
+        const d = b.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        const src = c.createBufferSource();
+        src.buffer = b;
+        return src;
+      };
+      if (!grand) {
+        choeur([523.25, 659.25, 783.99, 1046.5], t0, 0.45, 0.75, 1.7, 0.022);
+        [1046.5, 1318.5, 1568, 2093, 2637, 3136, 4186].forEach((f, i) => cloche(f, t0 + 0.3 + i * 0.08, 0.06, 1.3));
+        return;
+      }
+      // le coup de timbale : un son grave qui plonge
+      const timbale = c.createOscillator();
+      timbale.type = 'sine';
+      timbale.frequency.setValueAtTime(120, t0);
+      timbale.frequency.exponentialRampToValueAtTime(42, t0 + 0.7);
+      const gt = c.createGain();
+      gt.gain.setValueAtTime(0.0001, t0);
+      gt.gain.exponentialRampToValueAtTime(0.55, t0 + 0.01);
+      gt.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.6);
+      timbale.connect(gt).connect(sortie);
+      timbale.start(t0); timbale.stop(t0 + 1.7);
+      // la cymbale qui monte puis s'éteint lentement
+      const cym = bruit(3.5);
+      const hp = c.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 5500;
+      const gc = c.createGain();
+      gc.gain.setValueAtTime(0.0001, t0);
+      gc.gain.exponentialRampToValueAtTime(0.12, t0 + 0.12);
+      gc.gain.exponentialRampToValueAtTime(0.0001, t0 + 3.3);
+      cym.connect(hp).connect(gc).connect(sortie);
+      cym.start(t0);
+      // « A- » : fa majeur, puis « -men » : do majeur, qui enfle et tient
+      choeur([174.61, 220, 261.63, 349.23, 440, 523.25], t0 + 0.05, 0.3, 0.75, 0.5, 0.015);
+      choeur([130.81, 196, 261.63, 329.63, 392, 523.25, 659.25, 783.99], t0 + 1.05, 0.5, 1.9, 2.2, 0.016);
+      // la cascade d'étincelles : une gamme qui file vers l'aigu
+      [1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3, 2637, 3136, 3520, 4186, 4698.6].forEach((f, i) => cloche(f, t0 + 0.15 + i * 0.06, 0.035, 0.6));
+      // les grandes cloches, sur l'accord final
+      [1046.5, 1318.5, 1568, 2093].forEach((f, i) => cloche(f, t0 + 1.05 + i * 0.12, 0.07, 3));
+    },
+    // le roulement de tambour qui annonce le grand coffre (pendant qu'il tremble) : des coups de plus en plus serrés
+    // et de plus en plus forts
+    roulement(duree = 0.75) {
+      if (!actif) return;
+      const c = contexte();
+      if (!c) return;
+      const t0 = c.currentTime + 0.02;
+      let t = 0, ecart = 0.09;
+      while (t < duree) {
+        const b = c.createBuffer(1, Math.floor(c.sampleRate * 0.06), c.sampleRate);
+        const d = b.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+        const src = c.createBufferSource();
+        src.buffer = b;
+        const f = c.createBiquadFilter();
+        f.type = 'bandpass';
+        f.frequency.value = 1800;
+        f.Q.value = 0.8;
+        const g = c.createGain();
+        g.gain.value = 0.08 + 0.32 * (t / duree);
+        src.connect(f).connect(g).connect(c.destination);
+        src.start(t0 + t);
+        t += ecart;
+        ecart = Math.max(0.035, ecart * 0.9);
+      }
     },
     victoire() { if (actif) [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => note(f, i * 0.11, 0.38, 'triangle', 0.17)); },
   };

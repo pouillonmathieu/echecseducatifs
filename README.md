@@ -520,7 +520,10 @@ fenêtre de fin d'épreuve dans les jeux).
   entrouvert, ouvert avec le trésor, ouvert et vide ; détourés et alignés sur le socle ; sources dans
   `outils/logos/sources/coffres/`). À l'ouverture, le coffre fermé tremble, s'entrouvre puis s'ouvre en grand sur le
   trésor, avec une aura dorée qui tourne, des étincelles et un son de « grâce » (`Sons.grace` : un petit chœur
-  « aaah » et des clochettes qui montent, avec de l'écho). La barre du haut (niveau, XP, pièces, boosters) reste collée en haut de
+  « aaah » et des clochettes qui montent, avec de l'écho). Le grand coffre de fin de chapitre a son propre son, plus
+  grandiose : un roulement de tambour pendant qu'il tremble (`Sons.roulement`), puis un coup de timbale, une cymbale,
+  le chœur sur deux accords (« A-men »), une cascade d'étincelles et de grandes cloches (`Sons.grace(true)`).
+  Page de démonstration (non reliée au site) : `aventure/coffre.html`. La barre du haut (niveau, XP, pièces, boosters) reste collée en haut de
   l'écran, le bandeau du chapitre dessous. Au retour d'une épreuve réussie, l'XP puis les pièces gagnées
   s'envolent vers leurs compteurs (mémorisées dans sessionStorage par la fenêtre de fin d'épreuve) ; de même les
   pièces d'un coffre. Après le dernier chapitre : « La suite du parcours est en construction ».

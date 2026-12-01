@@ -21,11 +21,13 @@
       <img class="coffre-anime" src="${IMAGE_COFFRE('ferme')}" alt="" draggable="false">
       <div class="etincelles" aria-hidden="true">${Array.from({ length: grand ? 22 : 14 }, (_, i) => `<i style="--a:${Math.round(360 * i / (grand ? 22 : 14) + Math.random() * 12)}deg;--d:${(0.15 + Math.random() * 0.35).toFixed(2)}s;--l:${Math.round(70 + Math.random() * 70)}px"></i>`).join('')}</div>`;
     scene.className = 'coffre-grand scene-coffre tremble';
+    // le grand coffre : un roulement de tambour pendant qu'il tremble
+    if (grand && window.Sons && window.Sons.roulement) window.Sons.roulement(reduit() ? 0.2 : 0.75);
     const img = scene.querySelector('.coffre-anime');
     setTimeout(() => {
       img.src = IMAGE_COFFRE('entrouvert');
       scene.classList.add('entrouvert');
-      if (window.Sons && window.Sons.grace) window.Sons.grace();
+      if (window.Sons && window.Sons.grace) window.Sons.grace(grand);
     }, reduit() ? 0 : 750);
     setTimeout(() => {
       img.src = IMAGE_COFFRE('ouvert');
