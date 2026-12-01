@@ -19,12 +19,15 @@ modifiée sans être réenregistrée est donc toujours lue, mais avec l'ancienne
 
 `phrases-fr.json` donne, pour chaque phrase, le texte du site (`texte`, d'où vient la clé) et ce qu'on fait dire à
 la voix (`dit`). Seuls, les chiffres et les lettres sont lus en anglais : on les écrit comme ils se prononcent
-(« A 1 » se dit « Ah un », « E 4 » « Euh quatre », « 5 parties » « cinq parties »). Le début d'un coup se dit en
-suspens (« Cavalier, »), la fin en descendant (« Effe trois. »).
+(« A 1 » se dit « Ah un », « E 4 » « Eux quatre », « H 8 » « Hache huit », « 5 parties » « cinq parties »). Essais
+ratés : « euh » rend la voix hésitante, « effe » et « ache » sont lus « effé » et « haché » ; « eux », « ef » et
+« hache » marchent. « Eux un » est écrit « Eux, un » pour éviter la liaison (« eux-z-un »). Le début d'un coup se
+dit en suspens (« Cavalier, »), la fin en descendant (« Ef trois. »).
 
 Pour économiser les crédits, on peut enregistrer plusieurs phrases d'un coup, séparées par une ligne vide, puis
 couper la prise avec `outils/voix/decouper.py` : au milieu des pauses, ou, si la voix enchaîne trop vite, avec les
-mots horodatés de la transcription ElevenLabs (`--mots`, gratuite), ou en choisissant les pauses les plus longues
+mots horodatés de la transcription ElevenLabs (`--mots` ; elle coûte des crédits, à peu près autant que
+la prise), ou en choisissant les pauses les plus longues
 qui donnent des morceaux de durée plausible.
 
 ## Après avoir changé un texte de Pom'

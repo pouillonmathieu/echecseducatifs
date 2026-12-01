@@ -564,13 +564,13 @@
  {
   "cle": "8de527e7",
   "texte": "Pion E prend",
-  "dit": "Pion euh prend,",
+  "dit": "Pion eux prend,",
   "jeu": "aveugle"
  },
  {
   "cle": "39776552",
   "texte": "Pion F prend",
-  "dit": "Pion effe prend,",
+  "dit": "Pion ef prend,",
   "jeu": "aveugle"
  },
  {
@@ -582,7 +582,7 @@
  {
   "cle": "bb6b9770",
   "texte": "Pion H prend",
-  "dit": "Pion ache prend,",
+  "dit": "Pion hache prend,",
   "jeu": "aveugle"
  },
  {
@@ -786,97 +786,97 @@
  {
   "cle": "07d1da03",
   "texte": "E 1",
-  "dit": "Euh un.",
+  "dit": "Eux, un.",
   "jeu": "aveugle"
  },
  {
   "cle": "08d1db96",
   "texte": "E 2",
-  "dit": "Euh deux.",
+  "dit": "Eux deux.",
   "jeu": "aveugle"
  },
  {
   "cle": "09d1dd29",
   "texte": "E 3",
-  "dit": "Euh trois.",
+  "dit": "Eux trois.",
   "jeu": "aveugle"
  },
  {
   "cle": "0ad1debc",
   "texte": "E 4",
-  "dit": "Euh quatre.",
+  "dit": "Eux quatre.",
   "jeu": "aveugle"
  },
  {
   "cle": "0bd1e04f",
   "texte": "E 5",
-  "dit": "Euh cinq.",
+  "dit": "Eux cinq.",
   "jeu": "aveugle"
  },
  {
   "cle": "0cd1e1e2",
   "texte": "E 6",
-  "dit": "Euh six.",
+  "dit": "Eux six.",
   "jeu": "aveugle"
  },
  {
   "cle": "0dd1e375",
   "texte": "E 7",
-  "dit": "Euh sept.",
+  "dit": "Eux sept.",
   "jeu": "aveugle"
  },
  {
   "cle": "0ed1e508",
   "texte": "E 8",
-  "dit": "Euh huit.",
+  "dit": "Eux huit.",
   "jeu": "aveugle"
  },
  {
   "cle": "61e788de",
   "texte": "F 1",
-  "dit": "Effe un.",
+  "dit": "Ef un.",
   "jeu": "aveugle"
  },
  {
   "cle": "60e7874b",
   "texte": "F 2",
-  "dit": "Effe deux.",
+  "dit": "Ef deux.",
   "jeu": "aveugle"
  },
  {
   "cle": "5fe785b8",
   "texte": "F 3",
-  "dit": "Effe trois.",
+  "dit": "Ef trois.",
   "jeu": "aveugle"
  },
  {
   "cle": "66e790bd",
   "texte": "F 4",
-  "dit": "Effe quatre.",
+  "dit": "Ef quatre.",
   "jeu": "aveugle"
  },
  {
   "cle": "65e78f2a",
   "texte": "F 5",
-  "dit": "Effe cinq.",
+  "dit": "Ef cinq.",
   "jeu": "aveugle"
  },
  {
   "cle": "64e78d97",
   "texte": "F 6",
-  "dit": "Effe six.",
+  "dit": "Ef six.",
   "jeu": "aveugle"
  },
  {
   "cle": "63e78c04",
   "texte": "F 7",
-  "dit": "Effe sept.",
+  "dit": "Ef sept.",
   "jeu": "aveugle"
  },
  {
   "cle": "5ae77dd9",
   "texte": "F 8",
-  "dit": "Effe huit.",
+  "dit": "Ef huit.",
   "jeu": "aveugle"
  },
  {
@@ -930,49 +930,49 @@
  {
   "cle": "96ea250c",
   "texte": "H 1",
-  "dit": "Ache un.",
+  "dit": "Hache un.",
   "jeu": "aveugle"
  },
  {
   "cle": "99ea29c5",
   "texte": "H 2",
-  "dit": "Ache deux.",
+  "dit": "Hache deux.",
   "jeu": "aveugle"
  },
  {
   "cle": "98ea2832",
   "texte": "H 3",
-  "dit": "Ache trois.",
+  "dit": "Hache trois.",
   "jeu": "aveugle"
  },
  {
   "cle": "93ea2053",
   "texte": "H 4",
-  "dit": "Ache quatre.",
+  "dit": "Hache quatre.",
   "jeu": "aveugle"
  },
  {
   "cle": "92ea1ec0",
   "texte": "H 5",
-  "dit": "Ache cinq.",
+  "dit": "Hache cinq.",
   "jeu": "aveugle"
  },
  {
   "cle": "95ea2379",
   "texte": "H 6",
-  "dit": "Ache six.",
+  "dit": "Hache six.",
   "jeu": "aveugle"
  },
  {
   "cle": "94ea21e6",
   "texte": "H 7",
-  "dit": "Ache sept.",
+  "dit": "Hache sept.",
   "jeu": "aveugle"
  },
  {
   "cle": "9fea3337",
   "texte": "H 8",
-  "dit": "Ache huit.",
+  "dit": "Hache huit.",
   "jeu": "aveugle"
  },
  {
@@ -1002,13 +1002,13 @@
  {
   "cle": "fecbdec4",
   "texte": "E,",
-  "dit": "Euh,",
+  "dit": "Eux,",
   "jeu": "aveugle"
  },
  {
   "cle": "20d2d00f",
   "texte": "F,",
-  "dit": "Effe,",
+  "dit": "Ef,",
   "jeu": "aveugle"
  },
  {
@@ -1020,7 +1020,7 @@
  {
   "cle": "a4eba4c1",
   "texte": "H,",
-  "dit": "Ache,",
+  "dit": "Hache,",
   "jeu": "aveugle"
  },
  {

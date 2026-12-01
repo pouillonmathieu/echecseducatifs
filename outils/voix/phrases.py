@@ -61,7 +61,7 @@ def en_lettres(t, langue='fr'):
     return re.sub(r'\b\d\b', lambda m: CHIFFRES[langue][int(m.group())], t)
 
 
-LETTRES = {'A': 'ah', 'B': 'bé', 'C': 'cé', 'D': 'dé', 'E': 'euh', 'F': 'effe', 'G': 'gé', 'H': 'ache'}
+LETTRES = {'A': 'ah', 'B': 'bé', 'C': 'cé', 'D': 'dé', 'E': 'eux', 'F': 'ef', 'G': 'gé', 'H': 'hache'}
 
 
 def coordonnees(t):
@@ -121,6 +121,7 @@ def principal():
                 fin = re.fullmatch(r'[A-H] [1-8]|Petit roque|Grand roque|promotion .*|échec.*', n)
                 dit = en_lettres(coordonnees(dit if dit.endswith(',') else dit + ('.' if fin else ',')))
                 dit = dit[0].upper() + dit[1:]
+                dit = dit.replace('Eux un', 'Eux, un')  # pas de liaison « eux-z-un »
                 phrases.append({'cle': fnv(n), 'texte': n, 'dit': dit, 'jeu': 'aveugle'})
     sortie = RACINE / f'outils/voix/phrases-{LANGUE}.json'
     sortie.write_text(json.dumps(phrases, indent=1, ensure_ascii=False) + '\n')
