@@ -56,6 +56,6 @@ chevalet) et le brouillon (`sources/cases-brouillon.jpg` : le faux Pom' montre l
 Pom' de face, sans bras, au même placement que pour Note le coup (le faux Pom' est le même), avec des **yeux de 3/4**
 tournés vers le tableau (`pose.troisQuarts` dans `pom-pose.js` : les yeux glissent vers la droite du visage, l'œil
 éloigné s'aplatit, les pupilles regardent à droite) : pose
-`{ sansBras: 1, troisQuarts: { dx: 24, sx: 0.62, pupille: 10, dxLoin: -4 } }`. Les bras, les gants et la baguette du
+`{ sansBras: 1, troisQuarts: { dx: 22, sx: 0.66, pupille: 9, dxLoin: -6, sxPres: 0.82 } }` (l'œil proche un peu ovale aussi). Les bras, les gants et la baguette du
 brouillon (zones `0,500,240,742;0,500,262,700;236,690,261,711,c;0,500,320,560;0,560,296,622;468,556,500,630;500,340,1024,620;540,620,1024,720` : le bras et le gant de gauche, avec le bout du pouce, gant seul ; le bras droit depuis le
 corps, et la baguette ; sans les bords du corps du faux Pom'). Puis `illustration.py` → `jeux/cases/logo.webp`.

@@ -18,7 +18,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
     clone.querySelectorAll('#pom-ombre').forEach(e => e.remove());
     // de dos (pose.dos) : sans visage, ni goutte, ni reflet de la pomme
     if (pose.dos) clone.querySelectorAll('#pom-visage, #pom-goutte-gene, #pom-question, #pom-tete .eclat').forEach(e => e.remove());
-    // les yeux de 3/4 (pose.troisQuarts = { dx, sx, pupille }) : Pom' tourne la tête vers la droite de l'image ; les
+    // les yeux de 3/4 (pose.troisQuarts = { dx, sx, pupille, dxLoin, sxPres }) : Pom' tourne la tête vers la droite de l'image ; les
     // deux yeux glissent de dx vers la droite du visage, l'œil éloigné (à droite) s'aplatit (largeur sx), et les
     // pupilles regardent à droite (pupille : leur décalage depuis le centre de l'œil)
     const tq = pose.troisQuarts;
@@ -33,9 +33,10 @@ const { chromium } = require('playwright'); const fs = require('fs');
         const pup = oeil.querySelector('.pupille-oeil'), pc = pup.querySelector('.pupille');
         pup.setAttribute('style', (pup.getAttribute('style') || '').replace(/transform:[^;]*;?/, ''));
         pup.setAttribute('transform', `translate(${cx + tq.pupille - +pc.getAttribute('cx')} ${cy + 3 - +pc.getAttribute('cy')})`);
-        const tr = loin ? `translate(${tq.dx + (tq.dxLoin || 0)} 0) translate(${cx} ${cy}) scale(${tq.sx} 1) translate(${-cx} ${-cy})` : `translate(${tq.dx} 0)`;
-        envelopper(oeil, tr);
-        envelopper(clone.querySelector('#' + sid), loin ? `translate(${tq.dx + (tq.dxLoin || 0)} 0) translate(${cx} 288) scale(${tq.sx} 1) translate(${-cx} -288)` : `translate(${tq.dx} 0)`);
+        // (l'œil proche s'aplatit un peu aussi : sxPres, 1 par défaut)
+        const ex = loin ? tq.dx + (tq.dxLoin || 0) : tq.dx, sx = loin ? tq.sx : (tq.sxPres || 1);
+        envelopper(oeil, `translate(${ex} 0) translate(${cx} ${cy}) scale(${sx} 1) translate(${-cx} ${-cy})`);
+        envelopper(clone.querySelector('#' + sid), `translate(${ex} 0) translate(${cx} 288) scale(${sx} 1) translate(${-cx} -288)`);
       }
     }
     // sans bras (pose.sansBras) : on colle d'autres bras par-dessus (les mains d'un brouillon)
