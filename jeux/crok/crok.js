@@ -190,6 +190,7 @@
     $('nb-coups').parentElement.classList.toggle('depasse', joues > jeu.enigme.optimal);
     $('nb-pommes').textContent = restantes().length;
     $('btn-annuler').disabled = joues < 1 || jeu.fini;
+    $('btn-annuler-defi').disabled = joues < 1 || jeu.fini;
     $('btn-recommencer').disabled = joues < 1 && !jeu.solution;
     $('btn-solution').disabled = jeu.fini;
     $('btn-passer').disabled = jeu.fini;
@@ -316,8 +317,9 @@
     }, 650);
   }
 
+  // (dans l'aventure, on peut aussi reprendre un coup pendant le défi)
   function annuler() {
-    if (jeu.mode !== 'libre' || jeu.parcours.length < 2 || jeu.fini || jeu.anim) return;
+    if ((jeu.mode !== 'libre' && !AV) || jeu.parcours.length < 2 || jeu.fini || jeu.anim) return;
     jeu.parcours.pop();
     dessiner(); // (la pomme croquée au dernier coup revient)
     Sons.retire();
@@ -376,14 +378,20 @@
     $('verdict').innerHTML = (ok ? ICONE_JUSTE : ICONE_FAUX) +
       `<span>${tempsEcoule ? t('Temps écoulé !', 'Time\'s up!') : n === null ? t('Passé', 'Skipped') : ok ? t('Parfait !', 'Perfect!') : t('Tout croqué !', 'All munched!')}</span>`;
     $('retour-detail').innerHTML = EN
-      ? (n === null ? `It could be done in <b>${opt} moves</b>, one per apple (dotted line).`
-        : ok ? `${opt} moves, one per apple: you can't do better.` : `${n} moves, but it could be done in <b>${opt}</b>, one per apple.`)
-      : n === null ? `On pouvait le faire en <b>${opt} coups</b>, un par pomme (en pointillé).`
-        : ok ? `${opt} coups, un par pomme : impossible de faire mieux.` : `${n} coups, mais on pouvait le faire en <b>${opt}</b>, un par pomme.`;
+      ? (n === null ? `It could be done in <b>${opt} moves</b>, one per apple: follow the numbers.`
+        : ok ? `${opt} moves, one per apple: you can't do better.` : `${n} moves, but it could be done in <b>${opt}</b>, one per apple: follow the numbers.`)
+      : n === null ? `On pouvait le faire en <b>${opt} coups</b>, un par pomme : suis les numéros.`
+        : ok ? `${opt} coups, un par pomme : impossible de faire mieux.` : `${n} coups, mais on pouvait le faire en <b>${opt}</b>, un par pomme : suis les numéros.`;
     $('retour').className = `retour ${ok ? 'juste' : 'faux'}`;
     $('retour').hidden = false;
     // pas fini : on montre le chemin le plus court depuis là où en est la pièce
     if (n === null && restantes().length) jeu.solution = [...jeu.parcours, ...solution(jeu.enigme.piece, ici(), restantes())];
+    // tout croqué, mais en trop de coups : on remet les pommes et on montre le plus court, depuis le départ
+    if (n !== null && !ok) {
+      jeu.parcours = [jeu.enigme.depart];
+      dessiner();
+      jeu.solution = [jeu.enigme.depart, ...solution(jeu.enigme.piece, jeu.enigme.depart, jeu.enigme.pommes)];
+    }
     majMarques();
     $('btn-suivant').firstChild.textContent = defi.numero === NB_DEFIS - 1 ? t('Voir le résultat ', 'See the result ') : t('Suivant ', 'Next ');
     $('btn-suivant').focus({ preventScroll: true });
@@ -482,6 +490,8 @@
     },
   });
   $('btn-annuler').addEventListener('click', annuler);
+  $('btn-annuler-defi').addEventListener('click', annuler);
+  $('btn-annuler-defi').hidden = !AV; // (dans l'aventure seulement)
   $('btn-recommencer').addEventListener('click', () => { if (!jeu.anim) demarrer(); });
   $('btn-solution').addEventListener('click', () => window.Pom?.eureka());
   $('btn-solution').addEventListener('click', montrerSolution);

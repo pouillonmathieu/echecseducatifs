@@ -465,6 +465,7 @@
     $('nb-coups').textContent = joues;
     $('nb-coups').parentElement.classList.toggle('depasse', joues > jeu.laby.optimal);
     $('btn-annuler').disabled = joues < 1 || jeu.fini;
+    $('btn-annuler-defi').disabled = joues < 1 || jeu.fini;
     $('btn-recommencer').disabled = joues < 1 && !jeu.solution;
     $('btn-solution').disabled = jeu.fini;
     $('btn-passer').disabled = jeu.fini;
@@ -640,8 +641,9 @@
     }, 450);
   }
 
+  // (dans l'aventure, on peut aussi reprendre un coup pendant le défi)
   function annuler() {
-    if (jeu.mode !== 'libre' || jeu.parcours.length < 2 || jeu.fini || jeu.anim) return;
+    if ((jeu.mode !== 'libre' && !AV) || jeu.parcours.length < 2 || jeu.fini || jeu.anim) return;
     jeu.parcours.pop();
     annotations.effacer();
     poserPiece(ici());
@@ -699,14 +701,20 @@
     $('verdict').innerHTML = (ok ? ICONE_JUSTE : ICONE_FAUX) +
       `<span>${tempsEcoule ? t('Temps écoulé !', 'Time\'s up!') : n === null ? t('Passé', 'Skipped') : ok ? t('Le plus court !', 'The shortest!') : t('Arrivé !', 'Made it!')}</span>`;
     $('retour-detail').innerHTML = EN
-      ? (n === null ? `The shortest path took <b>${opt} moves</b> (dotted line).`
-        : ok ? `${opt} move${opt > 1 ? 's' : ''}: you can't do better.` : `${n} moves, but it could be done in <b>${opt}</b>.`)
-      : n === null ? `Le chemin le plus court se faisait en <b>${opt} coups</b> (en pointillé).`
-        : ok ? `${opt} coup${opt > 1 ? 's' : ''} : impossible de faire mieux.` : `${n} coups, mais on pouvait le faire en <b>${opt}</b>.`;
+      ? (n === null ? `The shortest path took <b>${opt} moves</b>: follow the numbers.`
+        : ok ? `${opt} move${opt > 1 ? 's' : ''}: you can't do better.` : `${n} moves, but it could be done in <b>${opt}</b>: follow the numbers.`)
+      : n === null ? `Le chemin le plus court se faisait en <b>${opt} coups</b> : suis les numéros.`
+        : ok ? `${opt} coup${opt > 1 ? 's' : ''} : impossible de faire mieux.` : `${n} coups, mais on pouvait le faire en <b>${opt}</b> : suis les numéros.`;
     $('retour').className = `retour ${ok ? 'juste' : 'faux'}`;
     $('retour').hidden = false;
     // pas arrivé : on montre le chemin le plus court
     if (n === null) jeu.solution = [...jeu.parcours.slice(0, -1), ...chemin(jeu.laby.piece, ici(), jeu.laby.maison, jeu.laby.obstacles)];
+    // arrivé, mais en trop de coups : la pièce revient au départ, et on montre le plus court
+    if (n !== null && !ok) {
+      jeu.parcours = [jeu.laby.depart];
+      poserPiece(jeu.laby.depart);
+      jeu.solution = chemin(jeu.laby.piece, jeu.laby.depart, jeu.laby.maison, jeu.laby.obstacles);
+    }
     majMarques();
     $('btn-suivant').firstChild.textContent = defi.numero === NB_DEFIS - 1 ? t('Voir le résultat ', 'See the result ') : t('Suivant ', 'Next ');
     $('btn-suivant').focus({ preventScroll: true });
@@ -809,6 +817,8 @@
     if (c) toucher(c.dataset.case);
   });
   $('btn-annuler').addEventListener('click', annuler);
+  $('btn-annuler-defi').addEventListener('click', annuler);
+  $('btn-annuler-defi').hidden = !AV; // (dans l'aventure seulement)
   $('btn-recommencer').addEventListener('click', () => { if (!jeu.anim) demarrer(); });
   // Pom' a trouvé (la solution)
   $('btn-solution').addEventListener('click', () => window.Pom?.eureka());

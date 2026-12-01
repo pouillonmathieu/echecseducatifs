@@ -24,7 +24,9 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   cavalier) et un détour
   obligatoire. Les obstacles voisins se rejoignent (murs, mares, coulées, haies) et leur matière se change en cours
   de partie. On joue en touchant une case ou en faisant glisser la pièce. Mode libre (annuler, recommencer,
-  solution), défi (10 labyrinthes à faire par le chemin le plus court) et défi chrono (30 s par labyrinthe).
+  solution), défi (10 labyrinthes à faire par le chemin le plus court) et défi chrono (30 s par labyrinthe). En défi,
+  un labyrinthe passé, ou fait en trop de coups, montre le chemin le plus court (cases numérotées ; en trop de coups,
+  la pièce revient d'abord au départ). Crok'Pom' fait de même (les pommes reviennent).
 - **Capture le roi** (`jeux/roi/`) : le roi noir est seul sur l'échiquier ; avec une équipe blanche choisie par des
   icônes (deux tours ; une tour et deux fous ; une tour et deux cavaliers ; trois fous ; quatre fous ; roi et dame ; roi et tour ;
   roi et deux fous ; roi, fou et cavalier ; ou une au hasard), il faut le capturer en le moins de coups possible.
@@ -479,7 +481,7 @@ fenêtre de fin d'épreuve dans les jeux).
 
 - **Le chemin** (`CHAPITRES` dans `js/aventure.js`) : des chapitres (1. La tour, 2. Le fou, 3. Tours et fous), chacun
   une suite d'épreuves et de coffres. Une épreuve s'ouvre quand celle d'avant est réussie et que les coffres d'avant
-  sont ouverts (Pom' s'arrête devant un coffre, « Ouvre-moi ! ») ; on peut refaire les
+  sont ouverts (Pom' s'arrête devant un coffre : il faut l'ouvrir pour continuer) ; on peut refaire les
   épreuves réussies (pour plus d'étoiles). La dernière épreuve d'un chapitre a une couronne ; les révisions (épreuves
   d'un chapitre précédent) une petite flèche. Toucher une épreuve ouverte lance directement le jeu (pas de fenêtre
   intermédiaire) ; une épreuve fermée le dit dans une bulle. En revenant d'une épreuve, Pom' saute jusqu'à l'arrêt
@@ -488,7 +490,8 @@ fenêtre de fin d'épreuve dans les jeux).
 - **Les épreuves** : une leçon (la tour, le fou, le roi), ou un mini-jeu ouvert avec `?aventure=<id>` : ses réglages
   sont imposés (pas enregistrés), les choix au-dessus de l'échiquier, les défis, « Solution » et le retour à l'accueil
   disparaissent ; un bouton « carte » ramène à la carte. Crok'Pom' et le labyrinthe : un défi de 5 parties (ou labyrinthes) sans chrono
-  (réussi à partir de 3 ; 3, 4, 5 → 1, 2, 3 étoiles), avec la pièce et le niveau de l'épreuve. Comment ça s'appelle :
+  (réussi à partir de 3 ; 3, 4, 5 → 1, 2, 3 étoiles), avec la pièce et le niveau de l'épreuve ; on peut y annuler le
+  dernier coup (bouton « Annuler », dans l'aventure seulement). Comment ça s'appelle :
   les mots de l'épreuve, dans la langue du site (toujours réussi ; une étoile ne s'en va que pour 3 lettres fausses
   de suite). Capture le roi : une partie
   avec l'équipe et le niveau de l'épreuve (réussie si le roi est capturé ; étoiles du jeu). Tours contre fous : une
@@ -517,7 +520,9 @@ fenêtre de fin d'épreuve dans les jeux).
   2 à 4 coups), « Une seule de ces pièces noires peut être prise » (et elle la prend). Le fou : pareil, avec « Touche
   une case que ce fou ne pourra jamais atteindre » (l'autre couleur). Le roi : une case où il peut aller, le but de
   « Capture le roi », les cases attaquées, une case sûre pour le roi noir (il y va), le bord. Jamais de pion sur la
-  première ni la dernière rangée, et la pièce à prendre n'est jamais défendue. Les animations sont lentes (1,6 fois les durées écrites). Une erreur fait réessayer ; étoiles : 0 erreur 3, 1
+  première ni la dernière rangée, et la pièce à prendre n'est jamais défendue. La pièce qui joue se déplace de trois
+  façons : toucher sa case d'arrivée, la toucher puis toucher l'arrivée (clic-clic), ou la faire glisser
+  (`js/glisser.js`). Les animations sont lentes (1,6 fois les durées écrites). Une erreur fait réessayer ; étoiles : 0 erreur 3, 1
   erreur 2, sinon 1. « Revoir » rejoue l'animation.
 - **Les récompenses** : une épreuve réussie la première fois donne 10 XP par étoile + 10, et 5 pièces ; refaite, 5 XP
   par étoile. Le niveau suit la même règle que les jeux (niveau 2 à 40 XP, 3 à 160, 4 à 360…). Les coffres

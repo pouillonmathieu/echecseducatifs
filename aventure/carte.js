@@ -80,7 +80,7 @@
           b.className = `arret arret-coffre${x.grand ? ' grand' : ''}${ouvert ? ' ouvert' : pret ? ' pret' : ' ferme'}`;
           b.dataset.coffre = x.coffre;
           // le prochain arrêt est ce coffre : il faut l'ouvrir pour continuer
-          b.innerHTML = `<span class="rond">${coffre(ouvert, x.grand)}</span>` + (pret ? `<span class="bulle-depart">${t('Ouvre-moi !', 'Open me!')}</span>` : '');
+          b.innerHTML = `<span class="rond">${coffre(ouvert, x.grand)}</span>`;
           b.setAttribute('aria-label', ouvert ? t('Coffre ouvert', 'Opened chest') : pret ? t('Un coffre à ouvrir !', 'A chest to open!') : t('Un coffre, plus loin', 'A chest, further on'));
           noeuds.set(x.coffre, b);
         } else {

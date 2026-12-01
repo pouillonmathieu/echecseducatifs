@@ -109,12 +109,12 @@
     pointe.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, delay: duree - 100, fill: 'forwards' });
     return attendre(duree);
   }
-  // la pièce glisse de `a` à `b` (et prend ce qui s'y trouve)
-  async function glisser(a, b) {
+  // la pièce glisse de `a` à `b` (et prend ce qui s'y trouve) ; d'un coup si l'enfant l'y a déjà portée (instant)
+  async function glisser(a, b, instant = false) {
     const j = jeton;
     const piece = cellule(a).querySelector('.piece-e');
     const ra = cellule(a).getBoundingClientRect(), rb = cellule(b).getBoundingClientRect();
-    if (piece && !reduit()) {
+    if (piece && !reduit() && !instant) {
       cellule(a).style.zIndex = 5;
       const cases = Math.max(Math.abs(rb.left - ra.left), Math.abs(rb.top - ra.top)) / ra.width;
       await piece.animate([{ transform: 'translate(0, 0)' }, { transform: `translate(${rb.left - ra.left}px, ${rb.top - ra.top}px)` }],
@@ -374,6 +374,7 @@
     trouve = false;
     dessiner(question.pos);
     if (question.chemin) marquer(question.cible, 'l-ligne');
+    jouable();
     $('texte').innerHTML = question.question;
     parler(question.question);
     $('btn-revoir').hidden = true;
@@ -381,6 +382,7 @@
   }
   function bravo() {
     trouve = true;
+    jouable();
     Sons.juste();
     window.Pom && window.Pom.bonneReponse();
     $('retour').className = 'retour-lecon juste';
@@ -402,9 +404,19 @@
     parler(texte);
   }
   const PAS_LA = () => t('Pas là ! Essaie encore.', 'Not there! Try again.');
-  async function repondre(c) {
-    if (!question || trouve || occupe || c === question.de) return;
+  // la pièce qui joue : on peut la toucher (puis toucher sa case d'arrivée), ou la faire glisser
+  const bouge = (q) => q && (q.aller || q.chemin);
+  function jouable() {
+    plateau.querySelectorAll('.case-e.jouable').forEach((x) => x.classList.remove('jouable'));
+    if (bouge(question) && !trouve) { const el = cellule(question.de); if (el) el.classList.add('jouable'); }
+  }
+  async function repondre(c, instant = false) {
+    if (!question || trouve || occupe) return;
     const q = question, j = jeton;
+    // clic-clic : toucher la pièce la choisit (ou la repose)
+    if (c === q.de) { if (bouge(q)) cellule(c).classList.toggle('depart'); return; }
+    const choisie = plateau.querySelector('.case-e.depart');
+    if (choisie) choisie.classList.remove('depart');
     // jusqu'en haut : coup après coup, sur une case libre à sa portée
     if (q.chemin) {
       if (!portee(q.piece, q.de, position)[0].includes(c)) {
@@ -415,11 +427,12 @@
       }
       $('retour').hidden = true;
       occupe = true;
-      try { await glisser(q.de, c); } catch (err) { if (err !== ANNULEE) throw err; return; }
+      try { await glisser(q.de, c, instant); } catch (err) { if (err !== ANNULEE) throw err; return; }
       if (j !== jeton) return;
       occupe = false;
       q.de = c;
       marquer(q.cible, 'l-ligne');
+      jouable();
       if (q.cible.includes(c)) { cellule(c).classList.add('l-juste'); bravo(); }
       return;
     }
@@ -432,7 +445,7 @@
     if (q.aller) {
       if (q.danger) marquer(q.danger, 'l-danger');
       occupe = true;
-      try { await glisser(q.de, c); } catch (err) { if (err !== ANNULEE) throw err; return; }
+      try { await glisser(q.de, c, instant); } catch (err) { if (err !== ANNULEE) throw err; return; }
       if (j !== jeton) return;
       occupe = false;
       if (q.danger) marquer(q.danger, 'l-danger');
@@ -459,6 +472,8 @@
 
   // ---------- Branchements ----------
   plateau.addEventListener('click', (e) => { const c = e.target.closest('.case-e'); if (c) repondre(c.dataset.case); });
+  // glisser-déposer la pièce qui joue (js/glisser.js) ; un simple toucher reste un clic
+  window.Glisser({ plateau, prendre: (c) => bouge(question) && !trouve && !occupe && c === question.de, lacher: (de, vers) => repondre(vers, true) });
   $('btn-suivant').addEventListener('click', suivant);
   $('btn-revoir').addEventListener('click', () => { if (!estAction(numero)) etape(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.target.closest('button, a') && !$('btn-suivant').disabled) suivant(); });
