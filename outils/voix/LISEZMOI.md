@@ -1,7 +1,10 @@
 # La voix de Pom'
 
 Dans l'aventure, Pom' lit à voix haute ce qu'il dit, pour les enfants qui ne lisent pas encore : les leçons
-(`aventure/lecon.js`) et les tutoriels des jeux (`tutoriel()` dans `js/aventure.js`).
+(`aventure/lecon.js`) et les tutoriels des jeux (`tutoriel()` dans `js/aventure.js`). Sa voix lit aussi les mots
+français de « Comment ça s'appelle ? » (`jeux/mots/termes.js`) et les coups d'« À l'aveugle », faits de morceaux
+mis bout à bout (« Cavalier prend » + « F 3 » + « échec » : `morceaux()` dans `jeux/aveugle/voix.js`, joués à la
+suite par `Parole.enchainer`, avec Web Audio).
 
 Chaque phrase est enregistrée une fois pour toutes avec la voix « Benjamin » d'ElevenLabs (modèle `eleven_v4`,
 offre gratuite : usage non commercial, crédit « Voix de Pom' : ElevenLabs » en bas de la carte et des leçons). Les
@@ -11,6 +14,18 @@ fichiers sont dans `aventure/voix/<langue>/<clé>.mp3`. La clé vient du texte l
 `js/parole.js` calcule la clé de chaque phrase à dire. Si elle est dans `voix.json`, il joue le fichier ; sinon, il
 se rabat sur la synthèse vocale du navigateur (ou la voix du téléphone dans l'application Android). Une phrase
 modifiée sans être réenregistrée est donc toujours lue, mais avec l'ancienne voix.
+
+## Ce qu'on fait dire
+
+`phrases-fr.json` donne, pour chaque phrase, le texte du site (`texte`, d'où vient la clé) et ce qu'on fait dire à
+la voix (`dit`). Seuls, les chiffres et les lettres sont lus en anglais : on les écrit comme ils se prononcent
+(« A 1 » se dit « Ah un », « E 4 » « Euh quatre », « 5 parties » « cinq parties »). Le début d'un coup se dit en
+suspens (« Cavalier, »), la fin en descendant (« Effe trois. »).
+
+Pour économiser les crédits, on peut enregistrer plusieurs phrases d'un coup, séparées par une ligne vide, puis
+couper la prise avec `outils/voix/decouper.py` : au milieu des pauses, ou, si la voix enchaîne trop vite, avec les
+mots horodatés de la transcription ElevenLabs (`--mots`, gratuite), ou en choisissant les pauses les plus longues
+qui donnent des morceaux de durée plausible.
 
 ## Après avoir changé un texte de Pom'
 

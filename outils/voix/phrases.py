@@ -53,24 +53,79 @@ def deplier(t, valeurs):
         raise SystemExit(f'variable inconnue ${{{m.group(1)}}} dans : {t}')
     return [x for v in valeurs[m.group(1)] for x in deplier(t[:m.start()] + str(v) + t[m.end():], valeurs)]
 
-lecon = (RACINE / 'aventure/lecon.js').read_text()
-aventure = (RACINE / 'js/aventure.js').read_text()
-tuto = aventure[aventure.index('function tutoriel('):]
-tuto = tuto[:tuto.index('default: return null')]
-DEFIS = re.search(r'const DEFIS = (\d+)', aventure).group(1)
-REUSSITE = re.search(r'const REUSSITE = (\d+)', aventure).group(1)
+CHIFFRES = {'fr': ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf']}
 
-textes = []
-textes += chaines(lecon, [r'texte: t\(', r"questionPortee\('", r'question: t\(', r'explication', r"\$\('retour'\)\.(innerHTML|textContent) =", r'parler\('])
-textes += chaines(tuto, [r'\bt\('])  # dans le tutoriel, tout est dit
-valeurs = {'DEFIS': [DEFIS], 'REUSSITE': [REUSSITE], 'moi': ['les tours', 'les fous'] if not EN else ['']}
-vus, phrases = set(), []
-for t in textes:
-    for x in deplier(t, valeurs):
-        n = normaliser(x)
-        if n and n not in vus:
-            vus.add(n)
-            phrases.append({'cle': fnv(n), 'texte': n})
-sortie = RACINE / f'outils/voix/phrases-{LANGUE}.json'
-sortie.write_text(json.dumps(phrases, indent=1, ensure_ascii=False) + '\n')
-print(f'{len(phrases)} phrases, {sum(len(p["texte"]) for p in phrases)} caractères → {sortie.relative_to(RACINE)}')
+
+def en_lettres(t, langue='fr'):
+    """les chiffres en toutes lettres, pour la voix : « A 1 » serait lu « A one »"""
+    return re.sub(r'\b\d\b', lambda m: CHIFFRES[langue][int(m.group())], t)
+
+
+LETTRES = {'A': 'ah', 'B': 'bé', 'C': 'cé', 'D': 'dé', 'E': 'euh', 'F': 'effe', 'G': 'gé', 'H': 'ache'}
+
+
+def coordonnees(t):
+    """les lettres des colonnes comme on les dit en français (seules, elles sont lues en anglais)"""
+    return re.sub(r'\b[A-H]\b', lambda m: LETTRES[m.group()], t)
+
+
+def morceaux_aveugle():
+    """les morceaux dont « À l'aveugle » fait ses phrases : « Cavalier », « Cavalier prend », « Pion E prend », « F 3 »,
+    « B, » (pour distinguer deux pièces), « promotion en dame », « échec »…"""
+    noms = ['Roi', 'Dame', 'Tour', 'Fou', 'Cavalier', 'Pion']
+    l = list(noms) + [f'{n} prend' for n in noms[:-1]] + [f'Pion {c} prend' for c in 'ABCDEFGH'] + ['prend']
+    l += [f'{c} {r}' for c in 'ABCDEFGH' for r in '12345678']
+    l += [f'{c},' for c in 'ABCDEFGH'] + [f'{r},' for r in '12345678']
+    l += ['Petit roque', 'Grand roque'] + [f'promotion en {p}' for p in ['dame', 'tour', 'fou', 'cavalier']]
+    l += ['échec', 'échec et mat']
+    return l
+
+
+def principal():
+    lecon = (RACINE / 'aventure/lecon.js').read_text()
+    aventure = (RACINE / 'js/aventure.js').read_text()
+    tuto = aventure[aventure.index('function tutoriel('):]
+    tuto = tuto[:tuto.index('default: return null')]
+    DEFIS = re.search(r'const DEFIS = (\d+)', aventure).group(1)
+    REUSSITE = re.search(r'const REUSSITE = (\d+)', aventure).group(1)
+
+    textes = []
+    textes += chaines(lecon, [r'texte: t\(', r"questionPortee\('", r'question: t\(', r'explication', r"\$\('retour'\)\.(innerHTML|textContent) =", r'parler\('])
+    textes += chaines(tuto, [r'\bt\('])  # dans le tutoriel, tout est dit
+    valeurs = {'DEFIS': [DEFIS], 'REUSSITE': [REUSSITE], 'moi': ['les tours', 'les fous'] if not EN else ['']}
+    vus, phrases = set(), []
+    for t in textes:
+        for x in deplier(t, valeurs):
+            n = normaliser(x)
+            if n and n not in vus:
+                vus.add(n)
+                phrases.append({'cle': fnv(n), 'texte': n, 'dit': en_lettres(n) if not EN else n})
+    if not EN:
+        # « Comment ça s'appelle ? » : les mots français (jeux/mots/termes.js), lus quand on touche « Écouter »
+        import subprocess
+        mots = json.loads(subprocess.run(['node', '-e', """global.window={};require('./jeux/mots/termes.js');
+            console.log(JSON.stringify(window.TERMES_MOTS.map((x) => x.fr)))"""], cwd=RACINE, capture_output=True, text=True, check=True).stdout)
+        for det, mot in mots:
+            t = mot if not det else det + mot if det.endswith("'") else f'{det} {mot}'
+            n = normaliser(t)
+            if n not in vus:
+                vus.add(n)
+                phrases.append({'cle': fnv(n), 'texte': n, 'dit': n[0].upper() + n[1:] + ('' if n.endswith('!') else '.'), 'jeu': 'mots'})
+        # « À l'aveugle » : les coups sont dits en enchaînant des morceaux (jeux/aveugle/voix.js, morceaux())
+        for m in morceaux_aveugle():
+            n = normaliser(m)
+            if n not in vus:
+                vus.add(n)
+                # le début d'un coup se dit en suspens (« Cavalier, »), la fin en descendant (« F 3. », « échec. »)
+                dit = n[0].upper() + n[1:]
+                fin = re.fullmatch(r'[A-H] [1-8]|Petit roque|Grand roque|promotion .*|échec.*', n)
+                dit = en_lettres(coordonnees(dit if dit.endswith(',') else dit + ('.' if fin else ',')))
+                dit = dit[0].upper() + dit[1:]
+                phrases.append({'cle': fnv(n), 'texte': n, 'dit': dit, 'jeu': 'aveugle'})
+    sortie = RACINE / f'outils/voix/phrases-{LANGUE}.json'
+    sortie.write_text(json.dumps(phrases, indent=1, ensure_ascii=False) + '\n')
+    print(f'{len(phrases)} phrases, {sum(len(p["texte"]) for p in phrases)} caractères → {sortie.relative_to(RACINE)}')
+
+
+if __name__ == '__main__':
+    principal()

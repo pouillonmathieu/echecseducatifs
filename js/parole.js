@@ -6,6 +6,10 @@
    par la voix du téléphone.
    Réglage « Lire les textes à voix haute » : clé echecs.lecture (oui par défaut).
      Parole.dire(texte ou html)   lit le texte (coupe ce qui était en cours)
+     Parole.enchainer([morceaux], { langue, surDebut, surFin, sinon })
+                                  joue des morceaux enregistrés à la suite (« Comment ça s'appelle ? », « À
+                                  l'aveugle ») ; rend false si l'un manque (sans tenir compte du réglage)
+     Parole.precharger([morceaux], langue)
      Parole.arreter()
      Parole.actif                  le réglage (lecture et écriture)
      Parole.dispo                  on peut lire à voix haute sur cet appareil
@@ -18,13 +22,24 @@
   let actif = true;
   try { actif = localStorage.getItem('echecs.lecture') !== 'non'; } catch (e) { /* rien */ }
 
-  // ---- les enregistrements : la liste des clés (voix.json), chargée une fois ----
+  // ---- les enregistrements : pour chaque langue, la liste des clés (voix.json), chargée une fois ----
   const script = document.currentScript;
-  const DOSSIER = script && script.src ? new URL(`../aventure/voix/${EN ? 'en' : 'fr'}/`, script.src).href : null;
-  let liste = null; // les clés, une fois voix.json chargé
-  const enregistrees = (DOSSIER
-    ? fetch(DOSSIER + 'voix.json').then((r) => (r.ok ? r.json() : [])).then((l) => new Set(l)).catch(() => new Set())
-    : Promise.resolve(new Set())).then((l) => (liste = l));
+  const RACINE_VOIX = script && script.src ? new URL('../aventure/voix/', script.src).href : null;
+  const listes = {}; // langue -> { set (une fois chargée), promesse }
+  function listePour(l) {
+    if (!listes[l]) {
+      const x = listes[l] = { set: null };
+      x.promesse = (RACINE_VOIX
+        ? fetch(`${RACINE_VOIX}${l}/voix.json`).then((r) => (r.ok ? r.json() : [])).then((k) => new Set(k)).catch(() => new Set())
+        : Promise.resolve(new Set())).then((k) => (x.set = k));
+    }
+    return listes[l];
+  }
+  const ICI = EN ? 'en' : 'fr';
+  const DOSSIER = RACINE_VOIX ? `${RACINE_VOIX}${ICI}/` : null;
+  const enregistrees = listePour(ICI).promesse;
+  let liste = null; // les clés de la langue de la page, une fois voix.json chargé
+  enregistrees.then((l) => (liste = l));
   const lecteur = new Audio();
   lecteur.preload = 'auto';
 
@@ -64,9 +79,68 @@
     synthese.speak(u);
   }
 
+  // ---- enchaîner des morceaux enregistrés (« Cavalier prend » + « F 3 » + « échec »), avec Web Audio ----
+  // Les morceaux gardent un peu de silence au début et à la fin : on les fait se chevaucher un peu.
+  const CHEVAUCHEMENT = 0.08;
+  let ctxA = null, sources = [];
+  const tampons = new Map(); // adresse -> promesse du son décodé
+  function contexteAudio() {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!ctxA && C) ctxA = new C();
+    if (ctxA && ctxA.state === 'suspended') ctxA.resume().catch(() => {});
+    return ctxA;
+  }
+  function tampon(adresse) {
+    if (!tampons.has(adresse)) {
+      const p = fetch(adresse).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then((b) => new Promise((ok, ko) => contexteAudio().decodeAudioData(b, ok, ko)));
+      p.catch(() => tampons.delete(adresse));
+      tampons.set(adresse, p);
+    }
+    return tampons.get(adresse);
+  }
+  const adresses = (morceaux, langue) => {
+    const l = listePour(langue).set;
+    if (!l || !RACINE_VOIX) return null;
+    const cles = morceaux.map((m) => cle(texte(m)));
+    return cles.every((k) => l.has(k)) ? cles.map((k) => `${RACINE_VOIX}${langue}/${k}.mp3`) : null;
+  };
+  // rend false (sans rien jouer) si un morceau n'est pas enregistré, ou si la liste n'est pas encore chargée :
+  // l'appelant le dit alors autrement. sinon() est appelé si les fichiers ne se chargent pas.
+  function enchainer(morceaux, { langue = ICI, surDebut, surFin, sinon } = {}) {
+    const a = adresses(morceaux, langue);
+    if (!a || !contexteAudio()) return false;
+    couper();
+    const moi = tour;
+    Promise.all(a.map(tampon)).then((sons) => {
+      if (moi !== tour) return;
+      let t = ctxA.currentTime + 0.03;
+      sons.forEach((son, i) => {
+        const s = ctxA.createBufferSource();
+        s.buffer = son;
+        s.connect(ctxA.destination);
+        s.start(t);
+        sources.push(s);
+        t += son.duration - (i < sons.length - 1 ? CHEVAUCHEMENT : 0);
+        if (i === sons.length - 1) s.onended = () => { if (moi === tour) { fin(); if (surFin) surFin(); } };
+      });
+      debut();
+      if (surDebut) surDebut();
+    }).catch(() => { if (moi === tour && sinon) sinon(); });
+    return true;
+  }
+  // charger d'avance des morceaux (le premier coup est ainsi dit sans attendre)
+  function precharger(morceaux, langue = ICI) {
+    listePour(langue).promesse.then(() => { const a = adresses(morceaux, langue); if (a && contexteAudio()) a.forEach(tampon); });
+  }
+  // iPhone, iPad : le son de Web Audio n'est permis qu'après un geste ; on le débloque au premier toucher
+  window.addEventListener('pointerdown', () => { if (ctxA) contexteAudio(); }, true);
+
   let enAttente = null, aParle = false, tour = 0;
   function couper() {
     tour++;
+    sources.forEach((s) => { try { s.stop(); } catch (e) { /* déjà fini */ } });
+    sources = [];
     lecteur.pause();
     if (synthese) synthese.cancel();
     fin();
@@ -99,7 +173,7 @@
   }, true);
 
   window.Parole = {
-    dire, arreter: couper,
+    dire, arreter: couper, enchainer, precharger,
     get dispo() { return !!DOSSIER || !!synthese; },
     get actif() { return actif; },
     set actif(v) {

@@ -1,6 +1,8 @@
 /* À l'aveugle : la voix.
-   - lire(san) : dit un coup à voix haute (synthèse vocale du navigateur ; dans l'application Android, la voix du
-     téléphone, voir android/…/appli.js) : « Cavalier F 3 », « Pion E prend D 5, échec », « Petit roque »…
+   - lire(san) : dit un coup à voix haute : « Cavalier F 3 », « Pion E prend D 5, échec », « Petit roque »… En
+     français, avec la voix de Pom' (des morceaux enregistrés mis bout à bout, morceaux() ; js/parole.js) ; sinon,
+     ou pour un coup qui ne se découpe pas, la synthèse vocale du navigateur (dans l'application Android, la voix du
+     téléphone, voir android/…/appli.js).
    - ecouter() : la dictée (reconnaissance vocale du navigateur, ou du téléphone dans l'application) ; rend les
      phrases entendues (plusieurs possibilités, de la plus probable à la moins probable).
    - versNotation(phrase) : une phrase entendue -> une notation à essayer, en lettres anglaises (« Nf3 », « exd5 »,
@@ -38,7 +40,42 @@
     const nom = (v) => v.lang.replace('_', '-').toLowerCase();
     return voix.find((v) => nom(v) === LANGUE.toLowerCase()) || voix.find((v) => nom(v).split('-')[0] === LANGUE.slice(0, 2)) || null;
   }
+  // Les morceaux enregistrés d'un coup, dans la voix de Pom' (js/parole.js, outils/voix/) : « Cavalier prend » +
+  // « F 3 » + « échec ». null si le coup ne se découpe pas ainsi (une pièce désignée par sa case de départ, rare).
+  function morceaux(san) {
+    const fin = san.endsWith('#') ? ['échec et mat'] : san.endsWith('+') ? ['échec'] : [];
+    const s = san.replace(/[+#]/g, '');
+    if (s === 'O-O') return ['Petit roque', ...fin];
+    if (s === 'O-O-O') return ['Grand roque', ...fin];
+    const m = s.match(/^([KQRBN])?([a-h])?([1-8])?(x)?([a-h][1-8])(?:=([QRBN]))?$/);
+    if (!m) return null;
+    const [, piece, col, rang, prise, arrivee, promo] = m;
+    const l = [];
+    if (!piece) l.push(prise ? `Pion ${(col || '').toUpperCase()} prend` : 'Pion');
+    else if (col && rang) return null;
+    else if (col || rang) l.push(NOMS[piece], `${(col || '').toUpperCase()}${rang || ''},`, ...(prise ? ['prend'] : []));
+    else l.push(prise ? `${NOMS[piece]} prend` : NOMS[piece]);
+    l.push(caseDite(arrivee));
+    if (promo) l.push(`promotion ${PROMO[promo]}`);
+    return [...l, ...fin];
+  }
+  // tous les morceaux, chargés d'avance : le premier coup de l'ordinateur est dit sans attendre
+  if (!EN && window.Parole) {
+    const tous = ['Roi', 'Dame', 'Tour', 'Fou', 'Cavalier', 'Pion', 'prend', 'Petit roque', 'Grand roque', 'échec', 'échec et mat'];
+    for (const n of ['Roi', 'Dame', 'Tour', 'Fou', 'Cavalier']) tous.push(`${n} prend`);
+    for (const c of 'ABCDEFGH') { tous.push(`Pion ${c} prend`, `${c},`); for (let r = 1; r <= 8; r++) tous.push(`${c} ${r}`); }
+    for (let r = 1; r <= 8; r++) tous.push(`${r},`);
+    for (const p of Object.values(PROMO)) tous.push(`promotion ${p}`);
+    window.Parole.precharger(tous);
+  }
+
   function lire(san) {
+    const P = window.Parole;
+    const m = !EN && P ? morceaux(san) : null;
+    if (m && P.enchainer(m, { sinon: () => synthetiser(san) })) return;
+    synthetiser(san);
+  }
+  function synthetiser(san) {
     if (!parole) return;
     parole.cancel();
     const u = new SpeechSynthesisUtterance(enMots(san));

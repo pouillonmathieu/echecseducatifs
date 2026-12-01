@@ -82,8 +82,9 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   Une lettre fausse n'est pas posée ; après 3 erreurs elle apparaît en pâle. « Indice » ne garde sur le clavier que les
   lettres du mot ; « Solution » montre le mot. Mode libre : une série = tous les mots du niveau, avec un bilan à la
   fin ; défi (10 mots, sans indice, « Passer » compte comme raté) et défi chrono (30 s par mot).
-  Le mot est lu à voix haute juste après le son de réussite (synthèse vocale du navigateur, si le son est activé) ;
-  le bouton haut-parleur le lit à tout moment (grisé si l'appareil n'a pas de voix pour la langue).
+  Le mot est lu à voix haute juste après le son de réussite (si le son est activé) ; le bouton haut-parleur le lit à
+  tout moment. En français, c'est la voix de Pom', enregistrée (`outils/voix/`) ; dans les autres langues, la synthèse
+  vocale du navigateur (bouton grisé si l'appareil n'a pas de voix pour la langue).
   Les termes sont dans `jeux/mots/termes.js` (les termes difficiles en arabe, hindi et mandarin sont à faire relire).
 - **La balance** (`jeux/balance/`) : poser des pièces de chaque côté d'une balance qui penche selon leur valeur
   (pion 1, cavalier 3, fou 3, tour 5, dame 9). Mode libre, défis (10 balances à équilibrer) et défis chrono (20 s par balance).
@@ -225,7 +226,9 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   navigateurs, alors on recommence sans ; application Android 13+ : `EXTRA_BIASING_STRINGS`). Le coup compris est écrit
   dans la case, avec ce qui a été entendu, et on appuie sur « Jouer ». Un coup impossible ou ambigu est expliqué. Les coups de l'ordinateur
   s'écrivent sur la feuille et sont lus à voix haute (réglage « Lire les coups de l'ordinateur », le haut-parleur les
-  répète). La feuille de partie n'a pas d'en-tête (pas de rois blanc et noir, contrairement à « Note le coup »).
+  répète). En français, avec la voix de Pom' : des morceaux enregistrés mis bout à bout (« Cavalier prend » + « F 3 »
+  + « échec » ; `morceaux()` dans `jeux/aveugle/voix.js`, `Parole.enchainer`), chargés d'avance ; un coup qui ne se
+  découpe pas ainsi (pièce désignée par sa case de départ complète, très rare) passe par la synthèse vocale. La feuille de partie n'a pas d'en-tête (pas de rois blanc et noir, contrairement à « Note le coup »).
   La partie en cours est gardée dans le navigateur dès que le joueur a joué un coup (réglage « Garder la partie en
   cours », activé par défaut ; clé `echecs.aveugle.partie`) : en revenant, une fenêtre propose de la continuer ou d'en
   commencer une nouvelle. Le niveau et la couleur choisis sont gardés aussi. Reprendre son coup, abandonner, nouvelle partie ; à la fin, l'échiquier est montré (victoire 3 étoiles,

@@ -1,202 +1,1122 @@
 [
  {
   "cle": "9c8e34ca",
-  "texte": "Voici la tour ! Elle ressemble au donjon d'un château fort."
+  "texte": "Voici la tour ! Elle ressemble au donjon d'un château fort.",
+  "dit": "Voici la tour ! Elle ressemble au donjon d'un château fort."
  },
  {
   "cle": "875b5552",
-  "texte": "La tour se déplace tout droit : vers le haut, vers le bas, à gauche ou à droite."
+  "texte": "La tour se déplace tout droit : vers le haut, vers le bas, à gauche ou à droite.",
+  "dit": "La tour se déplace tout droit : vers le haut, vers le bas, à gauche ou à droite."
  },
  {
   "cle": "17c61cc4",
-  "texte": "Elle va aussi loin qu'elle veut, en un seul coup ! Toutes ces cases sont à sa portée."
+  "texte": "Elle va aussi loin qu'elle veut, en un seul coup ! Toutes ces cases sont à sa portée.",
+  "dit": "Elle va aussi loin qu'elle veut, en un seul coup ! Toutes ces cases sont à sa portée."
  },
  {
   "cle": "2473e044",
-  "texte": "Une colonne va de haut en bas, une rangée de gauche à droite. La tour glisse sur sa colonne et sur sa rangée."
+  "texte": "Une colonne va de haut en bas, une rangée de gauche à droite. La tour glisse sur sa colonne et sur sa rangée.",
+  "dit": "Une colonne va de haut en bas, une rangée de gauche à droite. La tour glisse sur sa colonne et sur sa rangée."
  },
  {
   "cle": "51089e97",
-  "texte": "Elle ne saute jamais par-dessus une pièce : elle s'arrête avant ses amies… mais elle peut prendre une pièce adverse, en se posant à sa place."
+  "texte": "Elle ne saute jamais par-dessus une pièce : elle s'arrête avant ses amies… mais elle peut prendre une pièce adverse, en se posant à sa place.",
+  "dit": "Elle ne saute jamais par-dessus une pièce : elle s'arrête avant ses amies… mais elle peut prendre une pièce adverse, en se posant à sa place."
  },
  {
   "cle": "d56671c2",
-  "texte": "Touche une case où la tour peut aller."
+  "texte": "Touche une case où la tour peut aller.",
+  "dit": "Touche une case où la tour peut aller."
  },
  {
   "cle": "5447d979",
-  "texte": "Attention aux autres pièces ! Touche une case où la tour peut aller."
+  "texte": "Attention aux autres pièces ! Touche une case où la tour peut aller.",
+  "dit": "Attention aux autres pièces ! Touche une case où la tour peut aller."
  },
  {
   "cle": "dbda6a45",
-  "texte": "Voici le fou ! Il porte un chapeau pointu, avec une petite fente."
+  "texte": "Voici le fou ! Il porte un chapeau pointu, avec une petite fente.",
+  "dit": "Voici le fou ! Il porte un chapeau pointu, avec une petite fente."
  },
  {
   "cle": "5da3dca6",
-  "texte": "Le fou se déplace en diagonale : en biais, comme une glissade sur un toit."
+  "texte": "Le fou se déplace en diagonale : en biais, comme une glissade sur un toit.",
+  "dit": "Le fou se déplace en diagonale : en biais, comme une glissade sur un toit."
  },
  {
   "cle": "46148f74",
-  "texte": "Lui aussi va aussi loin qu'il veut, en un seul coup."
+  "texte": "Lui aussi va aussi loin qu'il veut, en un seul coup.",
+  "dit": "Lui aussi va aussi loin qu'il veut, en un seul coup."
  },
  {
   "cle": "7ac748c2",
-  "texte": "Regarde : toutes ses cases ont la même couleur ! Une diagonale, c'est une ligne de cases en biais. Un fou né sur une case foncée reste toujours sur les cases foncées."
+  "texte": "Regarde : toutes ses cases ont la même couleur ! Une diagonale, c'est une ligne de cases en biais. Un fou né sur une case foncée reste toujours sur les cases foncées.",
+  "dit": "Regarde : toutes ses cases ont la même couleur ! Une diagonale, c'est une ligne de cases en biais. Un fou né sur une case foncée reste toujours sur les cases foncées."
  },
  {
   "cle": "52028f29",
-  "texte": "Comme la tour, il ne saute jamais par-dessus une pièce, et il prend une pièce adverse en se posant à sa place."
+  "texte": "Comme la tour, il ne saute jamais par-dessus une pièce, et il prend une pièce adverse en se posant à sa place.",
+  "dit": "Comme la tour, il ne saute jamais par-dessus une pièce, et il prend une pièce adverse en se posant à sa place."
  },
  {
   "cle": "7c29d5ba",
-  "texte": "Touche une case où le fou peut aller."
+  "texte": "Touche une case où le fou peut aller.",
+  "dit": "Touche une case où le fou peut aller."
  },
  {
   "cle": "4e44c46b",
-  "texte": "Attention aux autres pièces ! Touche une case où le fou peut aller."
+  "texte": "Attention aux autres pièces ! Touche une case où le fou peut aller.",
+  "dit": "Attention aux autres pièces ! Touche une case où le fou peut aller."
  },
  {
   "cle": "b7b8a75f",
-  "texte": "Voici le roi, la pièce la plus importante du jeu ! Il porte une croix sur sa couronne."
+  "texte": "Voici le roi, la pièce la plus importante du jeu ! Il porte une croix sur sa couronne.",
+  "dit": "Voici le roi, la pièce la plus importante du jeu ! Il porte une croix sur sa couronne."
  },
  {
   "cle": "64c747c3",
-  "texte": "Il avance d'une seule case à la fois, dans toutes les directions."
+  "texte": "Il avance d'une seule case à la fois, dans toutes les directions.",
+  "dit": "Il avance d'une seule case à la fois, dans toutes les directions."
  },
  {
   "cle": "242f39e0",
-  "texte": "Aux échecs, on gagne en attrapant le roi adverse. Dans « Capture le roi », c'est toi le chasseur : avec tes pièces, attrape le roi noir !"
+  "texte": "Aux échecs, on gagne en attrapant le roi adverse. Dans « Capture le roi », c'est toi le chasseur : avec tes pièces, attrape le roi noir !",
+  "dit": "Aux échecs, on gagne en attrapant le roi adverse. Dans « Capture le roi », c'est toi le chasseur : avec tes pièces, attrape le roi noir !"
  },
  {
   "cle": "defb2a4e",
-  "texte": "Le roi noir ne va jamais sur une case attaquée par tes pièces : là, il serait pris. Les cases rouges lui sont interdites."
+  "texte": "Le roi noir ne va jamais sur une case attaquée par tes pièces : là, il serait pris. Les cases rouges lui sont interdites.",
+  "dit": "Le roi noir ne va jamais sur une case attaquée par tes pièces : là, il serait pris. Les cases rouges lui sont interdites."
  },
  {
   "cle": "eddda287",
-  "texte": "Pour l'attraper, coince-le contre un bord : plus il a peu de cases, plus il est facile à prendre !"
+  "texte": "Pour l'attraper, coince-le contre un bord : plus il a peu de cases, plus il est facile à prendre !",
+  "dit": "Pour l'attraper, coince-le contre un bord : plus il a peu de cases, plus il est facile à prendre !"
  },
  {
   "cle": "d9e5a015",
-  "texte": "Touche une case où ce roi peut aller."
+  "texte": "Touche une case où ce roi peut aller.",
+  "dit": "Touche une case où ce roi peut aller."
  },
  {
   "cle": "50597bbf",
-  "texte": "Elle s'arrête avant ses amies, et peut prendre une pièce adverse."
+  "texte": "Elle s'arrête avant ses amies, et peut prendre une pièce adverse.",
+  "dit": "Elle s'arrête avant ses amies, et peut prendre une pièce adverse."
  },
  {
   "cle": "2b0f09be",
-  "texte": "Une seule de ces pièces noires peut être prise. Touche-la !"
+  "texte": "Une seule de ces pièces noires peut être prise. Touche-la !",
+  "dit": "Une seule de ces pièces noires peut être prise. Touche-la !"
  },
  {
   "cle": "5f44c2d1",
-  "texte": "Le roi noir ne veut pas être pris. Touche une case où il peut aller sans danger."
+  "texte": "Le roi noir ne veut pas être pris. Touche une case où il peut aller sans danger.",
+  "dit": "Le roi noir ne veut pas être pris. Touche une case où il peut aller sans danger."
  },
  {
   "cle": "dee845d4",
-  "texte": "Les tours attaquent toute leur colonne et toute leur rangée."
+  "texte": "Les tours attaquent toute leur colonne et toute leur rangée.",
+  "dit": "Les tours attaquent toute leur colonne et toute leur rangée."
  },
  {
   "cle": "b70e7308",
-  "texte": "Bravo !"
+  "texte": "Bravo !",
+  "dit": "Bravo !"
  },
  {
   "cle": "3ce73fc3",
-  "texte": "Bravo ! Voici toutes les cases possibles."
+  "texte": "Bravo ! Voici toutes les cases possibles.",
+  "dit": "Bravo ! Voici toutes les cases possibles."
  },
  {
   "cle": "653a42c8",
-  "texte": "Pas celle-là : elle est hors de portée. Essaie encore !"
+  "texte": "Pas celle-là : elle est hors de portée. Essaie encore !",
+  "dit": "Pas celle-là : elle est hors de portée. Essaie encore !"
  },
  {
   "cle": "c8d638fe",
-  "texte": "Pas là ! Essaie encore."
+  "texte": "Pas là ! Essaie encore.",
+  "dit": "Pas là ! Essaie encore."
  },
  {
   "cle": "42c8059c",
-  "texte": "Voici Crok'Pom' ! Ta pièce a très faim : elle doit croquer toutes les pommes."
+  "texte": "Voici Crok'Pom' ! Ta pièce a très faim : elle doit croquer toutes les pommes.",
+  "dit": "Voici Crok'Pom' ! Ta pièce a très faim : elle doit croquer toutes les pommes."
  },
  {
   "cle": "5cdd179a",
-  "texte": "Touche une case pour déplacer la pièce. Quand elle s'arrête sur une pomme, crac, elle la croque ! Regarde."
+  "texte": "Touche une case pour déplacer la pièce. Quand elle s'arrête sur une pomme, crac, elle la croque ! Regarde.",
+  "dit": "Touche une case pour déplacer la pièce. Quand elle s'arrête sur une pomme, crac, elle la croque ! Regarde."
  },
  {
   "cle": "350cb184",
-  "texte": "Le but : un seul coup par pomme. Ici, tu vois les pommes qui restent, tes coups, et le moins possible."
+  "texte": "Le but : un seul coup par pomme. Ici, tu vois les pommes qui restent, tes coups, et le moins possible.",
+  "dit": "Le but : un seul coup par pomme. Ici, tu vois les pommes qui restent, tes coups, et le moins possible."
  },
  {
   "cle": "63cbc787",
-  "texte": "Tu vas jouer 5 parties. Réussis-en 3 pour gagner l'épreuve. À toi !"
+  "texte": "Tu vas jouer 5 parties. Réussis-en 3 pour gagner l'épreuve. À toi !",
+  "dit": "Tu vas jouer cinq parties. Réussis-en trois pour gagner l'épreuve. À toi !"
  },
  {
   "cle": "c2ae0e06",
-  "texte": "Voici le labyrinthe ! Ta pièce doit rentrer à sa maison."
+  "texte": "Voici le labyrinthe ! Ta pièce doit rentrer à sa maison.",
+  "dit": "Voici le labyrinthe ! Ta pièce doit rentrer à sa maison."
  },
  {
   "cle": "72dcf7fb",
-  "texte": "Les obstacles lui barrent la route : elle doit les contourner. Touche une case pour l'avancer. Regarde."
+  "texte": "Les obstacles lui barrent la route : elle doit les contourner. Touche une case pour l'avancer. Regarde.",
+  "dit": "Les obstacles lui barrent la route : elle doit les contourner. Touche une case pour l'avancer. Regarde."
  },
  {
   "cle": "cafd10db",
-  "texte": "Arrive par le chemin le plus court : le compteur te dit combien de coups il faut."
+  "texte": "Arrive par le chemin le plus court : le compteur te dit combien de coups il faut.",
+  "dit": "Arrive par le chemin le plus court : le compteur te dit combien de coups il faut."
  },
  {
   "cle": "0948ffe6",
-  "texte": "5 labyrinthes : réussis-en 3 pour gagner l'épreuve. À toi !"
+  "texte": "5 labyrinthes : réussis-en 3 pour gagner l'épreuve. À toi !",
+  "dit": "cinq labyrinthes : réussis-en trois pour gagner l'épreuve. À toi !"
  },
  {
   "cle": "6f7d4ee9",
-  "texte": "Regarde le dessin. Comment ça s'appelle ?"
+  "texte": "Regarde le dessin. Comment ça s'appelle ?",
+  "dit": "Regarde le dessin. Comment ça s'appelle ?"
  },
  {
   "cle": "01c885b2",
-  "texte": "Touche Écouter pour entendre le mot. Regarde."
+  "texte": "Touche Écouter pour entendre le mot. Regarde.",
+  "dit": "Touche Écouter pour entendre le mot. Regarde."
  },
  {
   "cle": "497aefd9",
-  "texte": "Puis écris-le avec les lettres du clavier. Regarde."
+  "texte": "Puis écris-le avec les lettres du clavier. Regarde.",
+  "dit": "Puis écris-le avec les lettres du clavier. Regarde."
  },
  {
   "cle": "317d06c7",
-  "texte": "Une lettre fausse ? La case tremble : essaie une autre lettre. À toi !"
+  "texte": "Une lettre fausse ? La case tremble : essaie une autre lettre. À toi !",
+  "dit": "Une lettre fausse ? La case tremble : essaie une autre lettre. À toi !"
  },
  {
   "cle": "4efd6d50",
-  "texte": "Capture le roi ! Avec tes pièces blanches, tu dois attraper le roi noir."
+  "texte": "Capture le roi ! Avec tes pièces blanches, tu dois attraper le roi noir.",
+  "dit": "Capture le roi ! Avec tes pièces blanches, tu dois attraper le roi noir."
  },
  {
   "cle": "3d8862bf",
-  "texte": "Touche une de tes pièces : ses cases s'allument. Puis touche la case où tu veux la jouer. Regarde."
+  "texte": "Touche une de tes pièces : ses cases s'allument. Puis touche la case où tu veux la jouer. Regarde.",
+  "dit": "Touche une de tes pièces : ses cases s'allument. Puis touche la case où tu veux la jouer. Regarde."
  },
  {
   "cle": "f6bc48e4",
-  "texte": "Le roi noir bouge à chaque coup. Coince-le contre un bord : quand il ne peut plus bouger, prends-le !"
+  "texte": "Le roi noir bouge à chaque coup. Coince-le contre un bord : quand il ne peut plus bouger, prends-le !",
+  "dit": "Le roi noir bouge à chaque coup. Coince-le contre un bord : quand il ne peut plus bouger, prends-le !"
  },
  {
   "cle": "73479268",
-  "texte": "Moins tu joues de coups, plus tu gagnes d'étoiles. À toi !"
+  "texte": "Moins tu joues de coups, plus tu gagnes d'étoiles. À toi !",
+  "dit": "Moins tu joues de coups, plus tu gagnes d'étoiles. À toi !"
  },
  {
   "cle": "70cf21fe",
-  "texte": "Tours contre fous ! Tu joues les tours : prends 3 fous avant qu'ils prennent 2 de tes tours."
+  "texte": "Tours contre fous ! Tu joues les tours : prends 3 fous avant qu'ils prennent 2 de tes tours.",
+  "dit": "Tours contre fous ! Tu joues les tours : prends trois fous avant qu'ils prennent deux de tes tours."
  },
  {
   "cle": "b9c96595",
-  "texte": "Tours contre fous ! Tu joues les fous : prends 2 tours avant qu'elles prennent 3 de tes fous."
+  "texte": "Tours contre fous ! Tu joues les fous : prends 2 tours avant qu'elles prennent 3 de tes fous.",
+  "dit": "Tours contre fous ! Tu joues les fous : prends deux tours avant qu'elles prennent trois de tes fous."
  },
  {
   "cle": "f62cdd34",
-  "texte": "Touche une de tes pièces : ses cases s'allument. Puis touche la case où la jouer. Regarde."
+  "texte": "Touche une de tes pièces : ses cases s'allument. Puis touche la case où la jouer. Regarde.",
+  "dit": "Touche une de tes pièces : ses cases s'allument. Puis touche la case où la jouer. Regarde."
  },
  {
   "cle": "96c677c6",
-  "texte": "Attention : une pièce sur une case rouge peut être prise. Garde tes pièces ensemble, pour qu'elles se protègent !"
+  "texte": "Attention : une pièce sur une case rouge peut être prise. Garde tes pièces ensemble, pour qu'elles se protègent !",
+  "dit": "Attention : une pièce sur une case rouge peut être prise. Garde tes pièces ensemble, pour qu'elles se protègent !"
  },
  {
   "cle": "cf0d672c",
-  "texte": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les tours !"
+  "texte": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les tours !",
+  "dit": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les tours !"
  },
  {
   "cle": "8a45da10",
-  "texte": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les fous !"
+  "texte": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les fous !",
+  "dit": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les fous !"
+ },
+ {
+  "cle": "17bae6eb",
+  "texte": "l'échiquier",
+  "dit": "L'échiquier.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "d5385ce8",
+  "texte": "le roi",
+  "dit": "Le roi.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "95a21553",
+  "texte": "la dame",
+  "dit": "La dame.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "dc932cf0",
+  "texte": "le fou",
+  "dit": "Le fou.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "454ef9ef",
+  "texte": "le cavalier",
+  "dit": "Le cavalier.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "dc81de04",
+  "texte": "la tour",
+  "dit": "La tour.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "73af33c4",
+  "texte": "le pion",
+  "dit": "Le pion.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "e353bda6",
+  "texte": "la case",
+  "dit": "La case.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "c1670d34",
+  "texte": "échec !",
+  "dit": "Échec !",
+  "jeu": "mots"
+ },
+ {
+  "cle": "bf027f99",
+  "texte": "échec et mat !",
+  "dit": "Échec et mat !",
+  "jeu": "mots"
+ },
+ {
+  "cle": "0ff4300a",
+  "texte": "les blancs",
+  "dit": "Les blancs.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "2195e37a",
+  "texte": "les noirs",
+  "dit": "Les noirs.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "1673e615",
+  "texte": "la pendule",
+  "dit": "La pendule.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "9c746962",
+  "texte": "le petit roque",
+  "dit": "Le petit roque.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "23f8cb30",
+  "texte": "le grand roque",
+  "dit": "Le grand roque.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "94bf5048",
+  "texte": "en passant",
+  "dit": "En passant.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "22237b90",
+  "texte": "la colonne",
+  "dit": "La colonne.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "791b8bf2",
+  "texte": "la rangée",
+  "dit": "La rangée.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "0c536c06",
+  "texte": "une fourchette",
+  "dit": "Une fourchette.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "cac1af9d",
+  "texte": "une enfilade",
+  "dit": "Une enfilade.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "c8970c14",
+  "texte": "un clouage",
+  "dit": "Un clouage.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "b8ca47fa",
+  "texte": "une ouverture",
+  "dit": "Une ouverture.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "e98dc1a8",
+  "texte": "une finale",
+  "dit": "Une finale.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "11352dbf",
+  "texte": "un fianchetto",
+  "dit": "Un fianchetto.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "e35760c6",
+  "texte": "un avant-poste",
+  "dit": "Un avant-poste.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "4d19de80",
+  "texte": "l'opposition",
+  "dit": "L'opposition.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "1e92a375",
+  "texte": "une découverte",
+  "dit": "Une découverte.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "d6931c50",
+  "texte": "la diagonale",
+  "dit": "La diagonale.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "8c6dc5a5",
+  "texte": "le centre",
+  "dit": "Le centre.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "9b57c81f",
+  "texte": "le pat",
+  "dit": "Le pat.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "3148eaf1",
+  "texte": "la partie nulle",
+  "dit": "La partie nulle.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "ce7a064b",
+  "texte": "la promotion",
+  "dit": "La promotion.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "bf9404f4",
+  "texte": "un gambit",
+  "dit": "Un gambit.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "9414b7af",
+  "texte": "un sacrifice",
+  "dit": "Un sacrifice.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "12667974",
+  "texte": "un pion passé",
+  "dit": "Un pion passé.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "8ac30c9d",
+  "texte": "un échange",
+  "dit": "Un échange.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "e53b1789",
+  "texte": "le zugzwang",
+  "dit": "Le zugzwang.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "949898c5",
+  "texte": "Roi",
+  "dit": "Roi,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "3790d5ec",
+  "texte": "Dame",
+  "dit": "Dame,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "b7b03c83",
+  "texte": "Tour",
+  "dit": "Tour,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "167e2635",
+  "texte": "Fou",
+  "dit": "Fou,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "94e26360",
+  "texte": "Cavalier",
+  "dit": "Cavalier,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "68ba0b0b",
+  "texte": "Pion",
+  "dit": "Pion,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "b435f0c2",
+  "texte": "Roi prend",
+  "dit": "Roi prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "be0181f7",
+  "texte": "Dame prend",
+  "dit": "Dame prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "ccc25d48",
+  "texte": "Tour prend",
+  "dit": "Tour prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e3d3ee32",
+  "texte": "Fou prend",
+  "dit": "Fou prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "ad4b3723",
+  "texte": "Cavalier prend",
+  "dit": "Cavalier prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "19743813",
+  "texte": "Pion A prend",
+  "dit": "Pion ah prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "d8e8256e",
+  "texte": "Pion B prend",
+  "dit": "Pion bé prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "3d9394e1",
+  "texte": "Pion C prend",
+  "dit": "Pion cé prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "800604ec",
+  "texte": "Pion D prend",
+  "dit": "Pion dé prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "8de527e7",
+  "texte": "Pion E prend",
+  "dit": "Pion euh prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "39776552",
+  "texte": "Pion F prend",
+  "dit": "Pion effe prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "7f562cd5",
+  "texte": "Pion G prend",
+  "dit": "Pion gé prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "bb6b9770",
+  "texte": "Pion H prend",
+  "dit": "Pion ache prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "0adcb434",
+  "texte": "prend",
+  "dit": "Prend,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "436d0bef",
+  "texte": "A 1",
+  "dit": "Ah un.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "446d0d82",
+  "texte": "A 2",
+  "dit": "Ah deux.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "456d0f15",
+  "texte": "A 3",
+  "dit": "Ah trois.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "3e6d0410",
+  "texte": "A 4",
+  "dit": "Ah quatre.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "3f6d05a3",
+  "texte": "A 5",
+  "dit": "Ah cinq.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "406d0736",
+  "texte": "A 6",
+  "dit": "Ah six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "416d08c9",
+  "texte": "A 7",
+  "dit": "Ah sept.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "4a6d16f4",
+  "texte": "A 8",
+  "dit": "Ah huit.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9e208b8a",
+  "texte": "B 1",
+  "dit": "Bé un.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9d2089f7",
+  "texte": "B 2",
+  "dit": "Bé deux.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9c208864",
+  "texte": "B 3",
+  "dit": "Bé trois.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9b2086d1",
+  "texte": "B 4",
+  "dit": "Bé quatre.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9a20853e",
+  "texte": "B 5",
+  "dit": "Bé cinq.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "992083ab",
+  "texte": "B 6",
+  "dit": "Bé six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "98208218",
+  "texte": "B 7",
+  "dit": "Bé sept.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "97208085",
+  "texte": "B 8",
+  "dit": "Bé huit.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "209ba5e5",
+  "texte": "C 1",
+  "dit": "Cé un.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "1d9ba12c",
+  "texte": "C 2",
+  "dit": "Cé deux.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "1e9ba2bf",
+  "texte": "C 3",
+  "dit": "Cé trois.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "1b9b9e06",
+  "texte": "C 4",
+  "dit": "Cé quatre.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "1c9b9f99",
+  "texte": "C 5",
+  "dit": "Cé cinq.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "199b9ae0",
+  "texte": "C 6",
+  "dit": "Cé six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "1a9b9c73",
+  "texte": "C 7",
+  "dit": "Cé sept.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "279bb0ea",
+  "texte": "C 8",
+  "dit": "Cé huit.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "84b8eee8",
+  "texte": "D 1",
+  "dit": "Dé un.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "87b8f3a1",
+  "texte": "D 2",
+  "dit": "Dé deux.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "86b8f20e",
+  "texte": "D 3",
+  "dit": "Dé trois.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "89b8f6c7",
+  "texte": "D 4",
+  "dit": "Dé quatre.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "88b8f534",
+  "texte": "D 5",
+  "dit": "Dé cinq.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "8bb8f9ed",
+  "texte": "D 6",
+  "dit": "Dé six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "8ab8f85a",
+  "texte": "D 7",
+  "dit": "Dé sept.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "7db8e3e3",
+  "texte": "D 8",
+  "dit": "Dé huit.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "07d1da03",
+  "texte": "E 1",
+  "dit": "Euh un.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "08d1db96",
+  "texte": "E 2",
+  "dit": "Euh deux.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "09d1dd29",
+  "texte": "E 3",
+  "dit": "Euh trois.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "0ad1debc",
+  "texte": "E 4",
+  "dit": "Euh quatre.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "0bd1e04f",
+  "texte": "E 5",
+  "dit": "Euh cinq.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "0cd1e1e2",
+  "texte": "E 6",
+  "dit": "Euh six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "0dd1e375",
+  "texte": "E 7",
+  "dit": "Euh sept.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "0ed1e508",
+  "texte": "E 8",
+  "dit": "Euh huit.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "61e788de",
+  "texte": "F 1",
+  "dit": "Effe un.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "60e7874b",
+  "texte": "F 2",
+  "dit": "Effe deux.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "5fe785b8",
+  "texte": "F 3",
+  "dit": "Effe trois.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "66e790bd",
+  "texte": "F 4",
+  "dit": "Effe quatre.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "65e78f2a",
+  "texte": "F 5",
+  "dit": "Effe cinq.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "64e78d97",
+  "texte": "F 6",
+  "dit": "Effe six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "63e78c04",
+  "texte": "F 7",
+  "dit": "Effe sept.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "5ae77dd9",
+  "texte": "F 8",
+  "dit": "Effe huit.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e50073f9",
+  "texte": "G 1",
+  "dit": "Gé un.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e2006f40",
+  "texte": "G 2",
+  "dit": "Gé deux.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e30070d3",
+  "texte": "G 3",
+  "dit": "Gé trois.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e80078b2",
+  "texte": "G 4",
+  "dit": "Gé quatre.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e9007a45",
+  "texte": "G 5",
+  "dit": "Gé cinq.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e600758c",
+  "texte": "G 6",
+  "dit": "Gé six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e700771f",
+  "texte": "G 7",
+  "dit": "Gé sept.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "ec007efe",
+  "texte": "G 8",
+  "dit": "Gé huit.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "96ea250c",
+  "texte": "H 1",
+  "dit": "Ache un.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "99ea29c5",
+  "texte": "H 2",
+  "dit": "Ache deux.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "98ea2832",
+  "texte": "H 3",
+  "dit": "Ache trois.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "93ea2053",
+  "texte": "H 4",
+  "dit": "Ache quatre.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "92ea1ec0",
+  "texte": "H 5",
+  "dit": "Ache cinq.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "95ea2379",
+  "texte": "H 6",
+  "dit": "Ache six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "94ea21e6",
+  "texte": "H 7",
+  "dit": "Ache sept.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9fea3337",
+  "texte": "H 8",
+  "dit": "Ache huit.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "7ed5a2a0",
+  "texte": "A,",
+  "dit": "Ah,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "00dd2b0b",
+  "texte": "B,",
+  "dit": "Bé,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "a2da587a",
+  "texte": "C,",
+  "dit": "Cé,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "24ce592d",
+  "texte": "D,",
+  "dit": "Dé,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "fecbdec4",
+  "texte": "E,",
+  "dit": "Euh,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "20d2d00f",
+  "texte": "F,",
+  "dit": "Effe,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "02d0623e",
+  "texte": "G,",
+  "dit": "Gé,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "a4eba4c1",
+  "texte": "H,",
+  "dit": "Ache,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "1feb3090",
+  "texte": "1,",
+  "dit": "Un,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "a1f2b8fb",
+  "texte": "2,",
+  "dit": "Deux,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "83f04b2a",
+  "texte": "3,",
+  "dit": "Trois,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "85e3825d",
+  "texte": "4,",
+  "dit": "Quatre,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9fe16cb4",
+  "texte": "5,",
+  "dit": "Cinq,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "01e8c2bf",
+  "texte": "6,",
+  "dit": "Six,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "a3e5f02e",
+  "texte": "7,",
+  "dit": "Sept,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "86019771",
+  "texte": "8,",
+  "dit": "Huit,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "4373d27b",
+  "texte": "Petit roque",
+  "dit": "Petit roque.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "d2ad00c5",
+  "texte": "Grand roque",
+  "dit": "Grand roque.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "afc942ae",
+  "texte": "promotion en dame",
+  "dit": "Promotion en dame.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "cfa3f915",
+  "texte": "promotion en tour",
+  "dit": "Promotion en tour.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "bb831513",
+  "texte": "promotion en fou",
+  "dit": "Promotion en fou.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "beb793b6",
+  "texte": "promotion en cavalier",
+  "dit": "Promotion en cavalier.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "03cba66f",
+  "texte": "échec",
+  "dit": "Échec.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "bb6a7d96",
+  "texte": "échec et mat",
+  "dit": "Échec et mat.",
+  "jeu": "aveugle"
  }
 ]

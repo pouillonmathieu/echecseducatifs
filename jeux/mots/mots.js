@@ -207,6 +207,19 @@
     return !det ? mot : /'$/.test(det) || reglages.langue === 'ar' ? det + mot : `${det} ${mot}`;
   };
   function lireMot() {
+    if (!jeu.terme) return;
+    const b = $('btn-lire');
+    // en français : la voix de Pom', enregistrée (js/parole.js, outils/voix/) ; sinon la synthèse vocale
+    const P = window.Parole;
+    if (P && P.enchainer([texteALire()], {
+      langue: reglages.langue,
+      surDebut: () => b.classList.add('parle'),
+      surFin: () => b.classList.remove('parle'),
+      sinon: synthetiserMot,
+    })) return;
+    synthetiserMot();
+  }
+  function synthetiserMot() {
     if (!parole || !jeu.terme) return;
     parole.cancel();
     const u = new SpeechSynthesisUtterance(texteALire());
@@ -215,6 +228,7 @@
     if (v) u.voice = v;
     u.rate = 0.85;
     const b = $('btn-lire');
+    b.classList.remove('parle');
     u.onstart = () => b.classList.add('parle');
     u.onend = u.onerror = () => b.classList.remove('parle');
     parole.speak(u);
@@ -222,6 +236,8 @@
   // le bouton : caché sans synthèse vocale ; grisé si l'appareil n'a pas de voix pour cette langue
   function majBoutonLire() {
     const b = $('btn-lire');
+    // en français, la voix de Pom' est enregistrée : pas besoin de la synthèse vocale de l'appareil
+    if (reglages.langue === 'fr' && window.Parole) { b.hidden = false; b.disabled = false; b.title = t('Écouter le mot', 'Listen to the word'); return; }
     b.hidden = !parole;
     if (!parole) return;
     const voix = parole.getVoices();
@@ -362,6 +378,7 @@
     jeu.erreursIci = 0;
     jeu.erreursMot = 0;
     if (parole) parole.cancel();
+    if (window.Parole) { window.Parole.arreter(); window.Parole.precharger([texteALire()], reglages.langue); }
     majBoutonLire();
     dessinerIllus(terme.illus);
     afficherMot();
