@@ -516,7 +516,11 @@ fenêtre de fin d'épreuve dans les jeux).
   pointillée, en couleur jusqu'où on est arrivé). Pom' (le vrai, `js/pom.js` le prend comme sur l'accueil) se tient à
   côté de la prochaine épreuve ; en revenant d'une épreuve réussie (`?fait=<id>`), il saute d'arrêt en arrêt jusqu'à
   la suivante et fait la fête. Toucher une épreuve ouvre sa fiche (ce qu'il faut faire, les étoiles, « Jouer ») ;
-  toucher un coffre atteint l'ouvre. La barre du haut (niveau, XP, pièces, boosters) reste collée en haut de
+  toucher un coffre atteint l'ouvre. Les coffres sont les dessins de Mathieu (`aventure/coffre-*.webp` : fermé,
+  entrouvert, ouvert avec le trésor, ouvert et vide ; détourés et alignés sur le socle ; sources dans
+  `outils/logos/sources/coffres/`). À l'ouverture, le coffre fermé tremble, s'entrouvre puis s'ouvre en grand sur le
+  trésor, avec une aura dorée qui tourne, des étincelles et un son de « grâce » (`Sons.grace` : un petit chœur
+  « aaah » et des clochettes qui montent, avec de l'écho). La barre du haut (niveau, XP, pièces, boosters) reste collée en haut de
   l'écran, le bandeau du chapitre dessous. Au retour d'une épreuve réussie, l'XP puis les pièces gagnées
   s'envolent vers leurs compteurs (mémorisées dans sessionStorage par la fenêtre de fin d'épreuve) ; de même les
   pièces d'un coffre. Après le dernier chapitre : « La suite du parcours est en construction ».

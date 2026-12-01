@@ -159,6 +159,71 @@
     },
     juste() { if (actif) { note(784, 0, 0.12, 'triangle', 0.18); note(1175, 0.07, 0.22, 'triangle', 0.16); } },
     tic() { if (actif) note(1250, 0, 0.04, 'square', 0.035); },
+    // un coffre s'ouvre : un « aaah » lumineux (un petit chœur : l'accord do-mi-sol-do, chaque note chantée par trois
+    // voix un peu désaccordées, avec vibrato et la couleur de la voyelle « a »), des clochettes qui montent, et un écho
+    grace() {
+      if (!actif) return;
+      const c = contexte();
+      if (!c) return;
+      const t0 = c.currentTime + 0.03;
+      const sortie = c.createGain();
+      sortie.gain.value = 0.9;
+      sortie.connect(c.destination);
+      // l'écho : une réverbération faite d'un bruit qui s'éteint en 2,5 s
+      const duree = Math.floor(c.sampleRate * 2.5);
+      const ir = c.createBuffer(2, duree, c.sampleRate);
+      for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); for (let i = 0; i < duree; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / duree, 3); }
+      const echo = c.createConvolver();
+      echo.buffer = ir;
+      const mouille = c.createGain();
+      mouille.gain.value = 0.5;
+      sortie.connect(echo).connect(mouille).connect(c.destination);
+      // le chœur
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, k) => {
+        for (const ecart of [-7, 0, 7]) {
+          const tk = t0 + k * 0.07;
+          const o = c.createOscillator();
+          o.type = 'sawtooth';
+          o.frequency.value = f;
+          o.detune.value = ecart + (Math.random() - 0.5) * 4;
+          const vib = c.createOscillator();
+          vib.frequency.value = 4.6 + Math.random() * 0.8;
+          const vibG = c.createGain();
+          vibG.gain.value = 7;
+          vib.connect(vibG).connect(o.detune);
+          const doux = c.createBiquadFilter();
+          doux.type = 'lowpass';
+          doux.frequency.value = 2200;
+          const a1 = c.createBiquadFilter();
+          a1.type = 'peaking'; a1.frequency.value = 800; a1.Q.value = 2; a1.gain.value = 9;
+          const a2 = c.createBiquadFilter();
+          a2.type = 'peaking'; a2.frequency.value = 1150; a2.Q.value = 2.5; a2.gain.value = 6;
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.0001, tk);
+          g.gain.exponentialRampToValueAtTime(0.022, tk + 0.45);
+          g.gain.setValueAtTime(0.022, tk + 1.2);
+          g.gain.exponentialRampToValueAtTime(0.0001, tk + 2.9);
+          o.connect(doux).connect(a1).connect(a2).connect(g).connect(sortie);
+          o.start(tk); o.stop(tk + 3);
+          vib.start(tk); vib.stop(tk + 3);
+        }
+      });
+      // les clochettes qui montent (son pur, plus un partiel de cloche)
+      [1046.5, 1318.5, 1568, 2093, 2637, 3136, 4186].forEach((f, i) => {
+        const tb = t0 + 0.3 + i * 0.08;
+        for (const [mult, vol] of [[1, 0.06], [2.76, 0.018]]) {
+          const o = c.createOscillator();
+          o.type = 'sine';
+          o.frequency.value = f * mult;
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.0001, tb);
+          g.gain.exponentialRampToValueAtTime(vol, tb + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, tb + 1.3);
+          o.connect(g).connect(sortie);
+          o.start(tb); o.stop(tb + 1.4);
+        }
+      });
+    },
     victoire() { if (actif) [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => note(f, i * 0.11, 0.38, 'triangle', 0.17)); },
   };
 })();

@@ -38,22 +38,32 @@
   const COURONNE = '<svg viewBox="0 0 24 24" class="couronne" aria-hidden="true"><path d="M3 18 4.5 7l5 5L12 5l2.5 7 5-5L21 18Z"/></svg>';
   const REVISION = '<svg viewBox="0 0 24 24" class="pastille-revision" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2-4.9"/><path d="M5 4.5V8h3.5"/></svg>';
   const ETOILE = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8Z"/></svg>';
-  // un coffre : fermé, ou ouvert (le couvercle relevé, la lumière qui en sort)
+  // un coffre (dessins de Mathieu, aventure/coffre-*.webp, alignés sur le socle) : fermé, ou ouvert et vide ; le grand
+  // coffre de fin de chapitre a une étoile
+  const IMAGE_COFFRE = (etat) => `${A.RACINE}aventure/coffre-${etat}.webp`;
   function coffre(ouvert, grand) {
-    const bois = grand ? '#B8642E' : '#9A6236', fonce = grand ? '#7E3F18' : '#6B4122', or = '#F2B827';
-    return `<svg viewBox="0 0 64 64" class="dessin-coffre" aria-hidden="true">
-      ${ouvert ? '<path d="M14 30 4 6h56L50 30Z" class="lumiere"/>' : ''}
-      <rect x="10" y="30" width="44" height="24" rx="4" fill="${bois}" stroke="${fonce}" stroke-width="2.5"/>
-      <rect x="10" y="38" width="44" height="4" fill="${fonce}" opacity=".35"/>
-      <g class="couvercle${ouvert ? ' ouvert' : ''}">
-        <path d="M10 31V24c0-7 5-11 11-11h22c6 0 11 4 11 11v7Z" fill="${bois}" stroke="${fonce}" stroke-width="2.5"/>
-        <rect x="18" y="13" width="5" height="18" fill="${or}"/><rect x="41" y="13" width="5" height="18" fill="${or}"/>
-      </g>
-      <rect x="18" y="30" width="5" height="24" fill="${or}"/><rect x="41" y="30" width="5" height="24" fill="${or}"/>
-      <rect x="27" y="27" width="10" height="11" rx="2" fill="${or}" stroke="${fonce}" stroke-width="2"/>
-      <circle cx="32" cy="32" r="1.8" fill="${fonce}"/>
-      ${grand ? `<path d="M32 2l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7Z" fill="${or}" class="etoile-coffre"/>` : ''}
-    </svg>`;
+    return `<span class="dessin-coffre" aria-hidden="true"><img src="${IMAGE_COFFRE(ouvert ? 'vide' : 'ferme')}" alt="" draggable="false">` +
+      (grand ? '<svg viewBox="0 0 24 24" class="etoile-coffre"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8Z"/></svg>' : '') + '</span>';
+  }
+  // l'ouverture : le coffre fermé tremble, le couvercle se soulève (la lumière s'échappe), puis il s'ouvre en grand sur le
+  // trésor ; une aura dorée tourne derrière lui, des étincelles jaillissent, et un son de « grâce » (Sons.grace)
+  ['ferme', 'entrouvert', 'ouvert', 'vide'].forEach((e) => { const im = new Image(); im.src = IMAGE_COFFRE(e); });
+  function ouverture(scene, grand) {
+    scene.innerHTML = `<div class="aura" aria-hidden="true"><i class="rayons"></i><i class="halo"></i></div>
+      <img class="coffre-anime" src="${IMAGE_COFFRE('ferme')}" alt="" draggable="false">
+      <div class="etincelles" aria-hidden="true">${Array.from({ length: grand ? 22 : 14 }, (_, i) => `<i style="--a:${Math.round(360 * i / (grand ? 22 : 14) + Math.random() * 12)}deg;--d:${(0.15 + Math.random() * 0.35).toFixed(2)}s;--l:${Math.round(70 + Math.random() * 70)}px"></i>`).join('')}</div>`;
+    scene.className = 'coffre-grand scene-coffre tremble';
+    const img = scene.querySelector('.coffre-anime');
+    setTimeout(() => {
+      img.src = IMAGE_COFFRE('entrouvert');
+      scene.classList.add('entrouvert');
+      Sons.grace && Sons.grace();
+    }, reduit() ? 0 : 750);
+    setTimeout(() => {
+      img.src = IMAGE_COFFRE('ouvert');
+      scene.classList.add('ouvert');
+      lancerPluie($('pluie-coffre'), grand ? 80 : 45);
+    }, reduit() ? 0 : 1050);
   }
   const ICONE_PIECE = '<svg viewBox="0 0 24 24" class="ico-piece-or" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"/></svg>';
   const MEDAILLE = (c) => `<svg viewBox="0 0 48 48" class="medaille" aria-hidden="true"><path d="M16 4h7l4 12h-7ZM32 4h-7l-4 12h7Z" fill="${c}"/><circle cx="24" cy="30" r="13" fill="#F2B827" stroke="#B07C10" stroke-width="2.5"/><path d="M24 22.5l2.2 4.6 5 .6-3.7 3.5 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.5 5-.6Z" fill="#FFF6D6"/></svg>`;
@@ -282,7 +292,7 @@
     affichage = { xp: e0.xp, pieces: e0.pieces };
     apresCoffre = { id, g, b };
     const x = A.CHEMIN.find((y) => y.coffre === id);
-    $('coffre-dessin').innerHTML = coffre(false, x.grand);
+    ouverture($('coffre-dessin'), x.grand);
     $('coffre-titre').textContent = x.grand ? t('Le grand trésor du chapitre !', 'The chapter\'s great treasure!') : t('Un trésor !', 'A treasure!');
     $('coffre-gains').innerHTML = `<span class="gain gain-pieces">${ICONE_PIECE}<b>+${g.pieces}</b></span>` +
       (g.booster ? `<span class="gain gain-booster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l8-11.5h-6Z"/></svg><b>${fois(g.booster.x)}</b></span>` : '') +
@@ -295,12 +305,6 @@
     ].filter(Boolean).join('<br>');
     voileCoffre.hidden = false;
     $('btn-coffre-ok').focus({ preventScroll: true });
-    // le couvercle s'ouvre, puis le trésor apparaît
-    setTimeout(() => {
-      $('coffre-dessin').innerHTML = coffre(true, x.grand);
-      Sons.victoire && Sons.victoire();
-      lancerPluie($('pluie-coffre'), x.grand ? 80 : 45);
-    }, 450);
     construire();
   }
   let apresCoffre = null;
