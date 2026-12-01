@@ -130,22 +130,35 @@
   const message = (txt) => { $('message').textContent = txt; };
 
   // ---------- La voix ----------
+  // Les pions et Pom' parlent avec des voix enregistrées (outils/voix/LISEZMOI.md : une petite fille pour les pions,
+  // Benjamin pour Pom'), jouées par js/parole.js ; sans enregistrement (en anglais) ou tant que le navigateur ne
+  // permet pas le son, c'est la synthèse vocale.
   const parole = 'speechSynthesis' in window ? window.speechSynthesis : null;
+  const P = window.Parole;
   // dit une phrase ; ensuite() est appelé quand elle est finie (ou tout de suite, sans voix). Dans l'application, une
   // nouvelle phrase coupe la précédente : la réponse de Pom' attend donc la fin de la question.
   function dire(texte, aigu, ensuite) {
     let fait = false;
     const fin = () => { if (!fait) { fait = true; if (ensuite) ensuite(); } };
-    if (!reglages.voix || !parole) { setTimeout(fin, 1100); return; }
-    const u = new SpeechSynthesisUtterance(texte);
-    u.lang = EN ? 'en-GB' : 'fr-FR';
-    u.rate = 0.95;
-    u.pitch = aigu ? 1.35 : 1;
-    u.onend = () => setTimeout(fin, 250);
-    u.onerror = fin;
+    if (!reglages.voix) { setTimeout(fin, 1100); return; }
     setTimeout(fin, 8000); // (au cas où la voix ne dirait jamais qu'elle a fini)
-    parole.speak(u);
+    const synthese = () => {
+      if (!parole) { setTimeout(fin, 1100); return; }
+      const u = new SpeechSynthesisUtterance(texte);
+      u.lang = EN ? 'en-GB' : 'fr-FR';
+      u.rate = 0.95;
+      u.pitch = aigu ? 1.35 : 1;
+      u.onend = () => setTimeout(fin, 250);
+      u.onerror = fin;
+      parole.speak(u);
+    };
+    if (!P) { synthese(); return; }
+    P.pret.then(() => {
+      if (fait) return;
+      if (!(P.sonPermis && P.enchainer([texte], { surFin: () => setTimeout(fin, 250), sinon: synthese }))) synthese();
+    });
   }
+  const taire = () => { if (P) P.arreter(); else parole?.cancel(); };
 
   // ---------- Les tours ----------
   function nouveauTour() {
@@ -270,7 +283,7 @@
 
   function nouvellePartie() {
     jeu.gen++;
-    parole?.cancel();
+    taire();
     $('resultats').hidden = true;
     $('pluie').innerHTML = '';
     // les 10 façons de prendre 3 couleurs parmi 5 ; 8 tirées au hasard, dans un ordre au hasard sur chaque pion
@@ -337,7 +350,7 @@
   // ---------- Réglages ----------
   brancherReglages($('btn-reglages'), $('panneau-reglages'));
   brancherInterrupteur($('reg-danger'), reglages.danger, (v) => { reglages.danger = v; Prefs.ecrire('echecs.mer.danger', v); placerPieces(); });
-  brancherInterrupteur($('reg-voix'), reglages.voix, (v) => { reglages.voix = v; Prefs.ecrire('echecs.mer.voix', v); if (!v) parole?.cancel(); });
+  brancherInterrupteur($('reg-voix'), reglages.voix, (v) => { reglages.voix = v; Prefs.ecrire('echecs.mer.voix', v); if (!v) taire(); });
   const appliquerCoord = () => document.body.classList.toggle('sans-coordonnees', !reglages.coordonnees);
   brancherInterrupteur($('reg-coordonnees'), reglages.coordonnees, (v) => { reglages.coordonnees = v; Prefs.ecrire('echecs.mer.coordonnees', v); appliquerCoord(); });
   brancherInterrupteur($('reg-son'), Sons.actif, (v) => { Sons.actif = v; });

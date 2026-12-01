@@ -123,6 +123,15 @@ def principal():
                 dit = dit[0].upper() + dit[1:]
                 dit = dit.replace('Eux un', 'Eux, un')  # pas de liaison « eux-z-un »
                 phrases.append({'cle': fnv(n), 'texte': n, 'dit': dit, 'jeu': 'aveugle'})
+        # « La mer rouge » : les pions demandent (voix de petite fille), Pom' répond (jeux/mer/mer.js)
+        mer = (RACINE / 'jeux/mer/mer.js').read_text()
+        question = re.search(r"const QUESTION = t\('([^']*)'", mer).group(1)
+        for t, voix in [(question, 'pions')] + [(f"À condition d'avoir {du} !", 'pom') for du in
+                                                 re.findall(r"du: t\('((?:[^'\\]|\\.)*)'", mer)]:
+            n = normaliser(t.replace("\\'", "'"))
+            if n not in vus:
+                vus.add(n)
+                phrases.append({'cle': fnv(n), 'texte': n, 'dit': n, 'jeu': 'mer', 'voix': voix})
     sortie = RACINE / f'outils/voix/phrases-{LANGUE}.json'
     sortie.write_text(json.dumps(phrases, indent=1, ensure_ascii=False) + '\n')
     print(f'{len(phrases)} phrases, {sum(len(p["texte"]) for p in phrases)} caractères → {sortie.relative_to(RACINE)}')

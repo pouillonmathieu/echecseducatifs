@@ -40,5 +40,18 @@ qui donnent des morceaux de durée plausible.
    `aventure/voix/fr/` et réécrit `voix.json`. Il dit s'il manque des phrases ou s'il y a des fichiers en trop
    (ceux d'une phrase qui n'existe plus : on peut les supprimer).
 
+## La mer rouge : la voix des pions
+
+Dans « La mer rouge » (`jeux/mer/mer.js`), Pom' répond avec la voix Benjamin, mais la question des pions (« Petit
+poisson, peut-on traverser la mer rouge ? ») est dite par une petite fille (`"voix": "pions"` dans
+`phrases-fr.json`). ElevenLabs refuse de créer une voix d'enfant, et sa bibliothèque n'en a pas en français : on
+prend la voix « Emilie - Pro » (`i6ke7jvmGEVUyV4zjSaT`, `eleven_v4`), avec la consigne
+`[playful, childlike, cheerful]` devant le texte, puis on la monte d'un ton, timbre compris :
+
+    ffmpeg -i prise.mp3 -af "asetrate=44100*1.122,aresample=44100,atempo=0.891" 98d26d24.mp3
+
+Le jeu ne joue les enregistrements que si le navigateur permet déjà le son (`Parole.sonPermis`) : la première
+question vient avant tout toucher, elle est alors dite par la synthèse vocale.
+
 Une réponse dont le texte affiché change (« Il y avait 7 cases possibles ») se dit avec une phrase fixe
 (« Bravo ! Voici toutes les cases possibles. ») : une seule prise suffit.

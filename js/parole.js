@@ -10,6 +10,8 @@
                                   joue des morceaux enregistrés à la suite (« Comment ça s'appelle ? », « À
                                   l'aveugle ») ; rend false si l'un manque (sans tenir compte du réglage)
      Parole.precharger([morceaux], langue)
+     Parole.pret                   promesse : la liste des enregistrements de la page est chargée
+     Parole.sonPermis              le navigateur laisse jouer les morceaux (Web Audio débloqué)
      Parole.arreter()
      Parole.actif                  le réglage (lecture et écriture)
      Parole.dispo                  on peut lire à voix haute sur cet appareil
@@ -173,7 +175,8 @@
   }, true);
 
   window.Parole = {
-    dire, arreter: couper, enchainer, precharger,
+    dire, arreter: couper, enchainer, precharger, pret: enregistrees,
+    get sonPermis() { const c = contexteAudio(); return !!c && c.state === 'running'; },
     get dispo() { return !!DOSSIER || !!synthese; },
     get actif() { return actif; },
     set actif(v) {

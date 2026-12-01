@@ -1188,5 +1188,47 @@
   "texte": "échec et mat",
   "dit": "Échec et mat.",
   "jeu": "aveugle"
+ },
+ {
+  "cle": "98d26d24",
+  "texte": "Petit poisson, peut-on traverser la mer rouge ?",
+  "dit": "Petit poisson, peut-on traverser la mer rouge ?",
+  "jeu": "mer",
+  "voix": "pions"
+ },
+ {
+  "cle": "f30c6bc8",
+  "texte": "À condition d'avoir du bleu !",
+  "dit": "À condition d'avoir du bleu !",
+  "jeu": "mer",
+  "voix": "pom"
+ },
+ {
+  "cle": "03d4f82c",
+  "texte": "À condition d'avoir du rouge !",
+  "dit": "À condition d'avoir du rouge !",
+  "jeu": "mer",
+  "voix": "pom"
+ },
+ {
+  "cle": "65cbc4df",
+  "texte": "À condition d'avoir du jaune !",
+  "dit": "À condition d'avoir du jaune !",
+  "jeu": "mer",
+  "voix": "pom"
+ },
+ {
+  "cle": "97e28faf",
+  "texte": "À condition d'avoir du vert !",
+  "dit": "À condition d'avoir du vert !",
+  "jeu": "mer",
+  "voix": "pom"
+ },
+ {
+  "cle": "b8886fcf",
+  "texte": "À condition d'avoir de l'orange !",
+  "dit": "À condition d'avoir de l'orange !",
+  "jeu": "mer",
+  "voix": "pom"
  }
 ]
