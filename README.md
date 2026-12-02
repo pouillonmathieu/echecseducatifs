@@ -467,7 +467,9 @@ phrase de chaque jeu reste dans la page pour les lecteurs d'écran, sans s'affic
 une case deux fois plus large, au format paysage, mise en évidence (un cadre doré, un halo qui respire, un reflet de
 lumière qui traverse l'image, des étincelles qui scintillent ; immobile si l'on a demandé moins d'animations) (à la hauteur des autres cartes de sa rangée ; seule sur sa rangée
 sur téléphone), avec, dès qu'on a commencé, le chapitre en cours, les épreuves réussies et l'expérience. Autant de
-colonnes que la largeur le permet (au moins 224 px chacune : 4 sur un ordinateur), 2 sur téléphone. Le bouton
+colonnes que la largeur le permet (au moins 224 px chacune : 4 sur un ordinateur), 2 sur téléphone. Les jeux
+suivent d'abord l'ordre où ils apparaissent dans l'aventure (Crok'Pom', le labyrinthe, Comment ça s'appelle, Capture
+le roi, Tours contre fous), puis les autres. Le bouton
 « maison » des jeux y ramène. L'ancienne page des mini-jeux (`jeux/index.html`) renvoie vers l'accueil.
 Les jeux qui ont un logo dessiné (`jeux/<jeu>/logo.svg` : Crok'Pom', le labyrinthe, Capture le roi, à l'aveugle ; `logo.webp` : le cheval de la reine, mat ou pas mat, mat en un, trouve la case, note le coup, tours contre fous ; voir
 `outils/logos/LISEZMOI.md`) l'affichent à la place de l'icône, sur leur carte et sur les arrêts de l'aventure.
