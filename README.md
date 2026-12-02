@@ -598,6 +598,7 @@ modifiés au lieu de garder l'ancienne version.
 
 ```
 index.html            accueil : l'aventure et les mini-jeux
+logo.webp             le logo de Pom'chess (Pom' et son chapeau, détouré de l'icône de l'application), en haut de l'accueil
 jeux/index.html       renvoie vers l'accueil (l'ancienne page des mini-jeux)
 aventure/             l'aventure : la carte (index.html, carte.js), les leçons (lecon.html, lecon.js)
 js/aventure.js        l'aventure : le chemin, la progression, les récompenses, la fin d'une épreuve dans un jeu

@@ -8,7 +8,7 @@ def racineSite = rootProject.projectDir.parentFile
 def dossierSite = layout.buildDirectory.dir('site')
 def copierSite = tasks.register('copierSite', Sync) {
     from(racineSite) {
-        include 'index.html', 'css/**', 'js/**', 'jeux/**', 'aventure/**', 'en/**'
+        include 'index.html', 'logo.webp', 'css/**', 'js/**', 'jeux/**', 'aventure/**', 'en/**'
         // les fichiers .gz (tables de « Capture le roi ») : Android les décompresserait et changerait leur nom ;
         // ils sont rangés en .gzip, et l'application les rend sous leur vrai nom (MainActivity)
         rename '(.*)\\.gz$', '$1.gzip'

@@ -3,9 +3,13 @@
 .accueil { gap: 18px; max-width: 1120px; }
 
 .logo { flex: none; display: grid; place-items: center; width: 40px; height: 40px; }
-.logo svg { width: 36px; height: 36px; }
-.logo rect:first-child { fill: var(--accent); }
-.logo path { fill: var(--sur-accent); }
+/* le logo : Pom' et son chapeau (logo.webp, détouré de l'icône de l'application) */
+.logo img { width: auto; height: 44px; margin: -4px 0; }
+/* thème sombre : un liseré clair, pour que le chapeau noir se détache du fond */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo img { filter: drop-shadow(0 0 1px rgb(255 255 255 / .7)) drop-shadow(0 0 4px rgb(255 255 255 / .18)); }
+}
+:root[data-theme="dark"] .logo img { filter: drop-shadow(0 0 1px rgb(255 255 255 / .7)) drop-shadow(0 0 4px rgb(255 255 255 / .18)); }
 
 .cache-visuel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
