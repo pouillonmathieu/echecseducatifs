@@ -70,3 +70,9 @@ qui ne tombent pas sur le vrai Pom'. Le bout de l'index, caché par la pomme du 
 pris dans le dessin sans Pom' (la main y est la même, au pixel près, à cet endroit). Puis `illustration.py <image> joue trous` → `jeux/joue/logo.webp` (`trous` :
 le ciel enfermé entre les doigts devient transparent aussi ; l'intérieur de Pom' est passé juste sous le blanc pur,
 pour que ses gants restent opaques).
+
+La mer rouge : l'illustration sans Pom' (`sources/mer-vide.jpg` : la mer ouverte en deux, les poissons étonnés) et le
+brouillon (`sources/mer-brouillon.jpg` : le faux Pom' flotte au milieu, les bras écartés). `mer-pom.py` y met le vrai
+Pom', les bras levés, un peu penché, avec une ombre sur le sable (placement `{ x: 515, y: 255, s: 0.61, r: -7 }`), et
+recadre l'image sur la scène (elle a de grandes marges blanches) ; puis `illustration.py <image> mer` →
+`jeux/mer/logo.webp` (le haut du ciel, presque blanc, devient transparent : il se fond dans la carte).
