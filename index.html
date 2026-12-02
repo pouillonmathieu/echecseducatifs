@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/commun.css?v=202612022049">
-<link rel="stylesheet" href="css/accueil.css?v=202612022049">
-<script src="js/commun.js?v=202612022049"></script>
-<script src="js/compte.js?v=202612022049"></script>
+<link rel="stylesheet" href="css/commun.css?v=202612022053">
+<link rel="stylesheet" href="css/accueil.css?v=202612022053">
+<script src="js/commun.js?v=202612022053"></script>
+<script src="js/compte.js?v=202612022053"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -34,7 +34,7 @@
   </defs>
 </svg>
 
-<main class="ecran accueil" data-compte>
+<main class="ecran accueil mini-jeux" data-compte>
   <header class="barre">
     <span class="logo" aria-hidden="true">
       <svg viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="8"/><path d="M9 9h7v7H9zM16 16h7v7h-7z"/></svg>
@@ -97,47 +97,138 @@
     </div>
   </header>
 
-  <section class="bienvenue">
-    <button id="pom-accueil" class="pom-accueil" type="button" aria-label="Pom', le coach : touche-le, il fait une danse !" title="Touche-moi !"></button>
-    <p class="bulle" aria-live="polite"><span id="bulle-pom">Salut ! Moi, c'est <strong>Pom'</strong>. On part à l'aventure, ou tu préfères un mini-jeu ?</span></p>
-  </section>
-
-  <section class="blocs-accueil" aria-label="Choisis comment jouer">
-    <a class="bloc bloc-aventure" href="aventure/index.html" data-verrou>
-      <span class="bloc-illus" aria-hidden="true">
-        <svg viewBox="0 0 200 120">
-          <path d="M22 98C60 98 52 60 92 60S130 24 176 22" class="bloc-chemin"/>
-          <circle cx="22" cy="98" r="15" class="bloc-arret fait"/><circle cx="92" cy="60" r="15" class="bloc-arret fait"/><circle cx="176" cy="22" r="17" class="bloc-arret"/>
-          <use href="#piece-tour-blanc" x="10" y="86" width="24" height="24"/><use href="#piece-fou-blanc" x="80" y="48" width="24" height="24"/>
-          <path d="M168 14l4 8 9 1-6.5 6 1.6 9L168 34l-8 4 1.6-9-6.5-6 9-1Z" class="bloc-etoile"/>
-          <g transform="translate(126 74)"><rect x="0" y="12" width="34" height="20" rx="3" fill="#9A6236" stroke="#6B4122" stroke-width="2"/><path d="M0 13V9c0-5 4-8 9-8h16c5 0 9 3 9 8v4Z" fill="#9A6236" stroke="#6B4122" stroke-width="2"/><rect x="6" y="1" width="4" height="31" fill="#F2B827"/><rect x="24" y="1" width="4" height="31" fill="#F2B827"/><rect x="13" y="10" width="8" height="9" rx="1.5" fill="#F2B827" stroke="#6B4122" stroke-width="1.6"/></g>
-        </svg>
-      </span>
-      <span class="bloc-texte">
-        <span class="bloc-etiquette">Nouveau</span>
-        <h2>L'aventure</h2>
-        <p>Apprends les échecs pas à pas avec Pom', de la tour au fou : des épreuves, des étoiles et des trésors.</p>
-        <span class="bloc-progres" id="progres-aventure" hidden></span>
-        <span class="bloc-bouton" id="bouton-aventure">Commencer l'aventure</span>
-      </span>
-    </a>
-    <a class="bloc bloc-mini" href="jeux/index.html">
-      <span class="bloc-illus" aria-hidden="true">
-        <svg viewBox="0 0 200 120">
-          <g transform="translate(18 10)"><rect width="46" height="46" rx="12" class="bloc-tuile"/><image href="jeux/crok/pomme.png" x="7" y="7" width="32" height="32"/></g>
-          <g transform="translate(77 10)"><rect width="46" height="46" rx="12" class="bloc-tuile"/><use href="#piece-cavalier-noir" x="7" y="6" width="32" height="32"/></g>
-          <g transform="translate(136 10)"><rect width="46" height="46" rx="12" class="bloc-tuile"/><text x="23" y="31" class="bloc-lettres">e4</text></g>
-          <g transform="translate(18 64)"><rect width="46" height="46" rx="12" class="bloc-tuile"/><use href="#piece-roi-noir" x="7" y="6" width="32" height="32"/></g>
-          <g transform="translate(77 64)"><rect width="46" height="46" rx="12" class="bloc-tuile"/><use href="#piece-dame-blanc" x="7" y="6" width="32" height="32"/></g>
-          <g transform="translate(136 64)"><rect width="46" height="46" rx="12" class="bloc-tuile"/><text x="23" y="31" class="bloc-lettres">#</text></g>
-        </svg>
-      </span>
-      <span class="bloc-texte">
-        <h2>Les mini-jeux</h2>
-        <p>16 jeux pour s'entraîner librement : le labyrinthe, mat en un, la balance, tours contre fous…</p>
-        <span class="bloc-bouton">Choisir un mini-jeu</span>
-      </span>
-    </a>
+  <section class="jeux" aria-labelledby="titre-jeux">
+    <h2 id="titre-jeux" class="cache-visuel">Choisis un jeu</h2>
+    <div class="grille-jeux">
+      <a class="carte-jeu carte-aventure" href="aventure/index.html" data-verrou>
+        <span class="icone-jeu icone-aventure" aria-hidden="true">
+          <svg viewBox="0 0 200 120">
+            <path d="M22 98C60 98 52 60 92 60S130 24 176 22" class="bloc-chemin"/>
+            <circle cx="22" cy="98" r="15" class="bloc-arret fait"/><circle cx="92" cy="60" r="15" class="bloc-arret fait"/><circle cx="176" cy="22" r="17" class="bloc-arret"/>
+            <use href="#piece-tour-blanc" x="10" y="86" width="24" height="24"/><use href="#piece-fou-blanc" x="80" y="48" width="24" height="24"/>
+            <path d="M168 14l4 8 9 1-6.5 6 1.6 9L168 34l-8 4 1.6-9-6.5-6 9-1Z" class="bloc-etoile"/>
+            <g transform="translate(126 74)"><rect x="0" y="12" width="34" height="20" rx="3" fill="#9A6236" stroke="#6B4122" stroke-width="2"/><path d="M0 13V9c0-5 4-8 9-8h16c5 0 9 3 9 8v4Z" fill="#9A6236" stroke="#6B4122" stroke-width="2"/><rect x="6" y="1" width="4" height="31" fill="#F2B827"/><rect x="24" y="1" width="4" height="31" fill="#F2B827"/><rect x="13" y="10" width="8" height="9" rx="1.5" fill="#F2B827" stroke="#6B4122" stroke-width="1.6"/></g>
+          </svg>
+          <span class="carte-progres" id="progres-aventure" hidden></span>
+        </span>
+        <span class="carte-texte">
+          <h3>L'aventure</h3>
+          <p>Apprends les échecs pas à pas avec Pom', de la tour au fou : des épreuves, des étoiles et des trésors.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/crok/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/crok/logo.svg" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>Crok'Pom'</h3>
+          <p>Croque toutes les pommes en le moins de coups possible.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/labyrinthe/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/labyrinthe/logo.svg" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>Le labyrinthe</h3>
+          <p>Ramène la pièce à sa maison par le chemin le plus court.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/roi/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/roi/logo.svg" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>Capture le roi</h3>
+          <p>Coince le roi noir avec ton équipe, puis prends-le.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/mat/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/mat/logo.webp" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>Mat ou pas mat ?</h3>
+          <p>Le roi est-il échec et mat ?</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/mat1/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/mat1/logo.webp" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>Mat en un</h3>
+          <p>Un champion vient de gaffer : trouve le mat !</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/cases/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/cases/logo.webp" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>Trouve la case</h3>
+          <p>Touche la case demandée sur l'échiquier.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/notation/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/notation/logo.webp" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>Note le coup</h3>
+          <p>Écris le coup joué, comme un vrai joueur.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/joue/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/joue/logo.webp" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>Joue le coup</h3>
+          <p>Joue les meilleurs coups d'un champion.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/mots/index.html">
+        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#piece-pion-blanc" x="16" y="3" width="32" height="32"/><g style="fill:#DCEEE5;stroke:#2E7D5B" stroke-width="1.6"><rect x="5" y="39" width="15" height="18" rx="4"/><rect x="24.5" y="39" width="15" height="18" rx="4"/></g><rect x="44" y="39" width="15" height="18" rx="4" style="fill:#FFFFFF;stroke:#2E7D5B" stroke-width="2.2"/><text x="12.5" y="52.5" class="lettre-icone">p</text><text x="32" y="52.5" class="lettre-icone">i</text></svg></span>
+        <span class="carte-texte">
+          <h3>Comment ça s'appelle ?</h3>
+          <p>Écris le nom de ce que tu vois, en 9 langues.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/balance/index.html">
+        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="55" width="20" height="5" rx="2" fill="url(#v-bois)"/><rect x="30.5" y="14" width="3" height="42" rx="1.5" fill="url(#v-laiton-h)"/><rect x="6" y="14.5" width="52" height="3.5" rx="1.75" transform="rotate(-8 32 16)" fill="url(#v-laiton)"/><circle cx="32" cy="16" r="4.5" fill="url(#v-laiton)"/><path d="M9 20 2 38M9 20l7 18M55 13l-7 18M55 13l7 18" style="fill:none;stroke:var(--laiton-fonce)" stroke-width="1" stroke-dasharray="1 1.6"/><use href="#piece-tour-blanc" x="2" y="22" width="14" height="16"/><path d="M1 38h16c-1 4-4 5-8 5s-7-1-8-5Z" fill="url(#v-laiton)"/><use href="#piece-pion-noir" x="49" y="18" width="12" height="13"/><path d="M47 31h16c-1 4-4 5-8 5s-7-1-8-5Z" fill="url(#v-laiton)"/></svg></span>
+        <span class="carte-texte">
+          <h3>La balance</h3>
+          <p>Équilibre la balance avec la valeur des pièces.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/cheval/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/cheval/logo.webp" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>Le cheval de la reine</h3>
+          <p>Attrape le cavalier avec la dame, ou échappe-lui.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/tours/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/tours/logo.webp" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>Tours contre fous</h3>
+          <p>Les tours doivent prendre 3 fous, les fous 2 tours.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/ouvertures/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/ouvertures/logo.webp" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>Quiz des ouvertures</h3>
+          <p>Reconnais l'ouverture jouée sur l'échiquier.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/mer/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/mer/logo.webp" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>La mer rouge</h3>
+          <p>Petit poisson, peut-on traverser ? Fais passer tes pions !</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/aveugle/index.html">
+        <span class="icone-jeu icone-logo"><img src="jeux/aveugle/logo.svg" alt="" draggable="false"></span>
+        <span class="carte-texte">
+          <h3>À l'aveugle</h3>
+          <p>Joue une partie contre l'ordinateur sans voir l'échiquier.</p>
+        </span>
+      </a>
+      <a class="carte-jeu" href="jeux/des/index.html">
+        <span class="icone-jeu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="30" y="8" width="28" height="28" rx="6" transform="rotate(12 44 22)" style="fill:#FFFFFF;stroke:#2A2E38;stroke-opacity:.35" stroke-width="1.4"/><g transform="rotate(12 44 22)" style="fill:#2A2E38"><circle cx="37" cy="15" r="2.6"/><circle cx="44" cy="22" r="2.6"/><circle cx="51" cy="29" r="2.6"/></g><rect x="6" y="24" width="32" height="32" rx="7" transform="rotate(-8 22 40)" style="fill:#FFFFFF;stroke:#2A2E38;stroke-opacity:.35" stroke-width="1.4"/><use href="#piece-cavalier-noir" x="9" y="27" width="26" height="26" transform="rotate(-8 22 40)"/></svg></span>
+        <span class="carte-texte">
+          <h3>Dice chess</h3>
+          <p>Les échecs avec des dés, sur un vrai échiquier.</p>
+        </span>
+      </a>
+    </div>
   </section>
 
   <footer class="pied">
@@ -148,9 +239,8 @@
   </footer>
 </main>
 
-<script src="js/pieces.js?v=202612022049"></script>
-<script src="js/aventure.js?v=202612022049"></script>
-<script src="js/pom.js?v=202612022049"></script>
+<script src="js/pieces.js?v=202612022053"></script>
+<script src="js/aventure.js?v=202612022053"></script>
 <script>
   (function () {
     const t = Commun.t;
@@ -165,21 +255,13 @@
     });
     Commun.brancherReglages(document.getElementById('btn-reglages'), document.getElementById('panneau-reglages'));
     Commun.brancherPlateau(document.getElementById('reg-plateau'));
-    Commun.brancherInterrupteur(document.getElementById('reg-pom'), Pom.present, (v) => { Pom.present = v; });
+    // le réglage « Pom' dans les jeux » (lu par js/pom.js dans chaque jeu)
+    let pom = true;
+    try { pom = localStorage.getItem('echecs.pom') !== 'non'; } catch (e) { /* stockage indisponible */ }
+    Commun.brancherInterrupteur(document.getElementById('reg-pom'), pom, (v) => {
+      try { localStorage.setItem('echecs.pom', v ? 'oui' : 'non'); } catch (e) { /* rien */ }
+    });
 
-    // Pom', le personnage principal : il dit bonjour, et danse quand on le touche
-    const bulle = document.getElementById('bulle-pom');
-    const bouton = document.getElementById('pom-accueil');
-    const BONJOUR = bulle.innerHTML;
-    const EXCLAMATIONS = [t('Youpi !', 'Yippee!'), t('Tu as vu ça ?', 'Did you see that?'), t('Ta-da !', 'Ta-da!'),
-      t('Encore ?', 'Again?'), t('Et hop !', 'Hop!'), t('Je m\'entraîne pour tes victoires !', 'I\'m practising for your wins!')];
-    let derniere = null;
-    function dire(html) {
-      bulle.parentNode.classList.remove('parle');
-      void bulle.offsetWidth; // (pour relancer la petite animation de la bulle)
-      bulle.innerHTML = html;
-      bulle.parentNode.classList.add('parle');
-    }
     // l'aventure : où on en est
     (function () {
       const A = window.Aventure;
@@ -194,43 +276,7 @@
         ? t(`Chapitre ${p.numChapitre + 1} · ${ch.titre[0]} : <b>${faites}/${total}</b> · ${e.xp} XP`, `Chapter ${p.numChapitre + 1} · ${ch.titre[1]}: <b>${faites}/${total}</b> · ${e.xp} XP`)
         : t(`Tous les chapitres finis ! · ${e.xp} XP`, `All chapters done! · ${e.xp} XP`);
       el.hidden = false;
-      document.getElementById('bouton-aventure').textContent = t('Continuer l\'aventure', 'Continue the adventure');
     })();
-    // tous les jeux restent visibles sans faire défiler : si la page dépasse de l'écran, Pom' se fait plus petit
-    function ajuster() {
-      bouton.style.height = '';
-      const trop = document.documentElement.scrollHeight - window.innerHeight;
-      if (trop > 0) bouton.style.height = Math.max(72, bouton.offsetHeight - trop) + 'px';
-    }
-    ajuster();
-    window.addEventListener('resize', ajuster);
-    document.fonts?.ready.then(ajuster);
-    // il entre par la gauche (il se tient à gauche de la page) et dit bonjour
-    // il entre par la gauche et dit bonjour : tout de suite, avant sa première image (on ne le voit pas debout avant
-    // qu'il arrive), et de plus loin que dans les jeux (il est plus petit ici) : ses bonds sont allongés pour qu'il parte
-    // de hors de l'écran (le bonjour le fait partir à 760 unités du dessin à gauche de sa place ; son corps, bras
-    // compris, fait 430 unités de large ; #pom-accueil fait 1010 unités de haut)
-    document.addEventListener('pom-pret', () => {
-      const m = Pom.moteur, d = m.DANSES.bonjourGauche, r = bouton.getBoundingClientRect();
-      const e = r.height / 1010, k = Math.max(1, (r.left + r.width / 2 + 215 * e + 12) / (760 * e));
-      m.DANSES.bonjourLoin = { ...d, pose: (ms) => { const p = d.pose(ms); return { ...p, x: p.x * k }; } };
-      Pom.jouer('bonjourLoin');
-    });
-    bouton.addEventListener('click', () => {
-      const m = Pom.moteur;
-      if (!m || m.enCours === 'reveil') return; // il était en train de dormir : il se réveille d'abord
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const niveau = 1 + Math.floor(Math.random() * 3);
-      Pom.jouer(Pom.auHasard(niveau));
-      const choix = EXCLAMATIONS.filter((e) => e !== derniere);
-      derniere = choix[Math.floor(Math.random() * choix.length)];
-      dire(derniere);
-    });
-    // quand il a fini (ou qu'il dort), la bulle redit bonjour
-    document.addEventListener('pom-change', (e) => {
-      if (e.detail === 'endort') dire(t('Zzz… Touche-moi pour me réveiller.', 'Zzz… Tap me to wake me up.'));
-      else if (e.detail === null || e.detail === 'reveil') { if (bulle.innerHTML !== BONJOUR) dire(BONJOUR); }
-    });
   })();
 </script>
 </body>

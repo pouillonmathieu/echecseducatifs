@@ -1,6 +1,5 @@
-/* Page d'accueil du site.
-   Mise en page : en-tête, puis une carte par jeu (icône, nom, une phrase), toutes visibles sans faire défiler :
-   6 colonnes sur ordinateur, 4 sur tablette, 2 colonnes de cartes en ligne (icône à gauche, nom à droite) sur téléphone. */
+/* Page d'accueil du site : l'en-tête, puis une carte par jeu (une grande image, le nom dessous), l'aventure en premier,
+   sur une case double, au format paysage. */
 .accueil { gap: 18px; max-width: 1120px; }
 
 .logo { flex: none; display: grid; place-items: center; width: 40px; height: 40px; }
@@ -9,64 +8,6 @@
 .logo path { fill: var(--sur-accent); }
 
 .cache-visuel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* ---------- Pom', le personnage principal : il dit bonjour dans sa bulle ----------
-   #pom-accueil est la boîte de son corps (de quoi le toucher) ; son dessin, plus grand, déborde tout autour (le chapeau
-   qu'il lance, les étoiles, la roue…) sans prendre les clics. Le dessin fait 900 × 1300 unités, le corps tient dans
-   x 300 à 720 et y -20 à 990. */
-.bienvenue { display: flex; align-items: center; gap: 18px; padding-left: 8px; }
-.pom-accueil {
-  flex: none;
-  position: relative;
-  height: 172px;
-  aspect-ratio: 420 / 1010;
-  padding: 0;
-  border: 0;
-  border-radius: 40%;
-  background: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.pom-accueil .pom-svg {
-  position: absolute;
-  left: calc(-100% * 240 / 420);
-  top: calc(-100% * 280 / 1010);
-  width: calc(100% * 900 / 420);
-  height: calc(100% * 1300 / 1010);
-  overflow: visible;
-  pointer-events: none;
-}
-.pom-accueil:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
-.bulle {
-  position: relative;
-  margin: 0;
-  max-width: 460px;
-  padding: 14px 18px;
-  border: 1px solid var(--ligne);
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .06);
-  font-size: 17px;
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-/* la pointe de la bulle, vers Pom' */
-.bulle::before {
-  content: '';
-  position: absolute;
-  left: -9px;
-  top: calc(50% - 9px);
-  width: 16px;
-  height: 16px;
-  border-left: 1px solid var(--ligne);
-  border-bottom: 1px solid var(--ligne);
-  background: var(--surface);
-  transform: rotate(45deg);
-}
-.bulle strong { font-weight: 700; color: var(--accent); }
-.bulle.parle span { display: inline-block; animation: parle .35s cubic-bezier(.2, 1.4, .4, 1); }
-@keyframes parle { from { opacity: 0; transform: scale(.9); } }
-@media (prefers-reduced-motion: reduce) { .bulle.parle span { animation: none; } }
 
 /* ---------- Cartes des jeux ---------- */
 .jeux { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
@@ -124,14 +65,11 @@
 /* écran pas très haut : Pom' et les icônes un peu plus petits, pour que tout reste visible sans faire défiler */
 @media (min-width: 761px) and (max-height: 900px) {
   .accueil { gap: 12px; }
-  .pom-accueil { height: 150px; }
   .icone-jeu { width: min(100%, 96px); border-radius: 20px; }
   .carte-jeu { gap: 8px; padding: 12px 10px 14px; }
 }
 /* écran peu haut (ordinateur portable) : icônes plus petites */
 @media (min-width: 761px) and (max-height: 720px) {
-  .pom-accueil { height: 104px; }
-  .bulle { font-size: 15px; padding: 10px 14px; }
   .icone-jeu { width: min(100%, 92px); border-radius: 20px; }
   .carte-jeu { gap: 8px; padding: 14px 12px 16px; }
   .carte-texte h3 { font-size: 17px; }
@@ -147,13 +85,6 @@
   .icone-jeu svg { width: 84%; height: 84%; }
   .carte-texte h3 { font-size: 15.5px; }
   .carte-texte p { display: none; }
-  .bienvenue { gap: 14px; padding-left: 10px; }
-  .pom-accueil { height: 112px; }
-  .bulle { font-size: 14.5px; padding: 10px 13px; border-radius: 16px; }
-}
-@media (max-width: 760px) and (max-height: 700px) {
-  .pom-accueil { height: 84px; }
-  .bulle { font-size: 13.5px; }
 }
 @media (max-width: 360px) {
   .grille-jeux { gap: 8px; }
@@ -200,73 +131,6 @@
   .icone-jeu { width: 52px; }
 }
 
-/* ---------- Accueil : deux grands blocs, l'aventure et les mini-jeux ---------- */
-.blocs-accueil { flex: 1 1 auto; display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-content: center; }
-.bloc {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 20px;
-  border: 1px solid var(--ligne);
-  border-radius: 28px;
-  background: var(--surface);
-  color: var(--encre);
-  text-decoration: none;
-  transition: border-color .15s, transform .15s, box-shadow .2s;
-}
-.bloc:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0, 0, 0, .1); }
-.bloc:active { transform: scale(.985); }
-.bloc:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.bloc-aventure { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface) 70%); }
-.bloc-aventure:hover { border-color: var(--accent); }
-.bloc-mini:hover { border-color: var(--encre-douce); }
-.bloc-illus { display: grid; place-items: center; border-radius: 20px; background: var(--surface-2); }
-.bloc-aventure .bloc-illus { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
-.bloc-illus svg { width: min(100%, 340px); height: auto; aspect-ratio: 200 / 120; padding: 10px; box-sizing: border-box; overflow: visible;
-  --piece-blanc: #FFFFFF; --piece-blanc-trait: #1A1E27; --piece-noir: #2B303B; --piece-noir-trait: #1A1E27; --piece-noir-detail: #FFFFFF; }
-.bloc-chemin { fill: none; stroke: var(--accent); stroke-opacity: .45; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 13; }
-.bloc-arret { fill: var(--accent); stroke: color-mix(in srgb, var(--accent) 65%, #000); stroke-width: 2.5; }
-.bloc-arret:not(.fait) { fill: var(--surface); stroke: var(--accent); stroke-width: 4; }
-.bloc-etoile { fill: var(--or); stroke: color-mix(in srgb, var(--or) 60%, #000); stroke-width: 1.2; stroke-linejoin: round; }
-.bloc-tuile { fill: var(--surface); stroke: var(--ligne); stroke-width: 1.5; }
-.bloc-lettres { font-family: var(--police); font-size: 18px; font-weight: 700; fill: var(--accent); text-anchor: middle; }
-.bloc-texte { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.bloc-texte h2 { margin: 0; font-size: 28px; letter-spacing: -0.01em; }
-.bloc-texte p { margin: 0; color: var(--encre-douce); line-height: 1.45; text-wrap: pretty; }
-.bloc-etiquette { padding: 3px 10px; border-radius: 999px; background: var(--or); color: #3A2A00; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-.bloc-progres { font-size: 14px; color: var(--encre-douce); }
-.bloc-progres b { color: var(--accent); }
-.bloc-bouton {
-  margin-top: 4px;
-  padding: 12px 20px;
-  border-radius: 14px;
-  background: var(--accent);
-  color: var(--sur-accent);
-  font-weight: 700;
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 65%, #000);
-}
-.bloc-mini .bloc-bouton { background: var(--surface-2); color: var(--encre); box-shadow: 0 4px 0 var(--ligne); }
-
-/* la page des mini-jeux : la grille seule */
-.mini-jeux .jeux { justify-content: flex-start; }
-
-@media (max-width: 760px) {
-  .blocs-accueil { grid-template-columns: 1fr; gap: 14px; align-content: start; }
-  .bloc { gap: 10px; padding: 12px 14px 14px; border-radius: 22px; }
-  .bloc-illus { display: block; height: 84px; overflow: hidden; }
-  .bloc-illus svg { display: block; width: 100%; height: 100%; aspect-ratio: auto; padding: 6px; }
-  .bloc-texte { gap: 6px; }
-  .bloc-texte h2 { font-size: 22px; }
-  .bloc-texte p { font-size: 14px; line-height: 1.35; }
-  .bloc-bouton { align-self: stretch; padding: 10px 14px; font-size: 15px; text-align: center; }
-  .bloc-etiquette { position: absolute; top: -9px; right: 14px; }
-}
-@media (max-width: 760px) and (max-height: 760px) {
-  .bloc-illus { height: 60px; }
-  .bloc-texte p { display: none; }
-}
-
 /* les logos dessinés (jeux/<jeu>/logo.svg) : l'illustration remplit la tuile */
 .icone-jeu.icone-logo { overflow: hidden; }
 .icone-jeu.icone-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -284,4 +148,26 @@
   .mini-jeux .carte-jeu { gap: 6px; padding: 6px 6px 10px; border-radius: 18px; }
   .mini-jeux .icone-jeu { width: 100%; border-radius: 13px; }
   .mini-jeux .carte-texte h3 { font-size: 15px; }
+}
+
+/* ---------- L'aventure : la première case, deux fois plus large (paysage), à la hauteur des autres ---------- */
+.mini-jeux .carte-aventure { grid-column: span 2; position: relative; border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface) 70%); }
+.mini-jeux .carte-aventure:hover { border-color: var(--accent); }
+/* l'image prend la hauteur que lui laissent les autres cartes de la rangée (le dessin ne pousse pas la case) */
+.mini-jeux .icone-aventure { position: relative; flex: 1 1 auto; aspect-ratio: auto; min-height: 0; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.mini-jeux .icone-aventure svg { position: absolute; inset: 0; width: 100%; height: 100%; padding: 4% 6%; box-sizing: border-box;
+  --piece-blanc: #FFFFFF; --piece-blanc-trait: #1A1E27; --piece-noir: #2B303B; --piece-noir-trait: #1A1E27; --piece-noir-detail: #FFFFFF; }
+.bloc-chemin { fill: none; stroke: var(--accent); stroke-opacity: .45; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 13; }
+.bloc-arret { fill: var(--accent); stroke: color-mix(in srgb, var(--accent) 65%, #000); stroke-width: 2.5; }
+.bloc-arret:not(.fait) { fill: var(--surface); stroke: var(--accent); stroke-width: 4; }
+.bloc-etoile { fill: var(--or); stroke: color-mix(in srgb, var(--or) 60%, #000); stroke-width: 1.2; stroke-linejoin: round; }
+/* où on en est (si l'aventure a commencé) : une étiquette en bas de l'image */
+.carte-progres { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--encre-douce);
+  font-size: 13px; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+.carte-progres b { color: var(--accent); }
+/* téléphone : seule sur sa rangée, elle garde le format paysage */
+@media (max-width: 760px) {
+  .mini-jeux .icone-aventure { aspect-ratio: 2 / 1; }
+  .carte-progres { left: 8px; bottom: 8px; font-size: 12px; }
 }

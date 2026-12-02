@@ -462,14 +462,12 @@ couleurs d'échiquier ne montrent que leur dessin, et leur nom est en info-bulle
 
 ## Page d'accueil
 
-Pom' et sa bulle de bienvenue, puis deux grands blocs : **L'aventure** (avec, dès qu'on a commencé, le chapitre en
-cours, les épreuves réussies et l'expérience) et **Les mini-jeux** (côte à côte sur ordinateur, l'un sous l'autre sur
-téléphone). Si la page dépasse de l'écran, Pom' se fait plus petit.
-
-La page des mini-jeux (`jeux/index.html`) : une carte par jeu, avec une grande image (le logo, ou une icône simple en
-SVG) et le nom dessous ; la phrase de chaque jeu reste dans la page pour les lecteurs d'écran, sans s'afficher. Autant
-de colonnes que la largeur le permet (au moins 168 px chacune : 6 sur un ordinateur), 2 sur téléphone.
-Le bouton « maison » des jeux y ramène.
+Une seule page : une carte par jeu, avec une grande image (le logo, ou une icône simple en SVG) et le nom dessous ; la
+phrase de chaque jeu reste dans la page pour les lecteurs d'écran, sans s'afficher. **L'aventure** vient en premier, sur
+une case deux fois plus large, au format paysage (à la hauteur des autres cartes de sa rangée ; seule sur sa rangée
+sur téléphone), avec, dès qu'on a commencé, le chapitre en cours, les épreuves réussies et l'expérience. Autant de
+colonnes que la largeur le permet (au moins 224 px chacune : 4 sur un ordinateur), 2 sur téléphone. Le bouton
+« maison » des jeux y ramène. L'ancienne page des mini-jeux (`jeux/index.html`) renvoie vers l'accueil.
 Les jeux qui ont un logo dessiné (`jeux/<jeu>/logo.svg` : Crok'Pom', le labyrinthe, Capture le roi, à l'aveugle ; `logo.webp` : le cheval de la reine, mat ou pas mat, mat en un, trouve la case, note le coup, tours contre fous ; voir
 `outils/logos/LISEZMOI.md`) l'affichent à la place de l'icône, sur leur carte et sur les arrêts de l'aventure.
 
@@ -581,8 +579,8 @@ modifiés au lieu de garder l'ancienne version.
 ## Organisation
 
 ```
-index.html            accueil (l'aventure et les mini-jeux)
-jeux/index.html       la page des mini-jeux
+index.html            accueil : l'aventure et les mini-jeux
+jeux/index.html       renvoie vers l'accueil (l'ancienne page des mini-jeux)
 aventure/             l'aventure : la carte (index.html, carte.js), les leçons (lecon.html, lecon.js)
 js/aventure.js        l'aventure : le chemin, la progression, les récompenses, la fin d'une épreuve dans un jeu
 css/commun.css        couleurs (thèmes clair et sombre), typographie, boutons, réglages
