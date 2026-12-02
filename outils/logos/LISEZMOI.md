@@ -66,6 +66,7 @@ Joue le coup : l'illustration sans Pom' (`sources/joue-vide.jpg` : une main au-d
 la main ouverte de l'illustration effacée (le ciel est uni), le vrai Pom' pincé par le chapeau, les bras levés, un peu
 penché (placement `{ x: 505, y: 248, s: 0.62, r: -3 }`, `r` : l'angle autour du haut de la croix), avec une ombre sur
 l'échiquier ; par-dessus, la main du brouillon (la peau, ongles compris, et son contour) et ses traits de mouvement
-qui ne tombent pas sur le vrai Pom'. Puis `illustration.py <image> joue trous` → `jeux/joue/logo.webp` (`trous` :
+qui ne tombent pas sur le vrai Pom'. Le bout de l'index, caché par la pomme du faux Pom' dans le brouillon, est
+redessiné (son côté droit arrondi, comme sur le dessin sans Pom'). Puis `illustration.py <image> joue trous` → `jeux/joue/logo.webp` (`trous` :
 le ciel enfermé entre les doigts devient transparent aussi ; l'intérieur de Pom' est passé juste sous le blanc pur,
 pour que ses gants restent opaques).
