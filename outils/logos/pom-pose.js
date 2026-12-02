@@ -41,6 +41,8 @@ const { chromium } = require('playwright'); const fs = require('fs');
     }
     // sans bras (pose.sansBras) : on colle d'autres bras par-dessus (les mains d'un brouillon)
     if (pose.sansBras) clone.querySelectorAll('#pom-bras-g, #pom-bras-d').forEach(e => e.remove());
+    // sans mains (pose.sansMains) : les bras seuls, on colle d'autres gants au bout (ceux d'un brouillon)
+    if (pose.sansMains) { clone.querySelectorAll('#pom-bras-g, #pom-bras-d').forEach(g => g.children[2] && g.children[2].remove()); clone.querySelectorAll('#pom-main-seule-g, #pom-main-seule-d').forEach(e => e.remove()); }
     return clone.innerHTML;
   }, pose);
   const d64 = 'data:image/png;base64,' + fs.readFileSync(fond).toString('base64');

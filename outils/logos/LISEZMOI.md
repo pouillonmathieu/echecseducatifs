@@ -81,7 +81,8 @@ Quiz des ouvertures : l'illustration sans Pom' (`sources/ouvertures-vide.jpg` : 
 fauteuil, le pupitre) et le brouillon (`sources/ouvertures-brouillon.jpg` : le faux Pom' assis, les mains sur le
 pupitre). `ouvertures-pom.py` assoit le vrai Pom' dans le fauteuil (placement `{ x: 664, y: 37, s: 1.08 }` : plus
 grand, sa croix sortirait du cadre, son chapeau étant plus haut que la couronne du faux Pom'). Les bras du brouillon
-passent devant le corps (noir sur noir, impossibles à détourer) : ce sont les vrais bras du moteur, visés vers les
-poignets du brouillon, les mains « pendantes » posées sur le pupitre. Calques : le fond, le corps (rendu sans bras),
-le pupitre et l'accoudoir droit remis devant lui, puis les bras et les mains (la différence entre le rendu avec et
-sans bras). Puis `illustration.py <image> ouvertures` → `jeux/ouvertures/logo.webp`.
+passent devant le corps (noir sur noir, impossibles à détourer) : ce sont les vrais bras du moteur, sans mains
+(`pose.sansMains` dans `pom-pose.js`), visés vers les poignets des gants du brouillon, et les gants du brouillon, à plat
+sur le pupitre (le blanc qui a changé par rapport au dessin vide, élargi à son contour). Calques : le fond, le corps
+(rendu sans bras), le pupitre et l'accoudoir droit remis devant lui, les bras (la différence entre le rendu avec et
+sans bras), puis les gants. Puis `illustration.py <image> ouvertures` → `jeux/ouvertures/logo.webp`.

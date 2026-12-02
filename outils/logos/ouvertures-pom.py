@@ -3,9 +3,9 @@
 # (sources/ouvertures-brouillon.jpg).
 #   python3 outils/logos/ouvertures-pom.py <sortie.png>   (serveur à la racine du site : python3 -m http.server 8765)
 #   puis : python3 outils/logos/illustration.py <sortie.png> ouvertures
-# Les bras du brouillon passent devant le corps (noir sur noir) : on prend les vrais bras du moteur, visés vers les
-# poignets du brouillon. L'ordre des calques : le fond, le corps de Pom' (sans bras), le pupitre et l'accoudoir droit
-# (remis devant lui), puis ses bras et ses mains (posées sur le pupitre).
+# Les bras du brouillon passent devant le corps (noir sur noir) : on prend les vrais bras du moteur (sans mains), visés
+# vers les poignets des gants du brouillon, et les gants du brouillon, à plat sur le pupitre. L'ordre des calques : le
+# fond, le corps de Pom' (sans bras), le pupitre et l'accoudoir droit (remis devant lui), ses bras, puis les gants.
 import json, math, os, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw
@@ -29,15 +29,16 @@ def viser(c, ecranX, ecranY, dire, b):
 
 
 # le bras droit de l'image passe devant le corps
-pose = {'mainG': 'pendante', 'mainD': 'pendante', 'devantD': 1, 'mainDevantD': 1, **viser('G', 430, 672, 160, -18), **viser('D', 650, 708, 160, 22)}
+pose = {'sansMains': 1, 'devantD': 1, **viser('G', 444, 676, 160, -18), **viser('D', 694, 712, 160, 22)}
 sortie = sys.argv[1]
 tmp = tempfile.mkdtemp()
 rendus = {}
-for nom, p in [('bras', pose), ('corps', {**pose, 'sansBras': 1, 'devantD': 0, 'mainDevantD': 0})]:
+for nom, p in [('bras', pose), ('corps', {**pose, 'sansBras': 1, 'devantD': 0})]:
     f = os.path.join(tmp, nom + '.png')
     subprocess.run(['node', os.path.join(ICI, 'pom-pose.js'), '1', VIDE, f, json.dumps(p), PLACE], check=True)
     rendus[nom] = np.array(Image.open(f).convert('RGB')).astype(float)
 V = np.array(Image.open(VIDE).convert('RGB')).astype(float)
+B = np.array(Image.open(os.path.join(ICI, 'sources/ouvertures-brouillon.jpg')).convert('RGB')).astype(float)
 
 # devant Pom' : la barre du pupitre et l'accoudoir droit (les zones claires entre leurs traits noirs, à partir de
 # points choisis), et le flanc sombre du pupitre (il se confond avec le fond : tracé à la main)
@@ -53,5 +54,16 @@ bras = np.abs(rendus['bras'] - rendus['corps']).max(axis=2) > 12
 out = rendus['corps'].copy()
 out[devant] = V[devant]
 out[bras] = rendus['bras'][bras]
+# les gants du brouillon : le blanc qui a changé par rapport au dessin vide (pas la barre claire du pupitre), d'un
+# seul tenant, trous bouchés, élargi à son contour
+change = np.abs(B - V).max(axis=2) > 40
+gants = np.zeros(change.shape, bool)
+for x0, y0, x1, y1 in [(285, 640, 460, 730), (525, 680, 705, 790)]:
+    w = nd.binary_closing((B[y0:y1, x0:x1].min(axis=2) > 165) & change[y0:y1, x0:x1], iterations=5)
+    lab, n = nd.label(w)
+    w = nd.binary_fill_holes(lab == 1 + np.argmax(nd.sum(w, lab, range(1, n + 1))))
+    gants[y0:y1, x0:x1] |= w
+gants = nd.binary_dilation(gants, iterations=4) & (change | nd.binary_dilation(gants, iterations=1))
+out[gants] = B[gants]
 Image.fromarray(out.astype(np.uint8)).save(sortie)
 print(sortie)
