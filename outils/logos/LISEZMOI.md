@@ -76,3 +76,12 @@ brouillon (`sources/mer-brouillon.jpg` : le faux Pom' flotte au milieu, les bras
 Pom', les bras levés, un peu penché, avec une ombre sur le sable (placement `{ x: 515, y: 255, s: 0.61, r: -7 }`), et
 recadre l'image sur la scène (elle a de grandes marges blanches) ; puis `illustration.py <image> mer` →
 `jeux/mer/logo.webp` (le haut du ciel, presque blanc, devient transparent : il se fond dans la carte).
+
+Quiz des ouvertures : l'illustration sans Pom' (`sources/ouvertures-vide.jpg` : le plateau du jeu télévisé, le
+fauteuil, le pupitre) et le brouillon (`sources/ouvertures-brouillon.jpg` : le faux Pom' assis, les mains sur le
+pupitre). `ouvertures-pom.py` assoit le vrai Pom' dans le fauteuil (placement `{ x: 664, y: 37, s: 1.08 }` : plus
+grand, sa croix sortirait du cadre, son chapeau étant plus haut que la couronne du faux Pom'). Les bras du brouillon
+passent devant le corps (noir sur noir, impossibles à détourer) : ce sont les vrais bras du moteur, visés vers les
+poignets du brouillon, les mains « pendantes » posées sur le pupitre. Calques : le fond, le corps (rendu sans bras),
+le pupitre et l'accoudoir droit remis devant lui, puis les bras et les mains (la différence entre le rendu avec et
+sans bras). Puis `illustration.py <image> ouvertures` → `jeux/ouvertures/logo.webp`.
