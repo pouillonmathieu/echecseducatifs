@@ -471,6 +471,8 @@ colonnes que la largeur le permet (au moins 224 px chacune : 4 sur un ordinateur
 suivent d'abord l'ordre où ils apparaissent dans l'aventure (Crok'Pom', le labyrinthe, Comment ça s'appelle, Capture
 le roi, Tours contre fous), puis les autres. Le bouton
 « maison » des jeux y ramène. L'ancienne page des mini-jeux (`jeux/index.html`) renvoie vers l'accueil.
+En haut, le logo de Pom'chess (`logo.webp`). En bas, les crédits (auteur, « sans publicité », données personnelles,
+licence des pièces) sont repliés derrière « Crédits » (`<details>`), qu'on touche pour les ouvrir.
 Les jeux qui ont un logo dessiné (`jeux/<jeu>/logo.svg` : Crok'Pom', le labyrinthe, Capture le roi, à l'aveugle ; `logo.webp` : le cheval de la reine, mat ou pas mat, mat en un, trouve la case, note le coup, tours contre fous ; voir
 `outils/logos/LISEZMOI.md`) l'affichent à la place de l'icône, sur leur carte et sur les arrêts de l'aventure.
 
