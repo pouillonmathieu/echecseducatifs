@@ -50,7 +50,7 @@ window.creerPom = function (svg, options = {}) {
       .sourcil { fill: none; stroke: #111111; stroke-width: 7; stroke-linecap: round; }
       #pom-ombre { fill: ${c.ombre}; }
       .pensee circle { fill: #FFFFFF; stroke: ${c.trait}; stroke-width: 4; }
-      .zzz { font: 800 70px 'Lexend', system-ui, sans-serif; fill: ${c.zzz}; stroke: ${c.zzzBord}; stroke-width: 2; paint-order: stroke; }
+      .zzz { font: 800 70px 'Grandstander', system-ui, sans-serif; fill: ${c.zzz}; stroke: ${c.zzzBord}; stroke-width: 2; paint-order: stroke; }
       .nuage { fill: #A9B1BC; stroke: #5E6672; stroke-width: 4; stroke-linejoin: round; }
       .goutte { fill: #6FA8DC; stroke: #3F79AE; stroke-width: 2; }
       .ampoule-halo { fill: #FFE066; opacity: .3; }

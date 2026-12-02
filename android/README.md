@@ -21,8 +21,8 @@ les réglages sont gardés.
 - `MainActivity.java` affiche le site dans une WebView, à l'adresse `https://appassets.androidplatform.net/assets/site/`
   (WebViewAssetLoader) : une vraie adresse, pour que tout marche comme sur le site. Elle ouvre la page d'accueil dans
   la dernière langue utilisée (sinon celle du téléphone), gère le bouton retour, ouvre les liens vers d'autres sites
-  (Lichess, Wikimedia…) dans le navigateur, sert la police Lexend depuis l'application (`assets/appli/polices`, licence
-  SIL OFL) à la place de Google Fonts, et laisse les barres du système prendre la couleur du fond de la page.
+  (Lichess, Wikimedia…) dans le navigateur, sert les polices Grandstander et Mali depuis l'application (`assets/appli/polices`,
+  licence SIL OFL) à la place de Google Fonts, et laisse les barres du système prendre la couleur du fond de la page.
 - `assets/appli/appli.js` est ajouté dans le `<head>` de chaque page : il donne aux pages un `speechSynthesis` qui
   utilise la voix du téléphone (`Voix.java`, TextToSpeech), pour « Comment ça s'appelle ? » et « À l'aveugle », un
   `SpeechRecognition` qui utilise la reconnaissance vocale du téléphone (`Dictee.java`, SpeechRecognizer) pour la
@@ -38,7 +38,7 @@ les réglages sont gardés.
 ## Vérifications faites
 
 Dans un téléphone Android 11 simulé (sans accélération : la seule possible ici) : l'application s'installe, s'ouvre
-sur l'accueil (police Lexend, contenu sous la barre d'état), ouvre un jeu, revient avec le bouton retour, rouvre dans
+sur l'accueil (police du site, contenu sous la barre d'état), ouvre un jeu, revient avec le bouton retour, rouvre dans
 la dernière langue choisie, et prévient que le moteur web est trop ancien (version 83 sur cette image, sans mise à
 jour). Le jeu lui-même n'a pas pu y être vu, à cause de ce vieux moteur. La voix, la police et la couleur du fond ont
 été vérifiées dans Chromium, avec un pont Android simulé.

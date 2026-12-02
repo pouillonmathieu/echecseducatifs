@@ -36,8 +36,10 @@
   --piece-noir-trait: #1A1E27;
   --piece-noir-detail: #FFFFFF;
 
-  /* Typographie : Lexend, conçue pour faciliter la lecture */
-  --police: "Lexend", "Segoe UI", system-ui, -apple-system, sans-serif;
+  /* Typographie : Mali pour le texte (lettres d'école : « a » et « g » en une boucle, l, I et 1 bien distincts, pour
+     les lecteurs débutants), Grandstander pour les titres (ronde, dessinée à la main, comme Pom') */
+  --police: "Mali", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --police-titre: "Grandstander", "Mali", system-ui, -apple-system, sans-serif;
 
   --rayon: 18px;
 }
@@ -107,6 +109,7 @@ body {
   color: var(--encre);
   font-family: var(--police);
   font-size: 17px;
+  font-weight: 500; /* Mali est fine : un cran plus gras, pour le contraste */
   -webkit-tap-highlight-color: transparent;
   transition: background-color .25s, color .25s;
 }
@@ -123,6 +126,10 @@ body {
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
+
+/* les titres en Grandstander */
+h1, h2, h3, .titre, .question-titre, .ch-titre, .consigne-titre, .intro-titre, .res-titre, .fin-titre, .fiche-titre,
+.boutique-titre, .tuile-titre, .sommaire-titre, .moments-titre { font-family: var(--police-titre); }
 
 /* ---------- Barre du haut ---------- */
 .barre { display: flex; align-items: center; gap: 8px; }

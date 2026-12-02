@@ -45,7 +45,8 @@ import java.util.Locale;
  * - Chaque page reçoit assets/appli/appli.js (ajouté dans son <head>) : la voix du téléphone pour « Comment ça
  *   s'appelle ? » et « À l'aveugle » (la synthèse vocale du navigateur n'existe pas dans une WebView), sa dictée pour
  *   « À l'aveugle » (Dictee.java) et la couleur du fond pour les barres du système.
- * - La police Lexend, demandée à Google Fonts par les pages, est servie depuis l'application (assets/appli/polices).
+ * - Les polices Grandstander (titres) et Mali (texte), demandées à Google Fonts par les pages, sont servies depuis
+ *   l'application (assets/appli/polices).
  * - Les liens vers d'autres sites (Lichess, Wikimedia…) s'ouvrent dans le navigateur du téléphone. Seul le serveur des
  *   comptes (Supabase, facultatifs) est joint depuis l'application. La connexion avec Google passe par la fenêtre de
  *   Google d'Android (ConnexionGoogle) ; celle avec Meta ou LinkedIn (et le lien de l'e-mail) se fait dans le
@@ -268,8 +269,8 @@ public class MainActivity extends Activity {
         public WebResourceResponse shouldInterceptRequest(WebView vue, WebResourceRequest demande) {
             Uri u = demande.getUrl();
             String hote = u.getHost() == null ? "" : u.getHost();
-            // la police Lexend : depuis l'application
-            if (hote.equals("fonts.googleapis.com")) return asset("appli/polices/lexend.css", "text/css");
+            // les polices (Grandstander, Mali) : depuis l'application
+            if (hote.equals("fonts.googleapis.com")) return asset("appli/polices/polices.css", "text/css");
             // le serveur des comptes (Supabase) : en ligne, normalement
             if (hote.endsWith(".supabase.co")) return null;
             // rien d'autre ne sort de l'application

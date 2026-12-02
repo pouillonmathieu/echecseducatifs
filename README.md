@@ -460,6 +460,19 @@ Chaque réglage tient sur une ligne : son nom à gauche, ses choix à droite (`c
 couleurs d'échiquier ne montrent que leur dessin, et leur nom est en info-bulle. « Automatique » s'écrit « Auto »
 (son nom complet est en info-bulle), et la phrase sous « Pom' dans les jeux » passe en info-bulle.
 
+## Polices
+
+Deux polices de Google Fonts (licence SIL OFL), choisies pour des enfants qui apprennent à lire (`css/commun.css`) :
+
+- **Mali** pour le texte (`--police`), en graisse 500 par défaut (elle est fine) : le « a » et le « g » d'école, en une
+  seule boucle, et des l, I et 1 bien distincts. Lexend, la police d'avant, était lisible aussi, mais trop répandue.
+- **Grandstander** pour les titres (`--police-titre` : `h1`, `h2`, `h3`, `.titre` et les autres classes de titre), ronde
+  et dessinée à la main comme Pom'. Aussi pour les quelques lettres dessinées dans des icônes, et les « Zzz » de Pom'.
+
+L'application Android embarque les deux (`android/app/src/main/assets/appli/polices`, depuis Fontsource) pour
+marcher hors ligne. La comparaison des propositions (vraies captures du site, lettres vérifiées une à une) a été faite
+avant le choix : Livre d'images, Cour de récré, Cahier d'école, Bonbon, Atelier.
+
 ## Page d'accueil
 
 Une seule page : une carte par jeu, avec une grande image (le logo, ou une icône simple en SVG) et le nom dessous ; la

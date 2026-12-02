@@ -343,7 +343,7 @@
     const id = 'pt' + (++compteur);
     return `<svg viewBox="0 0 100 100" class="portrait" role="img" aria-label="Autres maîtres"><defs><radialGradient id="${id}f" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#EEF0E6"/><stop offset="1" stop-color="#B9C4A8"/></radialGradient></defs>` +
       `<rect width="100" height="100" fill="url(#${id}f)"/><use href="#piece-pion-noir" x="10" y="26" width="46" height="62" opacity=".85"/><use href="#piece-pion-blanc" x="44" y="26" width="46" height="62"/>` +
-      `<text x="50" y="27" text-anchor="middle" font-family="Lexend, sans-serif" font-size="24" font-weight="700" fill="#3A4A2E">?</text></svg>`;
+      `<text x="50" y="27" text-anchor="middle" font-family="Grandstander, sans-serif" font-size="24" font-weight="700" fill="#3A4A2E">?</text></svg>`;
   }
 
   // couleurs : éclaircir / assombrir un #RRGGBB
