@@ -4,11 +4,11 @@
 # 2. le vrai Pom' (pom-pose.js), les bras levés, penché, avec une ombre ; aussi sur fond magenta, pour sa silhouette ;
 # 3. par-dessus : la main du brouillon (sources/joue-brouillon.jpg : la peau, ongles compris, et son contour), et
 #    les traits de mouvement du brouillon qui ne tombent pas sur le vrai Pom' ;
-# 4. le bout de l'index redessiné (caché par la pomme dans le brouillon) ;
+# 4. le bout de l'index pris dans le dessin sans Pom' (dans le brouillon, la pomme le cache) ;
 # 5. l'intérieur de Pom' passe sous le blanc pur (ses gants restent opaques), puis : illustration.py <sortie> joue trous
 import os, subprocess, sys, tempfile
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageFilter
 from scipy import ndimage as nd
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -57,30 +57,13 @@ a = np.array(Image.fromarray(((main | traits) * 255).astype(np.uint8)).filter(Im
 out = (P * (1 - a) + B * a).astype(np.uint8)
 interieur = nd.binary_erosion(nd.binary_fill_holes(silhouette), iterations=2)
 out[interieur] = np.minimum(out[interieur], 236)
-# le bout de l'index : dans le brouillon, il passe derrière la pomme du faux Pom' ; on redessine son côté droit, arrondi
-# (comme sur le dessin sans Pom'), devant le chapeau
+# le bout de l'index : dans le brouillon, il passe derrière la pomme du faux Pom' ; le dessin sans Pom' a la même main
+# à cet endroit (au pixel près), avec l'index entier : on y prend son bout
+x0, y0, x1, y1 = 436, 372, 482, 448
+V2 = V[y0:y1, x0:x1].astype(float)
+doigt = nd.binary_fill_holes(V2.min(axis=2) < 240)
+a = np.array(Image.fromarray((doigt * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7))).astype(float)[..., None] / 255
+out[y0:y1, x0:x1] = (out[y0:y1, x0:x1] * (1 - a) + V2 * a).astype(np.uint8)
 im = Image.fromarray(out)
-K = 8  # suréchantillonnage
-def courbe(pts, n=40):
-    # Catmull-Rom à travers les points
-    p = [pts[0]] + pts + [pts[-1]]; r = []
-    for i in range(1, len(p) - 2):
-        for t in np.linspace(0, 1, n, endpoint=False):
-            r.append(tuple(0.5 * ((2 * p[i][k]) + (-p[i-1][k] + p[i+1][k]) * t + (2*p[i-1][k] - 5*p[i][k] + 4*p[i+1][k] - p[i+2][k]) * t*t + (-p[i-1][k] + 3*p[i][k] - 3*p[i+1][k] + p[i+2][k]) * t**3) for k in range(2)))
-    return r + [pts[-1]]
-bord = courbe([(461, 362), (461.5, 376), (464, 390), (462, 404), (454, 417), (443, 426), (433, 430)])
-x0, y0, x1, y1 = 400, 350, 500, 450
-zone = im.crop((x0, y0, x1, y1)).resize(((x1-x0)*K, (y1-y0)*K), Image.LANCZOS)
-d = ImageDraw.Draw(zone)
-S = lambda pts: [((x - x0) * K, (y - y0) * K) for x, y in pts]
-peau = S(bord + [(429, 427), (435, 415), (443, 400), (449, 384), (453, 376), (455, 362)])
-d.polygon(peau, fill=(196, 134, 96))
-# un léger reflet plus clair vers l'intérieur, comme sur les autres doigts
-d.polygon(S(courbe([(454, 382), (458, 395), (455, 409), (446, 417), (437, 422)]) + [(434, 418), (442, 409), (447, 397), (449, 384)]), fill=(214, 152, 112))
-d.line(S(bord), fill=(12, 6, 6), width=int(4.6 * K), joint='curve')
-for x, y in [bord[0], bord[-1]]:
-    r = 2.3 * K; cx, cy = (x - x0) * K, (y - y0) * K
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(12, 6, 6))
-im.paste(zone.resize((x1 - x0, y1 - y0), Image.LANCZOS), (x0, y0))
 im.save(sortie)
 print(sortie)
