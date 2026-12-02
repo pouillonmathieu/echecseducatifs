@@ -60,3 +60,12 @@ tournés vers le tableau (`pose.troisQuarts` dans `pom-pose.js` : les yeux gliss
 `{ sansBras: 1, troisQuarts: { dx: 22, sx: 0.66, pupille: 9, dxLoin: -6, sxPres: 0.82 } }` (l'œil proche un peu ovale aussi). Les bras, les gants et la baguette du
 brouillon (zones `0,500,240,742;0,500,262,700;236,690,261,711,c;0,500,320,560;0,560,296,622;468,556,500,630;500,340,1024,620;540,620,1024,720` : le bras et le gant de gauche, avec le bout du pouce, gant seul ; le bras droit depuis le
 corps, et la baguette ; sans les bords du corps du faux Pom'). Puis `illustration.py` → `jeux/cases/logo.webp`.
+
+Joue le coup : l'illustration sans Pom' (`sources/joue-vide.jpg` : une main au-dessus de l'échiquier) et le brouillon
+(`sources/joue-brouillon.jpg` : la main pince le faux Pom' par la couronne et le soulève). `joue-main.py` fait tout :
+la main ouverte de l'illustration effacée (le ciel est uni), le vrai Pom' pincé par le chapeau, les bras levés, un peu
+penché (placement `{ x: 505, y: 248, s: 0.62, r: -3 }`, `r` : l'angle autour du haut de la croix), avec une ombre sur
+l'échiquier ; par-dessus, la main du brouillon (la peau, ongles compris, et son contour) et ses traits de mouvement
+qui ne tombent pas sur le vrai Pom'. Puis `illustration.py <image> joue trous` → `jeux/joue/logo.webp` (`trous` :
+le ciel enfermé entre les doigts devient transparent aussi ; l'intérieur de Pom' est passé juste sous le blanc pur,
+pour que ses gants restent opaques).

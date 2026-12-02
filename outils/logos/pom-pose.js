@@ -1,6 +1,6 @@
 // Pom' dans une pose choisie, figé (styles recopiés), posé sur une illustration :
 //   node pom-pose.js <S> <fond.png> <sortie.png> '<pose json>' '<placement json>' [premier-plan.png (par-dessus Pom')]
-// (pose.dos : Pom' de dos, sans visage)
+// (pose.dos : Pom' de dos, sans visage ; placement.r : Pom' penché de r degrés autour du haut de la croix du chapeau)
 const { chromium } = require('playwright'); const fs = require('fs');
 (async () => {
   const [S, fond, sortie, poseJ, placeJ, premierPlan] = process.argv.slice(2);
@@ -46,7 +46,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
   const d64 = 'data:image/png;base64,' + fs.readFileSync(fond).toString('base64');
   const html = `<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><image href="${d64}" width="1024" height="1024"/>
     <ellipse cx="${place.ombreX}" cy="${place.ombreY}" rx="${place.ombreRx}" ry="${place.ombreRy}" fill="rgba(60,30,10,.28)"/>
-    <g transform="translate(${place.x} ${place.y}) scale(${place.s}) translate(-507 -44)"><svg x="60" y="-300" width="900" height="1300" viewBox="60 -300 900 1300" overflow="visible">${svg}</svg></g>
+    <g transform="translate(${place.x} ${place.y}) rotate(${place.r || 0}) scale(${place.s}) translate(-507 -44)"><svg x="60" y="-300" width="900" height="1300" viewBox="60 -300 900 1300" overflow="visible">${svg}</svg></g>
     ${premierPlan ? `<image href="data:image/png;base64,${fs.readFileSync(premierPlan).toString('base64')}" width="1024" height="1024"/>` : ''}</svg></body>`;
   await p.setContent(html); await p.waitForTimeout(400);
   await p.screenshot({ path: sortie, clip: { x: 0, y: 0, width: 1024, height: 1024 } });

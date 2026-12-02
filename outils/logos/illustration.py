@@ -1,6 +1,7 @@
 # Un logo-illustration (image carrée aux coins arrondis, sur fond blanc) -> jeux/<jeu>/logo.webp, 512 × 512, coins
 # blancs rendus transparents ; l'original est gardé dans outils/logos/sources/<jeu>-logo.<ext>.
-#   python3 outils/logos/illustration.py <image> <jeu>
+#   python3 outils/logos/illustration.py <image> <jeu> [trous]
+# (trous : les grandes zones blanches enfermées, comme le ciel entre les doigts d'une main, deviennent transparentes aussi)
 import os, shutil, sys
 import numpy as np
 from PIL import Image
@@ -19,6 +20,11 @@ while True:  # le blanc relié au bord de l'image
     if (n == fond).all():
         break
     fond = n
+if len(sys.argv) > 3 and sys.argv[3] == 'trous':
+    from scipy import ndimage
+    lab, nb = ndimage.label(blanc & ~fond)
+    tailles = ndimage.sum(np.ones_like(lab), lab, range(1, nb + 1))
+    fond |= np.isin(lab, 1 + np.nonzero(tailles > 400)[0])
 alpha = np.where(fond, 0, 255).astype(np.uint8)
 v = np.zeros_like(fond)
 v[1:, :] |= fond[:-1, :]; v[:-1, :] |= fond[1:, :]; v[:, 1:] |= fond[:, :-1]; v[:, :-1] |= fond[:, 1:]
