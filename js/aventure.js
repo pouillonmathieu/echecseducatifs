@@ -104,11 +104,24 @@
   }
   function ecrire(e) { try { localStorage.setItem(CLE, JSON.stringify(e)); } catch (err) { /* stockage indisponible */ } }
 
+  // Copie de test seulement (https://pomchess.app/test/, ou en local) : un réglage de la carte « Tout débloquer »
+  // ouvre toutes les épreuves et tous les coffres, sans rien marquer comme fait (clé echecs.aventure.test). Sur le
+  // site public, il n'existe pas, même si ce code y arrive.
+  const COPIE_TEST = /^\/test\//.test(location.pathname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  function toutDebloque() {
+    if (!COPIE_TEST) return false;
+    try { return localStorage.getItem('echecs.aventure.test') === 'tout'; } catch (err) { return false; }
+  }
+  function debloquerTout(oui) {
+    try { if (oui) localStorage.setItem('echecs.aventure.test', 'tout'); else localStorage.removeItem('echecs.aventure.test'); } catch (err) { /* rien */ }
+  }
+
   const reussie = (e, id) => (e.etapes[id] || 0) >= 1;
   const fait = (e, x) => (x.id ? reussie(e, x.id) : e.coffres.includes(x.coffre));
   // une épreuve (ou un coffre) est ouverte quand tout ce qui la précède est fait : épreuves réussies, coffres ouverts
   // (Pom' s'arrête devant un coffre : il faut l'ouvrir pour continuer)
   function ouverte(id, e = lire()) {
+    if (toutDebloque()) return parId.has(id);
     for (const x of CHEMIN) {
       if (x.cle === id) return true;
       if (!fait(e, x)) return false;
@@ -544,6 +557,7 @@
     get epreuve() { return epreuve; },
     // le bouton « ? » d'un jeu, dans l'aventure : le tutoriel de Pom' (js/aide.js)
     revoirTutoriel: () => { if (epreuve && epreuve.jeu !== 'lecon' && tutoriel(epreuve, true)) { visite(epreuve, true); return true; } return false; },
+    COPIE_TEST, toutDebloque, debloquerTout,
     lire, ecrire, ouverte, prochaine, niveau, seuil, fait, recompenser, ouvrirCoffre, acheter, fois,
     carte, adresse, nomEpreuve, detailEpreuve, butEpreuve, terminer, t, EN, RACINE,
     // pour les tests : tout effacer

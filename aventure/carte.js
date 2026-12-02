@@ -373,6 +373,14 @@
   // sans compte, on recommence ici ; connecté, depuis « Mon compte » (la progression y est rangée avec le profil)
   window.Commun.brancherReglages($('btn-reglages'), $('panneau-reglages'));
   window.Commun.brancherInterrupteur($('reg-son'), Sons.actif, (v) => { Sons.actif = v; });
+  // copie de test seulement : « Tout débloquer » (toutes les épreuves et tous les coffres, sans rien marquer comme fait)
+  if (A.COPIE_TEST) {
+    $('reg-son').insertAdjacentHTML('afterend', `<button id="reg-tout" class="ligne-reglage" type="button">
+      <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 6.8-1.2"/></svg>
+      <span>${t('Tout débloquer', 'Unlock everything')}<small>${t('Copie de test seulement : toutes les épreuves et tous les coffres', 'Test copy only: every challenge and every chest')}</small></span><span class="interrupteur" aria-hidden="true"></span>
+    </button>`);
+    window.Commun.brancherInterrupteur($('reg-tout'), A.toutDebloque(), (v) => { A.debloquerTout(v); construire(); });
+  }
   function majRecommencer() {
     let connecte = false;
     try { const c = JSON.parse(localStorage.getItem('echecs.compte.etat') || 'null'); connecte = !!(c && c.type); } catch (err) { /* rien */ }
