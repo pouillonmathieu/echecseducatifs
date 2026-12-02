@@ -1,0 +1,68 @@
+# Le bundle pour le Play Store (pomchess.aab), signé avec la clé d'importation, lancé à la main :
+# Actions → « Bundle Play Store » → Run workflow. Le fichier est à télécharger en bas de la page du résultat
+# (« Artifacts »), puis à déposer dans la Play Console. Il n'est jamais publié dans les releases du dépôt.
+# La clé vient de trois secrets du dépôt (Settings → Secrets and variables → Actions) :
+#   CLE_BASE64 (le fichier .jks en base64), CLE_MOT_DE_PASSE, CLE_ALIAS. Voir android/README.md.
+name: Bundle Play Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      numero:
+        description: "Numéro de version (laisser vide : numéro de cette construction). Toujours plus grand que le dernier envoyé au Play Store."
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: play-store
+  cancel-in-progress: false
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # Sans la vraie clé, on s'arrête : un bundle signé avec la clé de test (publique) ne doit jamais partir sur le
+      # Play Store, car la clé du premier envoi devient la clé d'importation de l'application.
+      - name: Recréer la clé d'importation
+        env:
+          CLE_BASE64: ${{ secrets.CLE_BASE64 }}
+          CLE_MOT_DE_PASSE: ${{ secrets.CLE_MOT_DE_PASSE }}
+          CLE_ALIAS: ${{ secrets.CLE_ALIAS }}
+        run: |
+          if [ -z "$CLE_BASE64" ] || [ -z "$CLE_MOT_DE_PASSE" ] || [ -z "$CLE_ALIAS" ]; then
+            echo "::error::Il manque un des secrets CLE_BASE64, CLE_MOT_DE_PASSE ou CLE_ALIAS (voir android/README.md)."
+            exit 1
+          fi
+          echo "$CLE_BASE64" | base64 -d > "$RUNNER_TEMP/cle.jks"
+
+      - name: Construire le bundle
+        working-directory: android
+        env:
+          CLE_FICHIER: ${{ runner.temp }}/cle.jks
+          CLE_MOT_DE_PASSE: ${{ secrets.CLE_MOT_DE_PASSE }}
+          CLE_ALIAS: ${{ secrets.CLE_ALIAS }}
+          NUMERO_VERSION: ${{ inputs.numero || github.run_number }}
+        run: |
+          ./gradlew bundleRelease --no-daemon
+          cp app/build/outputs/bundle/release/app-release.aab ../pomchess.aab
+          echo "Version $NUMERO_VERSION (1.$NUMERO_VERSION)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Effacer la clé
+        if: always()
+        run: rm -f "$RUNNER_TEMP/cle.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pomchess-aab
+          path: pomchess.aab
+          retention-days: 30

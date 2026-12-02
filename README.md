@@ -430,7 +430,7 @@ dans `js/compte.js` (elle est faite pour être publique : ce sont les règles de
   `ConnexionGoogle.java`, pont `EchecsAndroid.connexionGoogle`) : elle donne un jeton d'identité pour le client OAuth
   « Web », que la page passe à Supabase (`signInWithIdToken`, avec un nonce), comme le bouton Google du site. Google ne
   l'accepte que si l'application est déclarée dans le même projet Google par un client OAuth « Android » : paquet
-  `io.github.pouillonmathieu.echecs`, empreinte SHA-1 de la clé qui signe l'application (clé de test :
+  `app.pomchess` (jusqu'à décembre 2026 : `io.github.pouillonmathieu.echecs`, client à redéclarer), empreinte SHA-1 de la clé qui signe l'application (clé de test :
   `5D:ED:24:FA:41:3A:63:80:D5:8B:67:5A:E9:54:CC:8B:8E:E3:44:25` ; pour le Play Store, ajouter un client avec
   l'empreinte de la clé d'App Signing de Google Play). Si la fenêtre n'aboutit pas (pas de services Google, pas de
   compte…), et pour Meta, LinkedIn et le lien de l'e-mail, la connexion se fait dans le navigateur du téléphone, qui
@@ -585,6 +585,8 @@ coup », la version anglaise n'utilise que la notation anglaise.
 Le dossier `android/` contient l'application Android : tout le site embarqué, hors ligne (voir `android/README.md`).
 Elle est reconstruite par GitHub à chaque modification du site et publiée dans la version « android » du dépôt
 (<https://github.com/pouillonmathieu/echecseducatifs/releases/tag/android>, fichier `pomchess.apk`).
+Pour le Play Store, le workflow « Bundle Play Store » (`.github/workflows/play-store.yml`, lancé à la main) fabrique
+`pomchess.aab`, signé avec la clé d'importation gardée dans les secrets du dépôt. Identifiant : `app.pomchess`.
 
 ## Cache des navigateurs
 

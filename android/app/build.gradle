@@ -21,7 +21,8 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId 'io.github.pouillonmathieu.echecs'
+        // l'identifiant sur le Play Store (définitif une fois publié) ; le paquet Java (namespace) garde l'ancien nom
+        applicationId 'app.pomchess'
         minSdk 24
         targetSdk 36
         // sur GitHub, chaque construction a un numéro de plus (une nouvelle version s'installe par-dessus l'ancienne)

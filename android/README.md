@@ -54,12 +54,38 @@ cd android
 
 L'APK est dans `app/build/outputs/apk/release/`.
 
+## Identifiant
+
+L'application s'appelle `app.pomchess` pour Android et le Play Store (`applicationId` dans `app/build.gradle`) :
+il ne pourra plus changer une fois l'application publiée. Le paquet Java (`namespace`, dossier
+`io/github/pouillonmathieu/echecs`) garde l'ancien nom, sans effet pour les utilisateurs. Jusqu'en décembre 2026,
+l'APK s'appelait `io.github.pouillonmathieu.echecs` : un téléphone qui l'a installé garde l'ancienne application à
+côté de la nouvelle (la désinstaller à la main).
+
 ## Signature
 
 Les APK sont signés avec la **clé de test** du projet (`cle-de-test.jks`, mot de passe `echecs-test`, écrit dans
 `app/build.gradle`). Elle n'est pas secrète : elle sert seulement à ce qu'une nouvelle version s'installe par-dessus
-l'ancienne, quelle que soit la machine qui l'a construite. Pour publier sur le Play Store, il faudra une vraie clé,
-gardée secrète : la construction l'utilise si les variables `CLE_FICHIER`, `CLE_MOT_DE_PASSE` et `CLE_ALIAS` sont
-données (par exemple depuis des secrets GitHub). Le Play Store demande aussi un compte développeur Google (payant,
-une fois), un format `.aab` (`./gradlew bundleRelease`), une politique de confidentialité et, pour une application
-destinée aux enfants, de remplir le questionnaire « Familles ».
+l'ancienne, quelle que soit la machine qui l'a construite. Pour le Play Store, la construction utilise la vraie clé
+(la clé d'importation, gardée secrète) si les variables `CLE_FICHIER`, `CLE_MOT_DE_PASSE` et `CLE_ALIAS` sont
+données.
+
+## Le bundle pour le Play Store
+
+Le Play Store demande un `.aab` (`./gradlew bundleRelease`) signé avec la clé d'importation. Le workflow
+`.github/workflows/play-store.yml` le fabrique, à la main seulement : *Actions → Bundle Play Store → Run workflow*,
+puis télécharger `pomchess-aab` en bas de la page du résultat et le déposer dans la Play Console. Il n'est jamais
+publié dans les releases du dépôt.
+
+- La clé vient de trois secrets du dépôt (*Settings → Secrets and variables → Actions*) : `CLE_BASE64` (le fichier
+  `.jks` en base64 : `base64 -w0 pomchess-upload.jks`), `CLE_MOT_DE_PASSE` (le même pour le fichier et la clé),
+  `CLE_ALIAS`. S'il en manque un, le workflow s'arrête : un bundle signé avec la clé de test (publique) ne doit jamais
+  partir sur le Play Store.
+- Le numéro de version est celui de la construction (1, 2, 3…), ou celui qu'on tape dans « numero » ; le Play Store
+  refuse un numéro déjà envoyé.
+- Vérifié ici : `bundleRelease` avec une clé d'essai donne un `.aab` signé par cette clé, identifiant `app.pomchess`,
+  version `1.<numéro>`.
+
+La procédure complète (compte développeur, fiche, test fermé de 14 jours, mises à jour) est dans le document
+« Publier Pom'chess sur le Play Store ». Le Play Store demande aussi une politique de confidentialité et, pour une
+application destinée aux enfants, de remplir le questionnaire « Familles ».
