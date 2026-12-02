@@ -464,7 +464,8 @@ couleurs d'échiquier ne montrent que leur dessin, et leur nom est en info-bulle
 
 Une seule page : une carte par jeu, avec une grande image (le logo, ou une icône simple en SVG) et le nom dessous ; la
 phrase de chaque jeu reste dans la page pour les lecteurs d'écran, sans s'afficher. **L'aventure** vient en premier, sur
-une case deux fois plus large, au format paysage (à la hauteur des autres cartes de sa rangée ; seule sur sa rangée
+une case deux fois plus large, au format paysage, mise en évidence (un cadre doré, un halo qui respire, un reflet de
+lumière qui traverse l'image, des étincelles qui scintillent ; immobile si l'on a demandé moins d'animations) (à la hauteur des autres cartes de sa rangée ; seule sur sa rangée
 sur téléphone), avec, dès qu'on a commencé, le chapitre en cours, les épreuves réussies et l'expérience. Autant de
 colonnes que la largeur le permet (au moins 224 px chacune : 4 sur un ordinateur), 2 sur téléphone. Le bouton
 « maison » des jeux y ramène. L'ancienne page des mini-jeux (`jeux/index.html`) renvoie vers l'accueil.
