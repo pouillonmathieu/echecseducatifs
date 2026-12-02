@@ -267,7 +267,10 @@
 
   const ETOILE = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8Z"/></svg>';
   const ICONE_CARTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2Z"/><path d="M9 4.5v13M15 6.5v13"/></svg>';
-  const ICONE_PIECE = '<svg viewBox="0 0 24 24" class="ico-piece-or" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"/></svg>';
+  // la pièce (une pomme sur une pièce d'or) et le booster (un éclair) : dessins de Mathieu, aventure/piece.webp et
+  // aventure/booster.webp (sources dans outils/logos/sources/)
+  const ICONE_PIECE = `<img class="ico-piece-or" src="${RACINE}aventure/piece.webp" alt="" aria-hidden="true" draggable="false">`;
+  const ICONE_BOOSTER = `<img class="ico-booster" src="${RACINE}aventure/booster.webp" alt="" aria-hidden="true" draggable="false">`;
   const echapper = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---------- Le tutoriel d'un jeu, la première fois qu'il apparaît dans l'aventure ----------
@@ -532,7 +535,7 @@
         ${r.resume ? `<p class="fin-resume">${r.resume}</p>` : ''}
         ${r.reussi ? `<p class="gains">${gains}</p>` : `<p class="fin-but">${echapper(butEpreuve(epreuve))}<br>${t('Tu peux réessayer autant de fois que tu veux.', 'You can try again as many times as you like.')}</p>`}
         ${monte ? `<p class="fin-niveau">${t(`Niveau ${g.niveau} !`, `Level ${g.niveau}!`)}</p>` : ''}
-        ${r.reussi && g.booster ? `<p class="fin-booster">${t(`Booster ${fois(g.booster.x)} : encore ${g.booster.n} épreuve${g.booster.n > 1 ? 's' : ''}`, `${fois(g.booster.x)} booster: ${g.booster.n} more challenge${g.booster.n > 1 ? 's' : ''}`)}</p>` : ''}
+        ${r.reussi && g.booster ? `<p class="fin-booster">${ICONE_BOOSTER}${t(`Booster ${fois(g.booster.x)} : encore ${g.booster.n} épreuve${g.booster.n > 1 ? 's' : ''}`, `${fois(g.booster.x)} booster: ${g.booster.n} more challenge${g.booster.n > 1 ? 's' : ''}`)}</p>` : ''}
         <div class="res-actions">
           ${r.reussi
     ? `<a class="bouton-principal" id="btn-continuer" href="${carte(epreuve.id)}">${ICONE_CARTE}${t('Continuer', 'Continue')}</a>
@@ -553,7 +556,7 @@
   }
 
   window.Aventure = {
-    CHAPITRES, CHEMIN, DEFIS, REUSSITE, BOUTIQUE,
+    CHAPITRES, CHEMIN, DEFIS, REUSSITE, BOUTIQUE, ICONE_PIECE, ICONE_BOOSTER,
     get epreuve() { return epreuve; },
     // le bouton « ? » d'un jeu, dans l'aventure : le tutoriel de Pom' (js/aide.js)
     revoirTutoriel: () => { if (epreuve && epreuve.jeu !== 'lecon' && tutoriel(epreuve, true)) { visite(epreuve, true); return true; } return false; },

@@ -39,7 +39,7 @@
   const REVISION = '<svg viewBox="0 0 24 24" class="pastille-revision" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2-4.9"/><path d="M5 4.5V8h3.5"/></svg>';
   // les coffres et leur ouverture animée : aventure/coffre.js
   const { coffre } = window.Coffre;
-  const ICONE_PIECE = '<svg viewBox="0 0 24 24" class="ico-piece-or" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"/></svg>';
+  const { ICONE_PIECE, ICONE_BOOSTER } = A;
   const MEDAILLE = (c) => `<svg viewBox="0 0 48 48" class="medaille" aria-hidden="true"><path d="M16 4h7l4 12h-7ZM32 4h-7l-4 12h7Z" fill="${c}"/><circle cx="24" cy="30" r="13" fill="#F2B827" stroke="#B07C10" stroke-width="2.5"/><path d="M24 22.5l2.2 4.6 5 .6-3.7 3.5 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.5 5-.6Z" fill="#FFF6D6"/></svg>`;
   const fois = A.fois;
 
@@ -156,7 +156,7 @@
     const b = $('booster');
     b.hidden = !e.booster;
     if (e.booster) {
-      b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l8-11.5h-6Z"/></svg><b>${fois(e.booster.x)}</b><small>${e.booster.n}</small>`;
+      b.innerHTML = `${ICONE_BOOSTER}<b>${fois(e.booster.x)}</b><small>${e.booster.n}</small>`;
       b.title = t(`Booster ${fois(e.booster.x)} : encore ${e.booster.n} épreuve${e.booster.n > 1 ? 's' : ''} réussie${e.booster.n > 1 ? 's' : ''}`, `${fois(e.booster.x)} booster: ${e.booster.n} more challenge${e.booster.n > 1 ? 's' : ''} passed`);
     }
   }
@@ -271,8 +271,7 @@
     scene.removeAttribute('aria-hidden');
     $('coffre-titre').textContent = x.grand ? t('Le grand trésor du chapitre !', 'The chapter\'s great treasure!') : t('Un trésor !', 'A treasure!');
     $('coffre-gains').innerHTML = '';
-    $('coffre-detail').textContent = t('Touche le coffre pour l\'ouvrir !', 'Tap the chest to open it!');
-    $('coffre-detail').hidden = false;
+    $('coffre-detail').hidden = true;
     $('btn-coffre-ok').parentNode.hidden = true;
     apresCoffre.ouvert = false;
     voileCoffre.hidden = false;
@@ -291,7 +290,7 @@
     $('coffre-detail').hidden = true;
     const ouvert = Coffre.ouverture(scene, x.grand, $('pluie-coffre'), true);
     $('coffre-gains').innerHTML = (g.pieces ? `<span class="gain gain-pieces">${ICONE_PIECE}<b>+${g.pieces}</b></span>` : '') +
-      (g.booster ? `<span class="gain gain-booster" title="${t(`Pendant ${g.booster.n} épreuve${g.booster.n > 1 ? 's' : ''}`, `For ${g.booster.n} challenge${g.booster.n > 1 ? 's' : ''}`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l8-11.5h-6Z"/></svg><b>XP ${fois(g.booster.x).replace('×', '× ')}</b></span>` : '') +
+      (g.booster ? `<span class="gain gain-booster" title="${t(`Pendant ${g.booster.n} épreuve${g.booster.n > 1 ? 's' : ''}`, `For ${g.booster.n} challenge${g.booster.n > 1 ? 's' : ''}`)}">${ICONE_BOOSTER}<b>XP ${fois(g.booster.x).replace('×', '× ')}</b></span>` : '') +
       (g.badge ? `<span class="gain gain-badge">${MEDAILLE(COULEURS[g.badge])}</span>` : '');
     await ouvert;
     if (apresCoffre !== a) return;
@@ -342,7 +341,7 @@
     if (e.booster) actif.textContent = t(`Ton booster ${fois(e.booster.x)} marche encore pendant ${e.booster.n} épreuve${e.booster.n > 1 ? 's' : ''} réussie${e.booster.n > 1 ? 's' : ''}.`, `Your ${fois(e.booster.x)} booster lasts ${e.booster.n} more passed challenge${e.booster.n > 1 ? 's' : ''}.`);
     const rangs = [1.5, 2, 2.5].map((x) => {
       const offres = A.BOUTIQUE.map((b, i) => ({ ...b, i })).filter((b) => b.x === x);
-      return `<div class="rayon"><span class="rayon-x">${fois(x)}</span>${offres.map((b) => `
+      return `<div class="rayon"><span class="rayon-x">${ICONE_BOOSTER}${fois(x)}</span>${offres.map((b) => `
         <button type="button" class="offre" data-i="${b.i}" ${e.booster || e.pieces < b.prix ? 'disabled' : ''}>
           <span class="offre-n">${b.n} ${b.n > 1 ? t('épreuves', 'challenges') : t('épreuve', 'challenge')}</span>
           <span class="offre-prix">${ICONE_PIECE}${b.prix}</span>

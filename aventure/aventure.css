@@ -47,7 +47,7 @@
 .stat-texte { font-size: 13px; color: var(--encre-douce); }
 .stat-texte b { color: var(--encre); font-size: 14px; }
 .stat-booster { gap: 3px; border-color: color-mix(in srgb, var(--or) 60%, transparent); background: color-mix(in srgb, var(--or) 18%, var(--surface)); }
-.stat-booster svg { width: 16px; height: 16px; fill: var(--or); stroke: color-mix(in srgb, var(--or) 50%, #000); stroke-width: 1.2; stroke-linejoin: round; }
+.stat-booster .ico-booster { width: 26px; height: 26px; margin: -5px -3px; }
 .stat-booster small { margin-left: 2px; padding: 0 5px; border-radius: 8px; background: var(--surface); font-size: 11px; font-weight: 700; }
 .stat-booster.nouveau { animation: etoile .6s cubic-bezier(.2, 1.6, .4, 1); }
 .bouton-boutique svg { fill: none; }
@@ -411,7 +411,7 @@
 .coffre-detail { margin: 0 0 6px; line-height: 1.45; color: var(--encre-douce); }
 .gains { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; }
 .gain-booster { background: color-mix(in srgb, var(--or) 22%, transparent); color: color-mix(in srgb, var(--or) 55%, var(--encre)); animation-delay: 1.5s; }
-.gain-booster svg { width: 18px; height: 18px; fill: var(--or); stroke: color-mix(in srgb, var(--or) 50%, #000); stroke-width: 1.2; stroke-linejoin: round; }
+.gain-booster .ico-booster { width: 28px; height: 28px; margin: -4px 0; }
 .gain-badge { padding: 0 6px; background: none; animation-delay: 1.7s; }
 .gain-badge svg { width: 54px; height: 54px; }
 
@@ -442,7 +442,9 @@
 .offre:disabled { opacity: .45; cursor: default; }
 .offre-n { font-size: 12px; color: var(--encre-douce); }
 .offre-prix { display: inline-flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 700; }
-.offre-prix .ico-piece-or { width: 17px; height: 17px; }
+.offre-prix .ico-piece-or { width: 19px; height: 19px; }
+.rayon-x { display: inline-flex; align-items: center; gap: 2px; }
+.rayon-x .ico-booster { width: 28px; height: 28px; margin: -4px -2px; }
 .bientot { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 12px 14px; border: 2px dashed var(--ligne); border-radius: 16px; text-align: left; }
 .bientot svg { flex: none; width: 42px; height: 42px; fill: none; stroke: var(--encre-douce); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .bientot p { display: flex; flex-direction: column; margin: 0; }

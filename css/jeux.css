@@ -318,8 +318,10 @@ html[data-aventure] header.barre > a.bouton-icone:not(#btn-carte) { display: non
 }
 .gain small { font-size: 13px; font-weight: 600; }
 .gain-pieces { background: color-mix(in srgb, var(--or) 22%, transparent); color: color-mix(in srgb, var(--or) 60%, var(--encre)); animation-delay: 1.3s; }
-.ico-piece-or { width: 20px; height: 20px; fill: var(--or); stroke: color-mix(in srgb, var(--or) 55%, #000); stroke-width: 1.4; stroke-linecap: round; }
-.ico-piece-or path { fill: none; }
+/* la pièce et le booster de l'aventure (dessins : aventure/piece.webp, aventure/booster.webp) */
+.ico-piece-or { flex: none; width: 22px; height: 22px; object-fit: contain; }
+.ico-booster { flex: none; width: 24px; height: 24px; object-fit: contain; }
+.fin-aventure .fin-booster { display: flex; align-items: center; justify-content: center; gap: 4px; }
 .fin-aventure .fin-niveau, .fin-aventure .fin-booster { margin: 0; font-weight: 700; color: var(--accent); }
 .fin-aventure .fin-booster { font-size: 14px; font-weight: 600; color: var(--encre-douce); }
 .fin-aventure .res-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
