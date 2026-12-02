@@ -6,7 +6,7 @@
    d'avoir du… » et une couleur (tirée parmi celles des pions encore en mer). Seuls les pions de cette couleur peuvent
    avancer, chacun une fois (une case, ou deux depuis la case de départ). Puis Pom' part à la chasse : il attrape un
    pion qui n'a pas la couleur annoncée, qui n'est plus sur sa case de départ et qu'aucun autre pion ne défend (un pion
-   en diagonale juste derrière lui) ; s'il en a le choix, le plus avancé. Sinon, il nage vers une autre case.
+   en diagonale juste derrière lui) ; s'il en a le choix, un au hasard. Sinon, il nage vers une autre case.
    Les pions arrivés de l'autre côté sont à l'abri. La partie finit quand plus aucun pion n'est en mer. */
 (function () {
   const { EN, t, Prefs, brancherReglages, brancherInterrupteur } = window.Commun;
@@ -225,9 +225,8 @@
       if (gen !== jeu.gen) return;
       const liste = proies();
       if (liste.length) {
-        const haut = Math.max(...liste.map((p) => p.rang));
-        const plusHauts = liste.filter((p) => p.rang === haut);
-        const proie = plusHauts[Math.floor(Math.random() * plusHauts.length)];
+        // (n'importe lequel des pions attrapables, au hasard : pas forcément le plus avancé)
+        const proie = liste[Math.floor(Math.random() * liste.length)];
         const el = plateau.querySelector(`.piece-mer[data-id="${proie.id}"]`);
         if (el && el.animate) el.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.3) rotate(25deg)' }], { duration: 450, delay: 350, fill: 'forwards' });
         jeu.pom = { col: proie.col, rang: proie.rang };

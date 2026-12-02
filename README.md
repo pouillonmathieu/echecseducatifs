@@ -173,7 +173,7 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   parmi celles des pions encore en mer ; lu à voix haute, réglage) : seuls les pions de cette couleur avancent, chacun
   une fois (une case, deux depuis la case de départ ; une case occupée bloque). Puis Pom' part à la chasse : il attrape
   un pion sans la couleur annoncée, qui a quitté sa case de départ et qu'aucun pion ne défend (en diagonale juste
-  derrière lui), le plus avancé s'il a le choix ; sinon il nage vers une case libre. Les pions arrivés (rangée 8) sont
+  derrière lui), un au hasard s'il a le choix ; sinon il nage vers une case libre. Les pions arrivés (rangée 8) sont
   à l'abri. Réglage « Montrer les pions en danger » (un point d'exclamation). On apprend à déplacer les pions : on
   touche le pion puis sa case, ou on le fait glisser (`js/glisser.js`), même quand une seule case est possible. La
   réponse de Pom' attend la fin de la question (dans l'application, une nouvelle phrase coupe la précédente). Pom' ne
