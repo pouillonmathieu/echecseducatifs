@@ -86,3 +86,8 @@ passent devant le corps (noir sur noir, impossibles à détourer) : ce sont les 
 sur le pupitre (le blanc qui a changé par rapport au dessin vide, élargi à son contour). Calques : le fond, le corps
 (rendu sans bras), le pupitre et l'accoudoir droit remis devant lui, les bras (la différence entre le rendu avec et
 sans bras), puis les gants. Puis `illustration.py <image> ouvertures` → `jeux/ouvertures/logo.webp`.
+
+Recadrage (Trouve la case, Note le coup) : l'image finale (1024 × 1024) est recadrée au plus près de Pom' et de
+l'élément principal avant `illustration.py`, quitte à couper le bas des pieds et de l'ombre : Trouve la case
+`(146, 84, 934, 872)`, Note le coup `(150, 82, 870, 802)` (images finales recadrées : `sources/cases-logo.png`,
+`sources/notation-logo.png`).
