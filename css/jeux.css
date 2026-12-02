@@ -325,6 +325,35 @@ html[data-aventure] header.barre > a.bouton-icone:not(#btn-carte) { display: non
 .fin-aventure .res-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
 .fin-aventure .res-actions svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
+/* ---------- Au début d'un jeu de l'aventure, Pom' dit le but (js/aventure.js, annoncer()) ---------- */
+.annonce-pom {
+  position: fixed;
+  z-index: 75;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(440px, calc(100vw - 24px));
+  box-sizing: border-box;
+  padding: 8px 18px 8px 10px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--encre);
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: annonce-arrive .45s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+.annonce-pom img { flex: none; width: 44px; height: 44px; object-fit: contain; }
+.annonce-pom.part { animation: annonce-part .35s ease-in both; }
+@keyframes annonce-arrive { from { opacity: 0; transform: translateX(-50%) translateY(-14px) scale(.7); } }
+@keyframes annonce-part { to { opacity: 0; transform: translateX(-50%) translateY(-10px) scale(.9); } }
+@media (max-width: 560px) { .annonce-pom { font-size: 16.5px; } .annonce-pom img { width: 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .annonce-pom, .annonce-pom.part { animation-duration: .01s; } }
+
 /* ---------- Le tutoriel d'un jeu dans l'aventure (js/aventure.js) : Pom' montre une zone et explique ---------- */
 .visite { position: fixed; inset: 0; z-index: 80; pointer-events: none; } /* le jeu reste jouable dessous */
 .visite-bulle { pointer-events: auto; }
@@ -359,7 +388,18 @@ html[data-aventure] header.barre > a.bouton-icone:not(#btn-carte) { display: non
 .visite-actions { display: flex; align-items: center; gap: 8px; }
 .visite-actions .bouton-principal, .visite-actions .bouton-secondaire { padding: 9px 14px; font-size: 15px; }
 .visite-suivant:disabled { opacity: .5; }
-.visite-pas { flex: 1; font-size: 13px; color: var(--encre-douce); }
+/* les étapes en points (on revient d'un toucher à celles déjà vues), et « ‹ » pour l'étape d'avant */
+.visite-pas { flex: 1; display: flex; align-items: center; gap: 5px; min-width: 0; }
+.visite-pas button { position: relative; flex: none; width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1px solid var(--ligne); background: var(--surface-2); cursor: pointer; }
+.visite-pas button::before { content: ""; position: absolute; inset: -8px -3px; }
+.visite-pas button:disabled { cursor: default; }
+.visite-pas button.fait { background: var(--accent); border-color: var(--accent); }
+.visite-pas button.vu { background: color-mix(in srgb, var(--accent) 45%, var(--surface-2)); border-color: var(--accent); }
+.visite-pas button.actuel { width: 22px; border-radius: 5px; background: var(--accent-doux); border-color: var(--accent); }
+.visite-precedent { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 1px solid var(--ligne); border-radius: 50%; background: var(--surface); color: var(--encre); cursor: pointer; }
+.visite-precedent[hidden] { display: none; }
+.visite-precedent:disabled { opacity: .4; cursor: default; }
+.visite-precedent svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .visite-ecouter {
   display: grid;
   place-items: center;

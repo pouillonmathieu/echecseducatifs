@@ -38,7 +38,7 @@
   const COURONNE = '<svg viewBox="0 0 24 24" class="couronne" aria-hidden="true"><path d="M3 18 4.5 7l5 5L12 5l2.5 7 5-5L21 18Z"/></svg>';
   const REVISION = '<svg viewBox="0 0 24 24" class="pastille-revision" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2-4.9"/><path d="M5 4.5V8h3.5"/></svg>';
   // les coffres et leur ouverture animée : aventure/coffre.js
-  const { coffre, ouverture } = window.Coffre;
+  const { coffre } = window.Coffre;
   const ICONE_PIECE = '<svg viewBox="0 0 24 24" class="ico-piece-or" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"/></svg>';
   const MEDAILLE = (c) => `<svg viewBox="0 0 48 48" class="medaille" aria-hidden="true"><path d="M16 4h7l4 12h-7ZM32 4h-7l-4 12h7Z" fill="${c}"/><circle cx="24" cy="30" r="13" fill="#F2B827" stroke="#B07C10" stroke-width="2.5"/><path d="M24 22.5l2.2 4.6 5 .6-3.7 3.5 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.5 5-.6Z" fill="#FFF6D6"/></svg>`;
   const fois = A.fois;
@@ -261,21 +261,45 @@
     affichage = { xp: e0.xp, pieces: e0.pieces };
     apresCoffre = { id, g, b };
     const x = A.CHEMIN.find((y) => y.coffre === id);
-    ouverture($('coffre-dessin'), x.grand, $('pluie-coffre'));
+    // le coffre arrive fermé et frétille : on le touche pour l'ouvrir ; ce qu'il contient (des pièces OU un booster,
+    // et le badge du chapitre) apparaît avec l'ouverture, sans texte
+    const scene = $('coffre-dessin');
+    Coffre.attente(scene, x.grand);
+    scene.setAttribute('role', 'button');
+    scene.tabIndex = 0;
+    scene.setAttribute('aria-label', t('Ouvrir le coffre', 'Open the chest'));
+    scene.removeAttribute('aria-hidden');
     $('coffre-titre').textContent = x.grand ? t('Le grand trésor du chapitre !', 'The chapter\'s great treasure!') : t('Un trésor !', 'A treasure!');
-    $('coffre-gains').innerHTML = `<span class="gain gain-pieces">${ICONE_PIECE}<b>+${g.pieces}</b></span>` +
-      (g.booster ? `<span class="gain gain-booster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l8-11.5h-6Z"/></svg><b>${fois(g.booster.x)}</b></span>` : '') +
-      (g.badge ? `<span class="gain gain-badge">${MEDAILLE(COULEURS[g.badge])}</span>` : '');
-    const ch = g.badge && A.CHAPITRES.find((c) => c.id === g.badge);
-    $('coffre-detail').innerHTML = [
-      t(`${g.pieces} pièces pour la boutique.`, `${g.pieces} coins for the shop.`),
-      g.booster ? t(`Un booster ${fois(g.booster.x)} : l'expérience de tes ${g.booster.n} prochaines épreuves réussies est multipliée par ${String(g.booster.x).replace('.', ',')} !`, `A ${fois(g.booster.x)} booster: the XP of your next ${g.booster.n} passed challenges is multiplied by ${g.booster.x}!`) : '',
-      ch ? t(`Et le badge « ${ch.badge[0]} » !`, `And the “${ch.badge[1]}” badge!`) : '',
-    ].filter(Boolean).join('<br>');
+    $('coffre-gains').innerHTML = '';
+    $('coffre-detail').textContent = t('Touche le coffre pour l\'ouvrir !', 'Tap the chest to open it!');
+    $('coffre-detail').hidden = false;
+    $('btn-coffre-ok').parentNode.hidden = true;
+    apresCoffre.ouvert = false;
     voileCoffre.hidden = false;
-    $('btn-coffre-ok').focus({ preventScroll: true });
+    scene.focus({ preventScroll: true });
     construire();
   }
+  async function ouvrirLeCoffre() {
+    const a = apresCoffre;
+    if (!a || a.ouvert) return;
+    a.ouvert = true;
+    const g = a.g, x = A.CHEMIN.find((y) => y.coffre === a.id), scene = $('coffre-dessin');
+    scene.removeAttribute('role');
+    scene.removeAttribute('tabindex');
+    scene.removeAttribute('aria-label');
+    scene.setAttribute('aria-hidden', 'true');
+    $('coffre-detail').hidden = true;
+    const ouvert = Coffre.ouverture(scene, x.grand, $('pluie-coffre'), true);
+    $('coffre-gains').innerHTML = (g.pieces ? `<span class="gain gain-pieces">${ICONE_PIECE}<b>+${g.pieces}</b></span>` : '') +
+      (g.booster ? `<span class="gain gain-booster" title="${t(`Pendant ${g.booster.n} épreuve${g.booster.n > 1 ? 's' : ''}`, `For ${g.booster.n} challenge${g.booster.n > 1 ? 's' : ''}`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l8-11.5h-6Z"/></svg><b>XP ${fois(g.booster.x).replace('×', '× ')}</b></span>` : '') +
+      (g.badge ? `<span class="gain gain-badge">${MEDAILLE(COULEURS[g.badge])}</span>` : '');
+    await ouvert;
+    if (apresCoffre !== a) return;
+    $('btn-coffre-ok').parentNode.hidden = false;
+    $('btn-coffre-ok').focus({ preventScroll: true });
+  }
+  $('coffre-dessin').addEventListener('click', ouvrirLeCoffre);
+  $('coffre-dessin').addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ouvrirLeCoffre(); } });
   let apresCoffre = null;
   async function coffreFerme() {
     fermer(voileCoffre);
@@ -284,8 +308,10 @@
     if (!a) return;
     const e = A.lire();
     const depuis = noeuds.get(a.id) || a.b;
-    await voler(depuis, `${ICONE_PIECE}<b>+${a.g.pieces}</b>`, document.querySelector('.stat-pieces'), 'volant-pieces');
-    compter($('pieces'), affichage ? affichage.pieces : e.pieces - a.g.pieces, e.pieces);
+    if (a.g.pieces) {
+      await voler(depuis, `${ICONE_PIECE}<b>+${a.g.pieces}</b>`, document.querySelector('.stat-pieces'), 'volant-pieces');
+      compter($('pieces'), affichage ? affichage.pieces : e.pieces - a.g.pieces, e.pieces);
+    }
     affichage = null;
     majEntete(e);
     if (a.g.booster) { const bo = $('booster'); bo.classList.remove('nouveau'); void bo.offsetWidth; bo.classList.add('nouveau'); }
@@ -293,7 +319,8 @@
     await avancer(a.id);
   }
   $('btn-coffre-ok').addEventListener('click', coffreFerme);
-  voileCoffre.addEventListener('click', (ev) => { if (ev.target === voileCoffre) coffreFerme(); });
+  // (fermer avant d'avoir ouvert le coffre : on l'ouvre d'abord)
+  voileCoffre.addEventListener('click', (ev) => { if (ev.target === voileCoffre) { if (apresCoffre && !apresCoffre.ouvert) ouvrirLeCoffre(); else coffreFerme(); } });
 
   // une petite bulle au-dessus d'un arrêt
   function dire(b, texte) {
@@ -339,7 +366,7 @@
   document.addEventListener('keydown', (ev) => {
     if (ev.key !== 'Escape') return;
     [boutique].forEach((v) => { if (!v.hidden) fermer(v); });
-    if (!voileCoffre.hidden) coffreFerme();
+    if (!voileCoffre.hidden) { if (apresCoffre && !apresCoffre.ouvert) ouvrirLeCoffre(); else coffreFerme(); }
   });
 
   // ---------- Réglages : le son ; recommencer l'aventure ----------

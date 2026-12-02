@@ -398,7 +398,7 @@
     coordonnees: Prefs.lire('echecs.laby.coordonnees', true),
   };
   if (!NIVEAUX[reglages.niveau]) reglages.niveau = 'moyen';
-  const jeu = { mode: 'libre', laby: null, theme: 'pierre', parcours: [], fini: false, aide: false, voir: false, anim: false, solution: null, partie: 0 };
+  const jeu = { mode: 'libre', laby: null, theme: 'pierre', parcours: [], fini: false, aide: false, voir: false, anim: false, solution: null, partie: 0, rejoue: null, coupe: null };
   const defi = { chrono: false, numero: 0, resultats: [], debut: 0, fin: 0, raf: 0, dernierTic: 0, niveau: 'moyen' };
   const ici = () => jeu.parcours[jeu.parcours.length - 1];
 
@@ -451,7 +451,8 @@
   function majMarques() {
     plateau.querySelectorAll('.etape').forEach(e => e.remove());
     Echiquier.effacer(plateau, 'possible', 'chemin');
-    jeu.parcours.slice(1).forEach((c, i) => {
+    // (pendant le rejeu de la solution, les coups rejoués n'ont pas de numéro : ceux de la solution s'effacent)
+    jeu.parcours.slice(1, jeu.coupe ?? undefined).forEach((c, i) => {
       cellule(c).insertAdjacentHTML('beforeend', `<span class="etape" aria-hidden="true">${i + 1}</span>`);
       cellule(c).classList.add('chemin');
     });
@@ -464,11 +465,12 @@
     const joues = jeu.parcours.length - 1;
     $('nb-coups').textContent = joues;
     $('nb-coups').parentElement.classList.toggle('depasse', joues > jeu.laby.optimal);
-    $('btn-annuler').disabled = joues < 1 || jeu.fini;
-    $('btn-annuler-defi').disabled = joues < 1 || jeu.fini;
+    const rejeu = jeu.rejoue != null;
+    $('btn-annuler').disabled = joues < 1 || jeu.fini || rejeu;
+    $('btn-annuler-defi').disabled = joues < 1 || jeu.fini || rejeu;
     $('btn-recommencer').disabled = joues < 1 && !jeu.solution;
-    $('btn-solution').disabled = jeu.fini;
-    $('btn-passer').disabled = jeu.fini;
+    $('btn-solution').disabled = jeu.fini || rejeu;
+    $('btn-passer').disabled = jeu.fini || rejeu;
   }
   const montrerPossibles = () => Echiquier.marquer(plateau, coups(jeu.laby.piece, ici(), jeu.laby.obstacles), 'possible');
 
@@ -487,6 +489,8 @@
     jeu.voir = false;
     jeu.anim = false;
     jeu.solution = null;
+    jeu.rejoue = jeu.coupe = null;
+    $('btn-suivant').hidden = false;
     $('resultats').hidden = true;
     $('pluie').innerHTML = '';
     $('retour').hidden = true;
@@ -502,6 +506,7 @@
       return;
     }
     if (!coups(jeu.laby.piece, ici(), jeu.laby.obstacles).includes(c)) { refuser(c); return; }
+    if (jeu.rejoue != null && c !== attendu()) { pasCeluiLa(c); return; }
     jouer(c, true);
   }
   function refuser(c) {
@@ -607,6 +612,7 @@
     const c = e.type === 'pointercancel' ? null : caseSous(e.clientX, e.clientY);
     if (!c || c === ici()) { jeu.voir = false; majMarques(); return; }
     if (!coups(jeu.laby.piece, ici(), jeu.laby.obstacles).includes(c)) { refuser(c); return; }
+    if (jeu.rejoue != null && c !== attendu()) { pasCeluiLa(c); return; }
     jouer(c, false);
   }
   window.addEventListener('pointerup', lacher);
@@ -615,6 +621,7 @@
   // ---------- Arrivée ----------
   const etoilesPour = (n, opt) => (n === opt ? 3 : n <= opt + 2 ? 2 : 1);
   function arriver() {
+    if (jeu.rejoue != null) { setTimeout(finRejeu, 350); return; }
     jeu.fini = true;
     const n = jeu.parcours.length - 1;
     const opt = jeu.laby.optimal;
@@ -643,7 +650,7 @@
 
   // (dans l'aventure, on peut aussi reprendre un coup pendant le défi)
   function annuler() {
-    if ((jeu.mode !== 'libre' && !AV) || jeu.parcours.length < 2 || jeu.fini || jeu.anim) return;
+    if ((jeu.mode !== 'libre' && !AV) || jeu.parcours.length < 2 || jeu.fini || jeu.anim || jeu.rejoue != null) return;
     jeu.parcours.pop();
     annotations.effacer();
     poserPiece(ici());
@@ -690,6 +697,7 @@
   }
   // n : coups joués (null si passé ou temps écoulé). Réussi = arrivé par le chemin le plus court.
   function finLabyrintheDefi(n, tempsEcoule) {
+    if (jeu.rejoue != null) return;
     arreterChrono();
     jeu.fini = true;
     const opt = jeu.laby.optimal;
@@ -718,6 +726,42 @@
     majMarques();
     $('btn-suivant').firstChild.textContent = defi.numero === NB_DEFIS - 1 ? t('Voir le résultat ', 'See the result ') : t('Suivant ', 'Next ');
     $('btn-suivant').focus({ preventScroll: true });
+    // dans l'aventure, l'enfant rejoue la solution
+    if (!ok) lancerRejeu();
+  }
+  // ---------- Dans l'aventure : on rejoue la solution ----------
+  // Après une partie ratée (ou passée), l'enfant rejoue les coups de la solution en suivant les numéros, qui
+  // s'effacent un à un ; puis Pom' l'encourage, et « Suivant » apparaît. jeu.rejoue : l'endroit du parcours où
+  // le rejeu commence (null : pas de rejeu) ; jeu.coupe : pareil, mais gardé après le rejeu (les numéros
+  // des coups rejoués restent effacés).
+  const attendu = () => jeu.solution && jeu.solution[jeu.parcours.length];
+  function lancerRejeu() {
+    if (!AV || !jeu.solution) return;
+    jeu.rejoue = jeu.coupe = jeu.parcours.length;
+    jeu.fini = false;
+    $('btn-suivant').hidden = true;
+    majMarques();
+  }
+  // la case touchée n'est pas la suivante de la solution : le bon numéro bat
+  function pasCeluiLa(c) {
+    refuser(c);
+    const a = attendu();
+    const el = a != null && cellule(a) && cellule(a).querySelector('.etape.solution');
+    if (el) { el.classList.remove('attendue'); void el.offsetWidth; el.classList.add('attendue'); }
+  }
+  function finRejeu() {
+    jeu.fini = true;
+    jeu.rejoue = null;
+    majMarques();
+    Sons.juste();
+    window.Pom?.bonneReponse();
+    const bravo = t('Super, tu as compris !', 'Great, you\'ve got it!');
+    $('verdict').innerHTML = ICONE_JUSTE + `<span>${bravo}</span>`;
+    $('retour-detail').innerHTML = '';
+    $('retour').className = 'retour juste';
+    $('btn-suivant').hidden = false;
+    $('btn-suivant').focus({ preventScroll: true });
+    window.Parole?.dire(bravo);
   }
   function suivant() {
     if (jeu.mode !== 'defi' || !jeu.fini) return;

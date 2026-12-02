@@ -75,6 +75,11 @@
   "dit": "Un fou né sur une case foncée reste toujours sur les cases foncées."
  },
  {
+  "cle": "3a2b6ecc",
+  "texte": "Et un fou né sur une case claire reste toujours sur les cases claires.",
+  "dit": "Et un fou né sur une case claire reste toujours sur les cases claires."
+ },
+ {
   "cle": "44b9bf87",
   "texte": "Comme la tour, il ne saute jamais par-dessus une pièce : il s'arrête devant ses amies…",
   "dit": "Comme la tour, il ne saute jamais par-dessus une pièce : il s'arrête devant ses amies…"
@@ -85,9 +90,9 @@
   "dit": "Il peut prendre une pièce adverse, en se posant à sa place : c'est une capture."
  },
  {
-  "cle": "2c92a570",
-  "texte": "Voici le roi, la pièce la plus importante du jeu. Il porte une croix sur sa couronne.",
-  "dit": "Voici le roi, la pièce la plus importante du jeu. Il porte une croix sur sa couronne."
+  "cle": "93ce6acf",
+  "texte": "Voici le roi, la pièce la plus importante du jeu. Il porte une croix sur sa couronne. Comme moi !",
+  "dit": "Voici le roi, la pièce la plus importante du jeu. Il porte une croix sur sa couronne. Comme moi !"
  },
  {
   "cle": "64c747c3",
@@ -115,14 +120,14 @@
   "dit": "Le roi noir ne va jamais sur une case attaquée par tes pièces : là, il serait pris."
  },
  {
-  "cle": "1896627a",
-  "texte": "Les cases rouges lui sont interdites.",
-  "dit": "Les cases rouges lui sont interdites."
+  "cle": "e708a836",
+  "texte": "Les cases que j'ai coloriées lui sont interdites.",
+  "dit": "Les cases que j'ai coloriées lui sont interdites."
  },
  {
-  "cle": "eddda287",
-  "texte": "Pour l'attraper, coince-le contre un bord : plus il a peu de cases, plus il est facile à prendre !",
-  "dit": "Pour l'attraper, coince-le contre un bord : plus il a peu de cases, plus il est facile à prendre !"
+  "cle": "441828d9",
+  "texte": "Pour l'attraper, coince-le contre un bord : moins il a de cases disponibles, plus il est facile à prendre !",
+  "dit": "Pour l'attraper, coince-le contre un bord : moins il a de cases disponibles, plus il est facile à prendre !"
  },
  {
   "cle": "e87b23fa",
@@ -180,6 +185,41 @@
   "dit": "Il peut y aller : regarde la couleur de la case."
  },
  {
+  "cle": "24f1bbd2",
+  "texte": "À toi ! Déplace ce fou trois fois, et regarde la couleur de ses cases.",
+  "dit": "À toi ! Déplace ce fou trois fois, et regarde la couleur de ses cases."
+ },
+ {
+  "cle": "2c2fb3bf",
+  "texte": "Tu vois ? Il reste toujours sur les cases claires.",
+  "dit": "Tu vois ? Il reste toujours sur les cases claires."
+ },
+ {
+  "cle": "7385592c",
+  "texte": "Quand il est coincé sur le bord, ramène la deuxième tour, en faisant attention à ce qu'elle ne se fasse pas capturer.",
+  "dit": "Quand il est coincé sur le bord, ramène la deuxième tour, en faisant attention à ce qu'elle ne se fasse pas capturer."
+ },
+ {
+  "cle": "bf520e95",
+  "texte": "Amène-la sur le bord où le roi est coincé, assez loin pour qu'il ne puisse pas la prendre.",
+  "dit": "Amène-la sur le bord où le roi est coincé, assez loin pour qu'il ne puisse pas la prendre."
+ },
+ {
+  "cle": "d0d1733f",
+  "texte": "Bravo ! Toutes ses cases sont attaquées : il est coincé.",
+  "dit": "Bravo ! Toutes ses cases sont attaquées : il est coincé."
+ },
+ {
+  "cle": "9314f28d",
+  "texte": "Regarde, il ne peut plus s'échapper ! Capture-le !",
+  "dit": "Regarde, il ne peut plus s'échapper ! Capture-le !"
+ },
+ {
+  "cle": "1d95160d",
+  "texte": "Bravo, tu as attrapé le roi !",
+  "dit": "Bravo, tu as attrapé le roi !"
+ },
+ {
   "cle": "2b0f09be",
   "texte": "Une seule de ces pièces noires peut être prise. Touche-la !",
   "dit": "Une seule de ces pièces noires peut être prise. Touche-la !"
@@ -208,6 +248,21 @@
   "cle": "653a42c8",
   "texte": "Pas celle-là : elle est hors de portée. Essaie encore !",
   "dit": "Pas celle-là : elle est hors de portée. Essaie encore !"
+ },
+ {
+  "cle": "99733162",
+  "texte": "Cette fois, tu joues avec les fous ! Capture deux tours avant que les tours ne prennent trois de tes fous.",
+  "dit": "Cette fois, tu joues avec les fous ! Capture deux tours avant que les tours ne prennent trois de tes fous."
+ },
+ {
+  "cle": "cf0d672c",
+  "texte": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les tours !",
+  "dit": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les tours !"
+ },
+ {
+  "cle": "8a45da10",
+  "texte": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les fous !",
+  "dit": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les fous !"
  },
  {
   "cle": "183834f5",
@@ -310,14 +365,54 @@
   "dit": "Attention : une pièce sur une case rouge peut être prise. Garde tes pièces ensemble, pour qu'elles se protègent !"
  },
  {
-  "cle": "cf0d672c",
-  "texte": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les tours !",
-  "dit": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les tours !"
+  "cle": "52233b0e",
+  "texte": "Croque toutes les pommes !",
+  "dit": "Croque toutes les pommes !"
  },
  {
-  "cle": "8a45da10",
-  "texte": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les fous !",
-  "dit": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, les fous !"
+  "cle": "5269f2f9",
+  "texte": "Ramène ta pièce à sa maison.",
+  "dit": "Ramène ta pièce à sa maison."
+ },
+ {
+  "cle": "6a1047a0",
+  "texte": "Ramène le fou à sa maison.",
+  "dit": "Ramène le fou à sa maison."
+ },
+ {
+  "cle": "e90fbdfa",
+  "texte": "Ramène la tour à sa maison.",
+  "dit": "Ramène la tour à sa maison."
+ },
+ {
+  "cle": "e477e559",
+  "texte": "Attrape le roi, ne le laisse pas s'échapper !",
+  "dit": "Attrape le roi, ne le laisse pas s'échapper !"
+ },
+ {
+  "cle": "437eeea6",
+  "texte": "Comment ça s'appelle ? Écris le mot !",
+  "dit": "Comment ça s'appelle ? Écris le mot !"
+ },
+ {
+  "cle": "27fe5166",
+  "texte": "Capture trois fous !",
+  "dit": "Capture trois fous !"
+ },
+ {
+  "cle": "b49b9e0d",
+  "texte": "Capture deux tours !",
+  "dit": "Capture deux tours !"
+ },
+ {
+  "cle": "a56f057d",
+  "texte": "Tu vois ? Il reste toujours sur les cases foncées.",
+  "dit": "Tu vois ? Il reste toujours sur les cases foncées."
+ },
+ {
+  "cle": "d541234d",
+  "texte": "Super, tu as compris !",
+  "dit": "Super, tu as compris !"
  },
  {
   "cle": "17bae6eb",

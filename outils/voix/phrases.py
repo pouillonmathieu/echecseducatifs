@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""La liste de tout ce que Pom' dit à voix haute dans l'aventure (leçons et tutoriels), pour fabriquer les fichiers
+"""La liste de tout ce que Pom' dit à voix haute dans l'aventure (leçons, tutoriels, phrase du début des jeux), pour fabriquer les fichiers
 audio (outils/voix/LISEZMOI.md). Lit aventure/lecon.js et le tutoriel de js/aventure.js, remplace les quelques
 variables par leurs valeurs possibles, et écrit outils/voix/phrases-<langue>.json : [{"cle": …, "texte": …}].
 La clé est celle que calcule js/parole.js : le texte sans balises ni émojis, espaces réduits (fnv1a 32 bits)."""
@@ -86,12 +86,18 @@ def principal():
     aventure = (RACINE / 'js/aventure.js').read_text()
     tuto = aventure[aventure.index('function tutoriel('):]
     tuto = tuto[:tuto.index('default: return null')]
+    # la phrase de Pom' au début de chaque jeu (phraseDebut)
+    debut = aventure[aventure.index('function phraseDebut('):]
+    tuto += debut[:debut.index("default: return ''")]
     DEFIS = re.search(r'const DEFIS = (\d+)', aventure).group(1)
     REUSSITE = re.search(r'const REUSSITE = (\d+)', aventure).group(1)
 
     textes = []
     textes += chaines(lecon, [r'texte: t\(', r"questionAller\('", r'question: t\(', r'explication', r"\$\('retour'\)\.(innerHTML|textContent) =", r'parler\(', r'bravo: t\(', r'question: piece', r"^\s*:\s*t\('", r'PAS_LA = '])
     textes += chaines(tuto, [r'\bt\('])  # dans le tutoriel, tout est dit
+    textes += chaines(lecon, [r'bravo: fonce'])
+    # « Super, tu as compris ! » : après avoir rejoué la solution (Crok'Pom', labyrinthe)
+    textes += chaines((RACINE / 'jeux/crok/crok.js').read_text(), [r'const bravo = t\('])
     valeurs = {'DEFIS': [DEFIS], 'REUSSITE': [REUSSITE], 'moi': ['les tours', 'les fous'] if not EN else ['']}
     vus, phrases = set(), []
     for t in textes:

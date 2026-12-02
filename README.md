@@ -491,7 +491,11 @@ fenêtre de fin d'épreuve dans les jeux).
   sont imposés (pas enregistrés), les choix au-dessus de l'échiquier, les défis, « Solution » et le retour à l'accueil
   disparaissent ; un bouton « carte » ramène à la carte. Crok'Pom' et le labyrinthe : un défi de 5 parties (ou labyrinthes) sans chrono
   (réussi à partir de 3 ; 3, 4, 5 → 1, 2, 3 étoiles), avec la pièce et le niveau de l'épreuve ; on peut y annuler le
-  dernier coup (bouton « Annuler », dans l'aventure seulement). Comment ça s'appelle :
+  dernier coup (bouton « Annuler », dans l'aventure seulement). Une partie ratée ou passée montre la solution en
+  numéros : l'enfant la rejoue sur l'échiquier (les numéros s'effacent un à un ; une mauvaise case fait battre le bon
+  numéro), puis Pom' dit « Super, tu as compris ! » et « Suivant » apparaît. Certaines épreuves de Crok'Pom'
+  (`difficileApres`) passent au niveau difficile après quelques parties réussies : chapitre 2, moyen puis difficile
+  après 3 réussites ; chapitre 3, après 2. Comment ça s'appelle :
   les mots de l'épreuve, dans la langue du site (toujours réussi ; une étoile ne s'en va que pour 3 lettres fausses
   de suite). Capture le roi : une partie
   avec l'équipe et le niveau de l'épreuve (réussie si le roi est capturé ; étoiles du jeu). Tours contre fous : une
@@ -504,8 +508,10 @@ fenêtre de fin d'épreuve dans les jeux).
   lumière, le texte est lu à voix haute, et il fait une démonstration sur le vrai plateau (il joue un coup, touche
   une pièce, écoute le mot, tape une lettre) ; « Passer » arrête. Pendant le tutoriel, le plateau reste jouable « pour
   du beurre » : rien n'est compté (`Aventure.terminer` ne fait rien), et l'épreuve repart de zéro à la fin (la page se
-  recharge). Les jeux vus sont dans `tutos` (progression). Dans l'aventure, le bouton « ? » d'un jeu relance ce
-  tutoriel (et non l'aide du mini-jeu).
+  recharge). On revient aux étapes déjà vues avec « ‹ » ou les points. Les jeux vus sont dans `tutos` (progression ;
+  `tours-fous` : la première fois qu'on joue les fous, un mini-tutoriel de 2 étapes). Dans l'aventure, le bouton « ? »
+  d'un jeu relance ce tutoriel (et non l'aide du mini-jeu). Les autres fois, au début du jeu, Pom' dit le but dans une
+  bulle au-dessus de l'échiquier (« Croque toutes les pommes ! », « Ramène la tour à sa maison. »… : `phraseDebut`).
 - **La lecture à voix haute** (`js/parole.js`) : les textes des leçons et des tutoriels sont lus, pour les enfants
   qui ne lisent pas encore, avec la voix de Pom' : chaque phrase est enregistrée une fois pour toutes (voix
   « Benjamin » d'ElevenLabs, `aventure/voix/fr/<clé>.mp3`, la clé venant du texte ; crédit en bas de la carte et des
@@ -518,24 +524,29 @@ fenêtre de fin d'épreuve dans les jeux).
   où la tour peut aller » (et elle y va), « Déplace cette tour sur sa colonne », « … sur sa rangée », « … jusqu'en haut
   de l'échiquier » (la rangée 8 en surbrillance, plusieurs coups parmi 10 à 13 pièces blanches : un chemin existe, en
   2 à 4 coups), « Une seule de ces pièces noires peut être prise » (et elle la prend). Le fou : pareil, avec « Touche
-  une case que ce fou ne pourra jamais atteindre » (l'autre couleur). Le roi : une case où il peut aller, le but de
-  « Capture le roi », les cases attaquées, une case sûre pour le roi noir (il y va), le bord. Jamais de pion sur la
+  une case que ce fou ne pourra jamais atteindre » (l'autre couleur), précédé d'un fou seul de chaque couleur qui se
+  promène (ses cases restent marquées), puis que l'enfant déplace trois fois. Le roi : une case où il peut aller, le
+  but de « Capture le roi », les cases attaquées, une case sûre pour le roi noir (il y va), le bord ; puis, le roi
+  coincé contre un bord par une tour, ramener la deuxième tour sur ce bord (loin du roi), et le roi, qui bouge quand
+  même, à capturer. Jamais de pion sur la
   première ni la dernière rangée, et la pièce à prendre n'est jamais défendue. La pièce qui joue se déplace de trois
   façons : toucher sa case d'arrivée, la toucher puis toucher l'arrivée (clic-clic), ou la faire glisser
   (`js/glisser.js`). Les animations sont lentes (1,6 fois les durées écrites). Une erreur fait réessayer ; étoiles : 0 erreur 3, 1
-  erreur 2, sinon 1. « Revoir » rejoue l'animation.
+  erreur 2, sinon 1. « Revoir » rejoue l'animation ; « ‹ » et les tirets du haut ramènent aux pas déjà vus (un
+  exercice déjà réussi peut être refait, sans compter d'erreur, ou passé).
 - **Les récompenses** : une épreuve réussie la première fois donne 10 XP par étoile + 10, et 5 pièces ; refaite, 5 XP
   par étoile. Le niveau suit la même règle que les jeux (niveau 2 à 40 XP, 3 à 160, 4 à 360…). Les coffres
-  (ouverts quand on les a atteints) donnent 20 à 35 pièces, parfois 15 pièces et un booster ×1,5 pour 2 épreuves ; le
-  grand coffre de fin de chapitre : 60 pièces, un booster ×2 pour 3 épreuves (ou 40 pièces de plus si on en a déjà
-  un) et le badge du chapitre. La boutique vend les boosters ×1,5, ×2 et ×2,5 pour 1, 2 ou 3 épreuves (de 15 à 85
+  (ouverts quand on les a atteints) donnent des pièces OU un booster : 20 à 35 pièces, ou parfois (sans booster en
+  cours) un booster ×1,5 pour 2 épreuves ou ×2 pour 1 ; le grand coffre de fin de chapitre : un booster ×2,5 pour 3
+  épreuves (ou 100 pièces si on en a déjà un) et le badge du chapitre. La boutique vend les boosters ×1,5, ×2 et ×2,5 pour 1, 2 ou 3 épreuves (de 15 à 85
   pièces), un seul à la fois ; un booster multiplie l'XP des épreuves réussies. Les chapeaux de Pom' sont annoncés
   (à faire avec l'atelier des animations de Pom').
 - **La carte** : les chapitres l'un sous l'autre, leur bandeau reste en haut de l'écran ; le chemin serpente (courbe
   pointillée, en couleur jusqu'où on est arrivé). Pom' (le vrai, `js/pom.js` le prend comme sur l'accueil) se tient à
   côté de la prochaine épreuve ; en revenant d'une épreuve réussie (`?fait=<id>`), il saute d'arrêt en arrêt jusqu'à
   la suivante et fait la fête. Toucher une épreuve ouvre sa fiche (ce qu'il faut faire, les étoiles, « Jouer ») ;
-  toucher un coffre atteint l'ouvre. Les coffres sont les dessins de Mathieu (`aventure/coffre-*.webp` : fermé,
+  toucher un coffre atteint ouvre sa fenêtre, où il frétille : on le touche encore pour l'ouvrir (le trésor apparaît
+  sans texte : « +25 » ou « XP × 1,5 »). Les coffres sont les dessins de Mathieu (`aventure/coffre-*.webp` : fermé,
   entrouvert, ouvert avec le trésor, ouvert et vide ; détourés et alignés sur le socle ; sources dans
   `outils/logos/sources/coffres/`). À l'ouverture, le coffre fermé tremble, s'entrouvre puis s'ouvre en grand sur le
   trésor, avec une aura dorée qui tourne, des étincelles et un son de « grâce » (`Sons.grace` : un petit chœur

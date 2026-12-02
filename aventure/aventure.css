@@ -342,6 +342,21 @@
 .scene-coffre { position: relative; width: 210px; height: 180px; margin: 0 0 6px; }
 .coffre-anime { position: relative; z-index: 2; display: block; width: 100%; height: 100%; object-fit: contain; }
 .scene-coffre.tremble:not(.entrouvert) .coffre-anime { animation: tremble-coffre .75s ease-in-out; }
+/* le coffre attend qu'on le touche : il arrive, puis frétille de temps en temps */
+.scene-coffre.attend { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.scene-coffre.attend .coffre-anime { animation: arrive-coffre .5s cubic-bezier(.2, 1.5, .4, 1), fretille-coffre 1.8s ease-in-out .6s infinite; }
+.scene-coffre.attend:hover .coffre-anime { filter: brightness(1.06) drop-shadow(0 0 10px rgba(255, 214, 90, .8)); }
+.scene-coffre.attend:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 16px; }
+.scene-coffre.attend .aura { opacity: .25; }
+@keyframes arrive-coffre { from { transform: scale(.6); opacity: 0; } }
+@keyframes fretille-coffre {
+  0%, 55%, 100% { transform: none; }
+  62%, 78% { transform: rotate(-3deg) translateY(-2px); }
+  70%, 86% { transform: rotate(3deg) translateY(-2px); }
+}
+/* touché : il tremble fort, sans réapparaître */
+.scene-coffre.touche.tremble:not(.entrouvert) .coffre-anime { animation: tremble-touche .45s ease-in-out; }
+@keyframes tremble-touche { 20%, 60% { transform: rotate(-6deg) scale(1.04); } 40%, 80% { transform: rotate(6deg) scale(1.04); } }
 @keyframes tremble-coffre {
   0% { transform: scale(.6); opacity: 0; }
   25% { transform: scale(1.05); opacity: 1; }
@@ -383,9 +398,11 @@
   20% { opacity: 1; }
   100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-1 * var(--l))) scale(1.3); }
 }
-.carte-coffre .gain { animation-delay: 1.3s; }
-.carte-coffre .gain-booster { animation-delay: 1.5s; }
-.carte-coffre .gain-badge { animation-delay: 1.7s; }
+.carte-coffre .gain { animation-delay: .9s; }
+.carte-coffre .gain-booster { animation-delay: .9s; }
+.carte-coffre .gain-badge { animation-delay: 1.2s; }
+.carte-coffre .gains:empty { display: none; }
+.carte-coffre .res-actions[hidden] { display: none; }
 
 /* sur la carte : l'image du coffre, et l'étoile du grand coffre */
 .dessin-coffre { position: relative; display: block; width: 100%; height: 100%; }

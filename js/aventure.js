@@ -1,7 +1,7 @@
 /* L'aventure : une initiation aux échecs pas à pas, avec les mini-jeux du site.
    Pom' suit un chemin découpé en chapitres ; chaque arrêt est une épreuve (une leçon ou un mini-jeu aux réglages
    imposés), réussie pour passer à la suivante. Les épreuves donnent de l'expérience (XP) ; les coffres du chemin
-   donnent des pièces et des boosters (XP × 1,5, × 2 ou × 2,5 pendant 1 à 3 épreuves), qu'on achète aussi à la boutique.
+   donnent des pièces ou un booster (XP × 1,5, × 2 ou × 2,5 pendant 1 à 3 épreuves), qu'on achète aussi à la boutique.
    - La carte : aventure/index.html (aventure/carte.js) ; les leçons : aventure/lecon.html (aventure/lecon.js).
    - Une épreuve s'ouvre avec ?aventure=<id> dans l'adresse du jeu. Ce fichier, chargé avant le script du jeu, met
      alors Aventure.epreuve (les réglages imposés) ; le jeu s'y plie, puis appelle Aventure.terminer({ reussi, etoiles })
@@ -16,7 +16,8 @@
 
   // ---------- Le chemin ----------
   // une épreuve : { id, jeu, … réglages } ; un coffre : { coffre: id } (grand : celui de la fin du chapitre)
-  // jeux : lecon (piece), crok / labyrinthe (pieces, niveau ; défi de 5), mots (termes), roi (equipe, niveau),
+  // jeux : lecon (piece), crok / labyrinthe (pieces, niveau ; défi de 5 ; difficileApres : n parties réussies, et
+  // Crok'Pom' passe au niveau difficile), mots (termes), roi (equipe, niveau),
   // tours (camp, niveau) ; revision : une épreuve déjà vue dans un chapitre précédent ; boss : la dernière du chapitre
   const CHAPITRES = [
     {
@@ -52,11 +53,11 @@
         { id: 'fou-laby-2', jeu: 'labyrinthe', pieces: ['fou'], niveau: 'moyen' },
         { id: 'fou-roi-1', jeu: 'roi', equipe: 'fous4', niveau: 'facile' },
         { coffre: 'fou-c2' },
-        { id: 'fou-rev-crok', jeu: 'crok', pieces: ['tour'], niveau: 'difficile', revision: true },
+        { id: 'fou-rev-crok', jeu: 'crok', pieces: ['tour'], niveau: 'moyen', difficileApres: 3, revision: true },
         { id: 'fou-rev-laby', jeu: 'labyrinthe', pieces: ['tour'], niveau: 'difficile', revision: true },
         { id: 'fou-rev-roi', jeu: 'roi', equipe: 'tours', niveau: 'difficile', revision: true },
         { coffre: 'fou-c3' },
-        { id: 'fou-crok-3', jeu: 'crok', pieces: ['fou'], niveau: 'difficile' },
+        { id: 'fou-crok-3', jeu: 'crok', pieces: ['fou'], niveau: 'moyen', difficileApres: 3 },
         { id: 'fou-laby-3', jeu: 'labyrinthe', pieces: ['fou'], niveau: 'difficile', boss: true },
         { coffre: 'fou-fin', grand: true },
       ],
@@ -66,7 +67,7 @@
       etapes: [
         { id: 'tf-tours-1', jeu: 'tours', camp: 'tours', niveau: 'facile' },
         { id: 'tf-roi-1', jeu: 'roi', equipe: 'tour-fous', niveau: 'facile' },
-        { id: 'tf-rev-crok', jeu: 'crok', pieces: ['tour', 'fou'], niveau: 'difficile', revision: true },
+        { id: 'tf-rev-crok', jeu: 'crok', pieces: ['tour', 'fou'], niveau: 'moyen', difficileApres: 2, revision: true },
         { coffre: 'tf-c1' },
         { id: 'tf-tours-2', jeu: 'tours', camp: 'fous', niveau: 'facile' },
         { id: 'tf-roi-2', jeu: 'roi', equipe: 'fous4', niveau: 'facile' },
@@ -146,20 +147,19 @@
     g.booster = e.booster;
     return g;
   }
-  // un coffre : des pièces, parfois un booster ; le grand coffre de fin de chapitre donne aussi le badge
+  // un coffre : des pièces OU un booster (seulement si l'on n'en a pas déjà un) ; le grand coffre de fin de chapitre
+  // donne aussi le badge
   function ouvrirCoffre(id) {
     const e = lire();
     const c = parId.get(id);
     if (!c || !c.coffre || e.coffres.includes(id) || !ouverte(id, e)) return null;
     const g = { pieces: 0, booster: null, badge: null };
     if (c.grand) {
-      g.pieces = 60;
-      if (!e.booster) g.booster = { x: 2, n: 3 }; else g.pieces += 40;
+      if (!e.booster) g.booster = { x: 2.5, n: 3 }; else g.pieces = 100;
       g.badge = c.chapitre;
       if (!e.badges.includes(c.chapitre)) e.badges.push(c.chapitre);
     } else if (!e.booster && Math.random() < 0.35) {
-      g.pieces = 15;
-      g.booster = { x: 1.5, n: 2 };
+      g.booster = Math.random() < 0.5 ? { x: 1.5, n: 2 } : { x: 2, n: 1 };
     } else {
       g.pieces = 20 + 5 * Math.floor(Math.random() * 4);
     }
@@ -215,7 +215,10 @@
   function detailEpreuve(x) {
     switch (x.jeu) {
       case 'lecon': return x.lecon === 'roi' ? t('Comment il se déplace, et pourquoi on le chasse', 'How it moves, and why we hunt it') : t('Comment elle se déplace', 'How it moves');
-      case 'crok': return t(`Avec ${piecesTexte(x.pieces)} · ${tr(NIVEAUX[x.niveau])} · ${DEFIS} parties`, `With ${piecesTexte(x.pieces)} · ${tr(NIVEAUX[x.niveau])} · ${DEFIS} rounds`);
+      case 'crok': {
+        const niv = x.difficileApres ? t('moyen, puis difficile', 'medium, then hard') : tr(NIVEAUX[x.niveau]);
+        return t(`Avec ${piecesTexte(x.pieces)} · ${niv} · ${DEFIS} parties`, `With ${piecesTexte(x.pieces)} · ${niv} · ${DEFIS} rounds`);
+      }
       case 'labyrinthe': return t(`Avec ${piecesTexte(x.pieces)} · ${tr(NIVEAUX[x.niveau])} · ${DEFIS} labyrinthes`, `With ${piecesTexte(x.pieces)} · ${tr(NIVEAUX[x.niveau])} · ${DEFIS} mazes`);
       case 'mots': return t(`${x.termes.length} mots à écrire`, `${x.termes.length} words to write`);
       case 'roi': return t(`Avec ${tr(EQUIPES[x.equipe])} · ${tr(NIVEAUX[x.niveau])}`, `With ${tr(EQUIPES[x.equipe])} · ${tr(NIVEAUX[x.niveau])}`);
@@ -263,8 +266,16 @@
   const caseDe = (n) => COL[n & 7] + ((n >> 3) + 1);
   const cliquer = (sel) => { const el = document.querySelector(sel); if (el) el.click(); };
   const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
-  function tutoriel(x) {
+  // (Tours contre fous : la première fois qu'on joue les fous, un mini-tutoriel, si l'on a déjà vu celui des tours)
+  const cleTuto = (x) => (x.jeu === 'tours' && x.camp === 'fous' ? 'tours-fous' : x.jeu);
+  function tutoriel(x, complet = false) {
     const moi = x.jeu === 'tours' ? (x.camp === 'tours' ? 'les tours' : 'les fous') : '';
+    if (x.jeu === 'tours' && x.camp === 'fous' && !complet && (lire().tutos || []).includes('tours')) {
+      return [
+        { cible: '#echiquier', texte: t('Cette fois, tu joues avec <b>les fous</b> ! Capture <b>deux tours</b> avant que les tours ne prennent <b>trois</b> de tes fous.', 'This time, you play the <b>bishops</b>! Capture <b>two rooks</b> before the rooks take <b>three</b> of your bishops.') },
+        { cible: '.restes', texte: t(`Ici, tu vois combien de pièces il reste à prendre, de chaque côté. À toi, ${moi} !`, `Here you see how many pieces are left to take, on each side. Your turn!`) },
+      ];
+    }
     switch (x.jeu) {
       case 'crok': return [
         { cible: '#echiquier', texte: t('Voici Crok\'Pom\'. Ta pièce a très faim : elle doit croquer <b>toutes les pommes</b>.', 'This is Chomp\'Pom\'. Your piece is very hungry: it has to munch <b>all the apples</b>.') },
@@ -315,13 +326,53 @@
       default: return null;
     }
   }
+  // ---------- Au début de chaque jeu : Pom' dit le but en une petite phrase ----------
+  function phraseDebut(x) {
+    switch (x.jeu) {
+      case 'crok': return t('Croque toutes les pommes !', 'Munch all the apples!');
+      case 'labyrinthe': return x.pieces.length > 1 ? t('Ramène ta pièce à sa maison.', 'Bring your piece back to its house.')
+        : x.pieces[0] === 'fou' ? t('Ramène le fou à sa maison.', 'Bring the bishop back to its house.') : t('Ramène la tour à sa maison.', 'Bring the rook back to its house.');
+      case 'roi': return t('Attrape le roi, ne le laisse pas s\'échapper !', 'Catch the king, don\'t let it get away!');
+      case 'mots': return t('Comment ça s\'appelle ? Écris le mot !', 'What\'s it called? Write the word!');
+      case 'tours': return x.camp === 'tours' ? t('Capture trois fous !', 'Capture three bishops!') : t('Capture deux tours !', 'Capture two rooks!');
+      default: return '';
+    }
+  }
+  // une bulle au-dessus de l'échiquier (de ce qui en tient lieu), lue à voix haute ; elle s'en va toute seule, ou dès
+  // qu'on touche l'écran
+  function annoncer(x) {
+    const phrase = phraseDebut(x);
+    if (!phrase || document.querySelector('.annonce-pom')) return;
+    const b = document.createElement('div');
+    b.className = 'annonce-pom';
+    b.setAttribute('role', 'status');
+    b.innerHTML = `<img src="${RACINE}jeux/crok/pomme.png" alt="" aria-hidden="true"><span>${phrase}</span>`;
+    document.body.appendChild(b);
+    const zone = ['#echiquier', '#illus', '.jeu-mots', 'main.ecran'].map((s) => document.querySelector(s)).find((el) => el && el.getClientRects().length);
+    const r = zone ? zone.getBoundingClientRect() : { left: 0, width: window.innerWidth, top: 80 };
+    b.style.left = r.left + r.width / 2 + 'px';
+    b.style.top = Math.max(8, r.top + 12) + 'px';
+    if (window.Parole) window.Parole.dire(phrase);
+    let parti = false;
+    const partir = () => {
+      if (parti) return;
+      parti = true;
+      document.removeEventListener('pointerdown', partir, true);
+      b.classList.add('part');
+      setTimeout(() => b.remove(), 400);
+    };
+    setTimeout(() => document.addEventListener('pointerdown', partir, true), 300);
+    setTimeout(partir, 3800);
+  }
+
   let enVisite = false;
-  function visite(x) {
-    const etapes = tutoriel(x);
+  function visite(x, complet = false) {
+    const etapes = tutoriel(x, complet);
     if (!etapes || enVisite) return;
     enVisite = true;
     const P = window.Parole;
-    let n = 0, demoFaite = false, finie = false;
+    // atteint : l'étape la plus loin déjà vue (on revient en arrière avec « ‹ » ou les points, puis on y retourne)
+    let n = 0, atteint = 0, demoFaite = false, finie = false, tourV = 0;
     const v = document.createElement('div');
     v.className = 'visite';
     v.innerHTML = `<div class="visite-trou"></div>
@@ -331,7 +382,8 @@
           <p class="visite-texte"></p>
           <div class="visite-actions">
             ${P && P.dispo ? `<button type="button" class="visite-ecouter" aria-label="${t('Écouter', 'Listen')}" title="${t('Écouter', 'Listen')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg></button>` : ''}
-            <span class="visite-pas"></span>
+            <button type="button" class="visite-precedent" aria-label="${t('Précédent', 'Back')}" title="${t('Précédent', 'Back')}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <span class="visite-pas">${etapes.map((_, i) => `<button type="button" aria-label="${t(`Étape ${i + 1}`, `Step ${i + 1}`)}"></button>`).join('')}</span>
             <button type="button" class="bouton-secondaire visite-passer">${t('Passer', 'Skip')}</button>
             <button type="button" class="bouton-principal visite-suivant">${t('Suivant', 'Next')}</button>
           </div>
@@ -354,10 +406,25 @@
       else if (r && r.top - 16 - h > 0) bulle.style.top = r.top - 16 - h + 'px';
       else bulle.style.bottom = '12px';
     }
+    const precedent = v.querySelector('.visite-precedent'), points = [...v.querySelectorAll('.visite-pas button')];
+    function majPas(demo) {
+      precedent.hidden = n === 0;
+      precedent.disabled = demo;
+      points.forEach((b, i) => {
+        b.className = i < n ? 'fait' : i === n ? 'actuel' : i <= atteint ? 'vu' : '';
+        b.disabled = demo || i > atteint || i === n;
+      });
+    }
+    function aller(i) {
+      if (i < 0 || i > atteint || i >= etapes.length) return;
+      n = i;
+      montrer();
+    }
     async function montrer() {
-      const e = etapes[n];
+      const e = etapes[n], moi = ++tourV;
+      atteint = Math.max(atteint, n);
       v.querySelector('.visite-texte').innerHTML = e.texte;
-      v.querySelector('.visite-pas').textContent = `${n + 1} / ${etapes.length}`;
+      majPas(!!e.demo);
       v.querySelector('.visite-suivant').textContent = n === etapes.length - 1 ? t('C\'est parti !', 'Let\'s go!') : t('Suivant', 'Next');
       const cible = e.cible && document.querySelector(e.cible);
       if (cible) cible.scrollIntoView({ block: 'nearest' });
@@ -368,8 +435,10 @@
         suivant.disabled = true;
         await attendre(1800);
         try { await e.demo(); demoFaite = true; } catch (err) { /* rien */ }
+        if (moi !== tourV || finie) return;
         placer();
         suivant.disabled = false;
+        majPas(false);
       }
     }
     function finir() {
@@ -379,12 +448,12 @@
       enVisite = false;
       document.removeEventListener('pointerdown', essai, true);
       const e = lire();
-      e.tutos = [...new Set([...(e.tutos || []), x.jeu])];
+      e.tutos = [...new Set([...(e.tutos || []), cleTuto(x)])];
       ecrire(e);
       v.remove();
       window.removeEventListener('resize', placer);
-      // (la démonstration a joué un coup : l'épreuve repart de zéro)
-      if (demoFaite) location.reload();
+      // (la démonstration a joué un coup : l'épreuve repart de zéro ; sinon, Pom' dit le but)
+      if (demoFaite) location.reload(); else annoncer(x);
     }
     // pendant le tutoriel, on peut jouer « pour du beurre » : le plateau reste jouable (la bulle seule arrête les
     // touchers), et l'épreuve repart de zéro à la fin
@@ -392,13 +461,17 @@
     document.addEventListener('pointerdown', essai, true);
     v.querySelector('.visite-suivant').addEventListener('click', () => { if (n < etapes.length - 1) { n++; montrer(); } else finir(); });
     v.querySelector('.visite-passer').addEventListener('click', finir);
+    precedent.addEventListener('click', () => aller(n - 1));
+    points.forEach((b, i) => b.addEventListener('click', () => aller(i)));
     const ec = v.querySelector('.visite-ecouter');
     if (ec) ec.addEventListener('click', () => P.dire(etapes[n].texte, { force: true }));
     window.addEventListener('resize', placer);
     montrer();
   }
-  if (epreuve && epreuve.jeu !== 'lecon' && !(lire().tutos || []).includes(epreuve.jeu)) {
-    const lancer = () => setTimeout(() => visite(epreuve), 700);
+  // la première fois, le tutoriel ; sinon, la phrase de Pom'
+  if (epreuve && epreuve.jeu !== 'lecon') {
+    const tuto = !(lire().tutos || []).includes(cleTuto(epreuve));
+    const lancer = () => setTimeout(() => (tuto ? visite(epreuve) : annoncer(epreuve)), tuto ? 700 : 600);
     if (document.readyState === 'complete') lancer(); else window.addEventListener('load', lancer);
   }
 
@@ -470,7 +543,7 @@
     CHAPITRES, CHEMIN, DEFIS, REUSSITE, BOUTIQUE,
     get epreuve() { return epreuve; },
     // le bouton « ? » d'un jeu, dans l'aventure : le tutoriel de Pom' (js/aide.js)
-    revoirTutoriel: () => { if (epreuve && epreuve.jeu !== 'lecon' && tutoriel(epreuve)) { visite(epreuve); return true; } return false; },
+    revoirTutoriel: () => { if (epreuve && epreuve.jeu !== 'lecon' && tutoriel(epreuve, true)) { visite(epreuve, true); return true; } return false; },
     lire, ecrire, ouverte, prochaine, niveau, seuil, fait, recompenser, ouvrirCoffre, acheter, fois,
     carte, adresse, nomEpreuve, detailEpreuve, butEpreuve, terminer, t, EN, RACINE,
     // pour les tests : tout effacer

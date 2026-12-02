@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../css/commun.css?v=202612022113">
-<link rel="stylesheet" href="../css/jeux.css?v=202612022113">
-<link rel="stylesheet" href="aventure.css?v=202612022113">
-<script src="../js/commun.js?v=202612022113"></script>
+<link rel="stylesheet" href="../css/commun.css?v=202612022225">
+<link rel="stylesheet" href="../css/jeux.css?v=202612022225">
+<link rel="stylesheet" href="aventure.css?v=202612022225">
+<script src="../js/commun.js?v=202612022225"></script>
 <style>
   /* page de démonstration de l'ouverture d'un coffre (non reliée au site) */
   .demo { max-width: 560px; align-items: center; gap: 18px; }
@@ -38,31 +38,38 @@
     <div class="gains" id="gains"></div>
   </div>
   <div class="demo-boutons">
-    <button class="bouton-principal" type="button" id="btn-ouvrir">Ouvrir le coffre</button>
+    <button class="bouton-principal" type="button" id="btn-ouvrir">Un coffre</button>
     <button class="bouton-secondaire" type="button" id="btn-grand">Le grand coffre (fin de chapitre)</button>
   </div>
-  <p class="demo-note">Monte le son : l'ouverture joue le son de « grâce ». Les deux boutons rejouent l'animation.</p>
+  <p class="demo-note">Monte le son : l'ouverture joue le son de « grâce ». Touche le coffre pour l'ouvrir ; les deux boutons en remettent un.</p>
 </main>
-<script src="../js/ui.js?v=202612022113"></script>
-<script src="../js/sons.js?v=202612022113"></script>
-<script src="coffre.js?v=202612022113"></script>
+<script src="../js/ui.js?v=202612022225"></script>
+<script src="../js/sons.js?v=202612022225"></script>
+<script src="coffre.js?v=202612022225"></script>
 <script>
   (function () {
     const $ = (id) => document.getElementById(id);
     const PIECE = '<svg viewBox="0 0 24 24" class="ico-piece-or" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"/></svg>';
-    function ouvrir(grand) {
-      const g = $('gains');
-      g.innerHTML = '';
+    // le coffre arrive et frétille ; on le touche pour l'ouvrir
+    let grandCoffre = false, ouvert = false;
+    function preparer(grand) {
+      grandCoffre = grand;
+      ouvert = false;
+      $('gains').innerHTML = '';
       $('titre-coffre').textContent = grand ? 'Le grand trésor du chapitre !' : 'Un trésor !';
-      void g.offsetWidth;
-      g.innerHTML = `<span class="gain gain-pieces">${PIECE}<b>+${grand ? 60 : 25}</b></span>`;
-      window.Coffre.ouverture($('coffre-dessin'), grand, $('pluie-coffre'));
+      window.Coffre.attente($('coffre-dessin'), grand);
     }
-    $('btn-ouvrir').addEventListener('click', () => ouvrir(false));
-    $('btn-grand').addEventListener('click', () => ouvrir(true));
-    // au départ : le coffre fermé, qui attend
-    $('coffre-dessin').className = 'coffre-grand scene-coffre';
-    $('coffre-dessin').innerHTML = `<img class="coffre-anime" src="${window.Coffre.image('ferme')}" alt="" draggable="false">`;
+    $('coffre-dessin').addEventListener('click', () => {
+      if (ouvert) return;
+      ouvert = true;
+      window.Coffre.ouverture($('coffre-dessin'), grandCoffre, $('pluie-coffre'), true);
+      $('gains').innerHTML = grandCoffre
+        ? '<span class="gain gain-booster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l8-11.5h-6Z"/></svg><b>XP × 2,5</b></span>'
+        : `<span class="gain gain-pieces">${PIECE}<b>+25</b></span>`;
+    });
+    $('btn-ouvrir').addEventListener('click', () => preparer(false));
+    $('btn-grand').addEventListener('click', () => preparer(true));
+    preparer(false);
   })();
 </script>
 </body>

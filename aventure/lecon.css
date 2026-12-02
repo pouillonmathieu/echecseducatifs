@@ -2,10 +2,16 @@
    sur téléphone), les étapes en petits ronds au-dessus. */
 .ecran-lecon { max-width: 1000px; }
 .pas-lecon { display: flex; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.pas-lecon li { width: 26px; height: 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--ligne); transition: background .3s; }
-.pas-lecon li.q { width: 12px; border-radius: 50%; height: 12px; margin-top: -2px; }
-.pas-lecon li.fait { background: var(--accent); border-color: var(--accent); }
-.pas-lecon li.actuel { background: var(--accent-doux); border-color: var(--accent); }
+/* chaque tiret est un bouton : on revient d'un toucher aux pas déjà vus (zone de toucher plus grande que le tiret) */
+.pas-lecon li { display: flex; align-items: center; }
+.pas-lecon button { display: block; width: 26px; height: 8px; padding: 0; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--ligne); position: relative; transition: background .3s, transform .15s; cursor: pointer; }
+.pas-lecon button::before { content: ""; position: absolute; inset: -10px -3px; }
+.pas-lecon button:disabled { cursor: default; }
+.pas-lecon li:not(.actuel) button:not(:disabled):hover { transform: scaleY(1.35); }
+.pas-lecon li.q button { width: 12px; border-radius: 50%; height: 12px; }
+.pas-lecon li.fait button { background: var(--accent); border-color: var(--accent); }
+.pas-lecon li.vu button { background: color-mix(in srgb, var(--accent) 45%, var(--surface-2)); border-color: var(--accent); }
+.pas-lecon li.actuel button { background: var(--accent-doux); border-color: var(--accent); }
 
 .jeu-lecon {
   flex: 1 1 auto;
@@ -65,6 +71,10 @@
 .actions-lecon button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .actions-lecon #btn-suivant { flex: 1; }
 .actions-lecon #btn-suivant:disabled { opacity: .45; cursor: default; }
+.actions-lecon button[hidden] { display: none; }
+/* « Précédent » : une flèche seule ; « Suivant » tient sur une ligne */
+.actions-lecon #btn-precedent { flex: none; padding: 0 14px; }
+.actions-lecon #btn-suivant { white-space: nowrap; }
 .actions-lecon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* téléphone : Pom' qui parle au-dessus de l'échiquier, les boutons dessous */

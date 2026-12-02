@@ -63,6 +63,9 @@
   pointer-events: none;
 }
 .etape.solution { background: #FFFFFF; color: rgb(var(--e-vert)); box-shadow: inset 0 0 0 .35cqi rgb(var(--e-vert)); }
+/* dans l'aventure, on rejoue la solution : le prochain numéro bat quand on se trompe de case */
+.etape.solution.attendue { animation: etape-attendue .9s ease-in-out 2; }
+@keyframes etape-attendue { 50% { transform: scale(1.35); background: rgb(var(--e-vert)); color: #FFFFFF; } }
 .case-e:has(.etape.solution)::after { opacity: 1; background: rgba(255, 255, 255, .28); box-shadow: inset 0 0 0 .5cqi rgb(var(--e-vert) / .8); }
 
 /* ---------- Panneau ---------- */
@@ -194,6 +197,7 @@ body.presse #minuteur-barre { background: var(--alerte); }
 .retour.faux .verdict { color: var(--alerte); }
 .retour.faux .verdict svg { background: color-mix(in srgb, var(--alerte) 16%, transparent); }
 .retour-detail { margin: 0 0 4px; line-height: 1.45; }
+#btn-suivant[hidden] { display: none; }
 #btn-suivant svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 body[data-mode="defi"] .retour:not([hidden]) ~ #actions-defi { display: none; }
 

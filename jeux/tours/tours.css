@@ -127,6 +127,12 @@ body.presse #minuteur-barre { background: var(--alerte); }
 .reste svg.prise { opacity: .18; filter: grayscale(1); }
 .reste { align-items: center; }
 .a-prendre { margin: 0 6px; font-size: 13px; font-weight: 600; color: var(--encre-douce); white-space: nowrap; }
+/* ordinateur : le panneau de droite est étroit, « encore 2 » passe sous les pièces (sinon les fous débordent) */
+@media (min-width: 861px) {
+  .reste { flex-wrap: wrap; row-gap: 0; }
+  .reste .a-prendre { flex: 1 0 100%; order: 1; margin: 0; }
+  #reste-fous .a-prendre { text-align: right; }
+}
 @media (max-width: 560px) {
   .restes { padding: 3px 10px; border-radius: 10px; }
   .reste svg { width: 24px; height: 24px; }

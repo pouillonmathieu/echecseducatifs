@@ -3,7 +3,7 @@
    s'allument), avec des exercices aux bons moments : « Touche une case où la tour peut aller » (et elle y va),
    « Déplace cette tour sur sa colonne », « … jusqu'en haut de l'échiquier » (en contournant ses amies)…
    Une mauvaise réponse n'empêche pas d'avancer (on réessaie) ; les étoiles comptent les erreurs (0 : 3 étoiles,
-   1 : 2 étoiles, plus : 1). La leçon s'ouvre depuis la carte (?aventure=tour-lecon…) ; ?lecon=tour l'ouvre seule. */
+   1 : 2 étoiles, plus : 1). On peut revenir aux pas déjà vus (« Précédent », ou un des tirets du haut). La leçon s'ouvre depuis la carte (?aventure=tour-lecon…) ; ?lecon=tour l'ouvre seule. */
 (function () {
   const A = window.Aventure;
   const { t, EN } = window.Commun;
@@ -183,7 +183,11 @@
       { texte: t('Regarde : toutes ses cases ont <b>la même couleur</b> !', 'Look: all its squares are <b>the same colour</b>!'),
         async montrer() { dessiner({ d4: 'B' }); await attendre(300); marquer(portee('fou', 'd4', position)[0], 'l-point'); } },
       { texte: t('Un fou né sur une case foncée reste <b>toujours</b> sur les cases foncées.', 'A bishop born on a dark square <b>always</b> stays on dark squares.'),
-        async montrer() { dessiner({ c1: 'B', f1: 'B' }); await attendre(300); marquer(portee('fou', 'c1', position)[0], 'l-point'); await attendre(900); marquer(portee('fou', 'f1', position)[0], 'l-ligne'); } },
+        montrer: () => promenade('c1', ['e3', 'g5', 'd8', 'a5', 'c3']) },
+      { action: () => questionPromenade('c1') },
+      { texte: t('Et un fou né sur une case claire reste <b>toujours</b> sur les cases claires.', 'And a bishop born on a light square <b>always</b> stays on light squares.'),
+        montrer: () => promenade('f1', ['d3', 'a6', 'c8', 'h3', 'f1']) },
+      { action: () => questionPromenade('f1') },
       { action: () => questionJamais() },
       { texte: t('Comme la tour, il ne saute <b>jamais</b> par-dessus une pièce : il s\'arrête devant ses amies…', 'Like the rook, it <b>never</b> jumps over a piece: it stops in front of its friends…'),
         async montrer() { dessiner({ c1: 'B', f4: 'P', a5: 'P' }); await attendre(400); await glisser('c1', 'e3'); marquer(['g5', 'h6'], 'l-danger'); await attendre(900); await glisser('e3', 'c1'); await attendre(300); await glisser('c1', 'b2'); await attendre(200); await glisser('b2', 'a3'); } },
@@ -196,7 +200,7 @@
   const ROI = {
     titre: t('Le roi', 'The king'),
     pas: [
-      { texte: t('Voici <b>le roi</b>, la pièce la plus importante du jeu. Il porte une croix sur sa couronne.', 'This is <b>the king</b>, the most important piece in the game. It has a cross on its crown.'),
+      { texte: t('Voici <b>le roi</b>, la pièce la plus importante du jeu. Il porte une croix sur sa couronne. Comme moi !', 'This is <b>the king</b>, the most important piece in the game. It has a cross on its crown. Just like me!'),
         async montrer() { dessiner({ e4: 'K' }); apparait('e4'); } },
       { texte: t('Il avance d\'<b>une seule case</b> à la fois, dans toutes les directions.', 'It moves <b>one square</b> at a time, in every direction.'),
         async montrer() { dessiner({ e4: 'K' }); for (const b of ['e5', 'f5', 'f4', 'f3', 'e3', 'd3', 'd4', 'd5']) await fleche('e4', b, vert(), 220); await attendre(200); marquer(portee('roi', 'e4', position)[0], 'l-point'); } },
@@ -207,14 +211,31 @@
         async montrer() { dessiner({ e5: 'k', a1: 'R', h2: 'R' }); await attendre(600); await glisser('a1', 'a4'); await attendre(300); await glisser('h2', 'h6'); } },
       { texte: t('Le roi noir ne va <b>jamais</b> sur une case attaquée par tes pièces : là, il serait pris.', 'The black king <b>never</b> goes to a square attacked by your pieces: it would be caught there.'),
         async montrer() { dessiner({ e5: 'k', a4: 'R', h6: 'R' }); await attendre(300); for (const b of ['h4', 'a6']) { await fleche(b === 'h4' ? 'a4' : 'h6', b); } } },
-      { texte: t('Les cases rouges lui sont <b>interdites</b>.', 'The red squares are <b>off limits</b>.'),
+      { texte: t('Les cases que j\'ai coloriées lui sont <b>interdites</b>.', 'The squares I\'ve coloured are <b>off limits</b>.'),
         async montrer() { dessiner({ e5: 'k', a4: 'R', h6: 'R' }); await attendre(300); const att = attaquees(position); const [v] = portee('roi', 'e5', position); marquer(v.filter((c) => att.has(c)), 'l-danger'); await attendre(700); marquer(v.filter((c) => !att.has(c)), 'l-point'); } },
       { action: () => questionRoiNoir() },
-      { texte: t('Pour l\'attraper, <b>coince-le contre un bord</b> : plus il a peu de cases, plus il est facile à prendre !', 'To catch it, <b>trap it against an edge</b>: the fewer squares it has, the easier it is to take!'),
+      { texte: t('Pour l\'attraper, <b>coince-le contre un bord</b> : moins il a de cases disponibles, plus il est facile à prendre !', 'To catch it, <b>trap it against an edge</b>: the fewer free squares it has, the easier it is to take!'),
         async montrer() { dessiner({ a5: 'k', b1: 'R', h4: 'R' }); await attendre(300); const att = attaquees(position); const [v] = portee('roi', 'a5', position); marquer(v.filter((c) => att.has(c)), 'l-danger'); marquer(v.filter((c) => !att.has(c)), 'l-point'); } },
+      { action: () => questionRamener() },
+      { action: () => questionCapture() },
     ],
   };
   const LECONS = { tour: TOUR, fou: FOU, roi: ROI };
+
+  // le fou seul fait plusieurs coups ; les cases où il se pose restent marquées (elles ont toutes la même couleur)
+  async function promenade(de, cases) {
+    dessiner({ [de]: 'B' });
+    const traces = [de];
+    marquer(traces, 'l-ligne');
+    await attendre(500);
+    for (const c of cases) {
+      await glisser(de, c);
+      traces.push(c);
+      marquer(traces, 'l-ligne');
+      de = c;
+      await attendre(350);
+    }
+  }
 
   // ---------- Les questions ----------
   const auHasard = (l) => l[Math.floor(Math.random() * l.length)];
@@ -300,6 +321,51 @@
       bravo: t('Bravo ! Il ne pourra jamais aller sur ces cases.', 'Well done! It can never go to these squares.'),
       explication: t('Il peut y aller : regarde la couleur de la case.', 'It can get there: look at the colour of the square.') };
   }
+  // l'enfant déplace le fou seul trois fois (n'importe où) : ses cases restent marquées, toutes de la même couleur
+  function questionPromenade(de) {
+    const fonce = (xy(de)[0] + xy(de)[1]) % 2 === 0;
+    return { question: t('À toi ! Déplace ce fou <b>trois fois</b>, et regarde la couleur de ses cases.', 'Your turn! Move this bishop <b>three times</b>, and look at the colour of its squares.'),
+      pos: { [de]: 'B' }, de, piece: 'fou', libre: 3, traces: [de], bonnes: [],
+      bravo: fonce ? t('Tu vois ? Il reste toujours sur les cases <b>foncées</b>.', 'See? It always stays on the <b>dark</b> squares.')
+        : t('Tu vois ? Il reste toujours sur les cases <b>claires</b>.', 'See? It always stays on the <b>light</b> squares.') };
+  }
+  // une symétrie de l'échiquier au hasard (le bord du roi : à gauche, à droite, en haut ou en bas)
+  function symetrie() {
+    const fx = Math.random() < 0.5, fy = Math.random() < 0.5, sw = Math.random() < 0.5;
+    return (x, y) => { if (sw) [x, y] = [y, x]; return nomCase(fx ? 7 - x : x, fy ? 7 - y : y); };
+  }
+  const auHasardN = (n) => Math.floor(Math.random() * n);
+  // le roi noir coincé contre un bord par une tour (sur la ligne d'à côté) ; l'autre tour, loin, doit venir sur ce bord
+  // sans se mettre à côté du roi (il la prendrait) : alors toutes ses cases sont attaquées
+  let coince = null; // la position obtenue, pour l'exercice suivant
+  function questionRamener() {
+    for (;;) {
+      const ky = 1 + auHasardN(6), wy = auHasardN(8), ry = auHasardN(8), rx = 3 + auHasardN(5);
+      if (Math.abs(wy - ky) < 2 || Math.abs(ry - ky) < 2 || ry === wy) continue;
+      const S = symetrie();
+      const roi = S(0, ky), de = S(rx, ry), bonne = S(0, ry);
+      return { question: t('Quand il est coincé sur le bord, ramène la deuxième tour, en faisant attention à ce qu\'elle ne se fasse pas capturer.', 'Once it\'s stuck on the edge, bring the second rook over, taking care that it doesn\'t get captured.'),
+        pos: { [roi]: 'k', [S(1, wy)]: 'R', [de]: 'R' }, de, piece: 'tour', bonnes: [bonne], aller: true, danger: portee('roi', roi, { [roi]: 'k' })[0],
+        explication: t('Amène-la sur le bord où le roi est coincé, assez loin pour qu\'il ne puisse pas la prendre.', 'Bring it to the edge where the king is stuck, far enough away that it can\'t take it.'),
+        bravo: t('Bravo ! Toutes ses cases sont attaquées : il est coincé.', 'Well done! All its squares are attacked: it\'s stuck.'),
+        apres: (pos) => { coince = { pos, roi, tour: bonne, fuite: S(0, ky + (ry > ky ? -1 : 1)) }; } };
+    }
+  }
+  // il bouge quand même (sur une case attaquée : il n'en a pas d'autre) ; l'enfant le prend
+  function questionCapture() {
+    if (!coince) {
+      const q = questionRamener();
+      const pos = { ...q.pos };
+      delete pos[q.de];
+      pos[q.bonnes[0]] = 'R';
+      q.apres(pos);
+    }
+    const c = coince;
+    return { question: t('Regarde, il ne peut plus s\'échapper ! Capture-le !', 'Look, it can\'t escape any more! Capture it!'),
+      pos: c.pos, de: c.tour, piece: 'tour', bonnes: [c.fuite], prise: true, aller: true,
+      avant: async () => { await attendre(500); marquer(portee('roi', c.roi, position)[0], 'l-danger'); await attendre(1100); await glisser(c.roi, c.fuite); },
+      bravo: t('Bravo, tu as attrapé le roi !', 'Well done, you caught the king!') };
+  }
   // trois pièces noires : une seule à portée (et pas défendue : la prendre est une bonne idée) ; elle la prend
   function questionPrise(piece) {
     for (;;) {
@@ -343,13 +409,25 @@
   const L = LECONS[nomLecon] || TOUR;
   const total = L.pas.length;
   const estAction = (i) => !!(L.pas[i] && L.pas[i].action);
-  let numero = 0, erreurs = 0, question = null, trouve = false, occupe = false;
+  // atteint : le pas le plus loin où l'on est allé (on peut revenir en arrière, puis y retourner) ;
+  // reussis : les exercices déjà réussis (refaits, ils ne comptent plus d'erreurs, et « Suivant » reste permis)
+  let numero = 0, atteint = 0, erreurs = 0, question = null, trouve = false, occupe = false;
+  const reussis = new Set();
   $('titre').textContent = L.titre;
   document.title = `${L.titre} · Pom'chess`;
-  $('pas').innerHTML = L.pas.map((p) => `<li class="${p.action ? 'q' : ''}"></li>`).join('');
+  $('pas').innerHTML = L.pas.map((p, i) => `<li class="${p.action ? 'q' : ''}"><button type="button" aria-label="${t(`Étape ${i + 1}`, `Step ${i + 1}`)}" title="${t(`Étape ${i + 1}`, `Step ${i + 1}`)}"></button></li>`).join('');
 
   function majPas() {
-    $('pas').querySelectorAll('li').forEach((li, i) => { li.className = (estAction(i) ? 'q ' : '') + (i < numero ? 'fait' : i === numero ? 'actuel' : ''); });
+    $('pas').querySelectorAll('li').forEach((li, i) => {
+      li.className = (estAction(i) ? 'q ' : '') + (i < numero ? 'fait' : i === numero ? 'actuel' : i <= atteint ? 'vu' : '');
+      li.firstChild.disabled = i > atteint || i === numero;
+    });
+    $('btn-precedent').hidden = numero === 0;
+  }
+  function allerA(i) {
+    if (i < 0 || i > atteint || i >= total) return;
+    numero = i;
+    etape();
   }
   const libelleSuivant = () => (numero === total - 1 ? t('Terminer', 'Finish') : estAction(numero + 1) ? t('À toi !', 'Your turn!') : t('Suivant', 'Next'));
   async function etape() {
@@ -369,19 +447,30 @@
       try { await e.montrer(); } catch (err) { if (err !== ANNULEE) throw err; }
       return;
     }
-    // un exercice
+    // un exercice (déjà réussi : on peut le refaire, ou passer)
     question = e.action();
     trouve = false;
     dessiner(question.pos);
     if (question.chemin) marquer(question.cible, 'l-ligne');
-    jouable();
+    if (question.traces) marquer(question.traces, 'l-ligne');
     $('texte').innerHTML = question.question;
     parler(question.question);
     $('btn-revoir').hidden = true;
-    $('btn-suivant').disabled = true;
+    $('btn-suivant').disabled = !reussis.has(numero);
+    // une petite animation avant de jouer (le roi bouge…)
+    if (question.avant) {
+      const j = jeton;
+      occupe = true;
+      try { await question.avant(); } catch (err) { if (err !== ANNULEE) throw err; return; }
+      if (j !== jeton) return;
+      occupe = false;
+    }
+    jouable();
   }
   function bravo() {
     trouve = true;
+    reussis.add(numero);
+    if (question.apres) question.apres({ ...position });
     jouable();
     Sons.juste();
     window.Pom && window.Pom.bonneReponse();
@@ -393,7 +482,7 @@
     $('btn-suivant').focus({ preventScroll: true });
   }
   function rate(c, texte) {
-    erreurs++;
+    if (!reussis.has(numero)) erreurs++;
     Sons.refus();
     window.Pom && window.Pom.erreur();
     const el = cellule(c);
@@ -405,7 +494,8 @@
   }
   const PAS_LA = () => t('Pas là ! Essaie encore.', 'Not there! Try again.');
   // la pièce qui joue : on peut la toucher (puis toucher sa case d'arrivée), ou la faire glisser
-  const bouge = (q) => q && (q.aller || q.chemin);
+  const bouge = (q) => q && (q.aller || q.chemin || q.libre);
+  const PIECE = { R: 'tour', B: 'fou', K: 'roi' };
   function jouable() {
     plateau.querySelectorAll('.case-e.jouable').forEach((x) => x.classList.remove('jouable'));
     if (bouge(question) && !trouve) { const el = cellule(question.de); if (el) el.classList.add('jouable'); }
@@ -415,10 +505,20 @@
     const q = question, j = jeton;
     // clic-clic : toucher la pièce la choisit (ou la repose)
     if (c === q.de) { if (bouge(q)) cellule(c).classList.toggle('depart'); return; }
+    // une prise : une autre pièce blanche qui peut prendre devient celle qui joue
+    if (q.prise && position[c] && PIECE[position[c]] && portee(PIECE[position[c]], c, position)[1].includes(q.bonnes[0])) {
+      const avant = plateau.querySelector('.case-e.depart');
+      if (avant) avant.classList.remove('depart');
+      q.de = c;
+      q.piece = PIECE[position[c]];
+      jouable();
+      cellule(c).classList.add('depart');
+      return;
+    }
     const choisie = plateau.querySelector('.case-e.depart');
     if (choisie) choisie.classList.remove('depart');
-    // jusqu'en haut : coup après coup, sur une case libre à sa portée
-    if (q.chemin) {
+    // jusqu'en haut (ou trois coups n'importe où) : coup après coup, sur une case libre à sa portée
+    if (q.chemin || q.libre) {
       if (!portee(q.piece, q.de, position)[0].includes(c)) {
         // la case est sur une de ses lignes, mais derrière une amie ?
         const vide = { [q.de]: position[q.de] };
@@ -431,6 +531,13 @@
       if (j !== jeton) return;
       occupe = false;
       q.de = c;
+      if (q.libre) {
+        q.traces.push(c);
+        marquer(q.traces, 'l-ligne');
+        jouable();
+        if (--q.libre === 0) bravo();
+        return;
+      }
       marquer(q.cible, 'l-ligne');
       jouable();
       if (q.cible.includes(c)) { cellule(c).classList.add('l-juste'); bravo(); }
@@ -457,6 +564,7 @@
     if ($('btn-suivant').disabled) return;
     numero++;
     if (numero >= total) { finir(); return; }
+    atteint = Math.max(atteint, numero);
     etape();
   }
   function finir() {
@@ -475,6 +583,9 @@
   // glisser-déposer la pièce qui joue (js/glisser.js) ; un simple toucher reste un clic
   window.Glisser({ plateau, prendre: (c) => bouge(question) && !trouve && !occupe && c === question.de, lacher: (de, vers) => repondre(vers, true) });
   $('btn-suivant').addEventListener('click', suivant);
+  // revenir en arrière : le bouton « Précédent », ou un des tirets déjà vus
+  $('btn-precedent').addEventListener('click', () => allerA(numero - 1));
+  $('pas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) allerA([...$('pas').children].indexOf(b.parentNode)); });
   $('btn-revoir').addEventListener('click', () => { if (!estAction(numero)) etape(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.target.closest('button, a') && !$('btn-suivant').disabled) suivant(); });
   window.Commun.brancherReglages($('btn-reglages'), $('panneau-reglages'));
@@ -492,5 +603,5 @@
   window.Echecs.injecterSprite();
   etape();
   // pour les tests
-  window.Lecon = { etat: () => ({ numero, total, erreurs, question }), suivant, repondre, questionAller, questionLigne, questionChemin, questionJamais, questionPrise, questionRoiNoir, defendue, LECONS };
+  window.Lecon = { etat: () => ({ numero, atteint, total, erreurs, question }), suivant, allerA, questionPromenade, questionRamener, questionCapture, repondre, questionAller, questionLigne, questionChemin, questionJamais, questionPrise, questionRoiNoir, defendue, LECONS };
 })();
