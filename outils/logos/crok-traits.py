@@ -13,7 +13,7 @@ SORTIE = os.path.join(ICI, '..', '..', 'jeux', 'crok', 'logo.svg')
 # les images qui portent des traits : 0 (la tour), 1 (sous Pom') ; dans la 1, les morceaux du corps de Pom' (à droite,
 # x ≥ 290) ne sont pas des traits
 IMAGES = {0: 9999, 1: 290}
-LISERE = 4            # épaisseur, en pixels de l'image (≈ 1 px à l'écran sur une tuile de 240 px)
+LISERE = 7            # épaisseur, en pixels de l'image (≈ 1,2 px à l'écran sur la tuile d'un téléphone, 170 px)
 COULEUR = (238, 240, 244)
 
 s = open(SOURCE).read()

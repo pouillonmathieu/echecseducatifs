@@ -618,7 +618,8 @@ Pour le Play Store, le workflow « Bundle Play Store » (`.github/workflows/play
 
 ## Cache des navigateurs
 
-Les fichiers CSS et JS sont appelés avec un numéro de version (`?v=AAAAMMJJHHMM`). Après une modification, lancer
+Les fichiers CSS et JS sont appelés avec un numéro de version (`?v=AAAAMMJJHHMM`), les images des pages (`<img>` :
+logos, illustrations) avec le début de leur empreinte (`?v=xxxxxxxx`, qui ne change que si l'image change). Après une modification, lancer
 `python3 outils/version.py` puis `python3 outils/anglais/generer.py` : les navigateurs rechargent alors les fichiers
 modifiés au lieu de garder l'ancienne version.
 
