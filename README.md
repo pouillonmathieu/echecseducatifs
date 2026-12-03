@@ -408,7 +408,7 @@ dans `js/compte.js` (elle est faite pour être publique : ce sont les règles de
   Côté Google : application « Pom'chess » publiée (statut En production), marque vérifiée (nom et logo, la tête de
   Pom' en 120 px), domaine pomchess.app vérifié dans Google Search Console (TXT `google-site-verification` chez OVH).
 - `js/compte.js`, chargé par toutes les pages, très léger : il ne charge la bibliothèque Supabase (`js/lib/supabase.js`,
-  supabase-js 2.118.0, licence MIT) que si quelqu'un est connecté. Il ajoute le bouton du compte à l'accueil, verrouille
+  supabase-js 2.118.0, licence MIT) que si quelqu'un est connecté. Il ajoute le compte à l'accueil (en haut du menu du logo), verrouille
   les jeux fermés d'un élève (tout de suite, d'après ce qui est gardé dans `echecs.compte.etat`), fait suivre les
   réglages (toutes les clés `echecs.*` du navigateur, envoyées 1,5 s après un changement ; ceux d'un autre appareil,
   plus récents, sont repris au chargement), et compte la progression à partir des réactions de Pom' (bonne réponse :
@@ -478,14 +478,16 @@ avant le choix : Livre d'images, Cour de récré, Cahier d'école, Bonbon, Ateli
 Une seule page : une carte par jeu, avec une grande image (le logo, ou une icône simple en SVG) et le nom dessous ; la
 phrase de chaque jeu reste dans la page pour les lecteurs d'écran, sans s'afficher. **L'aventure** vient en premier, sur
 une case deux fois plus large, au format paysage, avec la vignette de Mathieu (`aventure/vignette.webp` : le verger, Pom'
-qui bondit sur le sentier en faisant coucou, les jeux de l'aventure autour ; voir `outils/logos/LISEZMOI.md`), mise en évidence (un cadre doré, un halo qui respire, un reflet de
-lumière qui traverse l'image, des étincelles qui scintillent ; immobile si l'on a demandé moins d'animations) (à la hauteur des autres cartes de sa rangée ; seule sur sa rangée
+qui bondit sur le sentier en faisant coucou, les jeux de l'aventure autour ; voir `outils/logos/LISEZMOI.md`), mise en évidence (un cadre doré, un halo qui respire, des
+étincelles qui scintillent ; immobile si l'on a demandé moins d'animations) (à la hauteur des autres cartes de sa rangée ; seule sur sa rangée
 sur téléphone), avec, dès qu'on a commencé, le chapitre en cours, les épreuves réussies et l'expérience. Autant de
 colonnes que la largeur le permet (au moins 224 px chacune : 4 sur un ordinateur), 2 sur téléphone. Les jeux
 suivent d'abord l'ordre où ils apparaissent dans l'aventure (Crok'Pom', le labyrinthe, Comment ça s'appelle, Capture
 le roi, Tours contre fous), puis les autres. Le bouton
 « maison » des jeux y ramène. L'ancienne page des mini-jeux (`jeux/index.html`) renvoie vers l'accueil.
-En haut, le logo de Pom'chess (`logo.webp`). En bas, les crédits (auteur, « sans publicité », données personnelles,
+En haut, le logo de Pom'chess (`logo.webp`) et le titre, deux fois plus grand que sur les autres pages. Le logo est
+le bouton du menu : la ligne du compte (« Se connecter », ou le prénom ; ajoutée par `js/compte.js` dans
+`[data-place-compte]`), puis les réglages du site. En bas, les crédits (auteur, « sans publicité », données personnelles,
 licence des pièces) sont repliés derrière « Crédits » (`<details class="credits">`, styles dans `css/commun.css`), qu'on touche
 pour les ouvrir. Toutes les autres pages font de même avec leur signature (`footer.signature` : l'auteur, et selon la
 page la voix de Pom', les bruits de pomme, Stockfish).

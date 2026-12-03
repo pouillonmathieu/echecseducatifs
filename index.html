@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500..900&family=Mali:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/commun.css?v=202612031537">
-<link rel="stylesheet" href="css/accueil.css?v=202612031537">
-<script src="js/commun.js?v=202612031537"></script>
-<script src="js/compte.js?v=202612031537"></script>
+<link rel="stylesheet" href="css/commun.css?v=202612031545">
+<link rel="stylesheet" href="css/accueil.css?v=202612031545">
+<script src="js/commun.js?v=202612031545"></script>
+<script src="js/compte.js?v=202612031545"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -38,13 +38,13 @@
 
 <main class="ecran accueil mini-jeux" data-compte>
   <header class="barre">
-    <span class="logo" aria-hidden="true"><img src="logo.webp" alt="" width="131" height="192" draggable="false"></span>
-    <h1 class="titre">Pom'chess</h1>
-    <div class="reglages">
-      <button id="btn-reglages" class="bouton-icone" type="button" aria-label="Réglages" title="Réglages" aria-controls="panneau-reglages" aria-expanded="false">
-        <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+    <!-- le logo ouvre le menu : le compte, puis les réglages -->
+    <div class="reglages reglages-logo">
+      <button id="btn-reglages" class="logo bouton-logo" type="button" aria-label="Menu : compte et réglages" title="Compte et réglages" aria-controls="panneau-reglages" aria-expanded="false">
+        <img src="logo.webp" alt="" width="131" height="192" draggable="false">
       </button>
       <div id="panneau-reglages" class="panneau panneau-site" hidden>
+        <div class="place-compte" data-place-compte></div>
         <p class="note-reglages">Pour tous les jeux du site</p>
         <div class="ligne-reglage-bloc">
           <span class="ligne-titre">
@@ -95,6 +95,7 @@
         </button>
       </div>
     </div>
+    <h1 class="titre">Pom'chess</h1>
   </header>
 
   <section class="jeux" aria-labelledby="titre-jeux">
@@ -237,8 +238,8 @@
   </footer>
 </main>
 
-<script src="js/pieces.js?v=202612031537"></script>
-<script src="js/aventure.js?v=202612031537"></script>
+<script src="js/pieces.js?v=202612031545"></script>
+<script src="js/aventure.js?v=202612031545"></script>
 <script>
   (function () {
     const t = Commun.t;

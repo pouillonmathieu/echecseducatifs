@@ -3,6 +3,22 @@
 .accueil { gap: 18px; max-width: 1120px; }
 
 .logo { flex: none; display: grid; place-items: center; width: 40px; height: 40px; }
+/* le titre, deux fois plus grand que celui des autres pages */
+.accueil > .barre .titre { margin-left: 10px; font-size: clamp(38px, 6vw, 52px); }
+/* le logo est le bouton du menu (compte et réglages) : l'image seule, sans cadre */
+/* plus grand que l'ancien logo, à la hauteur du titre, et facile à toucher */
+.bouton-logo { width: auto; height: 52px; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; transition: transform .1s; }
+.bouton-logo:hover, .bouton-logo[aria-expanded="true"] { transform: scale(1.08); }
+.bouton-logo:active { transform: scale(.92); }
+.reglages-logo .panneau { right: auto; left: 0; }
+.bouton-logo img { height: 56px; margin: -2px 0; }
+@media (max-width: 560px) { .bouton-logo img { height: 50px; } }
+/* le compte, en haut du menu */
+.place-compte:not(:empty) { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--ligne); }
+.lien-compte { box-sizing: border-box; text-decoration: none; font-weight: 600; }
+.lien-compte span { display: flex; flex-direction: column; min-width: 0; }
+.lien-compte small { font-size: 12px; font-weight: 500; color: var(--encre-douce); }
+.lien-compte.connecte > svg { stroke: var(--accent); }
 /* le logo : Pom' et son chapeau (logo.webp, détouré de l'icône de l'application) */
 .logo img { width: auto; height: 44px; margin: -4px 0; }
 /* thème sombre : un liseré clair, pour que le chapeau noir se détache du fond */
@@ -174,14 +190,7 @@
   0%, 100% { box-shadow: 0 0 0 0 rgba(242, 184, 39, 0), 0 8px 22px rgba(242, 184, 39, .28); }
   50% { box-shadow: 0 0 0 7px rgba(242, 184, 39, .16), 0 0 34px 8px rgba(242, 184, 39, .42); }
 }
-/* un reflet de lumière qui traverse l'image de temps en temps */
 .mini-jeux .icone-aventure { overflow: hidden; }
-.mini-jeux .icone-aventure::after {
-  content: ''; position: absolute; inset: -20% auto -20% -40%; width: 30%; pointer-events: none;
-  background: linear-gradient(100deg, transparent, rgba(255, 248, 220, .75), transparent);
-  transform: skewX(-18deg) translateX(0); animation: aventure-reflet 4.5s ease-in-out infinite;
-}
-@keyframes aventure-reflet { 0%, 55% { left: -40%; } 85%, 100% { left: 130%; } }
 /* des étincelles qui scintillent autour de la case */
 .eclats { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .eclats i {
@@ -200,7 +209,6 @@
 @keyframes aventure-eclat { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
 @media (prefers-reduced-motion: reduce) {
   .mini-jeux .carte-aventure { animation: none; box-shadow: 0 0 0 5px rgba(242, 184, 39, .16), 0 0 26px 4px rgba(242, 184, 39, .35); }
-  .mini-jeux .icone-aventure::after { display: none; }
   .eclats i { animation: none; opacity: .9; transform: rotate(45deg); }
 }
 /* l'image prend la hauteur que lui laissent les autres cartes de la rangée (le dessin ne pousse pas la case) */

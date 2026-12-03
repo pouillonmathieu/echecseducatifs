@@ -164,14 +164,18 @@
     if (!b) {
       b = document.createElement('a');
       b.id = 'btn-compte';
-      b.className = 'bouton-compte';
       b.setAttribute('data-hors-artifact', '');
-      const reglages = barre.querySelector('.reglages');
-      barre.insertBefore(b, reglages);
+      // l'accueil : une ligne en haut du menu du logo ; sinon un bouton dans la barre, avant les réglages
+      const place = barre.querySelector('[data-place-compte]');
+      b.className = place ? 'ligne-reglage lien-compte' : 'bouton-compte';
+      if (place) place.appendChild(b);
+      else barre.insertBefore(b, barre.querySelector('.reglages'));
     }
     b.href = lienCompte();
     const nom = cache && (cache.enfant ? cache.enfant.prenom : cache.prenom);
-    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/></svg><span>${nom ? echapper(nom) : (cache && cache.type === 'eleve' ? t('Qui joue ?', 'Who\'s playing?') : t('Se connecter', 'Sign in'))}</span>`;
+    const texte = nom ? echapper(nom) : (cache && cache.type === 'eleve' ? t('Qui joue ?', 'Who\'s playing?') : t('Se connecter', 'Sign in'));
+    const sous = b.classList.contains('lien-compte') ? `<small>${nom ? t('Mon compte', 'My account') : t('Facultatif', 'Optional')}</small>` : '';
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/></svg><span>${texte}${sous}</span>`;
     b.title = nom ? t('Mon compte', 'My account') : t('Se connecter (facultatif)', 'Sign in (optional)');
     b.classList.toggle('connecte', !!(cache && cache.type));
   }
