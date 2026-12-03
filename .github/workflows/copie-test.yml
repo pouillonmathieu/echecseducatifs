@@ -1,5 +1,7 @@
 # Un envoi sur la branche test relance la publication du site (site.yml, depuis main), qui met à jour la copie de
 # test : https://pomchess.app/test/
+# La mise en ligne de GitHub Pages échoue parfois juste après l'envoi du paquet du site (« No artifacts named
+# github-pages were found ») : on suit la publication et on la relance, jusqu'à deux fois.
 name: Copie de test
 
 on:
@@ -9,10 +11,38 @@ on:
 permissions:
   actions: write
 
+concurrency:
+  group: copie-test
+  cancel-in-progress: false
+
 jobs:
   relancer:
     runs-on: ubuntu-latest
     steps:
-      - run: gh workflow run site.yml --ref main --repo "${{ github.repository }}"
+      - name: Publier, et relancer si la mise en ligne échoue
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          avant=$(gh run list --workflow site.yml --limit 1 --json databaseId -q '.[0].databaseId // 0')
+          gh workflow run site.yml --ref main
+          # le numéro de la publication qu'on vient de lancer
+          for i in $(seq 1 30); do
+            id=$(gh run list --workflow site.yml --event workflow_dispatch --limit 1 --json databaseId -q '.[0].databaseId // 0')
+            [ "$id" != "$avant" ] && [ "$id" != "0" ] && break
+            sleep 4
+          done
+          echo "Publication : $id"
+          for essai in 1 2 3; do
+            if gh run watch "$id" --exit-status --interval 10 > /dev/null; then
+              echo "Copie de test publiée."
+              exit 0
+            fi
+            [ "$essai" = 3 ] && break
+            echo "La publication a échoué, nouvel essai ($essai)…"
+            sleep 20
+            gh run rerun "$id" --failed
+            sleep 10
+          done
+          echo "::error::La publication du site a échoué trois fois."
+          exit 1
