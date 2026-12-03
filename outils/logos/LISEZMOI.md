@@ -97,6 +97,11 @@ vrai Pom' (coucou de la main droite, l'autre bras ballant, penché comme en plei
 traits de rebond du brouillon (la poussière et l'étincelle, jamais par-dessus le vrai Pom') → `aventure/vignette.webp`
 (1100 × 614, sans transparence : elle remplit la case, `object-fit: cover`).
 
+Comment ça s'appelle ? : l'illustration telle quelle (`sources/mots-logo.jpg` : Pom' écrit « POM'CHESS » à la craie au
+tableau), recadrée au carré sur la scène (900 × 900 à partir de x 62, y 76) et gardée sur son fond blanc, sans
+transparence → `jeux/mots/logo.webp` (512 × 512) : détouré, le Pom' noir et le tableau se perdraient sur la tuile sombre
+du mode sombre.
+
 Recadrage (Trouve la case, Note le coup) : l'image finale (1024 × 1024) est recadrée au plus près de Pom' et de
 l'élément principal avant `illustration.py`, quitte à couper le bas des pieds et de l'ombre : Trouve la case
 `(146, 84, 934, 872)`, Note le coup `(150, 82, 870, 802)` (images finales recadrées : `sources/cases-logo.png`,
