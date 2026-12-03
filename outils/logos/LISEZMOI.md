@@ -10,6 +10,9 @@ dessin vectoriel (celui du site, `js/pom-moteur.js`), placé exactement comme da
 3. `assembler.js` : les morceaux + les parties de Pom' (corps, tête, chapeau), aux places mesurées sur le brouillon
    (le chapeau du brouillon de Crok'Pom' est le vrai chapeau, à l'échelle 1,25, tourné de 19° : recouvrement
    de 95 %) → `jeux/<jeu>/logo.svg` (1000 × 1000, fond transparent).
+   Crok'Pom' : `crok-traits.py` ajoute ensuite un fin liseré clair autour des traits de mouvement (gris foncé, dans
+   les images de la tour et sous Pom'), pour qu'ils se voient sur la tuile sombre (`sources/crok-logo-sans-lisere.svg`
+   → `jeux/crok/logo.svg`).
 
 | Logo | Brouillon |
 |---|---|
@@ -25,7 +28,12 @@ Les illustrations de Mathieu prises telles quelles (coins blancs rendus transpar
 `python3 outils/logos/illustration.py <image> <jeu>` → `jeux/<jeu>/logo.webp` (original : `sources/<jeu>-logo.*`).
 Le cheval de la reine (`jeux/cheval/logo.webp`), Mat ou pas mat ? (`jeux/mat/logo.webp`), Tours contre fous
 (`jeux/tours/logo.webp`, aussi sur les arrêts de l'aventure, où il remplit le rond : `.ico-illus`), La balance (`jeux/balance/logo.webp` : Pom' pose un pion pour équilibrer 8 contre 7 ; `trous:5000` : le sol blanc
-entre les pieds de la table devient transparent, pas les pièces blanches, les étiquettes ni les gants).
+entre les pieds de la table devient transparent, pas les pièces blanches, les étiquettes ni les gants ; `ombre:680` :
+l'ombre grise du sol devient du noir transparent, la même sur blanc, une vraie ombre en mode sombre :
+`illustration.py balance-logo.jpg balance trous:5000 ombre:680`).
+
+Le liseré de tous les détourages (le gris entre un trait noir et le blanc du fond) est du noir transparent : le même
+gris sur blanc, et pas de halo clair sur la tuile sombre du mode sombre.
 
 Mat ou pas mat ? : le Pom' de l'illustration est remplacé par le vrai Pom' dans une pose choisie.
 - Le Pom' dessiné est effacé et le fond refait proprement (`mat-refaire-fond.py`) : le mur du fond et le mur de côté
@@ -51,7 +59,8 @@ et son brouillon avec un faux Pom' (`sources/notation-brouillon.jpg`). Le vrai P
 (`mains-brouillon.py` : le faux Pom' est ce qui change entre le brouillon et l'illustration sans Pom' ; on garde, entre
 y = 520 et 720 (zones `0,520,392,636;392,520,1024,720` : à gauche, le coude seul, sans le bord du corps du faux Pom', plus large),
 ce qui dépasse de la silhouette du vrai Pom', rendu aussi sur fond magenta pour l'avoir nette). Puis
-`illustration.py` → `jeux/notation/logo.webp`.
+`illustration.py` → `jeux/notation/logo.webp` (`illustration.py notation-logo.png notation "trous@894,937;152,938;642,948"` :
+le blanc sous la table, entre ses pieds et ceux de Pom', devient transparent).
 
 Trouve la case : même travail. L'illustration sans Pom' (`sources/cases-logo.jpg` : le tableau-échiquier sur son
 chevalet) et le brouillon (`sources/cases-brouillon.jpg` : le faux Pom' montre le tableau avec une baguette). Le vrai
@@ -60,7 +69,8 @@ tournés vers le tableau (`pose.troisQuarts` dans `pom-pose.js` : les yeux gliss
 éloigné s'aplatit, les pupilles regardent à droite) : pose
 `{ sansBras: 1, troisQuarts: { dx: 22, sx: 0.66, pupille: 9, dxLoin: -6, sxPres: 0.82 } }` (l'œil proche un peu ovale aussi). Les bras, les gants et la baguette du
 brouillon (zones `0,500,240,742;0,500,262,700;236,690,261,711,c;0,500,320,560;0,560,296,622;468,556,500,630;500,340,1024,620;540,620,1024,720` : le bras et le gant de gauche, avec le bout du pouce, gant seul ; le bras droit depuis le
-corps, et la baguette ; sans les bords du corps du faux Pom'). Puis `illustration.py` → `jeux/cases/logo.webp`.
+corps, et la baguette ; sans les bords du corps du faux Pom'). Puis `illustration.py` → `jeux/cases/logo.webp` (`illustration.py cases-logo.png cases "trous@537,816;682,830;774,838"` :
+le blanc entre les pieds du chevalet devient transparent ; pas `trous:taille`, le gant gauche est aussi grand).
 
 Joue le coup : l'illustration sans Pom' (`sources/joue-vide.jpg` : une main au-dessus de l'échiquier) et le brouillon
 (`sources/joue-brouillon.jpg` : la main pince le faux Pom' par la couronne et le soulève). `joue-main.py` fait tout :
