@@ -156,7 +156,8 @@
     const b = $('booster');
     b.hidden = !e.booster;
     if (e.booster) {
-      b.innerHTML = `${ICONE_BOOSTER}<b>${fois(e.booster.x)}</b><small>${e.booster.n}</small>`;
+      // le nombre d'épreuves qui restent, en exposant sur l'éclair
+      b.innerHTML = `<span class="booster-ico">${ICONE_BOOSTER}<small>${e.booster.n}</small></span><b>${fois(e.booster.x)}</b>`;
       b.title = t(`Booster ${fois(e.booster.x)} : encore ${e.booster.n} épreuve${e.booster.n > 1 ? 's' : ''} réussie${e.booster.n > 1 ? 's' : ''}`, `${fois(e.booster.x)} booster: ${e.booster.n} more challenge${e.booster.n > 1 ? 's' : ''} passed`);
     }
   }
@@ -368,38 +369,24 @@
     if (!voileCoffre.hidden) { if (apresCoffre && !apresCoffre.ouvert) ouvrirLeCoffre(); else coffreFerme(); }
   });
 
-  // ---------- Réglages : le son ; recommencer l'aventure ----------
-  // sans compte, on recommence ici ; connecté, depuis « Mon compte » (la progression y est rangée avec le profil)
-  window.Commun.brancherReglages($('btn-reglages'), $('panneau-reglages'));
-  window.Commun.brancherInterrupteur($('reg-son'), Sons.actif, (v) => { Sons.actif = v; });
-  // copie de test seulement : « Tout débloquer » (toutes les épreuves et tous les coffres, sans rien marquer comme fait)
+  // ---------- Copie de test seulement : « Tout débloquer » ----------
+  // (toutes les épreuves et tous les coffres, sans rien marquer comme fait) : un cadenas dans la barre, après la
+  // boutique. Le son et « Recommencer l'aventure » sont dans le menu du logo, sur l'accueil.
   if (A.COPIE_TEST) {
-    $('reg-son').insertAdjacentHTML('afterend', `<button id="reg-tout" class="ligne-reglage" type="button">
-      <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 6.8-1.2"/></svg>
-      <span>${t('Tout débloquer', 'Unlock everything')}<small>${t('Copie de test seulement : toutes les épreuves et tous les coffres', 'Test copy only: every challenge and every chest')}</small></span><span class="interrupteur" aria-hidden="true"></span>
+    $('btn-boutique').insertAdjacentHTML('afterend', `<button id="btn-tout" class="bouton-icone bouton-tout" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path class="anse" d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>
     </button>`);
-    window.Commun.brancherInterrupteur($('reg-tout'), A.toutDebloque(), (v) => { A.debloquerTout(v); construire(); });
+    const tout = $('btn-tout');
+    const maj = () => {
+      const oui = A.toutDebloque();
+      tout.setAttribute('aria-pressed', oui ? 'true' : 'false');
+      tout.title = oui ? t('Tout est débloqué (copie de test) : toucher pour reverrouiller', 'Everything unlocked (test copy): tap to lock again')
+        : t('Tout débloquer (copie de test seulement)', 'Unlock everything (test copy only)');
+      tout.setAttribute('aria-label', tout.title);
+    };
+    maj();
+    tout.addEventListener('click', () => { A.debloquerTout(!A.toutDebloque()); maj(); construire(); });
   }
-  function majRecommencer() {
-    let connecte = false;
-    try { const c = JSON.parse(localStorage.getItem('echecs.compte.etat') || 'null'); connecte = !!(c && c.type); } catch (err) { /* rien */ }
-    $('recommencer-local').hidden = connecte;
-    $('recommencer-compte').hidden = !connecte;
-    $('recommencer-compte').href = `${A.RACINE}${EN ? 'en/' : ''}compte/index.html`;
-    $('confirmer').hidden = true;
-    $('btn-recommencer').hidden = false;
-  }
-  $('btn-reglages').addEventListener('click', majRecommencer);
-  $('btn-recommencer').addEventListener('click', () => { $('btn-recommencer').hidden = true; $('confirmer').hidden = false; $('btn-non-recommencer').focus(); });
-  $('btn-non-recommencer').addEventListener('click', () => { $('confirmer').hidden = true; $('btn-recommencer').hidden = false; });
-  $('btn-oui-recommencer').addEventListener('click', () => {
-    A.effacer();
-    $('panneau-reglages').hidden = true;
-    $('btn-reglages').setAttribute('aria-expanded', 'false');
-    construire();
-    centrer((A.prochaine() || {}).cle, true);
-    window.Pom && window.Pom.jouer('vague');
-  });
 
   // ---------- Branchements ----------
   carte.addEventListener('click', (ev) => {

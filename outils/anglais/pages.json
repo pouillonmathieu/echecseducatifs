@@ -171,7 +171,13 @@
   "Choisis comment jouer": "Choose how to play",
   "Les mini-jeux · Pom'chess": "The mini-games · Pom'chess",
   "Menu : compte et réglages": "Menu: account and settings",
-  "Compte et réglages": "Account and settings"
+  "Compte et réglages": "Account and settings",
+  "Recommencer l'aventure": "Restart the adventure",
+  "Tout repart de zéro": "Everything starts again from zero",
+  "Les étoiles, l'XP, les pièces, les coffres et les badges de l'aventure seront effacés. On recommence ?": "The adventure's stars, XP, coins, chests and badges will be erased. Start again?",
+  "Oui, recommencer": "Yes, restart",
+  "Depuis « Mon compte »": "From “My account”",
+  "Annuler": "Cancel"
  },
  "identiques": [
   "Auto",
@@ -786,12 +792,7 @@
   "Bientôt : des chapeaux et des accessoires pour habiller Pom'.": "Coming soon: hats and accessories to dress Pom' up.",
   "Réglages": "Settings",
   "Son": "Sound",
-  "Recommencer l'aventure": "Restart the adventure",
-  "Tout repart de zéro": "Everything starts again from zero",
-  "Les étoiles, l'XP, les pièces, les coffres et les badges de l'aventure seront effacés. On recommence ?": "The adventure's stars, XP, coins, chests and badges will be erased. Start again?",
-  "Oui, recommencer": "Yes, restart",
-  "Annuler": "Cancel",
-  "Depuis « Mon compte »": "From “My account”"
+  "Annuler": "Cancel"
  },
  "aventure/lecon.html": {
   "Leçon · Pom'chess": "Lesson · Pom'chess",

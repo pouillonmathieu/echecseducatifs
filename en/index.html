@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500..900&family=Mali:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../css/commun.css?v=202612031545">
-<link rel="stylesheet" href="../css/accueil.css?v=202612031545">
-<script src="../js/commun.js?v=202612031545"></script>
-<script src="../js/compte.js?v=202612031545"></script>
+<link rel="stylesheet" href="../css/commun.css?v=202612031637">
+<link rel="stylesheet" href="../css/accueil.css?v=202612031637">
+<script src="../js/commun.js?v=202612031637"></script>
+<script src="../js/compte.js?v=202612031637"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -94,6 +94,28 @@
           <svg viewBox="0 0 24 24"><path d="M12 7.5c-1.6-1.3-5-1-5 2.6 0 2.4 1.6 4.4 3.3 4.3.8 0 1-.4 1.7-.4s.9.4 1.7.4c1.7.1 3.3-1.9 3.3-4.3 0-3.6-3.4-3.9-5-2.6Z"/><path d="M12 7.5c0-1.4-.5-2.6-1.4-3.4M12.3 6c.8-1.2 2.2-1.7 3.5-1.4"/><path d="M9.5 17h5l1.5 3.5H8Z"/></svg>
           <span>Pom' in the games<small>Cheers you on while you play</small></span><span class="interrupteur" aria-hidden="true"></span>
         </button>
+        <button id="reg-son" class="ligne-reglage" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>
+          <span>Sound</span><span class="interrupteur" aria-hidden="true"></span>
+        </button>
+        <!-- l'aventure : sans compte, on recommence ici ; avec un compte, depuis « Mon compte » -->
+        <div class="recommencer" id="recommencer-local">
+          <button id="btn-recommencer" class="ligne-reglage danger" type="button">
+            <svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/></svg>
+            <span>Restart the adventure<small>Everything starts again from zero</small></span>
+          </button>
+          <div class="confirmer" id="confirmer" hidden>
+            <p>The adventure's stars, XP, coins, chests and badges will be erased. Start again?</p>
+            <div class="confirmer-boutons">
+              <button id="btn-oui-recommencer" class="bouton-principal danger-plein" type="button">Yes, restart</button>
+              <button id="btn-non-recommencer" class="bouton-secondaire" type="button">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <a class="ligne-reglage" id="recommencer-compte" href="compte/index.html" hidden data-hors-artifact>
+          <svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/></svg>
+          <span>Restart the adventure<small>From “My account”</small></span>
+        </a>
       </div>
     </div>
     <h1 class="titre">Pom'chess</h1>
@@ -239,8 +261,8 @@
   </footer>
 </main>
 
-<script src="../js/pieces.js?v=202612031545"></script>
-<script src="../js/aventure.js?v=202612031545"></script>
+<script src="../js/pieces.js?v=202612031637"></script>
+<script src="../js/aventure.js?v=202612031637"></script>
 <script>
   (function () {
     const t = Commun.t;
@@ -260,6 +282,35 @@
     try { pom = localStorage.getItem('echecs.pom') !== 'non'; } catch (e) { /* stockage indisponible */ }
     Commun.brancherInterrupteur(document.getElementById('reg-pom'), pom, (v) => {
       try { localStorage.setItem('echecs.pom', v ? 'oui' : 'non'); } catch (e) { /* rien */ }
+    });
+
+    // le son de tous les jeux et de l'aventure (lu par js/sons.js)
+    let son = true;
+    try { son = localStorage.getItem('echecs.son') !== 'non'; } catch (e) { /* stockage indisponible */ }
+    Commun.brancherInterrupteur(document.getElementById('reg-son'), son, (v) => {
+      try { localStorage.setItem('echecs.son', v ? 'oui' : 'non'); } catch (e) { /* rien */ }
+    });
+
+    // recommencer l'aventure : sans compte, ici, après confirmation ; connecté, depuis « Mon compte » (la progression
+    // y est rangée avec le profil)
+    const $ = (id) => document.getElementById(id);
+    function majRecommencer() {
+      let connecte = false;
+      try { const c = JSON.parse(localStorage.getItem('echecs.compte.etat') || 'null'); connecte = !!(c && c.type); } catch (err) { /* rien */ }
+      $('recommencer-local').hidden = connecte;
+      $('recommencer-compte').hidden = !connecte;
+      $('confirmer').hidden = true;
+      $('btn-recommencer').hidden = false;
+    }
+    majRecommencer();
+    $('btn-reglages').addEventListener('click', majRecommencer);
+    $('btn-recommencer').addEventListener('click', (ev) => { ev.stopPropagation(); $('btn-recommencer').hidden = true; $('confirmer').hidden = false; $('btn-non-recommencer').focus(); });
+    $('btn-non-recommencer').addEventListener('click', (ev) => { ev.stopPropagation(); $('confirmer').hidden = true; $('btn-recommencer').hidden = false; });
+    $('btn-oui-recommencer').addEventListener('click', () => {
+      window.Aventure.effacer();
+      $('confirmer').hidden = true;
+      $('btn-recommencer').hidden = false;
+      $('progres-aventure').hidden = true;
     });
 
     // l'aventure : où on en est

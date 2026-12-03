@@ -487,7 +487,7 @@ le roi, Tours contre fous), puis les autres. Le bouton
 « maison » des jeux y ramène. L'ancienne page des mini-jeux (`jeux/index.html`) renvoie vers l'accueil.
 En haut, le logo de Pom'chess (`logo.webp`) et le titre, deux fois plus grand que sur les autres pages. Le logo est
 le bouton du menu : la ligne du compte (« Se connecter », ou le prénom ; ajoutée par `js/compte.js` dans
-`[data-place-compte]`), puis les réglages du site. En bas, les crédits (auteur, « sans publicité », données personnelles,
+`[data-place-compte]`), puis les réglages du site (dont le son, `echecs.son`, et « Recommencer l'aventure »). En bas, les crédits (auteur, « sans publicité », données personnelles,
 licence des pièces) sont repliés derrière « Crédits » (`<details class="credits">`, styles dans `css/commun.css`), qu'on touche
 pour les ouvrir. Toutes les autres pages font de même avec leur signature (`footer.signature` : l'auteur, et selon la
 page la voix de Pom', les bruits de pomme, Stockfish).
@@ -579,10 +579,14 @@ fenêtre de fin d'épreuve dans les jeux).
   « aaah » et des clochettes qui montent, avec de l'écho). Le grand coffre de fin de chapitre a son propre son, plus
   grandiose : un roulement de tambour pendant qu'il tremble (`Sons.roulement`), puis un coup de timbale, une cymbale,
   le chœur sur deux accords (« A-men »), une cascade d'étincelles et de grandes cloches (`Sons.grace(true)`).
-  Page de démonstration (non reliée au site) : `aventure/coffre.html`. La barre du haut (niveau, XP, pièces, boosters, boutique, réglages) reste
+  Page de démonstration (non reliée au site) : `aventure/coffre.html`. La barre du haut (niveau, XP, pièces, booster, boutique) reste
   collée en haut de l'écran, le bandeau du chapitre dessous ; ses infos sont posées directement sur la barre, sans
-  pastille ni séparateur, et l'accueil (le logo de Pom'chess, `logo.webp`), la boutique et les réglages sont leurs images seules, sans
-  cadre de bouton. Au retour d'une épreuve réussie, l'XP puis les pièces gagnées
+  pastille ni séparateur, et l'accueil (le logo de Pom'chess, `logo.webp`, et aussi le titre) et la boutique sont leurs
+  images seules, sans cadre de bouton. Le booster montre son éclair, avec le nombre d'épreuves qui restent en pastille
+  dorée, en exposant, puis son multiplicateur. Pas de menu des réglages : le son et « Recommencer l'aventure » sont dans
+  le menu du logo de l'accueil. Sur la copie de test seulement, un cadenas après la boutique débloque toutes les
+  épreuves et tous les coffres (`Aventure.debloquerTout`, sans rien marquer comme fait ; vert et ouvert quand c'est
+  débloqué). Au retour d'une épreuve réussie, l'XP puis les pièces gagnées
   s'envolent vers leurs compteurs (mémorisées dans sessionStorage par la fenêtre de fin d'épreuve) ; de même les
   pièces d'un coffre. Après le dernier chapitre : « La suite du parcours est en construction ».
 - **La progression** est dans le navigateur (clé `echecs.aventure`) : comme tous les réglages, elle suit le compte
@@ -590,8 +594,8 @@ fenêtre de fin d'épreuve dans les jeux).
   (`Compte.noter`) ; dans l'aventure, les réactions de Pom' ne donnent pas d'XP en plus. Les enseignants ouvrent
   l'aventure comme un jeu.
 - **Recommencer de zéro** : connecté, dans « Mon compte » (« Recommencer l'aventure » sous « Ma progression », ou dans
-  la carte de chaque enfant : sur le serveur, et sur cet appareil si c'est lui qui joue) ; sans compte, dans les
-  réglages de la carte (avec une confirmation). L'XP déjà notée dans la progression du compte reste.
+  la carte de chaque enfant : sur le serveur, et sur cet appareil si c'est lui qui joue) ; sans compte, dans le
+  menu du logo de l'accueil (avec une confirmation). L'XP déjà notée dans la progression du compte reste.
 
 ## Version anglaise
 
