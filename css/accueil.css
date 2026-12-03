@@ -215,12 +215,9 @@
 /* l'image prend la hauteur que lui laissent les autres cartes de la rangée (le dessin ne pousse pas la case) */
 .mini-jeux .icone-aventure { position: relative; flex: 1 1 auto; aspect-ratio: auto; min-height: 0;
   background: radial-gradient(ellipse at 70% 20%, color-mix(in srgb, var(--dore-clair) 55%, var(--surface)), color-mix(in srgb, var(--dore) 14%, var(--surface)) 70%); }
-.mini-jeux .icone-aventure svg { position: absolute; inset: 0; width: 100%; height: 100%; padding: 4% 6%; box-sizing: border-box;
-  --piece-blanc: #FFFFFF; --piece-blanc-trait: #1A1E27; --piece-noir: #2B303B; --piece-noir-trait: #1A1E27; --piece-noir-detail: #FFFFFF; }
-.bloc-chemin { fill: none; stroke: var(--accent); stroke-opacity: .45; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 13; }
-.bloc-arret { fill: var(--accent); stroke: color-mix(in srgb, var(--accent) 65%, #000); stroke-width: 2.5; }
-.bloc-arret:not(.fait) { fill: var(--surface); stroke: var(--accent); stroke-width: 4; }
-.bloc-etoile { fill: var(--or); stroke: color-mix(in srgb, var(--or) 60%, #000); stroke-width: 1.2; stroke-linejoin: round; }
+/* la vignette de Mathieu (aventure/vignette.webp : le verger, Pom' qui bondit sur le sentier) remplit la case ; recadrée
+   par le haut et le bas quand la case est plus allongée que l'image, en gardant Pom' et les pièces sur le banc */
+.mini-jeux .icone-aventure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
 /* où on en est (si l'aventure a commencé) : une étiquette en bas de l'image */
 .carte-progres { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--encre-douce);
   font-size: 13px; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }

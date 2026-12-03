@@ -88,6 +88,15 @@ sur le pupitre (le blanc qui a changé par rapport au dessin vide, élargi à so
 (rendu sans bras), le pupitre et l'accoudoir droit remis devant lui, les bras (la différence entre le rendu avec et
 sans bras), puis les gants. Puis `illustration.py <image> ouvertures` → `jeux/ouvertures/logo.webp`.
 
+L'aventure (la vignette de la carte de l'accueil, au format paysage 1376 × 768) : l'illustration sans Pom'
+(`sources/aventure-vide.jpg` : le verger, le sentier, la tour, la dame et le fou sur le banc, la machine à écrire, le
+poisson, le tableau-échiquier, la balance, le coffre, le cheval caché derrière l'arbre) et le brouillon
+(`sources/aventure-brouillon.jpg` : le faux Pom' bondit sur le sentier en faisant coucou). `aventure-pom.py` y met le
+vrai Pom' (coucou de la main droite, l'autre bras ballant, penché comme en plein bond : placement
+`{ x: 347, y: 162, s: 0.47, r: -10 }`, `W` et `H` pour une image qui n'est pas carrée), une ombre sur le sentier, et les
+traits de rebond du brouillon (la poussière et l'étincelle, jamais par-dessus le vrai Pom') → `aventure/vignette.webp`
+(1100 × 614, sans transparence : elle remplit la case, `object-fit: cover`).
+
 Recadrage (Trouve la case, Note le coup) : l'image finale (1024 × 1024) est recadrée au plus près de Pom' et de
 l'élément principal avant `illustration.py`, quitte à couper le bas des pieds et de l'ombre : Trouve la case
 `(146, 84, 934, 872)`, Note le coup `(150, 82, 870, 802)` (images finales recadrées : `sources/cases-logo.png`,
