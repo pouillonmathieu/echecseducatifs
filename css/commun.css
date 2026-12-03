@@ -456,4 +456,15 @@ html.jeu-verrouille body > main { filter: blur(6px); pointer-events: none; user-
 .carte-verrou .cadenas { width: 52px; height: 52px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
 .carte-verrou .res-actions a { text-decoration: none; }
 .signature a { color: inherit; }
+/* les crédits, repliés derrière « Crédits » (en bas de toutes les pages) */
+.credits summary { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 8px; cursor: pointer; list-style: none; font-weight: 500; }
+.credits summary::-webkit-details-marker { display: none; }
+.credits summary::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); transition: transform .2s; }
+.credits[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.credits summary:hover { color: var(--encre); }
+.credits summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.credits[open] summary { margin-bottom: 4px; }
+.signature .credits summary { padding: 4px 8px; line-height: 1.2; }
+.signature .credits-contenu { line-height: 1.35; }
+
 .signature .credit-voix { display: block; margin-top: 2px; font-size: 11px; }
