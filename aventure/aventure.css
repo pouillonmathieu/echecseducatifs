@@ -16,16 +16,13 @@
   backdrop-filter: blur(6px);
 }
 .ecran-aventure .titre { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.stats { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.stats { display: flex; align-items: center; gap: 14px; min-width: 0; }
+/* les infos posées directement sur la barre, sans pastille ni séparateur */
 .stat {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   height: 38px;
-  padding: 0 10px;
-  border: 1px solid var(--ligne);
-  border-radius: 999px;
-  background: var(--surface);
   font-size: 15px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -35,7 +32,6 @@
   place-items: center;
   min-width: 24px;
   height: 24px;
-  margin-left: -5px;
   border-radius: 50%;
   background: var(--accent);
   color: var(--sur-accent);
@@ -46,11 +42,24 @@
 .xp-barre span { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--accent); transition: width .6s; }
 .stat-texte { font-size: 13px; color: var(--encre-douce); }
 .stat-texte b { color: var(--encre); font-size: 14px; }
-.stat-booster { gap: 3px; border-color: color-mix(in srgb, var(--or) 60%, transparent); background: color-mix(in srgb, var(--or) 18%, var(--surface)); }
+.stat-booster { gap: 3px; }
 .stat-booster .ico-booster { width: 26px; height: 26px; margin: -5px -3px; }
-.stat-booster small { margin-left: 2px; padding: 0 5px; border-radius: 8px; background: var(--surface); font-size: 11px; font-weight: 700; }
+.stat-booster small { margin-left: 2px; padding: 0 5px; border-radius: 8px; background: color-mix(in srgb, var(--or) 22%, transparent); font-size: 11px; font-weight: 700; }
 .stat-booster.nouveau { animation: etoile .6s cubic-bezier(.2, 1.6, .4, 1); }
-.bouton-boutique img { display: block; width: 30px; height: 30px; }
+/* la boutique et les réglages : l'image seule fait office de bouton, sans cadre */
+.ecran-aventure > .barre .bouton-boutique, .ecran-aventure > .barre #btn-reglages {
+  width: auto;
+  height: 38px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+}
+.ecran-aventure > .barre .bouton-boutique:hover, .ecran-aventure > .barre #btn-reglages:hover,
+.ecran-aventure > .barre #btn-reglages[aria-expanded="true"] { background: none; transform: scale(1.08); }
+.ecran-aventure > .barre .bouton-boutique:active, .ecran-aventure > .barre #btn-reglages:active { transform: scale(.92); }
+.ecran-aventure > .barre #btn-reglages svg { width: 26px; height: 26px; }
+.bouton-boutique img { display: block; width: 34px; height: 34px; }
 
 /* ---------- La carte ---------- */
 .carte { position: relative; display: flex; flex-direction: column; gap: 22px; padding-bottom: 20px; }
@@ -415,7 +424,8 @@
 
 /* ---------- La boutique ---------- */
 .carte-boutique { width: min(460px, 100%); gap: 10px; }
-.boutique-titre { margin: 0; font-size: 24px; }
+.boutique-titre { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 24px; }
+.boutique-titre img { flex: none; width: 44px; height: 44px; }
 .boutique-intro { margin: 0; color: var(--encre-douce); line-height: 1.4; text-wrap: balance; }
 .boutique-solde { display: flex; align-items: center; gap: 6px; margin: 2px 0; font-size: 17px; }
 .boutique-solde b { font-size: 22px; }
@@ -449,9 +459,11 @@
 .bientot span { font-size: 14px; color: var(--encre-douce); }
 
 @media (max-width: 560px) {
-  .stat { height: 34px; padding: 0 8px; font-size: 14px; }
+  .stats { gap: 10px; }
+  .stat { height: 34px; font-size: 14px; }
   .stat-texte, .xp-barre { display: none; }
-  .niveau-rond { margin-left: -3px; }
+  .bouton-boutique img { width: 30px; height: 30px; }
+  .ecran-aventure > .barre #btn-reglages svg { width: 24px; height: 24px; }
   .ch-titre b { font-size: 18px; }
   .ch-pieces svg { width: 32px; height: 32px; }
   .arret .rond { width: 62px; height: 62px; }

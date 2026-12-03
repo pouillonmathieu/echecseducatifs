@@ -568,17 +568,18 @@ fenêtre de fin d'épreuve dans les jeux).
   toucher un coffre atteint ouvre sa fenêtre, où il frétille : on le touche encore pour l'ouvrir (le trésor apparaît
   sans texte : « +25 » ou « XP × 1,5 »). La pièce (une pomme sur une pièce d'or) et le booster (un éclair) sont des
   dessins de Mathieu : `aventure/piece.webp` et `aventure/booster.webp` (détourés ; sources dans
-  `outils/logos/sources/aventure-piece.webp` et `aventure-booster.png`). Le bouton de la boutique, dans la barre du haut,
-  montre la boutique de Mathieu (store jaune, mur rouge : `aventure/boutique.webp`, 128 × 128, détourée et recadrée ;
-  source `outils/logos/sources/boutique.png`). Les coffres sont les dessins de Mathieu (`aventure/coffre-*.webp` : fermé,
+  `outils/logos/sources/aventure-piece.webp` et `aventure-booster.png`). La boutique de Mathieu (store jaune, mur rouge : `aventure/boutique.webp`,
+  128 × 128, détourée et recadrée ; source `outils/logos/sources/boutique.png`) ouvre la boutique depuis la barre du
+  haut et accompagne son titre. Les coffres sont les dessins de Mathieu (`aventure/coffre-*.webp` : fermé,
   entrouvert, ouvert avec le trésor, ouvert et vide ; détourés et alignés sur le socle ; sources dans
   `outils/logos/sources/coffres/`). À l'ouverture, le coffre fermé tremble, s'entrouvre puis s'ouvre en grand sur le
   trésor, avec une aura dorée qui tourne, des étincelles et un son de « grâce » (`Sons.grace` : un petit chœur
   « aaah » et des clochettes qui montent, avec de l'écho). Le grand coffre de fin de chapitre a son propre son, plus
   grandiose : un roulement de tambour pendant qu'il tremble (`Sons.roulement`), puis un coup de timbale, une cymbale,
   le chœur sur deux accords (« A-men »), une cascade d'étincelles et de grandes cloches (`Sons.grace(true)`).
-  Page de démonstration (non reliée au site) : `aventure/coffre.html`. La barre du haut (niveau, XP, pièces, boosters) reste collée en haut de
-  l'écran, le bandeau du chapitre dessous. Au retour d'une épreuve réussie, l'XP puis les pièces gagnées
+  Page de démonstration (non reliée au site) : `aventure/coffre.html`. La barre du haut (niveau, XP, pièces, boosters, boutique, réglages) reste
+  collée en haut de l'écran, le bandeau du chapitre dessous ; ses infos sont posées directement sur la barre, sans
+  pastille ni séparateur, et la boutique et les réglages sont leurs images seules, sans cadre de bouton. Au retour d'une épreuve réussie, l'XP puis les pièces gagnées
   s'envolent vers leurs compteurs (mémorisées dans sessionStorage par la fenêtre de fin d'épreuve) ; de même les
   pièces d'un coffre. Après le dernier chapitre : « La suite du parcours est en construction ».
 - **La progression** est dans le navigateur (clé `echecs.aventure`) : comme tous les réglages, elle suit le compte
