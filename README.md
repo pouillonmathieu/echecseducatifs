@@ -568,7 +568,9 @@ fenêtre de fin d'épreuve dans les jeux).
   toucher un coffre atteint ouvre sa fenêtre, où il frétille : on le touche encore pour l'ouvrir (le trésor apparaît
   sans texte : « +25 » ou « XP × 1,5 »). La pièce (une pomme sur une pièce d'or) et le booster (un éclair) sont des
   dessins de Mathieu : `aventure/piece.webp` et `aventure/booster.webp` (détourés ; sources dans
-  `outils/logos/sources/aventure-piece.webp` et `aventure-booster.png`). Les coffres sont les dessins de Mathieu (`aventure/coffre-*.webp` : fermé,
+  `outils/logos/sources/aventure-piece.webp` et `aventure-booster.png`). Le bouton de la boutique, dans la barre du haut,
+  montre la boutique de Mathieu (store jaune, mur rouge : `aventure/boutique.webp`, 128 × 128, détourée et recadrée ;
+  source `outils/logos/sources/boutique.png`). Les coffres sont les dessins de Mathieu (`aventure/coffre-*.webp` : fermé,
   entrouvert, ouvert avec le trésor, ouvert et vide ; détourés et alignés sur le socle ; sources dans
   `outils/logos/sources/coffres/`). À l'ouverture, le coffre fermé tremble, s'entrouvre puis s'ouvre en grand sur le
   trésor, avec une aura dorée qui tourne, des étincelles et un son de « grâce » (`Sons.grace` : un petit chœur

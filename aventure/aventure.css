@@ -50,7 +50,7 @@
 .stat-booster .ico-booster { width: 26px; height: 26px; margin: -5px -3px; }
 .stat-booster small { margin-left: 2px; padding: 0 5px; border-radius: 8px; background: var(--surface); font-size: 11px; font-weight: 700; }
 .stat-booster.nouveau { animation: etoile .6s cubic-bezier(.2, 1.6, .4, 1); }
-.bouton-boutique svg { fill: none; }
+.bouton-boutique img { display: block; width: 30px; height: 30px; }
 
 /* ---------- La carte ---------- */
 .carte { position: relative; display: flex; flex-direction: column; gap: 22px; padding-bottom: 20px; }
