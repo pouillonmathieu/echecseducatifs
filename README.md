@@ -579,7 +579,8 @@ fenêtre de fin d'épreuve dans les jeux).
   le chœur sur deux accords (« A-men »), une cascade d'étincelles et de grandes cloches (`Sons.grace(true)`).
   Page de démonstration (non reliée au site) : `aventure/coffre.html`. La barre du haut (niveau, XP, pièces, boosters, boutique, réglages) reste
   collée en haut de l'écran, le bandeau du chapitre dessous ; ses infos sont posées directement sur la barre, sans
-  pastille ni séparateur, et la boutique et les réglages sont leurs images seules, sans cadre de bouton. Au retour d'une épreuve réussie, l'XP puis les pièces gagnées
+  pastille ni séparateur, et l'accueil (le logo de Pom'chess, `logo.webp`), la boutique et les réglages sont leurs images seules, sans
+  cadre de bouton. Au retour d'une épreuve réussie, l'XP puis les pièces gagnées
   s'envolent vers leurs compteurs (mémorisées dans sessionStorage par la fenêtre de fin d'épreuve) ; de même les
   pièces d'un coffre. Après le dernier chapitre : « La suite du parcours est en construction ».
 - **La progression** est dans le navigateur (clé `echecs.aventure`) : comme tous les réglages, elle suit le compte
