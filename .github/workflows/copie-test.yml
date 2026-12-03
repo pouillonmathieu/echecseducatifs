@@ -1,7 +1,9 @@
 # Un envoi sur la branche test relance la publication du site (site.yml, depuis main), qui met à jour la copie de
 # test : https://pomchess.app/test/
 # La mise en ligne de GitHub Pages échoue parfois juste après l'envoi du paquet du site (« No artifacts named
-# github-pages were found ») : on suit la publication et on la relance, jusqu'à deux fois.
+# github-pages were found ») : site.yml réessaie déjà de lui-même ; si la publication échoue quand même, on en lance
+# une nouvelle (jusqu'à deux fois). Pas « gh run rerun » : relancer la même publication ajoute un second paquet, et la
+# mise en ligne refuse alors les deux.
 name: Copie de test
 
 on:
@@ -41,8 +43,14 @@ jobs:
             [ "$essai" = 3 ] && break
             echo "La publication a échoué, nouvel essai ($essai)…"
             sleep 20
-            gh run rerun "$id" --failed
-            sleep 10
+            avant=$id
+            gh workflow run site.yml --ref main
+            for i in $(seq 1 30); do
+              id=$(gh run list --workflow site.yml --event workflow_dispatch --limit 1 --json databaseId -q '.[0].databaseId // 0')
+              [ "$id" != "$avant" ] && [ "$id" != "0" ] && break
+              sleep 4
+            done
+            echo "Nouvelle publication : $id"
           done
           echo "::error::La publication du site a échoué trois fois."
           exit 1

@@ -705,8 +705,9 @@ Les nouveautés se préparent sur la branche **`test`**, publiée sur **https://
   « GitHub Actions »). Il prend `main` pour la racine et `test` pour `test/`, et les assemble avec
   `outils/copie-test.py`. Il tourne à chaque envoi sur `main` ; un envoi sur `test` le relance
   (`.github/workflows/copie-test.yml`), car l'environnement `github-pages` ne déploie que depuis `main`. La mise en ligne échoue
-  parfois chez GitHub juste après l'envoi du paquet (« No artifacts named github-pages ») : `copie-test.yml` suit la
-  publication et la relance jusqu'à deux fois.
+  parfois chez GitHub juste après l'envoi du paquet (« No artifacts named github-pages ») : `site.yml` la réessaie
+  deux fois dans la même publication (après 30 s, puis 60 s), et `copie-test.yml` lance au besoin une nouvelle
+  publication (jamais `gh run rerun`, qui ajoute un second paquet que la mise en ligne refuse).
 - Sur la copie, chaque page reçoit `noindex` (les moteurs de recherche ne la gardent pas), une fine bande rouge
   « TEST » en haut de l'écran et « [Test] » devant le titre de l'onglet. Elle est cachée, pas protégée : qui a le lien
   peut l'ouvrir.

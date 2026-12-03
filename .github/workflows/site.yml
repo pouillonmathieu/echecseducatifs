@@ -42,5 +42,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
-      - id: deploiement
+      # GitHub ne retrouve parfois pas le paquet juste après son envoi (« No artifacts named github-pages ») : on
+      # réessaie la mise en ligne dans cette même publication, un peu plus tard, sans renvoyer le paquet (relancer
+      # toute la publication en ajouterait un second, et deploy-pages refuse alors les deux).
+      - id: essai1
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.essai1.outcome == 'failure'
+        run: sleep 30
+      - id: essai2
+        if: steps.essai1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.essai2.outcome == 'failure'
+        run: sleep 60
+      - id: essai3
+        if: steps.essai2.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - id: deploiement
+        run: echo "page_url=${{ steps.essai1.outputs.page_url || steps.essai2.outputs.page_url || steps.essai3.outputs.page_url }}" >> "$GITHUB_OUTPUT"
