@@ -32,6 +32,7 @@
     'tour-cavaliers': ['R', 'N', 'N'],
     'fous': ['B', 'B', 'B'],
     'fous4': ['B', 'B', 'B', 'B'],
+    'dames': ['Q', 'Q'],
     'roi-dame': ['K', 'Q'],
     'roi-tour': ['K', 'R'],
     'roi-fous': ['K', 'B', 'B'],
@@ -39,7 +40,7 @@
   };
   const NOMS_EQUIPES = {
     'tours': ['deux tours', 'two rooks'], 'tour-fous': ['une tour et deux fous', 'a rook and two bishops'],
-    'tour-cavaliers': ['une tour et deux cavaliers', 'a rook and two knights'], 'fous': ['trois fous', 'three bishops'], 'fous4': ['quatre fous', 'four bishops'],
+    'tour-cavaliers': ['une tour et deux cavaliers', 'a rook and two knights'], 'fous': ['trois fous', 'three bishops'], 'fous4': ['quatre fous', 'four bishops'], 'dames': ['deux dames', 'two queens'],
     'roi-dame': ['un roi et une dame', 'a king and a queen'], 'roi-tour': ['un roi et une tour', 'a king and a rook'],
     'roi-fous': ['un roi et deux fous', 'a king and two bishops'], 'roi-fou-cavalier': ['un roi, un fou et un cavalier', 'a king, a bishop and a knight'],
   };

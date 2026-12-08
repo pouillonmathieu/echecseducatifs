@@ -1,4 +1,4 @@
-/* Les leçons de l'aventure (aventure/lecon.html) : Pom' présente une pièce (la tour, le fou, le roi), une info à la
+/* Les leçons de l'aventure (aventure/lecon.html) : Pom' présente une pièce (la tour, le fou, le roi, la dame), une info à la
    fois (la pièce arrive, des flèches montrent ses directions, elle glisse, les cases qu'elle peut atteindre
    s'allument), avec des exercices aux bons moments : « Touche une case où la tour peut aller » (et elle y va),
    « Déplace cette tour sur sa colonne », « … jusqu'en haut de l'échiquier » (en contournant ses amies)…
@@ -24,6 +24,7 @@
     fou: [[1, 1], [1, -1], [-1, 1], [-1, -1]],
     roi: [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]],
   };
+  DIRS.dame = [...DIRS.tour, ...DIRS.fou];
   // position : { e4: 'R', d6: 'p' … } (majuscule : blanc). Cases atteintes par la pièce en `de` : [vides, prises]
   function portee(piece, de, pos) {
     const [x0, y0] = xy(de);
@@ -65,7 +66,7 @@
     }
     return f;
   }
-  const LETTRE = { tour: 'R', fou: 'B', roi: 'K' };
+  const LETTRE = { tour: 'R', fou: 'B', roi: 'K', dame: 'Q' };
 
   // ---------- Dessin ----------
   let position = {};
@@ -140,7 +141,7 @@
   // ({ action: () => question }). Une question : { question, pos, bonnes (les bonnes cases), de (la pièce qui joue),
   // aller (la pièce va sur la case touchée), prise, danger, explication (après une erreur), bravo, montrerTout (les
   // bonnes cases s'allument), chemin + cible (plusieurs coups pour atteindre une des cases cibles), piece }.
-  const VOICI = { tour: 'R', fou: 'B', roi: 'K' };
+  const VOICI = { tour: 'R', fou: 'B', roi: 'K', dame: 'Q' };
   const apparait = (c) => { const el = cellule(c); if (el) el.classList.add('l-apparait'); };
   const TOUR = {
     titre: t('La tour', 'The rook'),
@@ -220,7 +221,39 @@
       { action: () => questionCapture() },
     ],
   };
-  const LECONS = { tour: TOUR, fou: FOU, roi: ROI };
+  const DAME = {
+    titre: t('La dame', 'The queen'),
+    pas: [
+      { texte: t('Voici <b>la dame</b>. Avec sa grande couronne, c\'est la reine de l\'échiquier !', 'This is <b>the queen</b>. With her big crown, she\'s the ruler of the board!'),
+        async montrer() { dessiner({ d4: 'Q' }); apparait('d4'); } },
+      { texte: t('Elle se déplace <b>tout droit</b>, comme la tour…', 'She moves <b>straight</b>, like the rook…'),
+        async montrer() { dessiner({ d4: 'Q' }); for (const b of ['d8', 'h4', 'd1', 'a4']) await fleche('d4', b); } },
+      { texte: t('… et <b>en diagonale</b>, comme le fou !', '… and <b>diagonally</b>, like the bishop!'),
+        async montrer() { dessiner({ d4: 'Q' }); for (const b of ['d8', 'h4', 'd1', 'a4']) await fleche('d4', b, vert(), 1); for (const b of ['h8', 'g1', 'a1', 'a7']) await fleche('d4', b); } },
+      { texte: t('Elle va <b>aussi loin qu\'elle veut</b>, en un seul coup !', 'She goes <b>as far as she likes</b> in one move!'),
+        async montrer() { dessiner({ d4: 'Q' }); await attendre(300); await glisser('d4', 'd8'); await attendre(250); await glisser('d8', 'h4'); await attendre(250); await glisser('h4', 'e1'); await attendre(250); await glisser('e1', 'e4'); } },
+      { texte: t('Toutes ces cases sont <b>à sa portée</b> : c\'est la pièce la plus forte !', 'All these squares are <b>within her reach</b>: she\'s the strongest piece!'),
+        async montrer() { dessiner({ d4: 'Q' }); await attendre(200); marquer(portee('dame', 'd4', position)[0], 'l-point'); } },
+      { action: () => questionAller('dame', t('Touche une case où la dame peut aller.', 'Tap a square the queen can go to.')) },
+      { texte: t('La dame, c\'est <b>une tour et un fou</b> en même temps !', 'The queen is <b>a rook and a bishop</b> at the same time!'),
+        async montrer() {
+          dessiner({ d4: 'R' }); await attendre(300); marquer(portee('tour', 'd4', position)[0], 'l-ligne'); await attendre(1100);
+          dessiner({ d4: 'B' }); await attendre(300); marquer(portee('fou', 'd4', position)[0], 'l-ligne'); await attendre(1100);
+          dessiner({ d4: 'Q' }); apparait('d4'); await attendre(300); marquer(portee('dame', 'd4', position)[0], 'l-point');
+        } },
+      { action: () => questionSaufPiece('tour') },
+      { action: () => questionSaufPiece('fou') },
+      { texte: t('Comme la tour et le fou, elle ne saute <b>jamais</b> par-dessus une pièce : elle s\'arrête devant ses amies…', 'Like the rook and the bishop, she <b>never</b> jumps over a piece: she stops in front of her friends…'),
+        async montrer() { dessiner({ d2: 'Q', d6: 'P', g5: 'P' }); await attendre(400); await glisser('d2', 'd5'); marquer(['d7', 'd8'], 'l-danger'); await attendre(900); await glisser('d5', 'd2'); await attendre(300); await glisser('d2', 'f4'); marquer(['h6'], 'l-danger'); } },
+      { action: () => questionChemin('dame') },
+      { texte: t('La dame est <b>précieuse</b> : elle vaut presque autant que deux tours ! Fais bien attention à ne pas te la faire prendre.', 'The queen is <b>precious</b>: she\'s worth almost as much as two rooks! Be careful not to lose her.'),
+        async montrer() { dessiner({ d4: 'Q', a1: 'R', h1: 'R' }); apparait('d4'); } },
+      { texte: t('Elle peut <b>prendre</b> une pièce adverse, en se posant à sa place : c\'est une <b>capture</b>.', 'She can take an enemy piece by landing on its square: that\'s a <b>capture</b>.'),
+        async montrer() { dessiner({ d4: 'Q', g7: 'n' }); await attendre(300); marquer(['g7'], 'l-prise'); await attendre(1000); await glisser('d4', 'g7'); } },
+      { action: () => questionPrise('dame') },
+    ],
+  };
+  const LECONS = { tour: TOUR, fou: FOU, roi: ROI, dame: DAME };
 
   // le fou seul fait plusieurs coups ; les cases où il se pose restent marquées (elles ont toutes la même couleur)
   async function promenade(de, cases) {
@@ -286,9 +319,10 @@
   function questionChemin(piece) {
     const L = VOICI[piece], couleur = (c) => (xy(c)[0] + xy(c)[1]) % 2;
     for (;;) {
-      const de = nomCase(piece === 'tour' ? 1 + Math.floor(Math.random() * 6) : 2 + Math.floor(Math.random() * 4), 0);
+      const de = nomCase(piece === 'fou' ? 2 + Math.floor(Math.random() * 4) : 1 + Math.floor(Math.random() * 6), 0);
       const pos = { [de]: L };
-      const n = piece === 'tour' ? 10 + Math.floor(Math.random() * 4) : 6 + Math.floor(Math.random() * 3);
+      // (la dame va partout : il faut plus d'amies sur l'échiquier pour qu'elle ait à chercher son chemin)
+      const n = piece === 'tour' ? 10 + Math.floor(Math.random() * 4) : piece === 'dame' ? 16 + Math.floor(Math.random() * 4) : 6 + Math.floor(Math.random() * 3);
       for (let i = 0; i < n; i++) {
         const p = auHasard(['P', 'P', 'P', 'N']);
         const c = auHasard(toutes().filter((x) => !pos[x] && xy(x)[1] > 0 && xy(x)[1] < 7 && placeOk(x, p)));
@@ -305,11 +339,26 @@
       const best = Math.min(...cible.map((c) => dist[c] ?? 99));
       if (best < 2 || best > 4) continue;
       return { question: piece === 'tour' ? t('Déplace cette tour jusqu\'en <b>haut</b> de l\'échiquier.', 'Move this rook to the <b>top</b> of the board.')
+        : piece === 'dame' ? t('Déplace cette dame jusqu\'en <b>haut</b> de l\'échiquier.', 'Move this queen to the <b>top</b> of the board.')
         : t('Déplace ce fou jusqu\'en <b>haut</b> de l\'échiquier.', 'Move this bishop to the <b>top</b> of the board.'),
       pos, de, piece, chemin: true, cible, bonnes: cible,
       explication: piece === 'tour' ? t('Elle ne saute pas par-dessus ses amies : essaie un autre chemin.', 'It doesn\'t jump over its friends: try another way.')
+        : piece === 'dame' ? t('Elle ne saute pas par-dessus ses amies : essaie un autre chemin.', 'She doesn\'t jump over her friends: try another way.')
         : t('Il ne saute pas par-dessus ses amies : essaie un autre chemin.', 'It doesn\'t jump over its friends: try another way.') };
     }
+  }
+  // la dame : une case où elle peut aller, mais pas une tour (en diagonale), ou pas un fou (tout droit) ; elle y va
+  function questionSaufPiece(autre) {
+    const de = auHasard(auMilieu());
+    const pos = { [de]: 'Q' };
+    const bonnes = portee(autre === 'tour' ? 'fou' : 'tour', de, pos)[0];
+    return autre === 'tour'
+      ? { question: t('Touche une case où la dame peut aller, mais <b>pas une tour</b>.', 'Tap a square the queen can go to, but <b>not a rook</b>.'), pos, de, piece: 'dame', bonnes, aller: true,
+        explication: t('Une tour ne va pas en biais : cherche une case en diagonale.', 'A rook can\'t go on a slant: look for a diagonal square.'),
+        bravo: t('Bravo ! Une tour ne peut pas aller en diagonale, la dame oui.', 'Well done! A rook can\'t go diagonally, but the queen can.') }
+      : { question: t('Touche une case où la dame peut aller, mais <b>pas un fou</b>.', 'Tap a square the queen can go to, but <b>not a bishop</b>.'), pos, de, piece: 'dame', bonnes, aller: true,
+        explication: t('Un fou ne va pas tout droit : cherche une case sur sa colonne ou sur sa rangée.', 'A bishop can\'t go straight: look for a square on her file or rank.'),
+        bravo: t('Bravo ! Un fou ne peut pas aller tout droit, la dame oui.', 'Well done! A bishop can\'t go straight, but the queen can.') };
   }
   // le fou et une case qu'il ne pourra jamais atteindre (l'autre couleur)
   function questionJamais() {
@@ -495,7 +544,7 @@
   const PAS_LA = () => t('Pas là ! Essaie encore.', 'Not there! Try again.');
   // la pièce qui joue : on peut la toucher (puis toucher sa case d'arrivée), ou la faire glisser
   const bouge = (q) => q && (q.aller || q.chemin || q.libre);
-  const PIECE = { R: 'tour', B: 'fou', K: 'roi' };
+  const PIECE = { R: 'tour', B: 'fou', K: 'roi', Q: 'dame' };
   function jouable() {
     plateau.querySelectorAll('.case-e.jouable').forEach((x) => x.classList.remove('jouable'));
     if (bouge(question) && !trouve) { const el = cellule(question.de); if (el) el.classList.add('jouable'); }
@@ -603,5 +652,5 @@
   window.Echecs.injecterSprite();
   etape();
   // pour les tests
-  window.Lecon = { etat: () => ({ numero, atteint, total, erreurs, question }), suivant, allerA, questionPromenade, questionRamener, questionCapture, repondre, questionAller, questionLigne, questionChemin, questionJamais, questionPrise, questionRoiNoir, defendue, LECONS };
+  window.Lecon = { etat: () => ({ numero, atteint, total, erreurs, question }), suivant, allerA, questionPromenade, questionRamener, questionCapture, repondre, questionAller, questionLigne, questionChemin, questionJamais, questionPrise, questionRoiNoir, questionSaufPiece, defendue, LECONS };
 })();

@@ -13,7 +13,7 @@
   const pom = $('pom-accueil');
   const reduit = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const COULEURS = { tour: '#2F8F5B', fou: '#3D72B0', 'tours-fous': '#8A55B8' };
+  const COULEURS = { tour: '#2F8F5B', fou: '#3D72B0', 'tours-fous': '#8A55B8', dame: '#C2415B' };
   // le chemin serpente : décalage de chaque arrêt, en part de la demi-largeur
   const DECALAGES = [0, 0.42, 0.68, 0.42, 0, -0.42, -0.68, -0.42];
 
@@ -104,7 +104,7 @@
     const suite = document.createElement('div');
     suite.className = 'fin-aventure-carte en-construction';
     suite.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54h44" class="sol"/><path d="M18 54V30M46 54V30" class="pied"/><rect x="8" y="18" width="48" height="14" rx="3" class="chantier"/><path d="M14 18l8 14M26 18l8 14M38 18l8 14M50 18l6 10" class="rayures"/><path d="M28 54l4-14 4 14Z" class="cone"/><path d="M29.4 49h5.2M30.6 45h2.8" class="cone-bande"/></svg>` +
-      `<p>${!prochaine ? t('<b>Bravo, tu as fini les trois premiers chapitres !</b>', '<b>Well done, you\'ve finished the first three chapters!</b>') + '<br>' : ''}${t('La suite du parcours est en construction : de nouveaux chapitres arrivent bientôt !', 'The rest of the path is under construction: new chapters are coming soon!')}</p>`;
+      `<p>${!prochaine ? t('<b>Bravo, tu as fini tous les chapitres !</b>', '<b>Well done, you\'ve finished every chapter!</b>') + '<br>' : ''}${t('La suite du parcours est en construction : de nouveaux chapitres arrivent bientôt !', 'The rest of the path is under construction: new chapters are coming soon!')}</p>`;
     carte.insertBefore(suite, pom);
     majEntete(e, affichage);
     requestAnimationFrame(tracer);

@@ -28,7 +28,7 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   un labyrinthe passé, ou fait en trop de coups, montre le chemin le plus court (cases numérotées ; en trop de coups,
   la pièce revient d'abord au départ). Crok'Pom' fait de même (les pommes reviennent).
 - **Capture le roi** (`jeux/roi/`) : le roi noir est seul sur l'échiquier ; avec une équipe blanche choisie par des
-  icônes (deux tours ; une tour et deux fous ; une tour et deux cavaliers ; trois fous ; quatre fous ; roi et dame ; roi et tour ;
+  icônes (deux tours ; une tour et deux fous ; une tour et deux cavaliers ; trois fous ; quatre fous ; deux dames ; roi et dame ; roi et tour ;
   roi et deux fous ; roi, fou et cavalier ; ou une au hasard), il faut le capturer en le moins de coups possible.
   Le roi noir doit bouger à chaque coup (mat ou pat : il est pris au coup suivant) et peut prendre une pièce non
   protégée ; si ce qui reste ne suffit plus, il s'échappe. Départ au hasard, jamais gagnable en un ou deux coups.
@@ -501,7 +501,7 @@ Une initiation complète et progressive, avec les mini-jeux du site (à la mani�
 `aventure/lecon.js`, `aventure/lecon.css`) et `js/aventure.js` (le chemin, la progression, les récompenses, et la
 fenêtre de fin d'épreuve dans les jeux).
 
-- **Le chemin** (`CHAPITRES` dans `js/aventure.js`) : des chapitres (1. La tour, 2. Le fou, 3. Tours et fous), chacun
+- **Le chemin** (`CHAPITRES` dans `js/aventure.js`) : des chapitres (1. La tour, 2. Le fou, 3. Tours et fous, 4. La dame), chacun
   une suite d'épreuves et de coffres. Une épreuve s'ouvre quand celle d'avant est réussie et que les coffres d'avant
   sont ouverts (Pom' s'arrête devant un coffre : il faut l'ouvrir pour continuer) ; on peut refaire les
   épreuves réussies (pour plus d'étoiles). La dernière épreuve d'un chapitre a une couronne ; les révisions (épreuves
@@ -509,14 +509,14 @@ fenêtre de fin d'épreuve dans les jeux).
   intermédiaire) ; une épreuve fermée le dit dans une bulle. En revenant d'une épreuve, Pom' saute jusqu'à l'arrêt
   suivant ; s'il est plus loin (une épreuve rejouée), il se téléporte : il tourne sur lui-même en rapetissant dans un
   éclair doré, la carte file jusqu'à l'arrivée, et il réapparaît en grandissant (`Sons.teleporte`).
-- **Les épreuves** : une leçon (la tour, le fou, le roi), ou un mini-jeu ouvert avec `?aventure=<id>` : ses réglages
+- **Les épreuves** : une leçon (la tour, le fou, le roi, la dame), ou un mini-jeu ouvert avec `?aventure=<id>` : ses réglages
   sont imposés (pas enregistrés), les choix au-dessus de l'échiquier, les défis, « Solution » et le retour à l'accueil
   disparaissent ; un bouton « carte » ramène à la carte. Crok'Pom' et le labyrinthe : un défi de 5 parties (ou labyrinthes) sans chrono
   (réussi à partir de 3 ; 3, 4, 5 → 1, 2, 3 étoiles), avec la pièce et le niveau de l'épreuve ; on peut y annuler le
   dernier coup (bouton « Annuler », dans l'aventure seulement). Une partie ratée ou passée montre la solution en
   numéros : l'enfant la rejoue sur l'échiquier (les numéros s'effacent un à un ; une mauvaise case fait battre le bon
   numéro), puis Pom' dit « Super, tu as compris ! » et « Suivant » apparaît. Certaines épreuves de Crok'Pom'
-  (`difficileApres`) passent au niveau difficile après quelques parties réussies : chapitre 2, moyen puis difficile
+  (`difficileApres`) passent au niveau difficile après quelques parties réussies : chapitres 2 et 4, moyen puis difficile
   après 3 réussites ; chapitre 3, après 2. Comment ça s'appelle :
   les mots de l'épreuve, dans la langue du site (toujours réussi ; une étoile ne s'en va que pour 3 lettres fausses
   de suite). Capture le roi : une partie
@@ -550,7 +550,8 @@ fenêtre de fin d'épreuve dans les jeux).
   promène (ses cases restent marquées), puis que l'enfant déplace trois fois. Le roi : une case où il peut aller, le
   but de « Capture le roi », les cases attaquées, une case sûre pour le roi noir (il y va), le bord ; puis, le roi
   coincé contre un bord par une tour, ramener la deuxième tour sur ce bord (loin du roi), et le roi, qui bouge quand
-  même, à capturer. Jamais de pion sur la
+  même, à capturer. La dame : tour et fou à la fois (les cases de l'une, puis de l'autre, puis les siennes), « Touche une
+  case où elle peut aller, mais pas une tour » (puis « … pas un fou »), un chemin jusqu'en haut, une prise. Jamais de pion sur la
   première ni la dernière rangée, et la pièce à prendre n'est jamais défendue. La pièce qui joue se déplace de trois
   façons : toucher sa case d'arrivée, la toucher puis toucher l'arrivée (clic-clic), ou la faire glisser
   (`js/glisser.js`). Les animations sont lentes (1,6 fois les durées écrites). Une erreur fait réessayer ; étoiles : 0 erreur 3, 1

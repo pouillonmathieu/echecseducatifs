@@ -507,7 +507,8 @@
   "Une nouvelle position au hasard": "A new random position",
   "Voir une partie parfaite depuis le départ": "Watch a perfect game from the start",
   "Solution": "Solution",
-  "Avec quatre fous": "With four bishops"
+  "Avec quatre fous": "With four bishops",
+  "Avec deux dames": "With two queens"
  },
  "jeux/ouvertures/index.html": {
   "Quiz des ouvertures": "Openings quiz",

@@ -82,6 +82,33 @@
         { coffre: 'tf-fin', grand: true },
       ],
     },
+    {
+      // la dame : une tour et un fou à la fois ; des révisions faciles après le premier coffre, plus dures avant la fin
+      id: 'dame', titre: ['La dame', 'The queen'], piece: 'dame', badge: ['Maître de la dame', 'Queen master'],
+      etapes: [
+        { id: 'dame-lecon', jeu: 'lecon', lecon: 'dame' },
+        { id: 'dame-crok-1', jeu: 'crok', pieces: ['dame'], niveau: 'facile' },
+        { id: 'dame-laby-1', jeu: 'labyrinthe', pieces: ['dame'], niveau: 'facile' },
+        { id: 'dame-mots', jeu: 'mots', termes: ['dame', 'rangee', 'colonne', 'diagonale'] },
+        { coffre: 'dame-c1' },
+        { id: 'dame-rev-laby', jeu: 'labyrinthe', pieces: ['tour', 'fou'], niveau: 'moyen', revision: true },
+        { id: 'dame-rev-roi', jeu: 'roi', equipe: 'tours', niveau: 'facile', revision: true },
+        { id: 'dame-rev-tours', jeu: 'tours', camp: 'tours', niveau: 'facile', revision: true },
+        { coffre: 'dame-c2' },
+        { id: 'dame-crok-2', jeu: 'crok', pieces: ['dame'], niveau: 'moyen' },
+        { id: 'dame-laby-2', jeu: 'labyrinthe', pieces: ['dame'], niveau: 'moyen' },
+        { id: 'dame-roi-1', jeu: 'roi', equipe: 'dames', niveau: 'facile' },
+        { coffre: 'dame-c3' },
+        { id: 'dame-rev-tours-2', jeu: 'tours', camp: 'fous', niveau: 'difficile', revision: true },
+        { id: 'dame-rev-crok', jeu: 'crok', pieces: ['tour', 'fou'], niveau: 'difficile', revision: true },
+        { id: 'dame-rev-roi-2', jeu: 'roi', equipe: 'tour-fous', niveau: 'difficile', revision: true },
+        { coffre: 'dame-c4' },
+        { id: 'dame-laby-3', jeu: 'labyrinthe', pieces: ['dame'], niveau: 'difficile' },
+        { id: 'dame-crok-3', jeu: 'crok', pieces: ['dame'], niveau: 'moyen', difficileApres: 3 },
+        { id: 'dame-roi-2', jeu: 'roi', equipe: 'roi-dame', niveau: 'difficile', boss: true },
+        { coffre: 'dame-fin', grand: true },
+      ],
+    },
   ];
   // tout le chemin, dans l'ordre : chaque élément sait son chapitre
   const CHEMIN = [];
@@ -206,11 +233,12 @@
     : `${RACINE}${EN ? 'en/' : ''}jeux/${x.jeu}/index.html?aventure=${x.id}`);
 
   // ---------- Les noms des épreuves ----------
-  const NOMS_PIECES = { tour: ['la tour', 'the rook'], fou: ['le fou', 'the bishop'], roi: ['le roi', 'the king'] };
+  const NOMS_PIECES = { tour: ['la tour', 'the rook'], fou: ['le fou', 'the bishop'], roi: ['le roi', 'the king'], dame: ['la dame', 'the queen'] };
   const NIVEAUX = { facile: ['facile', 'easy'], moyen: ['moyen', 'medium'], difficile: ['difficile', 'hard'] };
   const EQUIPES = {
     tours: ['deux tours', 'two rooks'], fous4: ['quatre fous', 'four bishops'], fous: ['trois fous', 'three bishops'],
-    'tour-fous': ['une tour et deux fous', 'a rook and two bishops'],
+    'tour-fous': ['une tour et deux fous', 'a rook and two bishops'], dames: ['deux dames', 'two queens'],
+    'roi-dame': ['un roi et une dame', 'a king and a queen'],
   };
   const tr = (paire) => (EN ? paire[1] : paire[0]);
   const piecesTexte = (p) => p.map((x) => tr(NOMS_PIECES[x])).join(t(' ou ', ' or '));
@@ -227,7 +255,8 @@
   }
   function detailEpreuve(x) {
     switch (x.jeu) {
-      case 'lecon': return x.lecon === 'roi' ? t('Comment il se déplace, et pourquoi on le chasse', 'How it moves, and why we hunt it') : t('Comment elle se déplace', 'How it moves');
+      case 'lecon': return x.lecon === 'roi' ? t('Comment il se déplace, et pourquoi on le chasse', 'How it moves, and why we hunt it')
+        : x.lecon === 'fou' ? t('Comment il se déplace', 'How it moves') : t('Comment elle se déplace', 'How it moves');
       case 'crok': {
         const niv = x.difficileApres ? t('moyen, puis difficile', 'medium, then hard') : tr(NIVEAUX[x.niveau]);
         return t(`Avec ${piecesTexte(x.pieces)} · ${niv} · ${DEFIS} parties`, `With ${piecesTexte(x.pieces)} · ${niv} · ${DEFIS} rounds`);
@@ -347,7 +376,8 @@
     switch (x.jeu) {
       case 'crok': return t('Croque toutes les pommes !', 'Munch all the apples!');
       case 'labyrinthe': return x.pieces.length > 1 ? t('Ramène ta pièce à sa maison.', 'Bring your piece back to its house.')
-        : x.pieces[0] === 'fou' ? t('Ramène le fou à sa maison.', 'Bring the bishop back to its house.') : t('Ramène la tour à sa maison.', 'Bring the rook back to its house.');
+        : x.pieces[0] === 'fou' ? t('Ramène le fou à sa maison.', 'Bring the bishop back to its house.')
+        : x.pieces[0] === 'dame' ? t('Ramène la dame à sa maison.', 'Bring the queen back to her house.') : t('Ramène la tour à sa maison.', 'Bring the rook back to its house.');
       case 'roi': return t('Attrape le roi, ne le laisse pas s\'échapper !', 'Catch the king, don\'t let it get away!');
       case 'mots': return t('Comment ça s\'appelle ? Écris le mot !', 'What\'s it called? Write the word!');
       case 'tours': return x.camp === 'tours' ? t('Capture trois fous !', 'Capture three bishops!') : t('Capture deux tours !', 'Capture two rooks!');

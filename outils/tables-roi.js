@@ -4,7 +4,7 @@
      node outils/tables-roi.js */
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const T = require('../jeux/roi/tables.js');
-const EQUIPES = [['R', 'R'], ['R', 'B', 'B'], ['R', 'N', 'N'], ['B', 'B', 'B'], ['K', 'Q'], ['K', 'R'], ['K', 'B', 'B'], ['K', 'B', 'N']];
+const EQUIPES = [['R', 'R'], ['R', 'B', 'B'], ['R', 'N', 'N'], ['B', 'B', 'B'], ['K', 'Q'], ['K', 'R'], ['K', 'B', 'B'], ['K', 'B', 'N'], ['Q', 'Q']];
 const dossier = path.join(__dirname, '..', 'jeux', 'roi', 'tables');
 fs.mkdirSync(dossier, { recursive: true });
 const faites = new Set();
