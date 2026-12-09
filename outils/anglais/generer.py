@@ -9,7 +9,7 @@
 import json, os, re, sys
 
 RACINE = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
-PAGES = ['index.html', 'confidentialite.html', 'compte/index.html', 'enseignant/index.html', 'jeux/index.html'] + \
+PAGES = ['index.html', 'confidentialite.html', 'compte/index.html', 'compte/succes.html', 'enseignant/index.html', 'jeux/index.html'] + \
     sorted('aventure/' + f for f in os.listdir(os.path.join(RACINE, 'aventure')) if f.endswith('.html')) + sorted('jeux/%s/%s' % (d, f) for d in os.listdir(os.path.join(RACINE, 'jeux'))
                                 if os.path.isdir(os.path.join(RACINE, 'jeux', d))
                                 for f in os.listdir(os.path.join(RACINE, 'jeux', d)) if f.endswith('.html'))

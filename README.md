@@ -393,6 +393,11 @@ dans `js/compte.js` (elle est faite pour être publique : ce sont les règles de
   jeux ouverts), les jeux ouverts pour toute la classe (interrupteurs), et la fiche d'un élève (XP, niveau par jeu,
   et pour chaque jeu : comme la classe, ouvert pour lui, fermé pour lui). Un espace « Fiches pédagogiques » est en
   construction.
+- **Succès** (`compte/succes.js`) : la page du compte a deux onglets, « Mon compte » et « Succès »
+  (`compte/index.html#succes` ouvre le second, même sans être connecté) : les 3 derniers badges gagnés et « Voir
+  tout », qui mène à `compte/succes.html` (tous les badges : gagnés, avec leur date, puis à gagner, grisés avec un
+  cadenas et le chapitre à terminer). Toucher un badge gagné le montre en grand. D'après la progression de
+  l'aventure de cet appareil (celle du compte, ou de l'enfant qui joue).
 - **Page du compte** (`compte/`) : connexion (seuls les fournisseurs activés dans Supabase sont proposés : Google et
   l'e-mail aujourd'hui ; Facebook et LinkedIn restent à configurer), création
   du compte (type, prénom, nom, accord pour les données, et pour un compte élève l'accord du parent), profils des
@@ -597,6 +602,16 @@ fenêtre de fin d'épreuve dans les jeux).
   débloqué). Au retour d'une épreuve réussie, l'XP puis les pièces gagnées
   s'envolent vers leurs compteurs (mémorisées dans sessionStorage par la fenêtre de fin d'épreuve) ; de même les
   pièces d'un coffre. Après le dernier chapitre : « La suite du parcours est en construction ».
+- **Les badges** (`js/badges.js`, `css/badges.css`) : un par chapitre (« Maître de la tour »…), gagné en ouvrant
+  le grand coffre de la fin du chapitre (date dans `badgesLe`). Une fois les gains du coffre apparus, la cérémonie
+  en plein écran : roulement de tambour pendant qu'une boule de lumière gonfle, éclair, le badge jaillit en tournant
+  comme une pièce, rayons dorés qui tournent, étoiles, feux d'artifice, confettis, fanfare de trompettes
+  (`Sons.fanfare`), « Nouveau badge ! », son nom, et Pom' qui le dit à voix haute ; un reflet balaie le badge, qui
+  flotte. Le badge reste ensuite dans le bandeau du chapitre (le toucher le remontre en grand). Illustrations :
+  `aventure/badges/<chapitre>-fr.webp` et `-en.webp` (`python3 outils/logos/badge.py <image> <chapitre> <fr|en>` :
+  fond blanc rendu transparent, 768 × 768 ; puis ajouter le chapitre à `DESSINS` dans `js/badges.js`, et augmenter
+  son numéro quand l'image change) ; un chapitre sans illustration a un badge dessiné en SVG (anneau doré, sa pièce
+  sur sa couleur, couronne, ruban). Démonstration : `aventure/coffre.html`.
 - **La progression** est dans le navigateur (clé `echecs.aventure`) : comme tous les réglages, elle suit le compte
   (ou le profil de l'enfant). L'XP gagnée est aussi notée dans la progression du compte, sous le jeu « aventure »
   (`Compte.noter`) ; dans l'aventure, les réactions de Pom' ne donnent pas d'XP en plus. Les enseignants ouvrent
@@ -639,7 +654,7 @@ logo.webp             le logo de Pom'chess (Pom' et son chapeau, détouré de l'
 favicon.ico           l'icône de l'onglet (le même Pom', 16 à 64 px, avec un fin contour blanc pour les barres d'onglets sombres)
 apple-touch-icon.png  l'icône sur l'écran d'accueil d'un iPhone ou d'un iPad (180 px, opaque, comme celle de l'application)
 jeux/index.html       renvoie vers l'accueil (l'ancienne page des mini-jeux)
-aventure/             l'aventure : la carte (index.html, carte.js), les leçons (lecon.html, lecon.js)
+aventure/             l'aventure : la carte (index.html, carte.js), les leçons (lecon.html, lecon.js), badges/
 js/aventure.js        l'aventure : le chemin, la progression, les récompenses, la fin d'une épreuve dans un jeu
 css/commun.css        couleurs (thèmes clair et sombre), typographie, boutons, réglages
 css/jeux.css          composants partagés des jeux : défis, progression, résultats, confettis
@@ -668,7 +683,7 @@ outils/pom/           l'atelier des animations de Pom' et ses outils (voir son L
 android/              l'application Android (le site embarqué ; voir android/README.md)
 js/compte.js          comptes facultatifs (Supabase) : bouton du compte, jeux verrouillés, réglages, progression
 js/lib/supabase.js    bibliothèque supabase-js (chargée seulement si quelqu'un est connecté)
-compte/               page « Mon compte » (connexion, création, enfants, données)
+compte/               page « Mon compte » (connexion, création, enfants, données ; onglet Succès, succes.html)
 enseignant/           page « Mes classes » des enseignants
 confidentialite.html  données personnelles (RGPD)
 supabase/schema.sql   la base de données des comptes (à coller dans l'éditeur SQL de Supabase)

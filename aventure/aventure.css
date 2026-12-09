@@ -121,7 +121,9 @@
 .ch-titre small { font-size: 12px; font-weight: 600; opacity: .85; text-transform: uppercase; letter-spacing: .06em; }
 .ch-titre b { font-size: 21px; }
 .ch-progres { flex: none; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .22); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.ch-badge svg { display: block; width: 36px; height: 36px; }
+.ch-badge { flex: none; display: block; width: 42px; height: 42px; margin: -4px -2px -4px 0; padding: 0; border: none; background: none; cursor: pointer; transition: transform .15s ease; }
+.ch-badge:hover { transform: scale(1.1) rotate(-4deg); }
+.ch-badge svg, .ch-badge .badge-image, .ch-badge .badge-dessin { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .3)); }
 
 .chemin {
   --amp: min(150px, 27vw);
@@ -450,7 +452,7 @@
 .gain-booster { background: color-mix(in srgb, var(--or) 22%, transparent); color: color-mix(in srgb, var(--or) 55%, var(--encre)); animation-delay: 1.5s; }
 .gain-booster .ico-booster { width: 28px; height: 28px; margin: -4px 0; }
 .gain-badge { padding: 0 6px; background: none; animation-delay: 1.7s; }
-.gain-badge svg { width: 54px; height: 54px; }
+.gain-badge svg, .gain-badge .badge-image, .gain-badge .badge-dessin { width: 72px; height: 72px; }
 
 /* ---------- La boutique ---------- */
 .carte-boutique { width: min(460px, 100%); gap: 10px; }

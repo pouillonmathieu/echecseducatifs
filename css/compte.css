@@ -144,3 +144,27 @@
 /* l'aventure : recommencer de zéro */
 .ligne-aventure { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ligne); }
 .ligne-aventure .petit { margin: 0; }
+
+/* onglets du compte : Mon compte · Succès (compte/succes.js) */
+.onglets-compte { display: flex; gap: 6px; margin: 0 0 14px; padding: 5px; border: 1px solid var(--ligne); border-radius: 16px; background: var(--surface); }
+.onglets-compte button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  color: var(--encre-douce);
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.onglets-compte button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.onglets-compte button[aria-selected="true"] { background: var(--accent-doux); color: var(--encre); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.onglets-compte button[aria-selected="true"] svg { stroke: var(--or); }
+.voir-tout { align-self: flex-start; }

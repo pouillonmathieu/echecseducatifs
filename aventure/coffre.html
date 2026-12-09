@@ -11,10 +11,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500..900&family=Mali:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../css/commun.css?v=202612091007">
-<link rel="stylesheet" href="../css/jeux.css?v=202612091007">
-<link rel="stylesheet" href="aventure.css?v=202612091007">
-<script src="../js/commun.js?v=202612091007"></script>
+<link rel="stylesheet" href="../css/commun.css?v=202612091043">
+<link rel="stylesheet" href="../css/jeux.css?v=202612091043">
+<link rel="stylesheet" href="../css/badges.css?v=202612091043">
+<link rel="stylesheet" href="aventure.css?v=202612091043">
+<script src="../js/commun.js?v=202612091043"></script>
 <style>
   /* page de démonstration de l'ouverture d'un coffre (non reliée au site) */
   .demo { max-width: 560px; align-items: center; gap: 18px; }
@@ -42,12 +43,17 @@
   <div class="demo-boutons">
     <button class="bouton-principal" type="button" id="btn-ouvrir">Un coffre</button>
     <button class="bouton-secondaire" type="button" id="btn-grand">Le grand coffre (fin de chapitre)</button>
+    <button class="bouton-secondaire" type="button" id="btn-badge">La cérémonie du badge</button>
   </div>
   <p class="demo-note">Monte le son : l'ouverture joue le son de « grâce ». Touche le coffre pour l'ouvrir ; les deux boutons en remettent un.</p>
 </main>
-<script src="../js/ui.js?v=202612091007"></script>
-<script src="../js/sons.js?v=202612091007"></script>
-<script src="coffre.js?v=202612091007"></script>
+<script src="../js/ui.js?v=202612091043"></script>
+<script src="../js/sons.js?v=202612091043"></script>
+<script src="../js/pieces.js?v=202612091043"></script>
+<script src="../js/aventure.js?v=202612091043"></script>
+<script src="../js/parole.js?v=202612091043"></script>
+<script src="../js/badges.js?v=202612091043"></script>
+<script src="coffre.js?v=202612091043"></script>
 <script>
   (function () {
     const $ = (id) => document.getElementById(id);
@@ -64,13 +70,16 @@
     $('coffre-dessin').addEventListener('click', () => {
       if (ouvert) return;
       ouvert = true;
-      window.Coffre.ouverture($('coffre-dessin'), grandCoffre, $('pluie-coffre'), true);
+      const fini = window.Coffre.ouverture($('coffre-dessin'), grandCoffre, $('pluie-coffre'), true);
+      // le grand coffre : la cérémonie du badge du chapitre (ici, celui de la tour)
+      if (grandCoffre) fini.then(() => setTimeout(() => window.Badges.ceremonie('tour'), 1300));
       $('gains').innerHTML = grandCoffre
-        ? '<span class="gain gain-booster"><img class="ico-booster" src="booster.webp?v=432c9ddc" alt="" aria-hidden="true"><b>XP × 2,5</b></span>'
+        ? '<span class="gain gain-booster"><img class="ico-booster" src="booster.webp?v=432c9ddc" alt="" aria-hidden="true"><b>XP × 2,5</b></span>' + `<span class="gain gain-badge">${window.Badges.html('tour')}</span>`
         : `<span class="gain gain-pieces">${PIECE}<b>+25</b></span>`;
     });
     $('btn-ouvrir').addEventListener('click', () => preparer(false));
     $('btn-grand').addEventListener('click', () => preparer(true));
+    $('btn-badge').addEventListener('click', () => window.Badges.ceremonie('tour'));
     preparer(false);
   })();
 </script>

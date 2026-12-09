@@ -298,6 +298,14 @@
         ecart = Math.max(0.035, ecart * 0.9);
       }
     },
+    // un nouveau badge (js/badges.js) : une fanfare de trompettes (ta-ta-ta-taaa, puis l'accord final qui tient)
+    fanfare() {
+      if (!actif) return;
+      const cuivre = (f, d, l, v = 1) => { note(f, d, l, 'sawtooth', 0.045 * v); note(f, d, l, 'triangle', 0.13 * v); note(2 * f, d, l * 0.8, 'sine', 0.03 * v); };
+      [[392, 0, 0.13], [392, 0.15, 0.13], [392, 0.3, 0.13], [523, 0.45, 0.55], [440, 1.0, 0.15], [523, 1.16, 0.15]].forEach((x) => cuivre(...x));
+      [[659, 1.32, 1.5], [523, 1.32, 1.5, 0.6], [784, 1.32, 1.5, 0.6], [1047, 1.5, 1.3, 0.45]].forEach((x) => cuivre(...x));
+      [1568, 2093, 2637, 3136].forEach((f, i) => note(f, 1.4 + i * 0.07, 0.5, 'sine', 0.05)); // et des clochettes
+    },
     victoire() { if (actif) [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => note(f, i * 0.11, 0.38, 'triangle', 0.17)); },
   };
 })();

@@ -685,7 +685,8 @@
   "Mes classes": "My classes",
   "Chargement…": "Loading…",
   "Créé par Mathieu Pouillon ·": "Made by Mathieu Pouillon ·",
-  "Données personnelles": "Personal data"
+  "Données personnelles": "Personal data",
+  "Succès": "Achievements"
  },
  "enseignant/index.html": {
   "Mes classes · Pom'chess": "My classes · Pom'chess",
@@ -811,5 +812,14 @@
   "Réglages": "Settings",
   "Revenir à l'écran précédent": "Go back to the previous screen",
   "Précédent": "Back"
+ },
+ "compte/succes.html": {
+  "Mes succès · Pom'chess": "My achievements · Pom'chess",
+  "Mes succès": "My achievements",
+  "Retour au compte": "Back to my account",
+  "Mon compte": "My account",
+  "Chargement…": "Loading…",
+  "Créé par Mathieu Pouillon · Badges dessinés pour Pom'chess ·": "Made by Mathieu Pouillon · Badges drawn for Pom'chess ·",
+  "Données personnelles": "Personal data"
  }
 }

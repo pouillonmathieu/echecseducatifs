@@ -1,0 +1,228 @@
+/* Les badges de l'aventure (js/badges.js) : leur dessin, la cérémonie en plein écran, les listes des succès. */
+.badge-image, .badge-dessin { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.badge-dessin svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.badge-image { object-fit: contain; -webkit-user-drag: none; user-select: none; }
+
+/* ---------- La cérémonie ---------- */
+html.ceremonie-ouverte { overflow: hidden; }
+.ceremonie-badge {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px));
+  background: radial-gradient(circle at 50% 40%, #4A2E86 0%, #24164F 45%, #0C0822 100%);
+  color: #FFF6DA;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.ceremonie-badge.visible { opacity: 1; }
+.ceremonie-badge.part { opacity: 0; transition-duration: .35s; }
+.ceremonie-badge.part .cb-contenu { transform: scale(.9); transition: transform .35s ease; }
+
+/* les rayons dorés qui tournent derrière le badge (deux couches, en sens contraires) */
+.cb-rayons { position: absolute; left: 50%; top: 40%; width: 0; height: 0; pointer-events: none; }
+.cb-rayons i {
+  position: absolute;
+  left: -90vmax;
+  top: -90vmax;
+  width: 180vmax;
+  height: 180vmax;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 214, 92, .22) 0deg 8deg, transparent 8deg 22.5deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, .7) 22%, transparent 55%);
+  mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, .7) 22%, transparent 55%);
+  opacity: 0;
+  transform: scale(.3);
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .8, .2, 1);
+  animation: cb-tourne 26s linear infinite;
+}
+.cb-rayons i + i { background: repeating-conic-gradient(from 11deg, rgba(255, 245, 200, .12) 0deg 5deg, transparent 5deg 15deg); animation-duration: 40s; animation-direction: reverse; }
+.visible .cb-rayons i { opacity: .45; transform: scale(.6); }
+.arrive .cb-rayons i { opacity: 1; transform: scale(1); }
+@keyframes cb-tourne { to { rotate: 360deg; } }
+
+/* l'éclair blanc au moment où le badge apparaît */
+.cb-flash { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 40%, #fff 0%, rgba(255, 240, 190, .8) 25%, transparent 65%); opacity: 0; }
+.arrive .cb-flash { animation: cb-flash .9s ease-out; }
+@keyframes cb-flash { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+
+.cb-contenu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 460px);
+  text-align: center;
+}
+.cb-sur-titre {
+  margin: 0;
+  font-family: "Grandstander", system-ui, sans-serif;
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 900;
+  letter-spacing: .02em;
+  color: #FFD54A;
+  text-shadow: 0 2px 0 #9A6A0C, 0 0 24px rgba(255, 200, 60, .6);
+  opacity: 0;
+  transform: translateY(-30px) scale(.8);
+}
+.arrive .cb-sur-titre { animation: cb-tombe .6s cubic-bezier(.3, 1.6, .5, 1) .3s forwards; }
+@keyframes cb-tombe { to { opacity: 1; transform: none; } }
+
+/* le badge : une boule de lumière qui gonfle pendant le tambour, puis il jaillit en tournant comme une pièce */
+.cb-badge { position: relative; width: min(74vw, 46vh, 340px); aspect-ratio: 1; margin: 4px 0 6px; }
+.cb-orbe {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #FFE68A 35%, rgba(255, 190, 40, .5) 60%, transparent 72%);
+  opacity: 0;
+  transform: scale(.2);
+}
+.visible:not(.arrive) .cb-orbe { animation: cb-orbe 1.15s ease-in forwards; }
+.arrive .cb-orbe { animation: cb-orbe-fin .5s ease-out forwards; }
+@keyframes cb-orbe { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; } 70% { transform: scale(.9) rotate(20deg); } 85% { transform: scale(.75); } 100% { opacity: 1; transform: scale(1.1); } }
+@keyframes cb-orbe-fin { from { opacity: 1; transform: scale(1.1); } to { opacity: 0; transform: scale(2.6); } }
+.cb-tourne {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: perspective(900px) scale(.05) rotateY(-720deg);
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .45)) drop-shadow(0 0 28px rgba(255, 200, 60, .45));
+}
+.arrive .cb-tourne { animation: cb-jaillit 1.3s cubic-bezier(.2, .9, .25, 1) forwards, cb-flotte 3.4s ease-in-out 1.6s infinite; }
+@keyframes cb-jaillit {
+  0% { opacity: 0; transform: perspective(900px) scale(.05) rotateY(-720deg); }
+  15% { opacity: 1; }
+  65% { transform: perspective(900px) scale(1.18) rotateY(-30deg); }
+  82% { transform: perspective(900px) scale(.95) rotateY(8deg); }
+  100% { opacity: 1; transform: perspective(900px) scale(1) rotateY(0); }
+}
+@keyframes cb-flotte {
+  0%, 100% { opacity: 1; transform: perspective(900px) translateY(0) rotate(0); }
+  50% { opacity: 1; transform: perspective(900px) translateY(-8px) rotate(-1.5deg); }
+}
+/* un reflet qui balaie le badge (découpé à sa forme) */
+.cb-reflet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .75) 48%, rgba(255, 255, 255, .1) 56%, transparent 62%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 160% 0;
+  -webkit-mask: var(--masque, radial-gradient(circle, #000 66%, transparent 67%)) center / contain no-repeat;
+  mask: var(--masque, radial-gradient(circle, #000 66%, transparent 67%)) center / contain no-repeat;
+  mix-blend-mode: soft-light;
+  display: none;
+}
+.cb-badge[style*="--masque"] .cb-reflet { display: block; }
+.arrive .cb-reflet { animation: cb-reflet 3.2s ease-in-out 1.1s infinite; }
+@keyframes cb-reflet { 0% { background-position: 160% 0; } 45%, 100% { background-position: -60% 0; } }
+/* des étoiles qui jaillissent du badge */
+.cb-etincelles { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.cb-etincelles i { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; opacity: 0; }
+.cb-etincelles svg { display: block; width: 100%; height: 100%; fill: #FFE68A; filter: drop-shadow(0 0 6px rgba(255, 220, 100, .9)); }
+.arrive .cb-etincelles i { animation: cb-etincelle 1.1s cubic-bezier(.15, .8, .3, 1) calc(.35s + var(--d)) forwards; }
+@keyframes cb-etincelle {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(.3); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-1 * var(--l))) scale(1) rotate(180deg); }
+}
+
+.cb-nom {
+  margin: 0;
+  font-family: "Grandstander", system-ui, sans-serif;
+  font-size: clamp(26px, 7.5vw, 38px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, .35), 0 0 30px rgba(255, 210, 90, .7);
+  opacity: 0;
+  transform: scale(.6);
+}
+.arrive .cb-nom { animation: cb-nom .7s cubic-bezier(.3, 1.7, .5, 1) .75s forwards; }
+@keyframes cb-nom { to { opacity: 1; transform: none; } }
+.cb-detail { margin: 0; font-size: 16px; font-weight: 600; color: #E6DCFF; opacity: 0; }
+.arrive .cb-detail { animation: cb-apparait .5s ease 1.05s forwards; }
+@keyframes cb-apparait { to { opacity: 1; } }
+.cb-ok { margin-top: 14px; min-width: 180px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .4s ease, transform .4s ease; }
+.pret .cb-ok { opacity: 1; transform: none; pointer-events: auto; }
+
+/* feux d'artifice */
+.cb-feux { position: absolute; inset: 0; pointer-events: none; }
+.cb-feu { position: absolute; width: 0; height: 0; }
+.cb-feu i {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+  animation: cb-feu 1.4s cubic-bezier(.1, .7, .3, 1) forwards;
+}
+@keyframes cb-feu {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1.2); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-1 * var(--l))) translateX(0) scale(.4); }
+}
+/* confettis (comme .pluie de css/jeux.css, que les pages du compte n'ont pas) */
+.cb-pluie { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.cb-pluie i { position: absolute; top: -20px; left: var(--x); width: 8px; height: 14px; border-radius: 2px; background: var(--c); animation: cb-pluie var(--d) linear var(--delai) forwards; }
+@keyframes cb-pluie { to { transform: translate(var(--dx), 110vh) rotate(var(--r)); } }
+
+/* sans animations (réglage du système) : tout est là d'un coup */
+.ceremonie-badge.doux *, .ceremonie-badge.doux { animation: none !important; transition: none !important; }
+.ceremonie-badge.doux .cb-tourne, .ceremonie-badge.doux .cb-sur-titre, .ceremonie-badge.doux .cb-nom,
+.ceremonie-badge.doux .cb-detail, .ceremonie-badge.doux .cb-ok { opacity: 1; transform: none; }
+.ceremonie-badge.doux .cb-rayons i { opacity: .8; transform: none; }
+
+/* ---------- Les succès (compte) ---------- */
+.liste-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.case-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 10px 14px;
+  border: 1px solid var(--ligne);
+  border-radius: 18px;
+  background: var(--fond);
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+button.case-badge { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+button.case-badge:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, .1); }
+.case-badge .badge-image, .case-badge .badge-dessin { width: min(100%, 130px); }
+.case-badge b { font-family: "Grandstander", system-ui, sans-serif; font-size: 16px; line-height: 1.15; }
+.case-badge small { font-size: 12.5px; color: var(--encre-douce); line-height: 1.3; }
+.case-badge.verrouille { position: relative; border-style: dashed; background: transparent; }
+.case-badge.verrouille .badge-image, .case-badge.verrouille .badge-dessin { filter: grayscale(1) brightness(.55) contrast(.9); opacity: .32; }
+.case-badge .cadenas-badge {
+  position: absolute;
+  top: 46px;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  padding: 7px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+  fill: none;
+  stroke: var(--encre-douce);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.compte-succes { display: flex; flex-direction: column; gap: 12px; }
+.compte-succes .tete-succes { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.compteur-badges { font-weight: 700; color: var(--encre-douce); font-size: 14px; }
+.succes-vide { display: flex; align-items: center; gap: 14px; }
+.succes-vide .badge-image, .succes-vide .badge-dessin { flex: none; width: 84px; filter: grayscale(1); opacity: .4; }

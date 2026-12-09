@@ -21,7 +21,7 @@
   // tours (camp, niveau) ; revision : une épreuve déjà vue dans un chapitre précédent ; boss : la dernière du chapitre
   const CHAPITRES = [
     {
-      id: 'tour', titre: ['La tour', 'The rook'], piece: 'tour', badge: ['Maître de la tour', 'Rook master'],
+      id: 'tour', titre: ['La tour', 'The rook'], piece: 'tour', couleur: '#2F8F5B', badge: ['Maître de la tour', 'Rook master'],
       etapes: [
         { id: 'tour-lecon', jeu: 'lecon', lecon: 'tour' },
         { id: 'tour-crok-1', jeu: 'crok', pieces: ['tour'], niveau: 'facile' },
@@ -42,7 +42,7 @@
       ],
     },
     {
-      id: 'fou', titre: ['Le fou', 'The bishop'], piece: 'fou', badge: ['Maître du fou', 'Bishop master'],
+      id: 'fou', titre: ['Le fou', 'The bishop'], piece: 'fou', couleur: '#3D72B0', badge: ['Maître du fou', 'Bishop master'],
       etapes: [
         { id: 'fou-lecon', jeu: 'lecon', lecon: 'fou' },
         { id: 'fou-crok-1', jeu: 'crok', pieces: ['fou'], niveau: 'facile' },
@@ -63,7 +63,7 @@
       ],
     },
     {
-      id: 'tours-fous', titre: ['Tours et fous', 'Rooks and bishops'], piece: 'tour-fou', badge: ['Chef d\'équipe', 'Team captain'],
+      id: 'tours-fous', titre: ['Tours et fous', 'Rooks and bishops'], piece: 'tour-fou', couleur: '#8A55B8', badge: ['Chef d\'équipe', 'Team captain'],
       etapes: [
         { id: 'tf-tours-1', jeu: 'tours', camp: 'tours', niveau: 'facile' },
         { id: 'tf-roi-1', jeu: 'roi', equipe: 'tour-fous', niveau: 'facile' },
@@ -84,7 +84,7 @@
     },
     {
       // la dame : une tour et un fou à la fois ; des révisions faciles après le premier coffre, plus dures avant la fin
-      id: 'dame', titre: ['La dame', 'The queen'], piece: 'dame', badge: ['Maître de la dame', 'Queen master'],
+      id: 'dame', titre: ['La dame', 'The queen'], piece: 'dame', couleur: '#C2415B', badge: ['Maître de la dame', 'Queen master'],
       etapes: [
         { id: 'dame-lecon', jeu: 'lecon', lecon: 'dame' },
         { id: 'dame-crok-1', jeu: 'crok', pieces: ['dame'], niveau: 'facile' },
@@ -119,9 +119,9 @@
 
   // ---------- La progression ----------
   // { etapes: { id: étoiles (1 à 3) }, coffres: [id], xp, pieces, booster: { x, n } | null, badges: [chapitre],
-  //   tutos: [jeu] (les jeux dont on a vu le tutoriel) }
+  //   badgesLe: { chapitre: date (ms) où le badge a été gagné }, tutos: [jeu] (les jeux dont on a vu le tutoriel) }
   const CLE = 'echecs.aventure';
-  const vide = () => ({ etapes: {}, coffres: [], xp: 0, pieces: 0, booster: null, badges: [], tutos: [] });
+  const vide = () => ({ etapes: {}, coffres: [], xp: 0, pieces: 0, booster: null, badges: [], badgesLe: {}, tutos: [] });
   function lire() {
     try {
       const e = JSON.parse(localStorage.getItem(CLE) || 'null');
@@ -197,7 +197,7 @@
     if (c.grand) {
       if (!e.booster) g.booster = { x: 2.5, n: 3 }; else g.pieces = 100;
       g.badge = c.chapitre;
-      if (!e.badges.includes(c.chapitre)) e.badges.push(c.chapitre);
+      if (!e.badges.includes(c.chapitre)) { e.badges.push(c.chapitre); e.badgesLe = { ...(e.badgesLe || {}), [c.chapitre]: Date.now() }; }
     } else if (!e.booster && Math.random() < 0.35) {
       g.booster = Math.random() < 0.5 ? { x: 1.5, n: 2 } : { x: 2, n: 1 };
     } else {

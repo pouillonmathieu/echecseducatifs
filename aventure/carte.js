@@ -13,7 +13,7 @@
   const pom = $('pom-accueil');
   const reduit = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const COULEURS = { tour: '#2F8F5B', fou: '#3D72B0', 'tours-fous': '#8A55B8', dame: '#C2415B' };
+  const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le chemin serpente : décalage de chaque arrêt, en part de la demi-largeur
   const DECALAGES = [0, 0.42, 0.68, 0.42, 0, -0.42, -0.68, -0.42];
 
@@ -65,7 +65,7 @@
           <span class="ch-pieces">${pieces}</span>
           <span class="ch-titre"><small>${t('Chapitre', 'Chapter')} ${n + 1}</small><b>${titre}</b></span>
           <span class="ch-progres" title="${t('Épreuves réussies', 'Challenges passed')}">${faites}/${epreuves.length}</span>
-          ${badge ? `<span class="ch-badge" title="${EN ? ch.badge[1] : ch.badge[0]}">${MEDAILLE(COULEURS[ch.id])}</span>` : ''}
+          ${badge ? `<button type="button" class="ch-badge" data-badge="${ch.id}" title="${EN ? ch.badge[1] : ch.badge[0]}" aria-label="${t('Revoir le badge', 'See the badge again')} ${EN ? ch.badge[1] : ch.badge[0]}">${window.Badges ? Badges.html(ch.id) : MEDAILLE(COULEURS[ch.id])}</button>` : ''}
         </header>
         <div class="chemin"><svg class="trace" aria-hidden="true"><path class="trace-fond"/><path class="trace-faite"/></svg></div>`;
       const chemin = sec.querySelector('.chemin');
@@ -292,9 +292,16 @@
     const ouvert = Coffre.ouverture(scene, x.grand, $('pluie-coffre'), true);
     $('coffre-gains').innerHTML = (g.pieces ? `<span class="gain gain-pieces">${ICONE_PIECE}<b>+${g.pieces}</b></span>` : '') +
       (g.booster ? `<span class="gain gain-booster" title="${t(`Pendant ${g.booster.n} épreuve${g.booster.n > 1 ? 's' : ''}`, `For ${g.booster.n} challenge${g.booster.n > 1 ? 's' : ''}`)}">${ICONE_BOOSTER}<b>XP ${fois(g.booster.x).replace('×', '× ')}</b></span>` : '') +
-      (g.badge ? `<span class="gain gain-badge">${MEDAILLE(COULEURS[g.badge])}</span>` : '');
+      (g.badge ? `<span class="gain gain-badge">${window.Badges ? Badges.html(g.badge) : MEDAILLE(COULEURS[g.badge])}</span>` : '');
     await ouvert;
     if (apresCoffre !== a) return;
+    // le badge du chapitre : sa cérémonie, en plein écran, une fois les gains apparus
+    if (g.badge && window.Badges) {
+      await attendre(reduit() ? 300 : 1300);
+      if (apresCoffre !== a) return;
+      await Badges.ceremonie(g.badge);
+      if (apresCoffre !== a) return;
+    }
     $('btn-coffre-ok').parentNode.hidden = false;
     $('btn-coffre-ok').focus({ preventScroll: true });
   }
@@ -390,6 +397,9 @@
 
   // ---------- Branchements ----------
   carte.addEventListener('click', (ev) => {
+    // le badge d'un chapitre fini (dans son bandeau) : on le revoit en grand
+    const badge = ev.target.closest('.ch-badge');
+    if (badge && window.Badges) { Badges.ceremonie(badge.dataset.badge, { revoir: true }); return; }
     const b = ev.target.closest('.arret');
     if (!b) return;
     if (b.dataset.coffre) { toucherCoffre(b); return; }
