@@ -626,8 +626,9 @@ fenêtre de fin d'épreuve dans les jeux).
   murets au-dessus de la place). Des éléments de décor (`aventure/decors/<nom>.webp`, faits avec
   `python3 outils/logos/element.py <image> <nom>` : fond blanc transparent, ombre douce changée en ombre brune
   transparente) sont posés en face d'un arrêt, de l'autre côté du chemin (`ELEMENTS` dans `aventure/carte.js` :
-  numéro de l'arrêt, largeur en % du chapitre, à l'échelle du fond, miroir ; ombre légère) ; chapitre 1 : drapeau,
-  tour de guet, drapeau. **Les drapeaux flottent**, ceux du fond compris : `outils/logos/drapeaux.json` donne la
+  numéro de l'arrêt, largeur en % du chapitre, à l'échelle du fond, miroir, et `x` pour une place fixe en % de la
+  largeur quand l'arrêt est au milieu du chemin ; ombre légère) ; chapitre 1 : drapeau, bosquet, tour de guet,
+  drapeau, bosquet retourné, statue de la tour. **Les drapeaux flottent**, ceux du fond compris : `outils/logos/drapeaux.json` donne la
   boîte de chaque drapeau dans une image du décor et sa façon de flotter (flamme, attachée à un mât ; bannière, pendue
   par le haut) ; `decor.py` et `element.py` les découpent (la toile seule : vert ou doré, et différente du fond autour ; le mât,
   la barre et la pierre voisine restent immobiles dans le fond), les

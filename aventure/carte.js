@@ -16,12 +16,17 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 8 };
+  const DECORS = { tour: 9 };
   // les éléments de décor (aventure/decors/<nom>.webp, outils/logos/element.py) posés à côté d'un arrêt (son numéro
   // dans le chapitre, coffres compris), du côté où le chemin laisse de la place : en face de l'arrêt ; largeur : en % de
-  // celle du chapitre, comme le fond (une tour du fond fait environ 8 %, un arbre 10 %)
+  // celle du chapitre, comme le fond (une tour du fond fait environ 8 %, un arbre 10 %) ; x : sa place en % de la
+  // largeur, au lieu d'en face de l'arrêt (pour un arrêt au milieu du chemin)
   const ELEMENTS = {
-    tour: [{ nom: 'drapeau-tour', arret: 2, largeur: 8 }, { nom: 'tour-de-guet', arret: 6, largeur: 17 }, { nom: 'drapeau-tour', arret: 10, largeur: 8 }],
+    tour: [
+      { nom: 'drapeau-tour', arret: 2, largeur: 8 }, { nom: 'bosquet', arret: 4, largeur: 21, x: 76 },
+      { nom: 'tour-de-guet', arret: 6, largeur: 17 }, { nom: 'drapeau-tour', arret: 10, largeur: 8 },
+      { nom: 'bosquet', arret: 12, largeur: 19, x: 26, miroir: true }, { nom: 'statue-tour', arret: 14, largeur: 15 },
+    ],
   };
   // les drapeaux du décor (aventure/decors/drapeaux.js, fait par outils/logos/drapeaux.py) : découpés des images et
   // reposés par-dessus, en bandes qui ondulent (le vent souffle toujours vers la droite) : une flamme, attachée à son
@@ -140,6 +145,7 @@
         im.setAttribute('aria-hidden', 'true');
         im.innerHTML = `<img src="${A.RACINE}aventure/decors/${el.nom}.webp?v=${DECORS[ch.id]}" alt="" draggable="false">${drapeaux(el.nom, DECORS[ch.id])}`;
         im.dataset.arret = el.arret;
+        if (el.x) im.dataset.x = el.x;
         im.style.width = `${el.largeur || 10}%`;
         chemin.appendChild(im);
       });
@@ -246,7 +252,7 @@
       chemin.querySelectorAll('.element-decor').forEach((im) => {
         const p = pts[+im.dataset.arret];
         if (!p) return;
-        im.style.left = `${r0.width - p[0]}px`;
+        im.style.left = im.dataset.x ? `${im.dataset.x}%` : `${r0.width - p[0]}px`;
         im.style.top = `${p[1] + 24}px`;
       });
       const svg = chemin.querySelector('.trace');
