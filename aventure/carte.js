@@ -16,11 +16,12 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 5 };
+  const DECORS = { tour: 6 };
   // les éléments de décor (aventure/decors/<nom>.webp, outils/logos/element.py) posés à côté d'un arrêt (son numéro
-  // dans le chapitre, coffres compris), du côté où le chemin laisse de la place : en face de l'arrêt
+  // dans le chapitre, coffres compris), du côté où le chemin laisse de la place : en face de l'arrêt ; largeur : en % de
+  // celle du chapitre, comme le fond (une tour du fond fait environ 8 %, un arbre 10 %)
   const ELEMENTS = {
-    tour: [{ nom: 'drapeau-tour', arret: 2 }, { nom: 'tour-de-guet', arret: 6, taille: 1.15 }, { nom: 'drapeau-tour', arret: 10, miroir: true }],
+    tour: [{ nom: 'drapeau-tour', arret: 2, largeur: 8 }, { nom: 'tour-de-guet', arret: 6, largeur: 17 }, { nom: 'drapeau-tour', arret: 10, largeur: 8, miroir: true }],
   };
   const decor = (id) => {
     if (!DECORS[id]) return '';
@@ -121,7 +122,7 @@
         im.alt = '';
         im.draggable = false;
         im.dataset.arret = el.arret;
-        im.style.setProperty('--taille', el.taille || 1);
+        im.style.width = `${el.largeur || 10}%`;
         chemin.appendChild(im);
       });
       carte.insertBefore(sec, pom);
@@ -136,8 +137,87 @@
     requestAnimationFrame(tracer);
   }
 
+  // ---------- La jonction entre l'entrée et le fond répété ----------
+  // Elle tombe à un endroit du fond qui dépend de la taille de l'écran (le fond est calé en bas) : on la calcule ici, sur
+  // une bande de RACCORD px. Pour chaque colonne, on passe de l'entrée au fond là où ils se ressemblent le plus, le long
+  // d'une ligne continue (comme outils/logos/decor.py pour les autres raccords), dans un canvas posé par-dessus : un
+  // buisson vient entier de l'une ou de l'autre image au lieu d'apparaître en transparence. Si le navigateur refuse de
+  // lire les pixels, le fondu en CSS reste.
+  const RACCORD = 70;
+  const chargees = new Map();
+  const charger = (src) => {
+    if (!chargees.has(src)) chargees.set(src, new Promise((ok, ko) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ko; im.src = src; }));
+    return chargees.get(src);
+  };
+  async function raccorder(sec) {
+    const haut = sec.querySelector('.decor-haut'), milieu = sec.querySelector('.decor-milieu');
+    if (!haut || !milieu) return;
+    try {
+      const srcMilieu = milieu.style.backgroundImage.replace(/^url\(["']?|["']?\)$/g, '');
+      const [ih, im] = await Promise.all([charger(haut.src), charger(srcMilieu)]);
+      const W = haut.clientWidth, Hh = haut.clientHeight, Hm = milieu.clientHeight;
+      if (!W || !Hh || !Hm) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const cw = Math.round(W * dpr), ch = Math.round(RACCORD * dpr);
+      const fabriquer = () => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; return c; };
+      // l'entrée : ses RACCORD derniers px
+      const a = fabriquer(), ca = a.getContext('2d');
+      const kh = ih.naturalHeight / Hh;
+      ca.drawImage(ih, 0, (Hh - RACCORD) * kh, ih.naturalWidth, RACCORD * kh, 0, 0, cw, ch);
+      // le fond, au même endroit : le haut de .decor-milieu est RACCORD px au-dessus du bas de l'entrée ; le fond y est
+      // répété depuis le bas (une période de P px)
+      const b = fabriquer(), cb = b.getContext('2d');
+      const P = W * im.naturalHeight / im.naturalWidth, km = im.naturalHeight / P;
+      let y0 = ((0 - Hm) % P + P) % P; // (la ligne du fond tout en haut de .decor-milieu)
+      let fait = 0;
+      while (fait < RACCORD) {
+        const n = Math.min(RACCORD - fait, P - y0);
+        cb.drawImage(im, 0, y0 * km, im.naturalWidth, n * km, 0, fait * dpr, cw, n * dpr);
+        fait += n; y0 = 0;
+      }
+      const da = ca.getImageData(0, 0, cw, ch), db = cb.getImageData(0, 0, cw, ch);
+      // l'écart entre les deux, sur une grille de 2 px ; la ligne de moindre écart, de gauche à droite
+      const pas = 2, gw = Math.ceil(cw / pas), gh = Math.ceil(ch / pas), marge = Math.round(gh / 6);
+      const cout = new Float64Array(gw * gh), dir = new Int8Array(gw * gh);
+      for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+        const i = ((y * pas) * cw + x * pas) * 4;
+        let e = Math.abs(da.data[i] - db.data[i]) + Math.abs(da.data[i + 1] - db.data[i + 1]) + Math.abs(da.data[i + 2] - db.data[i + 2]);
+        if (y < marge || y >= gh - marge) e += 1e5;
+        cout[y * gw + x] = e;
+      }
+      for (let x = 1; x < gw; x++) for (let y = 0; y < gh; y++) {
+        let m = cout[y * gw + x - 1], k = 0;
+        if (y > 0 && cout[(y - 1) * gw + x - 1] < m) { m = cout[(y - 1) * gw + x - 1]; k = -1; }
+        if (y < gh - 1 && cout[(y + 1) * gw + x - 1] < m) { m = cout[(y + 1) * gw + x - 1]; k = 1; }
+        cout[y * gw + x] += m; dir[y * gw + x] = k;
+      }
+      const ligne = new Int32Array(gw);
+      let best = 0;
+      for (let y = 1; y < gh; y++) if (cout[y * gw + gw - 1] < cout[best * gw + gw - 1]) best = y;
+      ligne[gw - 1] = best;
+      for (let x = gw - 1; x > 0; x--) ligne[x - 1] = ligne[x] + dir[ligne[x] * gw + x];
+      // au-dessus de la ligne : l'entrée ; en dessous : le fond (avec 3 px de fondu)
+      const out = ca.createImageData(cw, ch), f = 3 * dpr;
+      for (let x = 0; x < cw; x++) {
+        const l = ligne[Math.min(gw - 1, Math.floor(x / pas))] * pas;
+        for (let y = 0; y < ch; y++) {
+          const t = Math.max(0, Math.min(1, (y - l) / f + 0.5)), i = (y * cw + x) * 4;
+          for (let c = 0; c < 3; c++) out.data[i + c] = da.data[i + c] * (1 - t) + db.data[i + c] * t;
+          out.data[i + 3] = 255;
+        }
+      }
+      let toile = sec.querySelector('.decor-raccord');
+      if (!toile) { toile = document.createElement('canvas'); toile.className = 'decor-raccord'; sec.querySelector('.decor').appendChild(toile); }
+      toile.width = cw; toile.height = ch;
+      toile.style.top = `${Hh - RACCORD}px`;
+      toile.getContext('2d').putImageData(out, 0, 0);
+      sec.classList.add('raccorde');
+    } catch (err) { /* (pixels illisibles, image absente) : le fondu en CSS reste */ }
+  }
+
   // le tracé du chemin : une courbe qui passe par le centre de chaque arrêt ; en couleur jusqu'où on est arrivé
   function tracer() {
+    carte.querySelectorAll('.chapitre.avec-decor').forEach(raccorder);
     const e = A.lire();
     carte.querySelectorAll('.chapitre').forEach((sec) => {
       const chemin = sec.querySelector('.chemin');

@@ -603,19 +603,21 @@ fenêtre de fin d'épreuve dans les jeux).
   s'envolent vers leurs compteurs (mémorisées dans sessionStorage par la fenêtre de fin d'épreuve) ; de même les
   pièces d'un coffre. Après le dernier chapitre : « La suite du parcours est en construction ».
 - **Le décor du chemin** : un chapitre peut avoir un fond dessiné en trois blocs : l'entrée en haut (porte du château),
-  un fond répété autant qu'il faut selon la longueur du chapitre, l'arrivée en bas (la place du grand coffre). Les
-  raccords sont fondus (40 px) ; le centre reste calme (le chemin y passe), les décors sont sur les côtés ; en mode
+  un fond répété autant qu'il faut selon la longueur du chapitre, l'arrivée en bas (la place du grand coffre). La
+  jonction entre l'entrée et le fond, qui dépend de l'écran, est calculée par la page de la même façon (canvas) ; le centre reste calme (le chemin y passe), les décors sont sur les côtés ; en mode
   sombre, il est assombri ; le chemin parcouru est de la couleur du chapitre, la suite en pointillés clairs, les
   étoiles sur une pastille. Images : `aventure/decors/<chapitre>-haut|milieu|bas.webp`, faites avec
   `python3 outils/logos/decor.py <chapitre> <haut> <bas> <milieu> [<milieu 2> …]` (les blocs du milieu sont mis
-  bout à bout et fondus l'un dans l'autre, le dernier dans le premier, pour se répéter sans couture ;
+  bout à bout, le dernier raccordé au premier, pour se répéter sans couture ; chaque raccord est une découpe qui passe,
+  colonne par colonne, là où les deux images se ressemblent le plus : une haie vient entière de l'une ou de l'autre ;
   `<image>:miroir` la retourne, pour alterner les côtés ; la bande est calée en bas, et `fin:<f>` choisit où elle
-  s'arrête au-dessus de l'arrivée ; `bas-coupe:<f>` retire le haut de l'arrivée. Chapitre 1 : `decor.py tour <porte>
-  <place> <prairie aux remparts> <prairie à l'étang>:miroir fin:0.64 bas-coupe:0.42`, pour ne pas empiler trois
+  s'arrête au-dessus de l'arrivée ; `bas-coupe:<f>` retire le haut de l'arrivée, `haut-garde:<f>` le bas de l'entrée. Chapitre 1 : `decor.py tour <porte>
+  <place> <prairie aux remparts> <prairie à l'étang>:miroir fin:0.64 bas-coupe:0.42 haut-garde:0.71`, pour ne pas empiler trois
   murets au-dessus de la place). Des éléments de décor (`aventure/decors/<nom>.webp`, faits avec
   `python3 outils/logos/element.py <image> <nom>` : fond blanc transparent, ombre douce changée en ombre brune
   transparente) sont posés en face d'un arrêt, de l'autre côté du chemin (`ELEMENTS` dans `aventure/carte.js` :
-  numéro de l'arrêt, taille, miroir) ; chapitre 1 : drapeau, tour de guet, drapeau retourné. Le grand coffre de la
+  numéro de l'arrêt, largeur en % du chapitre, à l'échelle du fond, miroir ; ombre légère) ; chapitre 1 : drapeau,
+  tour de guet, drapeau retourné. Le grand coffre de la
   fin est posé au milieu de la place d'arrivée, puis le
   chapitre dans `DECORS` (`aventure/carte.js`). Pour l'instant : le chapitre 1.
 - **Les badges** (`js/badges.js`, `css/badges.css`) : un par chapitre (« Maître de la tour »…), gagné en ouvrant

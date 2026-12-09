@@ -109,13 +109,17 @@
 .decor-haut { -webkit-mask: linear-gradient(#000 calc(100% - 40px), transparent); mask: linear-gradient(#000 calc(100% - 40px), transparent); }
 .decor-bas { -webkit-mask: linear-gradient(transparent, #000 40px); mask: linear-gradient(transparent, #000 40px); }
 .decor-milieu { flex: 1; margin: -40px 0; background: bottom center / 100% auto repeat-y; } /* (calé en bas, au-dessus de l'arrivée) */
+/* la jonction entre l'entrée et le fond, calculée par carte.js (raccorder) : un canvas posé dessus, sans fondu */
+.decor { --raccord: 70px; }
+.avec-decor .decor-milieu { margin-top: calc(-1 * var(--raccord)); }
+.decor-raccord { position: absolute; left: 0; z-index: 2; width: 100%; height: var(--raccord); pointer-events: none; }
+.raccorde .decor-haut { -webkit-mask: none; mask: none; }
 .avec-decor .chemin { z-index: 1; padding-top: max(58px, calc(27% - 24px)); } /* (le premier arrêt sous la porte) */
 /* les éléments de décor (carte.js, ELEMENTS) : leur pied à la hauteur de l'arrêt, en face de lui, sous les arrêts */
 .element-decor {
   position: absolute;
   z-index: 0;
-  width: auto;
-  height: calc(var(--taille, 1) * min(19vw, 112px));
+  height: auto;
   transform: translate(-50%, -100%);
   pointer-events: none;
   user-select: none;
@@ -127,10 +131,10 @@
 .avec-decor .trace-fond { stroke: rgba(255, 248, 225, .9); stroke-width: 8; }
 .avec-decor .trace-faite { stroke: color-mix(in srgb, var(--c) 80%, #fff); stroke-width: 10; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .decor { filter: brightness(.62) saturate(.85); }
+  :root:not([data-theme="light"]) .decor, :root:not([data-theme="light"]) .element-decor { filter: brightness(.62) saturate(.85); }
   :root:not([data-theme="light"]) .avec-decor .mini-etoiles { background: rgba(20, 24, 30, .7); }
 }
-:root[data-theme="dark"] .decor { filter: brightness(.62) saturate(.85); }
+:root[data-theme="dark"] .decor, :root[data-theme="dark"] .element-decor { filter: brightness(.62) saturate(.85); }
 :root[data-theme="dark"] .avec-decor .mini-etoiles { background: rgba(20, 24, 30, .7); }
 .bandeau-chapitre {
   position: sticky;
@@ -489,7 +493,6 @@
 /* sur la carte : l'image du coffre, et l'étoile du grand coffre */
 .dessin-coffre { position: relative; display: block; width: 100%; height: 100%; }
 .dessin-coffre img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.etoile-coffre { position: absolute; top: -12%; left: 50%; width: 34%; height: 34%; transform: translateX(-50%); fill: #F2B827; stroke: #B07C10; stroke-width: 1.2; stroke-linejoin: round; }
 .coffre-detail { margin: 0 0 6px; line-height: 1.45; color: var(--encre-douce); }
 .gains { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; }
 .gain-booster { background: color-mix(in srgb, var(--or) 22%, transparent); color: color-mix(in srgb, var(--or) 55%, var(--encre)); animation-delay: 1.5s; }

@@ -23,7 +23,7 @@ if n2:
     fond |= np.isin(lab2, 1 + np.nonzero(tailles > 25)[0])
 alpha = np.full(L.shape, 255.0)
 # dans le fond : plus c'est sombre, plus c'est opaque (blanc pur -> transparent)
-alpha[fond] = np.clip((252 - L[fond]) * 3.2, 0, 190)
+alpha[fond] = np.clip((252 - L[fond]) * 1.6, 0, 95)  # (une ombre légère)
 ombre = np.array([70, 55, 32], float)
 a[fond] = ombre
 # le bord de l'objet : on adoucit d'un pixel

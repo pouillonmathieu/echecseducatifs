@@ -11,11 +11,10 @@
   const BASE = SRC.split('?')[0].replace(/coffre\.js$/, '');
   const reduit = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // un coffre (dessins de Mathieu, aventure/coffre-*.webp, alignés sur le socle) : fermé, ou ouvert et vide ; le grand
-  // coffre de fin de chapitre a une étoile
+  // coffre de fin de chapitre est simplement plus gros
   const IMAGE_COFFRE = (etat) => `${BASE}coffre-${etat}.webp`;
   function coffre(ouvert, grand) {
-    return `<span class="dessin-coffre" aria-hidden="true"><img src="${IMAGE_COFFRE(ouvert ? 'vide' : 'ferme')}" alt="" draggable="false">` +
-      (grand ? '<svg viewBox="0 0 24 24" class="etoile-coffre"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8Z"/></svg>' : '') + '</span>';
+    return `<span class="dessin-coffre" aria-hidden="true"><img src="${IMAGE_COFFRE(ouvert ? 'vide' : 'ferme')}" alt="" draggable="false"></span>`;
   }
   // l'ouverture : le coffre fermé tremble, le couvercle se soulève (la lumière s'échappe), puis il s'ouvre en grand sur le
   // trésor ; une aura dorée tourne derrière lui, des étincelles jaillissent, et un son de « grâce » (Sons.grace)
