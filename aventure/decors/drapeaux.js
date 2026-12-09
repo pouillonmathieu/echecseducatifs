@@ -8,34 +8,34 @@ window.DRAPEAUX = {
    {
     "src": "drapeaux/tour-haut-1.webp",
     "type": "flamme",
-    "x": 38.0,
-    "y": 37.534,
-    "l": 4.167,
-    "h": 9.315
+    "x": 38.167,
+    "y": 39.178,
+    "l": 3.25,
+    "h": 7.123
    },
    {
     "src": "drapeaux/tour-haut-2.webp",
     "type": "flamme",
-    "x": 61.75,
-    "y": 37.534,
-    "l": 3.5,
-    "h": 9.315
+    "x": 61.917,
+    "y": 38.904,
+    "l": 3.333,
+    "h": 7.671
    },
    {
     "src": "drapeaux/tour-haut-3.webp",
     "type": "banniere",
-    "x": 41.833,
-    "y": 62.192,
-    "l": 3.0,
-    "h": 17.534
+    "x": 42.333,
+    "y": 64.11,
+    "l": 1.75,
+    "h": 12.329
    },
    {
     "src": "drapeaux/tour-haut-4.webp",
     "type": "banniere",
-    "x": 55.25,
-    "y": 63.836,
-    "l": 2.917,
-    "h": 15.89
+    "x": 55.917,
+    "y": 64.11,
+    "l": 1.75,
+    "h": 12.329
    }
   ]
  },
@@ -46,50 +46,50 @@ window.DRAPEAUX = {
    {
     "src": "drapeaux/tour-bas-1.webp",
     "type": "banniere",
-    "x": 31.917,
-    "y": 36.913,
-    "l": 3.833,
-    "h": 25.839
+    "x": 32.667,
+    "y": 40.94,
+    "l": 1.917,
+    "h": 16.443
    },
    {
     "src": "drapeaux/tour-bas-2.webp",
     "type": "banniere",
-    "x": 39.0,
-    "y": 22.148,
-    "l": 2.917,
-    "h": 23.826
+    "x": 39.583,
+    "y": 25.839,
+    "l": 2.083,
+    "h": 16.443
    },
    {
     "src": "drapeaux/tour-bas-3.webp",
     "type": "banniere",
-    "x": 58.083,
-    "y": 21.477,
-    "l": 3.083,
-    "h": 24.497
+    "x": 58.417,
+    "y": 25.168,
+    "l": 2.0,
+    "h": 15.772
    },
    {
     "src": "drapeaux/tour-bas-4.webp",
     "type": "banniere",
-    "x": 65.083,
-    "y": 37.584,
-    "l": 3.0,
-    "h": 25.168
+    "x": 65.5,
+    "y": 40.94,
+    "l": 2.0,
+    "h": 16.443
    },
    {
     "src": "drapeaux/tour-bas-5.webp",
     "type": "banniere",
-    "x": 28.25,
-    "y": 63.423,
-    "l": 4.0,
-    "h": 25.503
+    "x": 29.083,
+    "y": 66.107,
+    "l": 2.0,
+    "h": 18.121
    },
    {
     "src": "drapeaux/tour-bas-6.webp",
     "type": "banniere",
-    "x": 68.083,
-    "y": 63.423,
-    "l": 3.667,
-    "h": 25.503
+    "x": 69.0,
+    "y": 66.779,
+    "l": 2.083,
+    "h": 17.114
    }
   ]
  },
@@ -100,10 +100,10 @@ window.DRAPEAUX = {
    {
     "src": "drapeaux/drapeau-tour-1.webp",
     "type": "flamme",
-    "x": 30.492,
-    "y": 3.25,
-    "l": 69.18,
-    "h": 32.75
+    "x": 30.164,
+    "y": 5.5,
+    "l": 69.836,
+    "h": 29.5
    }
   ]
  },
@@ -114,10 +114,10 @@ window.DRAPEAUX = {
    {
     "src": "drapeaux/tour-de-guet-1.webp",
     "type": "flamme",
-    "x": 65.283,
-    "y": 0.75,
-    "l": 25.283,
-    "h": 10.25
+    "x": 64.906,
+    "y": 1.75,
+    "l": 24.906,
+    "h": 9.25
    }
   ]
  }

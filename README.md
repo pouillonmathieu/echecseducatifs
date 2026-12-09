@@ -619,7 +619,8 @@ fenêtre de fin d'épreuve dans les jeux).
   numéro de l'arrêt, largeur en % du chapitre, à l'échelle du fond, miroir ; ombre légère) ; chapitre 1 : drapeau,
   tour de guet, drapeau. **Les drapeaux flottent**, ceux du fond compris : `outils/logos/drapeaux.json` donne la
   boîte de chaque drapeau dans une image du décor et sa façon de flotter (flamme, attachée à un mât ; bannière, pendue
-  par le haut) ; `decor.py` et `element.py` les découpent (ce qui s'écarte de la couleur du fond autour), les
+  par le haut) ; `decor.py` et `element.py` les découpent (la toile seule : vert ou doré, et différente du fond autour ; le mât,
+  la barre et la pierre voisine restent immobiles dans le fond), les
   enregistrent à part (`aventure/decors/drapeaux/`), bouchent le trou (diffusion des couleurs voisines) et écrivent leur
   place dans `aventure/decors/drapeaux.js`. La carte les repose par-dessus, découpés en bandes qui ondulent l'une après
   l'autre, du mât vers la pointe : le vent souffle toujours vers la droite (rien ne bouge si le système demande moins

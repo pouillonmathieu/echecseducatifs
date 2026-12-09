@@ -1,7 +1,7 @@
 # Les drapeaux animés du décor de l'aventure. Appelé par decor.py et element.py juste avant d'enregistrer une image de
 # aventure/decors/ : si l'image a des drapeaux (outils/logos/drapeaux.json : leur boîte et leur façon de flotter), on
-# les découpe (ce qui, dans la boîte, s'écarte nettement de la couleur du fond tout autour : la toile, son blason, son
-# liseré, son contour ; ses trous bouchés), on les enregistre à part (aventure/decors/drapeaux/<image>-<n>.webp), et
+# les découpe (la toile seule : ce qui, dans la boîte, est vert ou doré et s'écarte de la couleur du fond tout autour,
+# avec son blason et son contour ; le mât, la barre et la pierre voisine restent dans le fond, immobiles), on les enregistre à part (aventure/decors/drapeaux/<image>-<n>.webp), et
 # on les efface de l'image : le trou est bouché par diffusion des couleurs voisines (ou rendu transparent, pour un
 # élément détouré). Leur place est écrite dans aventure/decors/drapeaux.js, que la carte lit pour les reposer
 # par-dessus et les faire flotter (aventure/carte.js, aventure/aventure.css).
@@ -18,17 +18,22 @@ JS = os.path.join(RACINE, 'aventure', 'decors', 'drapeaux.js')
 
 
 def _masque(rgb, alpha):
-    # le drapeau : ce qui s'écarte nettement du fond de la boîte (la couleur médiane de son pourtour : herbe, pierre),
-    # ou, pour un élément détouré (pourtour transparent), ce qui est opaque
+    # la toile seule (pas le mât, la barre ni la pierre voisine, qui restent immobiles dans le fond) : ce qui est vert ou
+    # doré (le liseré) et s'écarte nettement de la couleur du fond tout autour (la médiane du pourtour de la boîte :
+    # herbe, pierre ; pour un élément détouré, le fond est transparent) ; ses trous (le blason) bouchés ; élargie d'1 px
+    # pour garder son contour
+    r, g, b = (rgb[..., i].astype(int) for i in range(3))
     bord = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]]).astype(int)
     abord = np.concatenate([alpha[0], alpha[-1], alpha[:, 0], alpha[:, -1]])
     if (abord < 128).mean() > 0.5:
-        m = alpha > 128
+        differe = alpha > 128
     else:
-        fond = np.median(bord, axis=0)
-        m = (np.abs(rgb.astype(int) - fond).sum(axis=2) > 70) & (alpha > 128)
-        m = ndimage.binary_opening(m, iterations=1)
-    lab, n = ndimage.label(ndimage.binary_closing(m, iterations=2))
+        differe = np.abs(rgb.astype(int) - np.median(bord, axis=0)).sum(axis=2) > 60
+    vert = (g - r > 6) & (g - b > 15)
+    dore = (r >= g - 5) & (r - b > 70) & ((r + g + b) / 3 > 110)
+    m = differe & (vert | dore) & (alpha > 128)
+    m = ndimage.binary_opening(m, iterations=1)
+    lab, n = ndimage.label(ndimage.binary_closing(m, iterations=1))
     if not n:
         return None
     tailles = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
