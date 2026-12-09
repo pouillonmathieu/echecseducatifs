@@ -89,10 +89,10 @@
   const date = (d) => (d ? new Date(d).toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
 
   let etat = null;
-  // les derniers succès (compte/succes.js) : sous « Bonjour … » quand on est connecté, sinon en bas de l'écran
+  // les derniers succès (compte/succes.js) : sous « Bonjour … » quand on est connecté, sinon en haut de l'écran
   const SUCCES = '<section class="carte-compte compte-succes" data-succes></section>';
   function afficher(html) {
-    contenu.innerHTML = html.includes('data-succes') ? html : html + SUCCES;
+    contenu.innerHTML = html.includes('data-succes') ? html : SUCCES + html;
     if (window.Succes) window.Succes.remplir();
   }
   function erreur(texte) {

@@ -14,10 +14,12 @@
 .bouton-logo img { height: 56px; margin: -2px 0; }
 @media (max-width: 560px) { .bouton-logo img { height: 50px; } }
 /* le compte, en haut du menu */
-.place-compte:not(:empty) { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--ligne); }
-.lien-compte { box-sizing: border-box; text-decoration: none; font-weight: 600; }
-.lien-compte span { display: flex; flex-direction: column; min-width: 0; }
-.lien-compte small { font-size: 12px; font-weight: 500; color: var(--encre-douce); }
+/* le compte, puis « Mes succès », puis un trait avant les réglages */
+.lien-succes { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--ligne); }
+.lien-succes > svg { stroke: var(--or); }
+.lien-compte, .lien-succes { box-sizing: border-box; text-decoration: none; font-weight: 600; }
+.lien-compte span, .lien-succes span { display: flex; flex-direction: column; min-width: 0; }
+.lien-compte small, .lien-succes small { font-size: 12px; font-weight: 500; color: var(--encre-douce); }
 .lien-compte.connecte > svg { stroke: var(--accent); }
 /* le logo : Pom' et son chapeau (logo.webp, détouré de l'icône de l'application) */
 .logo img { width: auto; height: 44px; margin: -4px 0; }

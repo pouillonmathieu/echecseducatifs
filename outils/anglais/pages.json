@@ -177,7 +177,9 @@
   "Les étoiles, l'XP, les pièces, les coffres et les badges de l'aventure seront effacés. On recommence ?": "The adventure's stars, XP, coins, chests and badges will be erased. Start again?",
   "Oui, recommencer": "Yes, restart",
   "Depuis « Mon compte »": "From “My account”",
-  "Annuler": "Cancel"
+  "Annuler": "Cancel",
+  "Mes succès": "My achievements",
+  "Les badges de l'aventure": "Adventure badges"
  },
  "identiques": [
   "Auto",

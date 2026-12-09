@@ -393,8 +393,8 @@ dans `js/compte.js` (elle est faite pour être publique : ce sont les règles de
   jeux ouverts), les jeux ouverts pour toute la classe (interrupteurs), et la fiche d'un élève (XP, niveau par jeu,
   et pour chaque jeu : comme la classe, ouvert pour lui, fermé pour lui). Un espace « Fiches pédagogiques » est en
   construction.
-- **Succès** (`compte/succes.js`) : sur la page du compte, la section « Mes succès » (sous « Bonjour … », ou en bas
-  quand on n'est pas connecté) : les 3 derniers badges gagnés et « Voir tout », qui mène à `compte/succes.html` :
+- **Succès** (`compte/succes.js`) : sur la page du compte, la section « Mes succès » (sous « Bonjour … », ou en haut
+  quand on n'est pas connecté ; on y arrive aussi par « Mes succès », dans le menu du logo de l'accueil) : les 3 derniers badges gagnés et « Voir tout », qui mène à `compte/succes.html` :
   tous les badges ensemble, ceux gagnés d'abord (en couleur, avec leur date), puis ceux à gagner (grisés, avec un
   cadenas et le chapitre à terminer). Toucher un badge gagné le montre en grand. D'après la progression de
   l'aventure de cet appareil (celle du compte, ou de l'enfant qui joue).

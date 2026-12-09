@@ -1,7 +1,7 @@
 /* Les succès du joueur (pour l'instant : les badges de l'aventure, js/badges.js), d'après la progression de cet
    appareil (echecs.aventure, qui suit le compte quand on est connecté).
    - compte/index.html : la section « Mes succès » ([data-succes], placée par compte/compte.js sous « Bonjour … », ou
-     en bas de l'écran quand on n'est pas connecté) : les derniers badges gagnés, et « Voir tout ».
+     en haut de l'écran quand on n'est pas connecté) : les derniers badges gagnés, et « Voir tout ».
    - compte/succes.html : tous les badges ensemble, ceux gagnés d'abord (en couleur, avec leur date, du plus récent
      au plus ancien), puis ceux à gagner (grisés, avec un cadenas et le chapitre à terminer).
    Toucher un badge gagné le montre en grand (Badges.ceremonie, sans le roulement de tambour). */
