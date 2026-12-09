@@ -3,6 +3,7 @@
 #   aventure/decors/<chapitre>-milieu.webp  répété verticalement autant qu'il faut (largeur 1024)
 #   aventure/decors/<chapitre>-bas.webp     l'arrivée (largeur 1200)
 #   python3 outils/logos/decor.py <chapitre> <haut> <bas> <milieu> [<milieu 2> …]
+# (<image>:miroir : l'image retournée gauche-droite, pour alterner les côtés des décors)
 # Les blocs du milieu (carrés) sont mis bout à bout et fondus l'un dans l'autre (chaque raccord sur 1/12 de la hauteur),
 # le dernier dans le premier : le milieu se répète sans couture, même si les images d'origine ne se raccordent pas tout
 # à fait. Les raccords entre le haut, le milieu et le bas sont adoucis par la page (aventure/aventure.css, .decor).
@@ -18,7 +19,11 @@ dossier = os.path.join(racine, 'aventure', 'decors')
 os.makedirs(dossier, exist_ok=True)
 
 def charger(p, largeur):
+    miroir = p.endswith(':miroir')
+    p = p[:-7] if miroir else p
     im = Image.open(p).convert('RGB')
+    if miroir:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
     return np.asarray(im.resize((largeur, round(im.size[1] * largeur / im.size[0])), Image.LANCZOS)).astype(float)
 
 def fondre(a, b, h):  # a puis b, le bas de a fondu dans le haut de b sur h lignes
@@ -43,7 +48,7 @@ for nom, im in sorties.items():
     s = os.path.join(dossier, f'{chapitre}-{nom}.webp')
     im.save(s, 'WEBP', quality=80, method=6)
     print(s, im.size, os.path.getsize(s) // 1024, 'Ko')
-for nom, p in [('haut', haut), ('bas', bas)] + [(f'milieu-{i + 1}', p) for i, p in enumerate(milieux)]:
+for nom, p in [('haut', haut), ('bas', bas)] + [(f'milieu-{i + 1}', p) for i, p in enumerate(milieux) if not p.endswith(':miroir')]:
     copie = os.path.join(racine, 'outils', 'logos', 'sources', f'decor-{chapitre}-{nom}' + os.path.splitext(p)[1])
     if os.path.abspath(p) != os.path.abspath(copie):
         shutil.copy(p, copie)
