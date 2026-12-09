@@ -19,7 +19,7 @@
   const echapper = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // les chapitres qui ont leur illustration (aventure/badges/<id>-fr.webp et -en.webp)
-  const DESSINS = { tour: 1, fou: 1 };
+  const DESSINS = { tour: 1, fou: 1, 'tours-fous': 1 };
   const image = (id) => (DESSINS[id] ? `${RACINE}aventure/badges/${id}-${EN ? 'en' : 'fr'}.webp?v=${DESSINS[id]}` : null);
   const chapitre = (id) => A.CHAPITRES.find((c) => c.id === id);
 

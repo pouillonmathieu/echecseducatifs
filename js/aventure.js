@@ -63,7 +63,7 @@
       ],
     },
     {
-      id: 'tours-fous', titre: ['Tours et fous', 'Rooks and bishops'], piece: 'tour-fou', couleur: '#8A55B8', badge: ['Chef d\'équipe', 'Team captain'],
+      id: 'tours-fous', titre: ['Tours et fous', 'Rooks and bishops'], piece: 'tour-fou', couleur: '#8A55B8', badge: ['Chef d\'équipe', 'Team leader'],
       etapes: [
         { id: 'tf-tours-1', jeu: 'tours', camp: 'tours', niveau: 'facile' },
         { id: 'tf-roi-1', jeu: 'roi', equipe: 'tour-fous', niveau: 'facile' },
