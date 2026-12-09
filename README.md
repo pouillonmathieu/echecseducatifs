@@ -602,6 +602,14 @@ fenêtre de fin d'épreuve dans les jeux).
   débloqué). Au retour d'une épreuve réussie, l'XP puis les pièces gagnées
   s'envolent vers leurs compteurs (mémorisées dans sessionStorage par la fenêtre de fin d'épreuve) ; de même les
   pièces d'un coffre. Après le dernier chapitre : « La suite du parcours est en construction ».
+- **Le décor du chemin** : un chapitre peut avoir un fond dessiné en trois blocs : l'entrée en haut (porte du château),
+  un fond répété autant qu'il faut selon la longueur du chapitre, l'arrivée en bas (la place du grand coffre). Les
+  raccords sont fondus (40 px) ; le centre reste calme (le chemin y passe), les décors sont sur les côtés ; en mode
+  sombre, il est assombri ; le chemin parcouru est de la couleur du chapitre, la suite en pointillés clairs, les
+  étoiles sur une pastille. Images : `aventure/decors/<chapitre>-haut|milieu|bas.webp`, faites avec
+  `python3 outils/logos/decor.py <chapitre> <haut> <bas> <milieu> [<milieu 2> …]` (les blocs du milieu sont mis
+  bout à bout et fondus l'un dans l'autre, le dernier dans le premier, pour se répéter sans couture), puis le
+  chapitre dans `DECORS` (`aventure/carte.js`). Pour l'instant : le chapitre 1.
 - **Les badges** (`js/badges.js`, `css/badges.css`) : un par chapitre (« Maître de la tour »…), gagné en ouvrant
   le grand coffre de la fin du chapitre (date dans `badgesLe`). Une fois les gains du coffre apparus, la cérémonie
   en plein écran : roulement de tambour pendant qu'une boule de lumière gonfle, éclair, le badge jaillit en tournant

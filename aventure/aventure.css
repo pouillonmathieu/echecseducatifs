@@ -100,6 +100,25 @@
   border: 1px solid color-mix(in srgb, var(--c) 18%, transparent);
 }
 .chapitre.pas-encore { filter: saturate(.55); }
+/* le décor du chemin (aventure/decors/, carte.js) : l'entrée en haut, l'arrivée en bas, le fond répété entre les deux ;
+   les raccords sont fondus sur 40 px. En mode sombre, il est assombri. */
+.chapitre.avec-decor { position: relative; overflow: clip; border-color: color-mix(in srgb, var(--c) 35%, transparent); }
+/* (il commence un peu sous le haut du chapitre : la porte de l'entrée reste visible sous le bandeau) */
+.decor { position: absolute; inset: 36px 0 0; z-index: 0; display: flex; flex-direction: column; pointer-events: none; user-select: none; }
+.decor-haut, .decor-bas { position: relative; z-index: 1; display: block; flex: none; width: 100%; height: auto; }
+.decor-haut { -webkit-mask: linear-gradient(#000 calc(100% - 40px), transparent); mask: linear-gradient(#000 calc(100% - 40px), transparent); }
+.decor-bas { -webkit-mask: linear-gradient(transparent, #000 40px); mask: linear-gradient(transparent, #000 40px); }
+.decor-milieu { flex: 1; margin: -40px 0; background: top center / 100% auto repeat-y; }
+.avec-decor .chemin { z-index: 1; }
+.avec-decor .mini-etoiles { padding: 2px 5px; border-radius: 8px; background: rgba(255, 255, 255, .8); }
+.avec-decor .trace-fond { stroke: rgba(255, 248, 225, .9); stroke-width: 8; }
+.avec-decor .trace-faite { stroke: color-mix(in srgb, var(--c) 80%, #fff); stroke-width: 10; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .decor { filter: brightness(.62) saturate(.85); }
+  :root:not([data-theme="light"]) .avec-decor .mini-etoiles { background: rgba(20, 24, 30, .7); }
+}
+:root[data-theme="dark"] .decor { filter: brightness(.62) saturate(.85); }
+:root[data-theme="dark"] .avec-decor .mini-etoiles { background: rgba(20, 24, 30, .7); }
 .bandeau-chapitre {
   position: sticky;
   top: calc(var(--haut-barre, 56px) + 4px);

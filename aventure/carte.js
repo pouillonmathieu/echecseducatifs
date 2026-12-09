@@ -14,6 +14,16 @@
   const reduit = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
+  // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
+  // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
+  const DECORS = { tour: 1 };
+  const decor = (id) => {
+    if (!DECORS[id]) return '';
+    const im = (nom) => `${A.RACINE}aventure/decors/${id}-${nom}.webp?v=${DECORS[id]}`;
+    return `<div class="decor" aria-hidden="true"><img class="decor-haut" src="${im('haut')}" alt="" draggable="false">
+      <div class="decor-milieu" style="background-image:url('${im('milieu')}')"></div>
+      <img class="decor-bas" src="${im('bas')}" alt="" draggable="false"></div>`;
+  };
   // le chemin serpente : décalage de chaque arrêt, en part de la demi-largeur
   const DECALAGES = [0, 0.42, 0.68, 0.42, 0, -0.42, -0.68, -0.42];
 
@@ -61,7 +71,8 @@
       const badge = e.badges.includes(ch.id);
       const titre = EN ? ch.titre[1] : ch.titre[0];
       const pieces = ch.piece === 'tour-fou' ? piece('tour', 'blanc') + piece('fou', 'blanc') : piece(ch.piece, 'blanc');
-      sec.innerHTML = `<header class="bandeau-chapitre">
+      if (DECORS[ch.id]) sec.classList.add('avec-decor');
+      sec.innerHTML = `${decor(ch.id)}<header class="bandeau-chapitre">
           <span class="ch-pieces">${pieces}</span>
           <span class="ch-titre"><small>${t('Chapitre', 'Chapter')} ${n + 1}</small><b>${titre}</b></span>
           <span class="ch-progres" title="${t('Épreuves réussies', 'Challenges passed')}">${faites}/${epreuves.length}</span>
