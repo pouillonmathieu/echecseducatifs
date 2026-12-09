@@ -16,19 +16,38 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 6 };
+  const DECORS = { tour: 7 };
   // les éléments de décor (aventure/decors/<nom>.webp, outils/logos/element.py) posés à côté d'un arrêt (son numéro
   // dans le chapitre, coffres compris), du côté où le chemin laisse de la place : en face de l'arrêt ; largeur : en % de
   // celle du chapitre, comme le fond (une tour du fond fait environ 8 %, un arbre 10 %)
   const ELEMENTS = {
-    tour: [{ nom: 'drapeau-tour', arret: 2, largeur: 8 }, { nom: 'tour-de-guet', arret: 6, largeur: 17 }, { nom: 'drapeau-tour', arret: 10, largeur: 8, miroir: true }],
+    tour: [{ nom: 'drapeau-tour', arret: 2, largeur: 8 }, { nom: 'tour-de-guet', arret: 6, largeur: 17 }, { nom: 'drapeau-tour', arret: 10, largeur: 8 }],
   };
+  // les drapeaux du décor (aventure/decors/drapeaux.js, fait par outils/logos/drapeaux.py) : découpés des images et
+  // reposés par-dessus, en bandes qui ondulent (le vent souffle toujours vers la droite) : une flamme, attachée à son
+  // mât à gauche, ondule de plus en plus vers la pointe ; une bannière, pendue par le haut, se balance vers la droite
+  let numeroDrapeau = 0;
+  function drapeaux(nom, v) {
+    const d = (window.DRAPEAUX || {})[nom];
+    if (!d) return '';
+    return d.drapeaux.map((f) => {
+      const n = f.type === 'banniere' ? 8 : 10;
+      const src = `${A.RACINE}aventure/decors/${f.src}?v=${v}`;
+      const bandes = Array.from({ length: n }, (_, i) => `<i style="--i:${i}"><b style="background-image:url('${src}')"></b></i>`).join('');
+      const dephasage = ((numeroDrapeau++ * 0.37) % 1.3).toFixed(2);
+      return `<span class="drapeau ${f.type}" style="left:${f.x}%;top:${f.y}%;width:${f.l}%;height:${f.h}%;--n:${n};--d:${dephasage}s">${bandes}</span>`;
+    }).join('');
+  }
   const decor = (id) => {
     if (!DECORS[id]) return '';
     const im = (nom) => `${A.RACINE}aventure/decors/${id}-${nom}.webp?v=${DECORS[id]}`;
+    const calque = (nom, ou) => {
+      const d = (window.DRAPEAUX || {})[`${id}-${nom}`];
+      return d ? `<div class="drapeaux-image" style="${ou}:0;aspect-ratio:${d.l}/${d.h}">${drapeaux(`${id}-${nom}`, DECORS[id])}</div>` : '';
+    };
     return `<div class="decor" aria-hidden="true"><img class="decor-haut" src="${im('haut')}" alt="" draggable="false">
       <div class="decor-milieu" style="background-image:url('${im('milieu')}')"></div>
-      <img class="decor-bas" src="${im('bas')}" alt="" draggable="false"></div>`;
+      <img class="decor-bas" src="${im('bas')}" alt="" draggable="false">${calque('haut', 'top')}${calque('bas', 'bottom')}</div>`;
   };
   // le chemin serpente : décalage de chaque arrêt, en part de la demi-largeur
   const DECALAGES = [0, 0.42, 0.68, 0.42, 0, -0.42, -0.68, -0.42];
@@ -116,11 +135,10 @@
         chemin.appendChild(b);
       });
       if (DECORS[ch.id]) (ELEMENTS[ch.id] || []).forEach((el) => {
-        const im = document.createElement('img');
+        const im = document.createElement('div');
         im.className = 'element-decor' + (el.miroir ? ' miroir' : '');
-        im.src = `${A.RACINE}aventure/decors/${el.nom}.webp?v=${DECORS[ch.id]}`;
-        im.alt = '';
-        im.draggable = false;
+        im.setAttribute('aria-hidden', 'true');
+        im.innerHTML = `<img src="${A.RACINE}aventure/decors/${el.nom}.webp?v=${DECORS[ch.id]}" alt="" draggable="false">${drapeaux(el.nom, DECORS[ch.id])}`;
         im.dataset.arret = el.arret;
         im.style.width = `${el.largeur || 10}%`;
         chemin.appendChild(im);

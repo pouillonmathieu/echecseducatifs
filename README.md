@@ -617,7 +617,13 @@ fenêtre de fin d'épreuve dans les jeux).
   `python3 outils/logos/element.py <image> <nom>` : fond blanc transparent, ombre douce changée en ombre brune
   transparente) sont posés en face d'un arrêt, de l'autre côté du chemin (`ELEMENTS` dans `aventure/carte.js` :
   numéro de l'arrêt, largeur en % du chapitre, à l'échelle du fond, miroir ; ombre légère) ; chapitre 1 : drapeau,
-  tour de guet, drapeau retourné. Le grand coffre de la
+  tour de guet, drapeau. **Les drapeaux flottent**, ceux du fond compris : `outils/logos/drapeaux.json` donne la
+  boîte de chaque drapeau dans une image du décor et sa façon de flotter (flamme, attachée à un mât ; bannière, pendue
+  par le haut) ; `decor.py` et `element.py` les découpent (ce qui s'écarte de la couleur du fond autour), les
+  enregistrent à part (`aventure/decors/drapeaux/`), bouchent le trou (diffusion des couleurs voisines) et écrivent leur
+  place dans `aventure/decors/drapeaux.js`. La carte les repose par-dessus, découpés en bandes qui ondulent l'une après
+  l'autre, du mât vers la pointe : le vent souffle toujours vers la droite (rien ne bouge si le système demande moins
+  d'animations). Le grand coffre de la
   fin est posé au milieu de la place d'arrivée, puis le
   chapitre dans `DECORS` (`aventure/carte.js`). Pour l'instant : le chapitre 1.
 - **Les badges** (`js/badges.js`, `css/badges.css`) : un par chapitre (« Maître de la tour »…), gagné en ouvrant

@@ -125,6 +125,32 @@
   user-select: none;
 }
 .element-decor.miroir { transform: translate(-50%, -100%) scaleX(-1); }
+.element-decor img { display: block; width: 100%; height: auto; }
+/* les drapeaux qui flottent (carte.js, drapeaux) : des bandes du dessin, décalées l'une après l'autre ; la vague part
+   du mât (ou du haut) vers la pointe */
+.drapeaux-image { position: absolute; left: 0; z-index: 3; width: 100%; pointer-events: none; }
+.drapeau { position: absolute; display: block; pointer-events: none; }
+.drapeau i { position: absolute; overflow: hidden; will-change: transform; }
+.drapeau b { position: absolute; display: block; background: 0 0 / 100% 100% no-repeat; }
+.drapeau.flamme i {
+  top: 0; bottom: 0;
+  left: calc(var(--i) * 100% / var(--n));
+  width: calc(100% / var(--n) + 1px);
+  --a: calc(var(--i) / (var(--n) - 1) * 7%);
+  animation: flamme 1.5s ease-in-out calc((var(--n) - var(--i)) * -0.13s - var(--d)) infinite;
+}
+.drapeau.flamme b { top: 0; height: 100%; width: calc((100% - 1px) * var(--n)); left: calc((100% - 1px) * var(--i) * -1); }
+.drapeau.banniere i {
+  left: 0; right: 0;
+  top: calc(var(--i) * 100% / var(--n));
+  height: calc(100% / var(--n) + 1px);
+  --a: calc(var(--i) / (var(--n) - 1) * 9%);
+  animation: banniere 2.4s ease-in-out calc((var(--n) - var(--i)) * -0.16s - var(--d)) infinite;
+}
+.drapeau.banniere b { left: 0; width: 100%; height: calc((100% - 1px) * var(--n)); top: calc((100% - 1px) * var(--i) * -1); }
+@keyframes flamme { 0%, 100% { transform: translateY(calc(-1 * var(--a))); } 50% { transform: translateY(var(--a)); } }
+@keyframes banniere { 0%, 100% { transform: translateX(calc(.1 * var(--a))); } 50% { transform: translateX(var(--a)); } }
+@media (prefers-reduced-motion: reduce) { .drapeau i { animation: none; } }
 /* le grand coffre de la fin : au milieu de la place d'arrivée (son bas un peu au-dessus du centre de la place) */
 .avec-decor .arret-coffre.grand { transform: none; margin-bottom: calc(5% - 40px); }
 .avec-decor .mini-etoiles { padding: 2px 5px; border-radius: 8px; background: rgba(255, 255, 255, .8); }

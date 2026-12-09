@@ -1,0 +1,23 @@
+{
+ "_": "Les drapeaux animés (outils/logos/drapeaux.py) : pour chaque image de aventure/decors/, la boîte de chaque drapeau [x0, y0, x1, y1] (en pixels de l'image finale) et sa façon de flotter : flamme (attaché à gauche, à un mât) ou banniere (pendue par le haut).",
+ "tour-haut": [
+  {"boite": [455, 136, 507, 172], "type": "flamme"},
+  {"boite": [740, 136, 792, 172], "type": "flamme"},
+  {"boite": [499, 226, 539, 292], "type": "banniere"},
+  {"boite": [662, 226, 703, 292], "type": "banniere"}
+ ],
+ "tour-bas": [
+  {"boite": [381, 106, 430, 188], "type": "banniere"},
+  {"boite": [461, 60, 507, 138], "type": "banniere"},
+  {"boite": [693, 60, 739, 138], "type": "banniere"},
+  {"boite": [775, 106, 824, 188], "type": "banniere"},
+  {"boite": [333, 188, 388, 266], "type": "banniere"},
+  {"boite": [816, 188, 870, 266], "type": "banniere"}
+ ],
+ "drapeau-tour": [
+  {"boite": [92, 12, 305, 145], "type": "flamme"}
+ ],
+ "tour-de-guet": [
+  {"boite": [172, 2, 245, 45], "type": "flamme"}
+ ]
+}

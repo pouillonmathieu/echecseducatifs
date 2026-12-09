@@ -80,7 +80,10 @@ sorties = {
     'haut': (lambda x: Image.fromarray(x[:round(garde * x.shape[0])].round().astype(np.uint8)))(charger(haut, 1200)),
     'bas': Image.fromarray(charger(bas, 1200)[round(coupe * 1200 * Image.open(bas).size[1] / Image.open(bas).size[0]):].round().astype(np.uint8)),
 }
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import drapeaux  # (les drapeaux du décor, animés à part)
 for nom, im in sorties.items():
+    im = drapeaux.retirer(f'{chapitre}-{nom}', im)
     s = os.path.join(dossier, f'{chapitre}-{nom}.webp')
     im.save(s, 'WEBP', quality=80, method=6)
     print(s, im.size, os.path.getsize(s) // 1024, 'Ko')
