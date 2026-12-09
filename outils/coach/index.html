@@ -1,4 +1,5 @@
 <title>Atelier du coach</title>
+<meta name="claude:search" content="Atelier pour commenter des parties d'échecs de champions : on rejoue la partie sur un échiquier, on choisit les coups à faire trouver à un enfant et on écrit leur explication avec des flèches. Un bloc Stockfish montre en temps réel les trois meilleures lignes et permet de tester d'autres coups sur l'échiquier. Ressemble à un tableau d'analyse de partie.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,6 +107,32 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
 .consigne-fleche { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, #2F7FD0 14%, var(--surface)); font-size: 14px; }
 .progres { font-size: 14px; color: var(--encre-douce); }
 
+/* analyse Stockfish : les 3 meilleures lignes de la position affichée (partie ou essai) */
+.analyse { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--ligne); }
+.analyse-tete { display: flex; align-items: center; gap: 10px; }
+.analyse-tete h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.analyse-etat { margin-left: auto; font-size: 13px; color: var(--encre-douce); font-variant-numeric: tabular-nums; text-align: right; }
+.analyse .switch[aria-checked="true"] { background: var(--accent); }
+.jauge { position: relative; height: 10px; border-radius: 999px; background: #2B303B; overflow: hidden; box-shadow: inset 0 0 0 1px var(--ligne); }
+.jauge i { position: absolute; inset: 0 auto 0 0; width: 50%; background: #F4F4EE; transition: width .4s; }
+.lignes-sf { display: flex; flex-direction: column; gap: 4px; min-height: 84px; }
+.ligne-sf { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: 8px; align-items: start; font-size: 14px; }
+.eval { padding: 2px 4px; border-radius: 6px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eval.blanc { background: #F4F4EE; color: #1A1E27; box-shadow: inset 0 0 0 1px var(--ligne); }
+.eval.noir { background: #2B303B; color: #FFF; }
+.pv { display: flex; flex-wrap: wrap; line-height: 1.7; }
+.pv button { padding: 0 3px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.pv button:hover { background: var(--surface-2); }
+.pv .n { color: var(--encre-douce); padding-left: 3px; }
+.essai { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, #2F7FD0 13%, var(--surface)); font-size: 14px; }
+.essai[hidden] { display: none; }
+.essai b { font-weight: 700; }
+.essai .coups-essai { flex: 1 1 12em; }
+.essai .btn { min-height: 32px; padding: 0 10px; font-size: 13px; }
+.case-e.choisie::after { opacity: 1; background: rgba(47, 127, 208, .38); }
+.case-e.cible::before { content: ""; position: absolute; inset: 0; z-index: 2; margin: auto; width: 28%; height: 28%; border-radius: 50%; background: rgba(26, 30, 39, .3); pointer-events: none; }
+.case-e.cible.prise::before { width: 88%; height: 88%; background: none; box-shadow: inset 0 0 0 4px rgba(26, 30, 39, .3); }
+
 @media (max-width: 860px) {
   .atelier { grid-template-columns: 1fr; }
   .plateau { width: min(100%, 520px); }
@@ -137,6 +164,13 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
         <button class="btn or" id="nav-moment-suiv" type="button" title="Coup à jouer suivant">à jouer ▶</button>
         <button class="btn" id="nav-fin" type="button" aria-label="Fin de la partie" title="Fin"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button>
       </div>
+      <section class="analyse" id="analyse" aria-label="Analyse de Stockfish">
+        <div class="analyse-tete"><h2>Stockfish</h2><span class="analyse-etat" id="sf-etat">Démarrage du moteur…</span><button type="button" class="switch" id="sf-marche" role="switch" aria-checked="true" aria-label="Analyse en temps réel" title="Analyse en temps réel"></button></div>
+        <div class="jauge" id="sf-jauge" title="Avantage : blanc à gauche, noir à droite" aria-hidden="true"><i></i></div>
+        <div class="lignes-sf" id="sf-lignes" aria-live="polite"></div>
+        <div class="essai" id="essai" hidden></div>
+        <p class="discret">Joue un coup sur l'échiquier (clique la pièce, puis sa case d'arrivée) pour tester une idée ; clique un coup d'une ligne pour la suivre jusque-là.</p>
+      </section>
       <div class="feuille" id="feuille" aria-label="Coups de la partie"></div>
     </div>
 
@@ -153,6 +187,7 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
 
 <script src="js/pieces.js"></script>
 <script src="js/echiquier.js"></script>
+<script src="js/chess.js"></script>
 <script src="portraits.js"></script>
 <script src="parties-index.js"></script>
 <script>
@@ -202,6 +237,8 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
   let courant = null;         // le document de la partie ouverte (copie modifiable)
   let sale = false;           // des changements pas encore enregistrés
   let couleurFleche = 'suite', origine = null, modeFleche = false;
+  let essai = null;           // des coups testés depuis la position de la partie : { base, coups: [{ uci, san }], fens }
+  let choisie = null;         // la pièce choisie pour jouer un coup d'essai
   let db = null;
 
   const momentsDefaut = () => new Set(jeu.p.m.map(m => m[0]));
@@ -241,6 +278,9 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
     jeu.p = p; jeu.id = idPartie(p); jeu.coups = p.u.split(' '); jeu.san = p.s.split(' '); jeu.couleur = p.c;
     jeu.positions = [Echiquier.lireFen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR')];
     for (const u of jeu.coups) jeu.positions.push(appliquer(jeu.positions[jeu.positions.length - 1], u));
+    // les positions complètes (trait, roques, prise en passant) pour Stockfish et les coups d'essai
+    const ch = new Chess(); jeu.fens = [ch.fen()];
+    for (const u of jeu.coups) { ch.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); jeu.fens.push(ch.fen()); }
     courant = JSON.parse(JSON.stringify(notes[jeu.id] || {}));
     courant.moments = courant.moments || {};
     sale = false;
@@ -252,24 +292,35 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
   // ---------- affichage ----------
   function voir(n) {
     jeu.vue = Math.max(0, Math.min(jeu.coups.length, n));
-    origine = null;
+    origine = null; essai = null; choisie = null;
+    afficherEssai();
+    analyser();
     dessinerPlateau();
     dessinerFeuille();
     dessinerFiche();
     majNavigation();
   }
+  const fenVue = () => (essai ? essai.fens[essai.fens.length - 1] : jeu.fens[jeu.vue]);
   function dessinerPlateau() {
     const n = jeu.vue;
-    Echiquier.dessiner(plateau, versFen(jeu.positions[n]), { orientation: jeu.couleur === 'w' ? 'blanc' : 'noir' });
-    if (n > 0) { const u = jeu.coups[n - 1]; Echiquier.marquer(plateau, [u.slice(0, 2)], 'depart'); Echiquier.marquer(plateau, [u.slice(2, 4)], 'arrivee'); }
+    Echiquier.dessiner(plateau, fenVue(), { orientation: jeu.couleur === 'w' ? 'blanc' : 'noir' });
+    const der = essai ? essai.coups[essai.coups.length - 1].uci : n > 0 ? jeu.coups[n - 1] : null;
+    if (der) { Echiquier.marquer(plateau, [der.slice(0, 2)], 'depart'); Echiquier.marquer(plateau, [der.slice(2, 4)], 'arrivee'); }
     if (origine) Echiquier.marquer(plateau, [origine], 'origine');
+    if (choisie) {
+      Echiquier.marquer(plateau, [choisie], 'choisie');
+      for (const m of new Chess(fenVue()).moves({ square: choisie, verbose: true })) {
+        const c = plateau.querySelector(`[data-case="${m.to}"]`);
+        if (c) c.classList.add('cible', ...(m.captured ? ['prise'] : []));
+      }
+    }
     dessinerFleches();
   }
   const VOILES = { menace: 'rgba(226, 98, 42, .62)', adversaire: 'rgba(90, 100, 116, .55)', suite: 'rgba(47, 163, 107, .6)', danger: 'rgba(200, 50, 60, .6)' };
   function dessinerFleches() {
     const vieux = $('plateau').querySelector('.fleches'); if (vieux) vieux.remove();
     const k = jeu.vue - 1;
-    const liste = k >= 0 ? (noteDe(k).fleches || []) : [];
+    const liste = k >= 0 && !essai ? (noteDe(k).fleches || []) : [];
     // une entrée de 2 lettres (« e4 ») est une case colorée : un voile sur le fond de la case, sous la pièce
     plateau.querySelectorAll('.case-e[data-voile]').forEach(c => { c.style.backgroundImage = ''; delete c.dataset.voile; });
     for (const [u, g] of liste.filter(f => f[0].length === 2)) {
@@ -404,9 +455,144 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
   $('nav-moment-suiv').addEventListener('click', () => { const k = prochain(1); if (k >= 0) voir(k + 1); });
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('textarea, select, input')) return;
-    if (e.key === 'ArrowLeft') { e.preventDefault(); voir(jeu.vue - 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); if (essai) annulerEssai(); else voir(jeu.vue - 1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); voir(jeu.vue + 1); }
   });
+
+  // ---------- coups d'essai ----------
+  // en notation française, numérotés, depuis une position : [{ n: '12.' ou '12…' ou '', san, uci, fen }]
+  function suiteSan(fen, ucis) {
+    const ch = new Chess(fen), r = [];
+    for (const u of ucis) {
+      const num = +ch.fen().split(' ')[5], blanc = ch.turn() === 'w';
+      const m = ch.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' });
+      if (!m) break;
+      r.push({ n: blanc ? `${num}.` : !r.length ? `${num}…` : '', san: fr(m.san), uci: u, fen: ch.fen() });
+    }
+    return r;
+  }
+  function jouerEssai(ucis) {
+    // (le coup de la partie elle-même, depuis la partie : on avance simplement)
+    if (!essai && ucis.length === 1 && ucis[0] === jeu.coups[jeu.vue]) { voir(jeu.vue + 1); return; }
+    const suite = suiteSan(fenVue(), ucis);
+    if (!suite.length) return;
+    if (!essai) essai = { base: jeu.vue, coups: [], fens: [jeu.fens[jeu.vue]] };
+    for (const c of suite) { essai.coups.push(c); essai.fens.push(c.fen); }
+    choisie = null; origine = null;
+    dessinerPlateau(); afficherEssai(); analyser();
+  }
+  function annulerEssai() {
+    if (!essai) return;
+    essai.coups.pop(); essai.fens.pop();
+    if (!essai.coups.length) essai = null;
+    choisie = null;
+    dessinerPlateau(); afficherEssai(); analyser();
+  }
+  function afficherEssai() {
+    const el = $('essai');
+    el.hidden = !essai;
+    if (!essai) { el.innerHTML = ''; return; }
+    const k = essai.base - 1;
+    const apres = k < 0 ? 'la position de départ' : `${Math.floor(k / 2) + 1}${k % 2 ? '…' : '.'} ${echapper(fr(jeu.san[k]))}`;
+    const coups = essai.coups.map((c, i) => `${i === 0 && !c.n ? '' : c.n ? `<span class="discret">${c.n}</span> ` : ''}${echapper(c.san)}`).join(' ');
+    el.innerHTML = `<span class="coups-essai"><b>Essai</b> après ${apres} : ${coups}</span>
+      <button type="button" class="btn" id="essai-annuler" title="Annuler le dernier coup (←)">Annuler</button>
+      <button type="button" class="btn" id="essai-quitter">Revenir à la partie</button>`;
+    $('essai-annuler').addEventListener('click', annulerEssai);
+    $('essai-quitter').addEventListener('click', () => voir(jeu.vue));
+  }
+  // jouer un coup : la pièce, puis sa case d'arrivée (le mode « dessiner au clic » garde les clics pour les flèches)
+  plateau.addEventListener('click', (e) => {
+    if (modeFleche) return;
+    const c = e.target.closest('.case-e'); if (!c) return;
+    const ch = new Chess(fenVue()), sq = c.dataset.case;
+    if (choisie) {
+      const m = ch.moves({ square: choisie, verbose: true }).find((x) => x.to === sq);
+      if (m) { jouerEssai([m.from + m.to + (m.promotion ? 'q' : '')]); return; }
+    }
+    const p = ch.get(sq);
+    choisie = p && p.color === ch.turn() && sq !== choisie ? sq : null;
+    dessinerPlateau();
+  });
+
+  // ---------- Stockfish ----------
+  // Stockfish 18 « lite » en un seul fil (stockfish/, GPL v3), dans un Worker : les 3 meilleures lignes (MultiPV 3) de la
+  // position affichée, jusqu'à la profondeur PROFONDEUR ; une nouvelle position arrête la recherche en cours
+  const PROFONDEUR = 24;
+  const SF = { w: null, pret: false, enCours: false, fen: null, voulu: null, lignes: [], marche: true, profondeur: 0 };
+  try { SF.marche = localStorage.getItem('coach.stockfish') !== 'non'; } catch (e) { /* rien */ }
+  const etatSF = (t) => { $('sf-etat').textContent = t; };
+  function demarrerSF() {
+    if (SF.w || !SF.marche) return;
+    try { SF.w = new Worker('stockfish/stockfish-18-lite-single.js'); } catch (e) { etatSF('Stockfish ne peut pas démarrer ici'); return; }
+    SF.w.onmessage = (e) => recevoir(String(e.data));
+    SF.w.onerror = () => { etatSF('Stockfish n\'a pas pu se charger'); SF.w = null; };
+    SF.w.postMessage('uci');
+  }
+  function recevoir(l) {
+    if (l === 'uciok') { SF.w.postMessage(`setoption name MultiPV value 3`); SF.w.postMessage('isready'); return; }
+    if (l === 'readyok') { if (!SF.pret) { SF.pret = true; lancer(); } return; }
+    if (l.startsWith('bestmove')) { SF.enCours = false; afficherLignes(); lancer(); return; }
+    if (!l.startsWith('info') || !l.includes(' pv ') || SF.fen !== SF.voulu) return;
+    if (/ (upperbound|lowerbound) /.test(l)) return;
+    const t = l.split(' '), v = (k) => t[t.indexOf(k) + 1];
+    const i = (+v('multipv') || 1) - 1, d = +v('depth');
+    const blanc = SF.fen.split(' ')[1] === 'w', signe = blanc ? 1 : -1;
+    const mat = t.includes('mate') ? signe * +v('mate') : null, cp = t.includes('cp') ? signe * +v('cp') : null;
+    SF.lignes[i] = { d, mat, cp, pv: t.slice(t.indexOf('pv') + 1) };
+    SF.profondeur = Math.max(SF.profondeur, d);
+    programmerLignes();
+  }
+  // une nouvelle position : on arrête la recherche en cours, puis (à son « bestmove ») on lance la suivante
+  function lancer() {
+    if (!SF.pret || !SF.marche || !SF.voulu) return;
+    if (SF.enCours) { if (SF.fen !== SF.voulu) SF.w.postMessage('stop'); return; }
+    if (SF.fen === SF.voulu) return;
+    SF.fen = SF.voulu; SF.lignes = []; SF.profondeur = 0; SF.enCours = true;
+    SF.w.postMessage(`position fen ${SF.fen}`);
+    SF.w.postMessage(`go depth ${PROFONDEUR}`);
+  }
+  function analyser() {
+    SF.voulu = fenVue();
+    afficherLignes();
+    lancer();
+  }
+  let rafLignes = 0;
+  const programmerLignes = () => { if (!rafLignes) rafLignes = requestAnimationFrame(() => { rafLignes = 0; afficherLignes(); }); };
+  const nombre = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x / 100).toFixed(2).replace('.', ',');
+  const texteEval = (l) => (l.mat !== null ? (l.mat === 0 ? '#' : `${l.mat > 0 ? '' : '−'}#${Math.abs(l.mat)}`) : nombre(l.cp));
+  const pourBlanc = (l) => (l.mat !== null ? (l.mat > 0 || (l.mat === 0 && SF.fen.split(' ')[1] === 'b') ? 1 : 0) : 1 / (1 + Math.exp(-l.cp / 250)));
+  function afficherLignes() {
+    const el = $('sf-lignes');
+    if (!SF.marche) { el.innerHTML = '<p class="discret">Analyse arrêtée.</p>'; etatSF('Arrêtée'); $('sf-jauge').firstChild.style.width = '50%'; return; }
+    const ch = new Chess(fenVue());
+    if (ch.in_checkmate() || ch.in_stalemate() || ch.in_draw()) {
+      el.innerHTML = `<p class="discret">${ch.in_checkmate() ? 'Échec et mat.' : 'Partie nulle (pat ou matériel insuffisant).'}</p>`;
+      etatSF(''); return;
+    }
+    if (!SF.pret) { el.innerHTML = '<p class="discret">Stockfish arrive…</p>'; return; }
+    if (SF.fen !== SF.voulu || !SF.lignes.length) { el.innerHTML = '<p class="discret">Analyse…</p>'; etatSF('Analyse…'); return; }
+    el.innerHTML = SF.lignes.filter(Boolean).map((l, i) => {
+      const coups = suiteSan(SF.fen, l.pv.slice(0, 14));
+      const noir = l.mat !== null ? l.mat < 0 || (l.mat === 0 && SF.fen.split(' ')[1] === 'w') : l.cp < 0;
+      return `<div class="ligne-sf"><span class="eval ${noir ? 'noir' : 'blanc'}">${texteEval(l)}</span><span class="pv">${coups.map((c, j) => `${c.n ? `<span class="n">${c.n}</span>` : ''}<button type="button" data-l="${i}" data-j="${j}" title="Jouer la ligne jusqu'ici">${echapper(c.san)}</button>`).join('')}</span></div>`;
+    }).join('');
+    $('sf-jauge').firstChild.style.width = `${Math.round(100 * pourBlanc(SF.lignes[0]))}%`;
+    etatSF(`profondeur ${SF.profondeur}${SF.enCours ? '' : ' · terminé'}`);
+  }
+  $('sf-lignes').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-l]'); if (!b) return;
+    const l = SF.lignes[+b.dataset.l]; if (!l) return;
+    jouerEssai(l.pv.slice(0, +b.dataset.j + 1));
+  });
+  $('sf-marche').setAttribute('aria-checked', String(SF.marche));
+  $('sf-marche').addEventListener('click', () => {
+    SF.marche = !SF.marche;
+    $('sf-marche').setAttribute('aria-checked', String(SF.marche));
+    try { localStorage.setItem('coach.stockfish', SF.marche ? 'oui' : 'non'); } catch (e) { /* rien */ }
+    if (SF.marche) { SF.fen = null; demarrerSF(); analyser(); } else { if (SF.w && SF.enCours) SF.w.postMessage('stop'); SF.fen = null; afficherLignes(); }
+  });
+  demarrerSF();
 
   // ---------- enregistrement ----------
   function modifier(k, champs) {

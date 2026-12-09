@@ -285,6 +285,14 @@ enregistrés dans la base de l'artefact, puis repris (style seulement) dans `out
 remplacent l'explication automatique, avec leurs flèches et leurs cases colorées, et décident des coups que l'enfant doit trouver. Un coup
 commenté mais pas « à jouer » est joué tout seul, puis la partie s'arrête pour montrer le commentaire. Dans la
 galerie, l'interrupteur « Commentées par le coach » ne montre que ces parties-là.
+Sous l'échiquier de l'atelier, **Stockfish** analyse en temps réel la position affichée : les 3 meilleures lignes
+(MultiPV 3, jusqu'à la profondeur 24), leur évaluation (côté blanc) et une jauge. On peut **tester des coups** : clic sur
+une pièce (ses cases possibles s'affichent), puis sur sa case d'arrivée ; cliquer un coup d'une ligne la joue jusque-là.
+L'essai s'affiche (« Essai après 12. Cf3 : … »), « Annuler » ou ← retire le dernier coup, « Revenir à la partie »
+le quitte (changer de coup dans la partie aussi). Interrupteur pour arrêter l'analyse (retenu : `coach.stockfish`).
+Moteur : Stockfish 18 « lite » en un seul fil (paquet npm `stockfish@18.0.8`, fichiers `stockfish-18-lite-single.js` et
+`.wasm`, GPL v3), dans un Worker ; règles des coups : chess.js 0.13.4 (BSD), transformé en script classique
+(`window.Chess`). Ces trois fichiers ne sont que dans l'artefact (`stockfish/`, `js/chess.js`), pas dans le dépôt.
 Dans l'atelier comme dans le jeu, le clic droit dessine sur l'échiquier : glissé, une flèche ; sur une case, la case
 colorée. La touche tenue choisit la couleur (sans touche : vert, Maj : orange, Ctrl ou Cmd : rouge, Alt : gris) et
 refaire la même chose l'efface. Dans le jeu, ces dessins s'effacent quand la position change. Le labyrinthe a la même
