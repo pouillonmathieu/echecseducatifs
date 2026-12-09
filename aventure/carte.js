@@ -16,7 +16,7 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 1 };
+  const DECORS = { tour: 2 };
   const decor = (id) => {
     if (!DECORS[id]) return '';
     const im = (nom) => `${A.RACINE}aventure/decors/${id}-${nom}.webp?v=${DECORS[id]}`;

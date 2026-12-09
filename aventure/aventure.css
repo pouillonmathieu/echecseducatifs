@@ -109,7 +109,7 @@
 .decor-haut { -webkit-mask: linear-gradient(#000 calc(100% - 40px), transparent); mask: linear-gradient(#000 calc(100% - 40px), transparent); }
 .decor-bas { -webkit-mask: linear-gradient(transparent, #000 40px); mask: linear-gradient(transparent, #000 40px); }
 .decor-milieu { flex: 1; margin: -40px 0; background: top center / 100% auto repeat-y; }
-.avec-decor .chemin { z-index: 1; }
+.avec-decor .chemin { z-index: 1; padding-top: max(58px, calc(27% - 24px)); } /* (le premier arrêt sous la porte) */
 .avec-decor .mini-etoiles { padding: 2px 5px; border-radius: 8px; background: rgba(255, 255, 255, .8); }
 .avec-decor .trace-fond { stroke: rgba(255, 248, 225, .9); stroke-width: 8; }
 .avec-decor .trace-faite { stroke: color-mix(in srgb, var(--c) 80%, #fff); stroke-width: 10; }
