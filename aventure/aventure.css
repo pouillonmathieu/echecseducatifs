@@ -108,7 +108,7 @@
 .decor-haut, .decor-bas { position: relative; z-index: 1; display: block; flex: none; width: 100%; height: auto; }
 .decor-haut { -webkit-mask: linear-gradient(#000 calc(100% - 40px), transparent); mask: linear-gradient(#000 calc(100% - 40px), transparent); }
 .decor-bas { -webkit-mask: linear-gradient(transparent, #000 40px); mask: linear-gradient(transparent, #000 40px); }
-.decor-milieu { flex: 1; margin: -40px 0; background: top center / 100% auto repeat-y; }
+.decor-milieu { flex: 1; margin: -40px 0; background: bottom center / 100% auto repeat-y; } /* (calé en bas, au-dessus de l'arrivée) */
 .avec-decor .chemin { z-index: 1; padding-top: max(58px, calc(27% - 24px)); } /* (le premier arrêt sous la porte) */
 .avec-decor .mini-etoiles { padding: 2px 5px; border-radius: 8px; background: rgba(255, 255, 255, .8); }
 .avec-decor .trace-fond { stroke: rgba(255, 248, 225, .9); stroke-width: 8; }

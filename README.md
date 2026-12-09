@@ -609,7 +609,10 @@ fenêtre de fin d'épreuve dans les jeux).
   étoiles sur une pastille. Images : `aventure/decors/<chapitre>-haut|milieu|bas.webp`, faites avec
   `python3 outils/logos/decor.py <chapitre> <haut> <bas> <milieu> [<milieu 2> …]` (les blocs du milieu sont mis
   bout à bout et fondus l'un dans l'autre, le dernier dans le premier, pour se répéter sans couture ;
-  `<image>:miroir` la retourne, pour alterner les côtés : au chapitre 1, la prairie aux remparts à gauche, puis celle à l'étang retournée), puis le
+  `<image>:miroir` la retourne, pour alterner les côtés ; la bande est calée en bas, et `fin:<f>` choisit où elle
+  s'arrête au-dessus de l'arrivée ; `bas-coupe:<f>` retire le haut de l'arrivée. Chapitre 1 : `decor.py tour <porte>
+  <place> <prairie aux remparts> <prairie à l'étang>:miroir fin:0.64 bas-coupe:0.42`, pour ne pas empiler trois
+  murets au-dessus de la place), puis le
   chapitre dans `DECORS` (`aventure/carte.js`). Pour l'instant : le chapitre 1.
 - **Les badges** (`js/badges.js`, `css/badges.css`) : un par chapitre (« Maître de la tour »…), gagné en ouvrant
   le grand coffre de la fin du chapitre (date dans `badgesLe`). Une fois les gains du coffre apparus, la cérémonie
