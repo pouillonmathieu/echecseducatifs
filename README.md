@@ -522,9 +522,9 @@ fenêtre de fin d'épreuve dans les jeux).
   dernier coup (bouton « Annuler », dans l'aventure seulement). Une partie ratée ou passée montre la solution en
   numéros : l'enfant la rejoue sur l'échiquier (les numéros s'effacent un à un ; une mauvaise case fait battre le bon
   numéro), puis Pom' dit « Super, tu as compris ! » et « Suivant » apparaît. Certaines épreuves de Crok'Pom'
-  (`difficileApres`) passent au niveau difficile après quelques parties réussies : chapitres 2 et 4, moyen puis difficile
-  après 3 réussites ; chapitre 3 et révision
-  tour ou fou du chapitre 4, après 2. Comment ça s'appelle :
+  et du labyrinthe (`difficileApres`) passent au niveau difficile après quelques parties réussies : Crok'Pom' des
+  chapitres 2 et 4, moyen puis difficile après 3 réussites ; chapitre 3, révision tour ou fou du chapitre 4 et dernier
+  labyrinthe du chapitre 4, après 2. Comment ça s'appelle :
   les mots de l'épreuve, dans la langue du site (toujours réussi ; une étoile ne s'en va que pour 3 lettres fausses
   de suite). Capture le roi : une partie
   avec l'équipe et le niveau de l'épreuve (réussie si le roi est capturé ; étoiles du jeu). Tours contre fous : une

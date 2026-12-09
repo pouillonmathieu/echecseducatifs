@@ -478,7 +478,9 @@
   function nouveau() {
     const piece = AV ? auHasard(AV.pieces) : choix.piece === 'hasard' ? auHasard(PIECES) : choix.piece;
     if (choix.obstacle === 'hasard') jeu.theme = auHasard(THEMES);
-    jeu.laby = generer(piece, jeu.mode === 'defi' ? defi.niveau : reglages.niveau);
+    // (dans l'aventure, certaines épreuves passent au niveau difficile après quelques labyrinthes réussis)
+    const monte = AV && AV.difficileApres && defi.resultats.filter((r) => r.ok).length >= AV.difficileApres;
+    jeu.laby = generer(piece, monte ? 'difficile' : jeu.mode === 'defi' ? defi.niveau : reglages.niveau);
     demarrer();
   }
   function demarrer() {

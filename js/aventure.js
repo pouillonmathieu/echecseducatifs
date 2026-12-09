@@ -16,8 +16,8 @@
 
   // ---------- Le chemin ----------
   // une épreuve : { id, jeu, … réglages } ; un coffre : { coffre: id } (grand : celui de la fin du chapitre)
-  // jeux : lecon (piece), crok / labyrinthe (pieces, niveau ; défi de 5 ; difficileApres : n parties réussies, et
-  // Crok'Pom' passe au niveau difficile), mots (termes), roi (equipe, niveau),
+  // jeux : lecon (piece), crok / labyrinthe (pieces, niveau ; défi de 5 ; difficileApres : après n parties réussies,
+  // on passe au niveau difficile), mots (termes), roi (equipe, niveau),
   // tours (camp, niveau) ; revision : une épreuve déjà vue dans un chapitre précédent ; boss : la dernière du chapitre
   const CHAPITRES = [
     {
@@ -103,7 +103,7 @@
         { id: 'dame-rev-crok', jeu: 'crok', pieces: ['tour', 'fou'], niveau: 'moyen', difficileApres: 2, revision: true },
         { id: 'dame-rev-roi-2', jeu: 'roi', equipe: 'tour-fous', niveau: 'difficile', revision: true },
         { coffre: 'dame-c4' },
-        { id: 'dame-laby-3', jeu: 'labyrinthe', pieces: ['dame'], niveau: 'difficile' },
+        { id: 'dame-laby-3', jeu: 'labyrinthe', pieces: ['dame'], niveau: 'moyen', difficileApres: 2 },
         { id: 'dame-crok-3', jeu: 'crok', pieces: ['dame'], niveau: 'moyen', difficileApres: 3 },
         { id: 'dame-roi-2', jeu: 'roi', equipe: 'roi-dame', niveau: 'difficile', boss: true },
         { coffre: 'dame-fin', grand: true },
@@ -261,7 +261,10 @@
         const niv = x.difficileApres ? t('moyen, puis difficile', 'medium, then hard') : tr(NIVEAUX[x.niveau]);
         return t(`Avec ${piecesTexte(x.pieces)} · ${niv} · ${DEFIS} parties`, `With ${piecesTexte(x.pieces)} · ${niv} · ${DEFIS} rounds`);
       }
-      case 'labyrinthe': return t(`Avec ${piecesTexte(x.pieces)} · ${tr(NIVEAUX[x.niveau])} · ${DEFIS} labyrinthes`, `With ${piecesTexte(x.pieces)} · ${tr(NIVEAUX[x.niveau])} · ${DEFIS} mazes`);
+      case 'labyrinthe': {
+        const niv = x.difficileApres ? t('moyen, puis difficile', 'medium, then hard') : tr(NIVEAUX[x.niveau]);
+        return t(`Avec ${piecesTexte(x.pieces)} · ${niv} · ${DEFIS} labyrinthes`, `With ${piecesTexte(x.pieces)} · ${niv} · ${DEFIS} mazes`);
+      }
       case 'mots': return t(`${x.termes.length} mots à écrire`, `${x.termes.length} words to write`);
       case 'roi': return t(`Avec ${tr(EQUIPES[x.equipe])} · ${tr(NIVEAUX[x.niveau])}`, `With ${tr(EQUIPES[x.equipe])} · ${tr(NIVEAUX[x.niveau])}`);
       case 'tours': return t(`Tu joues ${x.camp === 'tours' ? 'les tours' : 'les fous'} · ${tr(NIVEAUX[x.niveau])}`, `You play the ${x.camp === 'tours' ? 'rooks' : 'bishops'} · ${tr(NIVEAUX[x.niveau])}`);
