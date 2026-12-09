@@ -267,6 +267,13 @@ begin
   delete from auth.users where id = auth.uid();
 end $$;
 
+-- réveil : une requête sans aucune donnée, appelée deux fois par semaine par .github/workflows/reveil-supabase.yml,
+-- pour que Supabase ne mette pas le projet en pause (projet gratuit sans activité pendant 7 jours)
+create or replace function public.reveil() returns boolean
+language sql stable set search_path = public as $$ select true $$;
+revoke execute on function public.reveil() from public;
+grant execute on function public.reveil() to anon, authenticated;
+
 revoke execute on function public.rejoindre_classe(uuid, text), public.quitter_classe(uuid), public.je_joue(uuid),
   public.noter(uuid, text, integer, integer, integer, integer), public.supprimer_mon_compte() from public, anon;
 grant execute on function public.rejoindre_classe(uuid, text), public.quitter_classe(uuid), public.je_joue(uuid),

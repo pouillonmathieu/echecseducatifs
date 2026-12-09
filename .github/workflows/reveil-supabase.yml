@@ -1,0 +1,42 @@
+# Réveil de Supabase : un projet gratuit sans activité pendant 7 jours est mis en pause (les comptes ne marchent plus
+# jusqu'à ce qu'on le relance dans le tableau de bord). Deux fois par semaine, on appelle la fonction reveil() de la
+# base (supabase/schema.sql : elle renvoie juste « vrai », sans aucune donnée), avec la clé publique du site.
+# Tant que reveil() n'existe pas encore dans la base, on lit la table comptes : la base refuse (normal, la clé
+# publique n'y a pas droit), mais elle a bien été interrogée.
+# Si le projet est déjà en pause ou ne répond pas, la tâche échoue et GitHub envoie un e-mail : il faut alors le
+# relancer (« Restore project ») dans le tableau de bord Supabase.
+# Une tâche planifiée ne tourne que depuis main ; on peut aussi la lancer à la main (Actions → Réveil de Supabase).
+name: Réveil de Supabase
+
+on:
+  schedule:
+    - cron: '17 5 * * 1,4'   # lundi et jeudi, 5 h 17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: none
+
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Interroger la base
+        env:
+          ADRESSE: https://eimxxpcwxmvonkrldlfp.supabase.co
+          CLE: sb_publishable_erFM047aCSbWGnoaV4o2Xg_8LneJ2hy
+          UA: EchecsEducatifsBot/1.0 (https://pouillonmathieu.github.io/echecseducatifs/)
+        run: |
+          appel() { curl -s -o reponse.json -w '%{http_code}' -A "$UA" -H "apikey: $CLE" "$@" || echo 000; }
+          for essai in 1 2 3; do
+            code=$(appel -X POST -H 'Content-Type: application/json' -d '{}' "$ADRESSE/rest/v1/rpc/reveil")
+            echo "reveil() : HTTP $code $(head -c 200 reponse.json)"
+            [ "$code" = 200 ] && exit 0
+            if [ "$code" = 404 ]; then
+              code=$(appel "$ADRESSE/rest/v1/comptes?select=id&limit=1")
+              echo "comptes : HTTP $code $(head -c 200 reponse.json)"
+              [ "$code" = 401 ] && grep -q '"42501"' reponse.json && exit 0
+            fi
+            sleep $((essai * 30))
+          done
+          echo "::error::Supabase ne répond pas : le projet est peut-être en pause. Le relancer dans le tableau de bord Supabase."
+          exit 1

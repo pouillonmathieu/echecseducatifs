@@ -422,6 +422,12 @@ dans `js/compte.js` (elle est faite pour être publique : ce sont les règles de
   (`rejoindre_classe`). Les droits sur les tables sont accordés explicitement au rôle `authenticated` (les projets
   Supabase récents n'en donnent plus par défaut). Les règles ont été testées sur un PostgreSQL local avec une imitation
   du schéma `auth`, puis sur le vrai projet (dans une transaction annulée).
+- **Réveil de Supabase** (`.github/workflows/reveil-supabase.yml`) : un projet gratuit sans activité pendant 7 jours
+  est mis en pause (les comptes ne marchent plus ; le site, si). Le lundi et le jeudi, une tâche GitHub appelle
+  `reveil()` (une fonction de `schema.sql` qui renvoie juste « vrai », ouverte à la clé publique) ; tant qu'elle
+  n'existe pas dans la base, elle lit la table `comptes` (refus normal, mais la base a été interrogée). Si le projet
+  ne répond pas (déjà en pause), la tâche échoue et GitHub envoie un e-mail : le relancer dans le tableau de bord
+  Supabase. Elle ne tourne que depuis `main` ; on peut la lancer à la main (Actions → Réveil de Supabase).
 - **Données personnelles** : `confidentialite.html` (RGPD) : données gardées, finalités, base légale, qui voit quoi,
   sous-traitants (Supabase, Brevo, fournisseurs de connexion, GitHub Pages, Google Fonts), durée, droits ; contact :
   pom.chess.7@gmail.com (adresse créée pour Pom'chess).
