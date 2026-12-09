@@ -129,6 +129,10 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
 .pv button { padding: 0 2px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; }
 .pv button:hover { background: var(--surface-2); }
 .pv .n { color: var(--encre-douce); padding-left: 3px; }
+/* glisser une pièce : elle suit le doigt ou la souris ; sa case d'origine garde une pièce pâle */
+#echiquier .case-e { touch-action: none; }
+.piece-fantome { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -50%) scale(1.08); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.case-e.glissee .piece-e { opacity: .3; }
 .aide-essai { margin: 0; text-align: center; font-size: 13px; }
 .essai { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, #2F7FD0 13%, var(--surface)); font-size: 14px; }
 .essai[hidden] { display: none; }
@@ -175,7 +179,7 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
         <button class="btn" id="nav-fin" type="button" aria-label="Fin de la partie" title="Fin"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button>
       </div>
       <div class="essai" id="essai" hidden></div>
-      <p class="discret aide-essai">Pour tester une idée : clique une pièce, puis sa case d'arrivée, ou un coup d'une ligne de Stockfish.</p>
+      <p class="discret aide-essai">Pour tester une idée : fais glisser une pièce (ou clique-la, puis sa case d'arrivée), ou clique un coup d'une ligne de Stockfish.</p>
       <div class="feuille" id="feuille" aria-label="Coups de la partie"></div>
     </div>
 
@@ -505,7 +509,8 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
     if (!essai) { el.innerHTML = ''; return; }
     const k = essai.base - 1;
     const apres = k < 0 ? 'la position de départ' : `${Math.floor(k / 2) + 1}${k % 2 ? '…' : '.'} ${echapper(fr(jeu.san[k]))}`;
-    const coups = essai.coups.map((c, i) => `${i === 0 && !c.n ? '' : c.n ? `<span class="discret">${c.n}</span> ` : ''}${echapper(c.san)}`).join(' ');
+    // (le numéro devant chaque coup blanc, et devant le premier coup s'il est noir)
+    const coups = essai.coups.map((c, i) => { const n = i > 0 && c.n.endsWith('…') ? '' : c.n; return `${n ? `<span class="discret">${n}</span> ` : ''}${echapper(c.san)}`; }).join(' ');
     el.innerHTML = `<span class="coups-essai"><b>Essai</b> après ${apres} : ${coups}</span>
       <button type="button" class="btn" id="essai-annuler" title="Annuler le dernier coup (←)">Annuler</button>
       <button type="button" class="btn" id="essai-quitter">Revenir à la partie</button>`;
@@ -515,6 +520,7 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
   // jouer un coup : la pièce, puis sa case d'arrivée (le mode « dessiner au clic » garde les clics pour les flèches)
   plateau.addEventListener('click', (e) => {
     if (modeFleche) return;
+    if (apresGlisse) { apresGlisse = false; return; } // (le clic qui termine un glisser)
     const c = e.target.closest('.case-e'); if (!c) return;
     const ch = new Chess(fenVue()), sq = c.dataset.case;
     if (choisie) {
@@ -525,6 +531,48 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
     choisie = p && p.color === ch.turn() && sq !== choisie ? sq : null;
     dessinerPlateau();
   });
+
+  // ou la faire glisser : au-delà de 6 px, la pièce suit le pointeur (souris, doigt, stylet) et ses cases possibles
+  // s'allument ; lâchée sur l'une d'elles, le coup est joué, ailleurs elle revient
+  let glisse = null, apresGlisse = false;
+  plateau.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || modeFleche) return;
+    const c = e.target.closest('.case-e'); if (!c) return;
+    const ch = new Chess(fenVue()), p = ch.get(c.dataset.case);
+    if (!p || p.color !== ch.turn()) return;
+    glisse = { de: c.dataset.case, x: e.clientX, y: e.clientY, id: e.pointerId, el: null };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!glisse || e.pointerId !== glisse.id) return;
+    if (!glisse.el) {
+      if (Math.hypot(e.clientX - glisse.x, e.clientY - glisse.y) < 6) return;
+      choisie = glisse.de; dessinerPlateau();
+      const c = plateau.querySelector(`[data-case="${glisse.de}"]`), piece = c && c.querySelector('.piece-e');
+      if (!piece) { glisse = null; return; }
+      const r = c.getBoundingClientRect();
+      glisse.el = piece.cloneNode(true);
+      glisse.el.classList.add('piece-fantome');
+      glisse.el.style.width = glisse.el.style.height = `${r.width * .92}px`;
+      document.body.appendChild(glisse.el);
+      c.classList.add('glissee');
+    }
+    glisse.el.style.left = `${e.clientX}px`; glisse.el.style.top = `${e.clientY}px`;
+  });
+  function finGlisse(e) {
+    if (!glisse || e.pointerId !== glisse.id) return;
+    const g = glisse; glisse = null;
+    if (!g.el) return; // (un simple clic : le gestionnaire du clic s'en charge)
+    g.el.remove();
+    apresGlisse = true; setTimeout(() => { apresGlisse = false; }, 0);
+    const sous = e.type === 'pointerup' && document.elementFromPoint(e.clientX, e.clientY);
+    const c = sous && sous.closest('#echiquier .case-e');
+    const m = c && new Chess(fenVue()).moves({ square: g.de, verbose: true }).find((x) => x.to === c.dataset.case);
+    choisie = null;
+    if (m) jouerEssai([m.from + m.to + (m.promotion ? 'q' : '')]);
+    else dessinerPlateau();
+  }
+  window.addEventListener('pointerup', finGlisse);
+  window.addEventListener('pointercancel', finGlisse);
 
   // ---------- Stockfish ----------
   // Stockfish 18 « lite » en un seul fil (stockfish/, GPL v3), dans un Worker : les 3 meilleures lignes (MultiPV 3) de la
