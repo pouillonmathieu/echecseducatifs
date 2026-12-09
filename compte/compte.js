@@ -89,7 +89,12 @@
   const date = (d) => (d ? new Date(d).toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
 
   let etat = null;
-  function afficher(html) { contenu.innerHTML = html; }
+  // les derniers succès (compte/succes.js) : sous « Bonjour … » quand on est connecté, sinon en bas de l'écran
+  const SUCCES = '<section class="carte-compte compte-succes" data-succes></section>';
+  function afficher(html) {
+    contenu.innerHTML = html.includes('data-succes') ? html : html + SUCCES;
+    if (window.Succes) window.Succes.remplir();
+  }
   function erreur(texte) {
     const p = $('message-compte');
     if (p) { p.textContent = texte; p.hidden = !texte; p.className = 'message-compte erreur'; }
@@ -270,6 +275,7 @@
         <div><h2>${t(`Bonjour ${e(c.prenom)} !`, `Hello ${e(c.prenom)}!`)}</h2><p class="petit">${e(c.email || etat.utilisateur.email)}</p></div>
         <span class="badge-type badge-${c.type}">${titre}</span>
       </section>
+      ${SUCCES}
       ${message}
       ${corps}
       <section class="carte-compte">

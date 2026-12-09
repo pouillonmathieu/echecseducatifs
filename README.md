@@ -393,9 +393,9 @@ dans `js/compte.js` (elle est faite pour être publique : ce sont les règles de
   jeux ouverts), les jeux ouverts pour toute la classe (interrupteurs), et la fiche d'un élève (XP, niveau par jeu,
   et pour chaque jeu : comme la classe, ouvert pour lui, fermé pour lui). Un espace « Fiches pédagogiques » est en
   construction.
-- **Succès** (`compte/succes.js`) : la page du compte a deux onglets, « Mon compte » et « Succès »
-  (`compte/index.html#succes` ouvre le second, même sans être connecté) : les 3 derniers badges gagnés et « Voir
-  tout », qui mène à `compte/succes.html` (tous les badges : gagnés, avec leur date, puis à gagner, grisés avec un
+- **Succès** (`compte/succes.js`) : sur la page du compte, la section « Mes succès » (sous « Bonjour … », ou en bas
+  quand on n'est pas connecté) : les 3 derniers badges gagnés et « Voir tout », qui mène à `compte/succes.html` :
+  tous les badges ensemble, ceux gagnés d'abord (en couleur, avec leur date), puis ceux à gagner (grisés, avec un
   cadenas et le chapitre à terminer). Toucher un badge gagné le montre en grand. D'après la progression de
   l'aventure de cet appareil (celle du compte, ou de l'enfant qui joue).
 - **Page du compte** (`compte/`) : connexion (seuls les fournisseurs activés dans Supabase sont proposés : Google et
@@ -683,7 +683,7 @@ outils/pom/           l'atelier des animations de Pom' et ses outils (voir son L
 android/              l'application Android (le site embarqué ; voir android/README.md)
 js/compte.js          comptes facultatifs (Supabase) : bouton du compte, jeux verrouillés, réglages, progression
 js/lib/supabase.js    bibliothèque supabase-js (chargée seulement si quelqu'un est connecté)
-compte/               page « Mon compte » (connexion, création, enfants, données ; onglet Succès, succes.html)
+compte/               page « Mon compte » (connexion, création, enfants, données, succès ; succes.html)
 enseignant/           page « Mes classes » des enseignants
 confidentialite.html  données personnelles (RGPD)
 supabase/schema.sql   la base de données des comptes (à coller dans l'éditeur SQL de Supabase)
