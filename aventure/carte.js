@@ -17,6 +17,11 @@
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
   const DECORS = { tour: 5 };
+  // les éléments de décor (aventure/decors/<nom>.webp, outils/logos/element.py) posés à côté d'un arrêt (son numéro
+  // dans le chapitre, coffres compris), du côté où le chemin laisse de la place : en face de l'arrêt
+  const ELEMENTS = {
+    tour: [{ nom: 'drapeau-tour', arret: 2 }, { nom: 'tour-de-guet', arret: 6, taille: 1.15 }, { nom: 'drapeau-tour', arret: 10, miroir: true }],
+  };
   const decor = (id) => {
     if (!DECORS[id]) return '';
     const im = (nom) => `${A.RACINE}aventure/decors/${id}-${nom}.webp?v=${DECORS[id]}`;
@@ -109,6 +114,16 @@
         }
         chemin.appendChild(b);
       });
+      if (DECORS[ch.id]) (ELEMENTS[ch.id] || []).forEach((el) => {
+        const im = document.createElement('img');
+        im.className = 'element-decor' + (el.miroir ? ' miroir' : '');
+        im.src = `${A.RACINE}aventure/decors/${el.nom}.webp?v=${DECORS[ch.id]}`;
+        im.alt = '';
+        im.draggable = false;
+        im.dataset.arret = el.arret;
+        im.style.setProperty('--taille', el.taille || 1);
+        chemin.appendChild(im);
+      });
       carte.insertBefore(sec, pom);
     });
     // la suite du parcours : en construction
@@ -129,6 +144,13 @@
       const r0 = chemin.getBoundingClientRect();
       const arrets = [...chemin.querySelectorAll('.arret')];
       const pts = arrets.map((b) => { const r = b.querySelector('.rond').getBoundingClientRect(); return [r.left + r.width / 2 - r0.left, r.top + r.height / 2 - r0.top]; });
+      // les éléments de décor : en face de leur arrêt (symétrique par rapport au milieu), posés à sa hauteur
+      chemin.querySelectorAll('.element-decor').forEach((im) => {
+        const p = pts[+im.dataset.arret];
+        if (!p) return;
+        im.style.left = `${r0.width - p[0]}px`;
+        im.style.top = `${p[1] + 24}px`;
+      });
       const svg = chemin.querySelector('.trace');
       svg.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);
       svg.setAttribute('width', r0.width);
@@ -307,10 +329,21 @@
     await ouvert;
     if (apresCoffre !== a) return;
     // le badge du chapitre : sa cérémonie, en plein écran, une fois les gains apparus
+    // (le coffre finit d'abord : les gains apparaissent, les confettis tombent ; puis le petit badge des gains brille et
+    // grossit, la fenêtre du coffre s'efface, et la cérémonie commence)
     if (g.badge && window.Badges) {
-      await attendre(reduit() ? 300 : 1300);
+      await attendre(reduit() ? 300 : 2300);
       if (apresCoffre !== a) return;
+      const petit = $('coffre-gains').querySelector('.gain-badge');
+      if (petit) petit.classList.add('appel');
+      if (Sons.juste) Sons.juste();
+      await attendre(reduit() ? 0 : 1000);
+      voileCoffre.classList.add('efface');
+      await attendre(reduit() ? 0 : 450);
+      $('pluie-coffre').innerHTML = '';
       await Badges.ceremonie(g.badge);
+      voileCoffre.classList.remove('efface');
+      if (petit) petit.classList.replace('appel', 'vu');
       if (apresCoffre !== a) return;
     }
     $('btn-coffre-ok').parentNode.hidden = false;

@@ -612,14 +612,19 @@ fenêtre de fin d'épreuve dans les jeux).
   `<image>:miroir` la retourne, pour alterner les côtés ; la bande est calée en bas, et `fin:<f>` choisit où elle
   s'arrête au-dessus de l'arrivée ; `bas-coupe:<f>` retire le haut de l'arrivée. Chapitre 1 : `decor.py tour <porte>
   <place> <prairie aux remparts> <prairie à l'étang>:miroir fin:0.64 bas-coupe:0.42`, pour ne pas empiler trois
-  murets au-dessus de la place), puis le
+  murets au-dessus de la place). Des éléments de décor (`aventure/decors/<nom>.webp`, faits avec
+  `python3 outils/logos/element.py <image> <nom>` : fond blanc transparent, ombre douce changée en ombre brune
+  transparente) sont posés en face d'un arrêt, de l'autre côté du chemin (`ELEMENTS` dans `aventure/carte.js` :
+  numéro de l'arrêt, taille, miroir) ; chapitre 1 : drapeau, tour de guet, drapeau retourné. Le grand coffre de la
+  fin est posé au milieu de la place d'arrivée, puis le
   chapitre dans `DECORS` (`aventure/carte.js`). Pour l'instant : le chapitre 1.
 - **Les badges** (`js/badges.js`, `css/badges.css`) : un par chapitre (« Maître de la tour »…), gagné en ouvrant
   le grand coffre de la fin du chapitre (date dans `badgesLe`). Une fois les gains du coffre apparus, la cérémonie
   en plein écran : roulement de tambour pendant qu'une boule de lumière gonfle, éclair, le badge jaillit en tournant
   comme une pièce, rayons dorés qui tournent, étoiles, feux d'artifice, confettis, fanfare de trompettes
   (`Sons.fanfare`), « Nouveau badge ! », son nom, et Pom' qui le dit à voix haute ; un reflet balaie le badge, qui
-  flotte. Le badge reste ensuite dans le bandeau du chapitre (le toucher le remontre en grand). Illustrations :
+  flotte. Elle ne commence qu'une fois le coffre fini (gains apparus, confettis tombés, environ 2 s) : le petit
+  badge des gains brille et grossit, la fenêtre du coffre s'efface, puis la cérémonie ; on revient ensuite au coffre. Le badge reste ensuite dans le bandeau du chapitre (le toucher le remontre en grand). Illustrations :
   `aventure/badges/<chapitre>-fr.webp` et `-en.webp` (`python3 outils/logos/badge.py <image> <chapitre> <fr|en>` :
   fond blanc rendu transparent, 768 × 768 ; puis ajouter le chapitre à `DESSINS` dans `js/badges.js`, et augmenter
   son numéro quand l'image change) ; un chapitre sans illustration a un badge dessiné en SVG (anneau doré, sa pièce
