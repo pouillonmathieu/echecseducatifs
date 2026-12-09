@@ -50,7 +50,7 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
 .droite { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
 /* échiquier (repris du site) */
-.plateau { position: relative; width: min(100%, 560px, calc(100dvh - 230px)); min-width: min(100%, 280px); align-self: center; }
+.plateau { position: relative; width: min(100%, 560px, calc(100dvh - 300px)); min-width: min(100%, 280px); align-self: center; }
 .echiquier { container-type: inline-size; display: grid; grid-template-columns: minmax(0, .45fr) repeat(8, minmax(0, 1fr)) minmax(0, .2fr); grid-template-rows: minmax(0, .2fr) repeat(8, minmax(0, 1fr)) minmax(0, .45fr); aspect-ratio: 1; border-radius: 12px; background: var(--cadre); color: var(--texte-cadre); box-shadow: 0 0 0 1px var(--ligne); user-select: none; overflow: hidden; }
 .echiquier .coord { display: grid; place-items: center; font-size: 2.9cqi; font-weight: 600; opacity: .8; }
 .case-e { position: relative; display: grid; place-items: center; cursor: pointer; }
@@ -74,7 +74,7 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
 .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .btn.or { border-color: var(--or); }
 
-.feuille { display: grid; grid-template-columns: 40px 1fr 1fr; gap: 2px 6px; max-height: 260px; overflow-y: auto; padding: 8px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--ligne); font-variant-numeric: tabular-nums; }
+.feuille { position: relative; display: grid; grid-template-columns: 40px 1fr 1fr; gap: 2px 6px; max-height: 260px; overflow-y: auto; padding: 8px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--ligne); font-variant-numeric: tabular-nums; }
 .feuille .num { color: var(--encre-douce); padding-top: 3px; }
 .coup { display: flex; align-items: center; gap: 4px; padding: 2px 6px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .coup:hover { background: var(--surface-2); }
@@ -107,23 +107,29 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
 .consigne-fleche { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, #2F7FD0 14%, var(--surface)); font-size: 14px; }
 .progres { font-size: 14px; color: var(--encre-douce); }
 
-/* analyse Stockfish : les 3 meilleures lignes de la position affichée (partie ou essai) */
-.analyse { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--ligne); }
-.analyse-tete { display: flex; align-items: center; gap: 10px; }
-.analyse-tete h2 { margin: 0; font-size: 16px; font-weight: 700; }
-.analyse-etat { margin-left: auto; font-size: 13px; color: var(--encre-douce); font-variant-numeric: tabular-nums; text-align: right; }
+/* analyse Stockfish, en petit au-dessus de l'échiquier : les 3 meilleures lignes de la position affichée (partie ou
+   essai), une ligne chacune, coupée au bord ; hauteur fixe, pour que l'échiquier ne bouge jamais */
+.analyse { align-self: center; width: min(100%, 560px); display: flex; flex-direction: column; gap: 4px; padding: 6px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--ligne); font-size: 13px; }
+.analyse-tete { display: flex; align-items: center; gap: 8px; height: 22px; }
+.analyse-tete b { font-weight: 700; }
+.analyse-etat { min-width: 7.5em; font-size: 12px; color: var(--encre-douce); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.switch.petit { width: 34px; height: 20px; }
+.switch.petit::after { top: 2px; left: 2px; width: 16px; height: 16px; }
+.switch.petit[aria-checked="true"]::after { transform: translateX(14px); }
 .analyse .switch[aria-checked="true"] { background: var(--accent); }
-.jauge { position: relative; height: 10px; border-radius: 999px; background: #2B303B; overflow: hidden; box-shadow: inset 0 0 0 1px var(--ligne); }
+.jauge { position: relative; flex: 1; height: 6px; border-radius: 999px; background: #2B303B; overflow: hidden; box-shadow: inset 0 0 0 1px var(--ligne); }
 .jauge i { position: absolute; inset: 0 auto 0 0; width: 50%; background: #F4F4EE; transition: width .4s; }
-.lignes-sf { display: flex; flex-direction: column; gap: 4px; min-height: 84px; }
-.ligne-sf { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: 8px; align-items: start; font-size: 14px; }
-.eval { padding: 2px 4px; border-radius: 6px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lignes-sf { display: flex; flex-direction: column; height: 66px; overflow: hidden; }
+.lignes-sf .discret { font-size: 13px; line-height: 22px; }
+.ligne-sf { display: flex; align-items: center; gap: 6px; height: 22px; white-space: nowrap; overflow: hidden; }
+.eval { flex: none; min-width: 3.9em; padding: 0 4px; border-radius: 5px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; line-height: 18px; }
 .eval.blanc { background: #F4F4EE; color: #1A1E27; box-shadow: inset 0 0 0 1px var(--ligne); }
 .eval.noir { background: #2B303B; color: #FFF; }
-.pv { display: flex; flex-wrap: wrap; line-height: 1.7; }
-.pv button { padding: 0 3px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.pv { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv button { padding: 0 2px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; }
 .pv button:hover { background: var(--surface-2); }
 .pv .n { color: var(--encre-douce); padding-left: 3px; }
+.aide-essai { margin: 0; text-align: center; font-size: 13px; }
 .essai { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, #2F7FD0 13%, var(--surface)); font-size: 14px; }
 .essai[hidden] { display: none; }
 .essai b { font-weight: 700; }
@@ -155,6 +161,10 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
 
   <div class="atelier">
     <div class="gauche">
+      <section class="analyse" id="analyse" aria-label="Analyse de Stockfish">
+        <div class="analyse-tete"><b>Stockfish</b><div class="jauge" id="sf-jauge" title="Avantage : blanc à gauche, noir à droite" aria-hidden="true"><i></i></div><span class="analyse-etat" id="sf-etat">Démarrage…</span><button type="button" class="switch petit" id="sf-marche" role="switch" aria-checked="true" aria-label="Analyse en temps réel" title="Analyse en temps réel"></button></div>
+        <div class="lignes-sf" id="sf-lignes" aria-live="polite"></div>
+      </section>
       <div class="plateau" id="plateau"><div id="echiquier"></div></div>
       <div class="navigation">
         <button class="btn" id="nav-debut" type="button" aria-label="Début de la partie" title="Début"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7Z"/></svg></button>
@@ -164,13 +174,8 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
         <button class="btn or" id="nav-moment-suiv" type="button" title="Coup à jouer suivant">à jouer ▶</button>
         <button class="btn" id="nav-fin" type="button" aria-label="Fin de la partie" title="Fin"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button>
       </div>
-      <section class="analyse" id="analyse" aria-label="Analyse de Stockfish">
-        <div class="analyse-tete"><h2>Stockfish</h2><span class="analyse-etat" id="sf-etat">Démarrage du moteur…</span><button type="button" class="switch" id="sf-marche" role="switch" aria-checked="true" aria-label="Analyse en temps réel" title="Analyse en temps réel"></button></div>
-        <div class="jauge" id="sf-jauge" title="Avantage : blanc à gauche, noir à droite" aria-hidden="true"><i></i></div>
-        <div class="lignes-sf" id="sf-lignes" aria-live="polite"></div>
-        <div class="essai" id="essai" hidden></div>
-        <p class="discret">Joue un coup sur l'échiquier (clique la pièce, puis sa case d'arrivée) pour tester une idée ; clique un coup d'une ligne pour la suivre jusque-là.</p>
-      </section>
+      <div class="essai" id="essai" hidden></div>
+      <p class="discret aide-essai">Pour tester une idée : clique une pièce, puis sa case d'arrivée, ou un coup d'une ligne de Stockfish.</p>
       <div class="feuille" id="feuille" aria-label="Coups de la partie"></div>
     </div>
 
@@ -356,7 +361,13 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
       h += `<span class="num">${i / 2 + 1}.</span>${cell(i)}${cell(i + 1)}`;
     }
     $('feuille').innerHTML = h;
-    const vu = $('feuille').querySelector('.vu'); if (vu) vu.scrollIntoView({ block: 'nearest' });
+    // (la feuille défile seule jusqu'au coup affiché ; la page ne bouge pas)
+    const f = $('feuille'), vu = f.querySelector('.vu');
+    if (vu) {
+      const haut = vu.offsetTop, bas = haut + vu.offsetHeight;
+      if (haut < f.scrollTop) f.scrollTop = haut - 8;
+      else if (bas > f.scrollTop + f.clientHeight) f.scrollTop = bas - f.clientHeight + 8;
+    }
     const n = Object.values(courant.moments).filter(m => m.texte && m.texte.trim()).length;
     const total = jeu.san.filter((_, k) => estChampion(k) && estMoment(k)).length;
     $('progres').textContent = `${nomCh()} contre ${nomAdv()}${jeu.p.a ? ', ' + jeu.p.a : ''} · ${total} coups à jouer pour l'enfant · ${n} commentaire${n > 1 ? 's' : ''} écrit${n > 1 ? 's' : ''}`;

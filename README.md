@@ -285,8 +285,9 @@ enregistrés dans la base de l'artefact, puis repris (style seulement) dans `out
 remplacent l'explication automatique, avec leurs flèches et leurs cases colorées, et décident des coups que l'enfant doit trouver. Un coup
 commenté mais pas « à jouer » est joué tout seul, puis la partie s'arrête pour montrer le commentaire. Dans la
 galerie, l'interrupteur « Commentées par le coach » ne montre que ces parties-là.
-Sous l'échiquier de l'atelier, **Stockfish** analyse en temps réel la position affichée : les 3 meilleures lignes
-(MultiPV 3, jusqu'à la profondeur 24), leur évaluation (côté blanc) et une jauge. On peut **tester des coups** : clic sur
+Au-dessus de l'échiquier de l'atelier, en petit, **Stockfish** analyse en temps réel la position affichée : les 3
+meilleures lignes (MultiPV 3, jusqu'à la profondeur 24, une ligne chacune), leur évaluation (côté blanc) et une jauge ;
+le bloc a une hauteur fixe et la feuille de partie défile seule : l'échiquier ne bouge pas quand on change de coup. On peut **tester des coups** : clic sur
 une pièce (ses cases possibles s'affichent), puis sur sa case d'arrivée ; cliquer un coup d'une ligne la joue jusque-là.
 L'essai s'affiche (« Essai après 12. Cf3 : … »), « Annuler » ou ← retire le dernier coup, « Revenir à la partie »
 le quitte (changer de coup dans la partie aussi). Interrupteur pour arrêter l'analyse (retenu : `coach.stockfish`).
