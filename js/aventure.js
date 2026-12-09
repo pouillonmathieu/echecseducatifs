@@ -100,7 +100,7 @@
         { id: 'dame-roi-1', jeu: 'roi', equipe: 'dames', niveau: 'facile' },
         { coffre: 'dame-c3' },
         { id: 'dame-rev-tours-2', jeu: 'tours', camp: 'fous', niveau: 'difficile', revision: true },
-        { id: 'dame-rev-crok', jeu: 'crok', pieces: ['tour', 'fou'], niveau: 'difficile', revision: true },
+        { id: 'dame-rev-crok', jeu: 'crok', pieces: ['tour', 'fou'], niveau: 'moyen', difficileApres: 2, revision: true },
         { id: 'dame-rev-roi-2', jeu: 'roi', equipe: 'tour-fous', niveau: 'difficile', revision: true },
         { coffre: 'dame-c4' },
         { id: 'dame-laby-3', jeu: 'labyrinthe', pieces: ['dame'], niveau: 'difficile' },
