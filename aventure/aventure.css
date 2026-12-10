@@ -112,6 +112,9 @@
 /* la jonction entre l'entrée et le fond, calculée par carte.js (raccorder) : un canvas posé dessus, sans fondu */
 .decor { --raccord: 70px; }
 .avec-decor .decor-milieu { margin-top: calc(-1 * var(--raccord)); }
+/* un milieu fait de blocs entiers empilés (carte.js, empiler) : sur de l'herbe neutre, chaque bloc fondu en haut et en bas */
+.decor-milieu.segments { display: flex; flex-direction: column; justify-content: space-evenly; box-sizing: border-box; padding: var(--raccord) 0 40px; }
+.segment { display: block; flex: none; width: 100%; object-fit: fill; -webkit-mask: linear-gradient(transparent, #000 16px, #000 calc(100% - 16px), transparent); mask: linear-gradient(transparent, #000 16px, #000 calc(100% - 16px), transparent); }
 .decor-raccord { position: absolute; left: 0; z-index: 2; width: 100%; height: var(--raccord); pointer-events: none; }
 .raccorde .decor-haut { -webkit-mask: none; mask: none; }
 .avec-decor .chemin { z-index: 1; padding-top: max(58px, var(--entree, 58px)); } /* (le premier arrêt sous la porte) */

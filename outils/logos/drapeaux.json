@@ -219,5 +219,29 @@
    "type": "banniere",
    "teinte": "bleu"
   }
+ ],
+ "drapeau-fou": [
+  {
+   "boite": [
+    80,
+    16,
+    347,
+    152
+   ],
+   "type": "flamme",
+   "teinte": "bleu"
+  }
+ ],
+ "chapelle": [
+  {
+   "boite": [
+    140,
+    0,
+    212,
+    40
+   ],
+   "type": "flamme",
+   "teinte": "bleu"
+  }
  ]
 }

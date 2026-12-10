@@ -16,7 +16,10 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 9, fou: 2 };
+  const DECORS = { tour: 9, fou: 3 };
+  // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
+  // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
+  const SEGMENTS = { fou: [779 / 1024, 574 / 1024] };
   // pour chaque décor : le haut du chemin (le premier arrêt juste sous la porte de l'entrée) et le bas du grand coffre
   // (au milieu de la place d'arrivée), en % de la largeur du chapitre, mesurés sur les images
   const PLACES = { tour: ['calc(27% - 24px)', 'calc(5% - 40px)'], fou: ['calc(34.5% - 24px)', 'calc(7.4% - 40px)'] };
@@ -25,6 +28,10 @@
   // celle du chapitre, comme le fond (une tour du fond fait environ 8 %, un arbre 10 %) ; x : sa place en % de la
   // largeur, au lieu d'en face de l'arrêt (pour un arrêt au milieu du chemin)
   const ELEMENTS = {
+    fou: [
+      { nom: 'drapeau-fou', arret: 2, largeur: 9, x: 36 }, { nom: 'chapelle', arret: 6, largeur: 17 },
+      { nom: 'cypres', arret: 10, largeur: 11 }, { nom: 'statue-fou', arret: 14, largeur: 12 },
+    ],
     tour: [
       { nom: 'drapeau-tour', arret: 2, largeur: 8 }, { nom: 'bosquet', arret: 4, largeur: 21, x: 76 },
       { nom: 'tour-de-guet', arret: 6, largeur: 17 }, { nom: 'drapeau-tour', arret: 10, largeur: 8 },
@@ -54,7 +61,7 @@
       return d ? `<div class="drapeaux-image" style="${ou}:0;aspect-ratio:${d.l}/${d.h}">${drapeaux(`${id}-${nom}`, DECORS[id])}</div>` : '';
     };
     return `<div class="decor" aria-hidden="true"><img class="decor-haut" src="${im('haut')}" alt="" draggable="false">
-      <div class="decor-milieu" style="background-image:url('${im('milieu')}')"></div>
+      <div class="decor-milieu${SEGMENTS[id] ? ' segments' : ''}" style="background-image:url('${im(SEGMENTS[id] ? 'herbe' : 'milieu')}')"></div>
       <img class="decor-bas" src="${im('bas')}" alt="" draggable="false">${calque('haut', 'top')}${calque('bas', 'bottom')}</div>`;
   };
   // le chemin serpente : décalage de chaque arrêt, en part de la demi-largeur
@@ -246,8 +253,36 @@
     } catch (err) { /* (pixels illisibles, image absente) : le fondu en CSS reste */ }
   }
 
+  // ---------- Le milieu fait de blocs entiers ----------
+  // Les blocs (alternés) sont empilés entiers, rien n'est coupé ; pour remplir exactement la place, on choisit combien
+  // en mettre et par lequel commencer, puis on les étire ou tasse d'au plus 10 %, et le reste (de l'herbe neutre, le fond
+  // de .decor-milieu) se répartit entre eux. En haut, la place de la jonction avec l'entrée (RACCORD px), en bas celle
+  // du fondu de l'arrivée (40 px), restent de l'herbe.
+  function empiler(sec) {
+    const m = sec.querySelector('.decor-milieu.segments'), r = SEGMENTS[sec.dataset.chapitre];
+    if (!m || !r) return;
+    const W = m.clientWidth, H = m.clientHeight - RACCORD - 40;
+    if (W <= 0 || H <= 0) return;
+    let mieux = null;
+    for (let debut = 0; debut < r.length; debut++) for (let n = 1; n <= 16; n++) {
+      const suite = Array.from({ length: n }, (_, i) => (debut + i) % r.length);
+      const S = suite.reduce((t, k) => t + r[k] * W, 0);
+      const e = Math.min(1.1, Math.max(0.9, H / S)), vide = H - e * S;
+      if (vide < -1) break; // (trop haut, même tassé : des blocs de plus n'y tiendront pas)
+      const cout = Math.abs(e - 1) + 1.5 * vide / H;
+      if (!mieux || cout < mieux.cout) mieux = { cout, suite, e };
+    }
+    if (!mieux) mieux = { suite: [0], e: H / (r[0] * W) };
+    const cle = `${mieux.suite.join(',')}|${mieux.e.toFixed(3)}|${W}`;
+    if (m.dataset.cle === cle) return;
+    m.dataset.cle = cle;
+    const v = DECORS[sec.dataset.chapitre];
+    m.innerHTML = mieux.suite.map((k) => `<img class="segment" src="${A.RACINE}aventure/decors/${sec.dataset.chapitre}-seg-${k + 1}.webp?v=${v}" style="height:${(r[k] * W * mieux.e).toFixed(1)}px" alt="" draggable="false">`).join('');
+  }
+
   // le tracé du chemin : une courbe qui passe par le centre de chaque arrêt ; en couleur jusqu'où on est arrivé
   function tracer() {
+    carte.querySelectorAll('.chapitre.avec-decor').forEach(empiler);
     carte.querySelectorAll('.chapitre.avec-decor').forEach(raccorder);
     const e = A.lire();
     carte.querySelectorAll('.chapitre').forEach((sec) => {

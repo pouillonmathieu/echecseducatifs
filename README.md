@@ -641,8 +641,12 @@ fenêtre de fin d'épreuve dans les jeux).
   porte) et le bas du grand coffre (au milieu de la place), en % de la largeur, mesurés sur ses images. Chapitres 1
   (la tour : château, remparts, étang) et 2 (le fou : abbaye, cloître, jardin des moines, puits ; `decor.py fou <porte>
   <cour> <cloître> <jardin> uniforme`, l'option `uniforme` égalisant l'éclairage de l'herbe des blocs du milieu, dont
-  la tache de soleil se voyait à chaque répétition). Les drapeaux bleus du fou : `"teinte": "bleu"` dans
-  `drapeaux.json`.
+  la tache de soleil se voyait à chaque répétition, et `segments`). **Avec `segments`**, le milieu n'est plus une bande
+  répétée (coupée n'importe où en haut, avec de grandes bandes d'herbe vide) : chaque bloc est recadré sur ses décors
+  (`<chapitre>-seg-<n>.webp`) et la carte (`empiler`) les empile entiers, alternés, en choisissant combien en mettre et par
+  lequel commencer, étirés ou tassés d'au plus 10 % ; le reste, de l'herbe neutre (`<chapitre>-herbe.webp`), se répartit
+  entre eux. La hauteur des blocs est dans `SEGMENTS`. Les drapeaux bleus du fou : `"teinte": "bleu"` dans
+  `drapeaux.json`. Décors du chapitre 2 : drapeau du fou, chapelle (son fanion flotte), cyprès, statue du fou.
 - **Les badges** (`js/badges.js`, `css/badges.css`) : un par chapitre (« Maître de la tour »…), gagné en ouvrant
   le grand coffre de la fin du chapitre (date dans `badgesLe`). Une fois les gains du coffre apparus, la cérémonie
   en plein écran : roulement de tambour pendant qu'une boule de lumière gonfle, éclair, le badge jaillit en tournant

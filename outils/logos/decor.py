@@ -9,7 +9,10 @@
 #  du haut de l'arrivée, quand ses décors du haut font doublon avec ceux du milieu ; haut-garde:<f> : on ne garde que la
 #  part f du haut de l'entrée, pour retirer ce qui est au bas (des haies dans les coins, qui se verraient dans le fondu) ;
 #  uniforme : l'éclairage de l'herbe des blocs du milieu est égalisé (une tache de soleil dans un coin se verrait à
-#  chaque répétition) : on retire ses variations très lentes, mesurées sur l'herbe seule)
+#  chaque répétition) : on retire ses variations très lentes, mesurées sur l'herbe seule ; segments : au lieu d'une bande
+#  répétée, chaque bloc du milieu est recadré sur ses décors (aventure/decors/<chapitre>-seg-<n>.webp) et la carte les
+#  empile entiers, un peu étirés ou tassés pour remplir le chapitre : rien n'est coupé au haut ni au bas, et il n'y a
+#  pas de grande bande d'herbe vide ; entre eux, de l'herbe neutre répétée (<chapitre>-herbe.webp))
 # Les blocs du milieu (carrés) sont mis bout à bout, et le dernier raccordé au premier : le milieu se répète sans couture,
 # même si les images d'origine ne se raccordent pas tout à fait. Chaque raccord est une découpe (sur 1/5 de la hauteur) :
 # pour chaque colonne, on passe d'une image à l'autre là où elles se ressemblent le plus, en suivant une ligne continue
@@ -21,8 +24,9 @@ import os, shutil, sys
 import numpy as np
 from PIL import Image
 
-args = [a for a in sys.argv[1:] if not a.startswith(('fin:', 'bas-coupe:', 'haut-garde:')) and a != 'uniforme']
+args = [a for a in sys.argv[1:] if not a.startswith(('fin:', 'bas-coupe:', 'haut-garde:')) and a not in ('uniforme', 'segments')]
 uniforme = 'uniforme' in sys.argv[1:]
+segments = 'segments' in sys.argv[1:]
 garde = next((float(a[11:]) for a in sys.argv[1:] if a.startswith('haut-garde:')), 1)
 coupe = next((float(a[10:]) for a in sys.argv[1:] if a.startswith('bas-coupe:')), 0)
 fin = next((float(a[4:]) for a in sys.argv[1:] if a.startswith('fin:')), None)
@@ -88,11 +92,35 @@ if fin is not None:  # (la bande se répète sans couture : on peut la faire tou
     H = blocs[0].shape[0]
     n = (len(blocs) - 1) * (H - h) + round(fin * H)
     bande = np.concatenate([bande[n:], bande[:n]])
-sorties = {
-    'milieu': Image.fromarray(bande.round().astype(np.uint8)),
+def lignes_decor(x):
+    # les lignes du bloc où les côtés (le quart gauche et le quart droit) ont des décors : plus de 2 % de pixels qui ne
+    # sont pas de l'herbe
+    r, g, b = x[..., 0], x[..., 1], x[..., 2]
+    # (l'herbe : verte, même claire et jaunie par le soleil, mais pas foncée comme un arbre ou une haie)
+    pas_herbe = ~((g - b > 45) & (g > r - 10)) | ((r + g + b) / 3 < 112)
+    w = x.shape[1] // 4
+    part = np.concatenate([pas_herbe[:, :w], pas_herbe[:, -w:]], axis=1).mean(axis=1)
+    return np.nonzero(ndimage.uniform_filter1d(part, 5) > 0.02)[0]
+sorties = {}
+if segments:
+    marge = 36
+    for k, x in enumerate(blocs, 1):
+        l = lignes_decor(x)
+        y0, y1 = max(0, l.min() - marge), min(x.shape[0], l.max() + 1 + marge)
+        sorties[f'seg-{k}'] = Image.fromarray(x[y0:y1].round().astype(np.uint8))
+        print(f'bloc {k} : lignes {y0} à {y1} gardées sur {x.shape[0]}')
+    # l'herbe neutre : le plus grand morceau sans décor en haut d'un bloc, raccordé à lui-même (il se répète)
+    x = max(blocs, key=lambda x: lignes_decor(x).min())
+    herbe = x[:max(64, lignes_decor(x).min() - marge)]
+    hh = herbe.shape[0] // 4
+    m = couture(herbe[-hh:], herbe[:hh])
+    sorties['herbe'] = Image.fromarray(np.concatenate([herbe[-hh:] * (1 - m) + herbe[:hh] * m, herbe[hh:-hh]]).round().astype(np.uint8))
+else:
+    sorties['milieu'] = Image.fromarray(bande.round().astype(np.uint8))
+sorties.update({
     'haut': (lambda x: Image.fromarray(x[:round(garde * x.shape[0])].round().astype(np.uint8)))(charger(haut, 1200)),
     'bas': Image.fromarray(charger(bas, 1200)[round(coupe * 1200 * Image.open(bas).size[1] / Image.open(bas).size[0]):].round().astype(np.uint8)),
-}
+})
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import drapeaux  # (les drapeaux du décor, animés à part)
 for nom, im in sorties.items():

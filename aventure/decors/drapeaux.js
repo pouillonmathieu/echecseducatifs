@@ -212,5 +212,33 @@ window.DRAPEAUX = {
     "h": 14.667
    }
   ]
+ },
+ "drapeau-fou": {
+  "l": 347,
+  "h": 400,
+  "drapeaux": [
+   {
+    "src": "drapeaux/drapeau-fou-1.webp",
+    "type": "flamme",
+    "x": 23.055,
+    "y": 6.75,
+    "l": 76.081,
+    "h": 29.0
+   }
+  ]
+ },
+ "chapelle": {
+  "l": 289,
+  "h": 400,
+  "drapeaux": [
+   {
+    "src": "drapeaux/chapelle-1.webp",
+    "type": "flamme",
+    "x": 49.135,
+    "y": 1.5,
+    "l": 20.761,
+    "h": 7.75
+   }
+  ]
  }
 };
