@@ -12,7 +12,8 @@
 #  chaque répétition) : on retire ses variations très lentes, mesurées sur l'herbe seule ; segments : au lieu d'une bande
 #  répétée, chaque bloc du milieu est recadré sur ses décors (aventure/decors/<chapitre>-seg-<n>.webp) et la carte les
 #  empile entiers, un peu étirés ou tassés pour remplir le chapitre : rien n'est coupé au haut ni au bas, et il n'y a
-#  pas de grande bande d'herbe vide ; entre eux, de l'herbe neutre répétée (<chapitre>-herbe.webp))
+#  pas de grande bande d'herbe vide ; entre eux, de l'herbe neutre répétée (<chapitre>-herbe.webp) ; l'outil écrit la
+#  hauteur et la grille des décors de chaque bloc, à recopier dans SEGMENTS)
 # Les blocs du milieu (carrés) sont mis bout à bout, et le dernier raccordé au premier : le milieu se répète sans couture,
 # même si les images d'origine ne se raccordent pas tout à fait. Chaque raccord est une découpe (sur 1/5 de la hauteur) :
 # pour chaque colonne, on passe d'une image à l'autre là où elles se ressemblent le plus, en suivant une ligne continue
@@ -104,16 +105,24 @@ def lignes_decor(x):
 sorties = {}
 if segments:
     marge = 36
+    grilles = []
     for k, x in enumerate(blocs, 1):
         l = lignes_decor(x)
         y0, y1 = max(0, l.min() - marge), min(x.shape[0], l.max() + 1 + marge)
         sorties[f'seg-{k}'] = Image.fromarray(x[y0:y1].round().astype(np.uint8))
+        # la grille des décors du bloc (16 colonnes, cases carrées) : la carte n'y pose pas ses éléments de décor
+        z = x[y0:y1]; r, g, b = z[..., 0], z[..., 1], z[..., 2]
+        occupe = ~((g - b > 45) & (g > r - 10)) | ((r + g + b) / 3 < 112)
+        c = z.shape[1] // 16
+        lignes = [''.join('1' if occupe[i:i + c, j:j + c].mean() > 0.12 else '0' for j in range(0, 16 * c, c)) for i in range(0, z.shape[0], c)]
+        grilles.append('/'.join(lignes))
         print(f'bloc {k} : lignes {y0} à {y1} gardées sur {x.shape[0]}')
     # l'herbe neutre : le plus grand morceau sans décor en haut d'un bloc, raccordé à lui-même (il se répète)
     x = max(blocs, key=lambda x: lignes_decor(x).min())
     herbe = x[:max(64, lignes_decor(x).min() - marge)]
     hh = herbe.shape[0] // 4
     m = couture(herbe[-hh:], herbe[:hh])
+    print('pour SEGMENTS (aventure/carte.js) :', ', '.join(f"{{ h: {o.size[1]} / 1024, grille: '{gr}' }}" for o, gr in zip([sorties[f'seg-{k}'] for k in range(1, len(blocs) + 1)], grilles)))
     sorties['herbe'] = Image.fromarray(np.concatenate([herbe[-hh:] * (1 - m) + herbe[:hh] * m, herbe[hh:-hh]]).round().astype(np.uint8))
 else:
     sorties['milieu'] = Image.fromarray(bande.round().astype(np.uint8))

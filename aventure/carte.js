@@ -16,10 +16,13 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 9, fou: 5 };
+  const DECORS = { tour: 9, fou: 6 };
   // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
   // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
-  const SEGMENTS = { fou: [779 / 1024, 574 / 1024] };
+  // (grille : les cases de 1/16 de la largeur où le bloc a des décors ; la carte n'y pose pas ses éléments)
+  const SEGMENTS = {
+    fou: [{ h: 779 / 1024, grille: '0000000000000000/0011000000000001/1111000000000101/1111000000000111/1111100000001111/1111100000001111/1111000000001111/1110000000000111/1110000000001111/0000000000001101/0000000000000111/0000000000000011/0000000000000000' }, { h: 574 / 1024, grille: '0000000000000100/0100000000001110/1110100000001110/1111100000001110/1111100000001111/1111000000000011/1110000000000111/0000000000000000/0000000000000000' }],
+  };
   // pour chaque décor : le haut du chemin (le premier arrêt juste sous la porte de l'entrée) et le bas du grand coffre
   // (au milieu de la place d'arrivée), en % de la largeur du chapitre, mesurés sur les images
   const PLACES = { tour: ['calc(27% - 24px)', 'calc(5% - 40px)'], fou: ['calc(34.5% - 24px)', 'calc(7.4% - 40px)'] };
@@ -33,9 +36,12 @@
   const ELEMENTS = {
     fou: [
       // (le fond de ce chapitre est dessiné plus gros que celui de la tour : un puits y fait 22 % de large et 27 % de
-      // haut, un cyprès 7 % × 25 %)
-      { nom: 'drapeau-fou', arret: 2, largeur: 15, x: 37 }, { nom: 'chapelle', arret: 6, largeur: 25 },
-      { nom: 'cypres', arret: 10, largeur: 15 }, { nom: 'statue-fou', arret: 14, largeur: 18 },
+      // haut, un cyprès 7 % × 25 % ; un élément qui tomberait sur un décor du fond est décalé, ou retiré : placer)
+      { nom: 'drapeau-fou', arret: 0, largeur: 15, x: 20, principal: true }, { nom: 'cypres', arret: 2, largeur: 19 },
+      { nom: 'cypres', arret: 4, largeur: 17, x: 76, miroir: true },
+      { nom: 'chapelle', arret: 6, largeur: 31, principal: true }, { nom: 'cypres', arret: 8, largeur: 17, x: 24, miroir: true },
+      { nom: 'cypres', arret: 10, largeur: 19 }, { nom: 'cypres', arret: 12, largeur: 17, x: 77, miroir: true },
+      { nom: 'statue-fou', arret: 14, largeur: 18, principal: true },
     ],
     tour: [
       { nom: 'drapeau-tour', arret: 2, largeur: 8 }, { nom: 'bosquet', arret: 4, largeur: 21, x: 76 },
@@ -164,8 +170,10 @@
         im.className = 'element-decor' + (el.miroir ? ' miroir' : '');
         im.setAttribute('aria-hidden', 'true');
         im.innerHTML = `<img src="${A.RACINE}aventure/decors/${el.nom}.webp?v=${DECORS[ch.id]}" alt="" draggable="false">${drapeaux(el.nom, DECORS[ch.id])}`;
+        im.querySelector('img').addEventListener('load', () => requestAnimationFrame(tracer), { once: true });
         im.dataset.arret = el.arret;
         if (el.x) im.dataset.x = el.x;
+        if (el.principal) im.dataset.principal = '1';
         im.style.width = `${el.largeur || 10}%`;
         chemin.appendChild(im);
       });
@@ -272,18 +280,49 @@
     let mieux = null;
     for (let debut = 0; debut < r.length; debut++) for (let n = 1; n <= 16; n++) {
       const suite = Array.from({ length: n }, (_, i) => (debut + i) % r.length);
-      const S = suite.reduce((t, k) => t + r[k] * W, 0);
+      const S = suite.reduce((t, k) => t + r[k].h * W, 0);
       const e = Math.min(1.1, Math.max(0.9, H / S)), vide = H - e * S;
       if (vide < -1) break; // (trop haut, même tassé : des blocs de plus n'y tiendront pas)
       const cout = Math.abs(e - 1) + 1.5 * vide / H;
       if (!mieux || cout < mieux.cout) mieux = { cout, suite, e };
     }
-    if (!mieux) mieux = { suite: [0], e: H / (r[0] * W) };
+    if (!mieux) mieux = { suite: [0], e: H / (r[0].h * W) };
     const cle = `${mieux.suite.join(',')}|${mieux.e.toFixed(3)}|${W}`;
     if (m.dataset.cle === cle) return;
     m.dataset.cle = cle;
     const v = DECORS[sec.dataset.chapitre];
-    m.innerHTML = mieux.suite.map((k) => `<img class="segment" src="${A.RACINE}aventure/decors/${sec.dataset.chapitre}-seg-${k + 1}.webp?v=${v}" style="height:${(r[k] * W * mieux.e).toFixed(1)}px" alt="" draggable="false">`).join('');
+    m.innerHTML = mieux.suite.map((k) => `<img class="segment" data-bloc="${k}" src="${A.RACINE}aventure/decors/${sec.dataset.chapitre}-seg-${k + 1}.webp?v=${v}" style="height:${(r[k].h * W * mieux.e).toFixed(1)}px" alt="" draggable="false">`).join('');
+  }
+
+  // Un élément de décor (son pied en x, y dans .chemin), sur un milieu fait de blocs : s'il tombe sur un décor du fond (la
+  // grille de son bloc, pour les 6 dixièmes du bas de l'élément), on le décale de côté, de plus en plus ;
+  // s'il n'y a pas de place, on le cache. Son pied reste aussi à l'écart des arrêts (pts) qui sont à sa hauteur (le haut
+  // de l'élément peut passer derrière un arrêt).
+  function placer(sec, el, x, y, pts) {
+    el.style.visibility = '';
+    const blocs = [...sec.querySelectorAll('.segment')], r = SEGMENTS[sec.dataset.chapitre];
+    const chemin = sec.querySelector('.chemin'), r0 = chemin.getBoundingClientRect();
+    const w = el.offsetWidth, h = el.offsetHeight || w;
+    const libre = (cx) => blocs.every((b) => {
+      const rb = b.getBoundingClientRect(), g = r[+b.dataset.bloc].grille.split('/');
+      const top = rb.top - r0.top, gauche = rb.left - r0.left;
+      const cw = rb.width / 16, chh = rb.height / g.length;
+      const x0 = cx - w * 0.45, x1 = cx + w * 0.45, y0 = y - h * 0.6, y1 = y;
+      for (let i = Math.max(0, Math.floor((y0 - top) / chh)); i < Math.min(g.length, Math.ceil((y1 - top) / chh)); i++) {
+        for (let j = Math.max(0, Math.floor((x0 - gauche) / cw)); j < Math.min(16, Math.ceil((x1 - gauche) / cw)); j++) if (g[i][j] === '1') return false;
+      }
+      return true;
+    });
+    const loinArret = (cx, haut) => cx - w / 2 > 4 && cx + w / 2 < r0.width - 4
+      && pts.every(([px, py]) => py < y - h * haut || py > y + 34 || Math.abs(cx - px) > w * 0.4 + 34);
+    const pas = r0.width * 0.03;
+    const essais = blocs.length ? [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5].map((k) => x + k * pas) : [x];
+    // (un élément principal, s'il ne trouve pas de place, se contente d'un pied à l'écart des arrêts, puis de sa place)
+    let cx = essais.find((c) => loinArret(c, 0.7) && libre(c));
+    if (cx === undefined && el.dataset.principal) cx = essais.find((c) => loinArret(c, 0.3) && libre(c)) ?? x;
+    if (cx === undefined) { el.style.visibility = 'hidden'; return; }
+    el.style.left = `${cx}px`;
+    el.style.top = `${y}px`;
   }
 
   // le tracé du chemin : une courbe qui passe par le centre de chaque arrêt ; en couleur jusqu'où on est arrivé
@@ -300,8 +339,7 @@
       chemin.querySelectorAll('.element-decor').forEach((im) => {
         const p = pts[+im.dataset.arret];
         if (!p) return;
-        im.style.left = im.dataset.x ? `${im.dataset.x}%` : `${r0.width - p[0]}px`;
-        im.style.top = `${p[1] + 24}px`;
+        placer(sec, im, im.dataset.x ? r0.width * im.dataset.x / 100 : r0.width - p[0], p[1] + 24, pts);
       });
       const svg = chemin.querySelector('.trace');
       svg.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);

@@ -647,7 +647,13 @@ fenêtre de fin d'épreuve dans les jeux).
   lequel commencer, étirés ou tassés d'au plus 10 % ; le reste, de l'herbe neutre (`<chapitre>-herbe.webp`), se répartit
   entre eux. La hauteur des blocs est dans `SEGMENTS`. Les drapeaux bleus du fou : `"teinte": "bleu"` dans
   `drapeaux.json`. Décors du chapitre 2 : drapeau du fou, chapelle (son fanion flotte), cyprès, statue du fou, à l'échelle de son
-  fond, dessiné plus gros que celui de la tour (un puits : 22 % de large, 27 % de haut ; un cyprès : 7 % × 25 %).
+  fond, dessiné plus gros que celui de la tour (un puits : 22 % de large, 27 % de haut ; un cyprès : 7 % × 25 %) ;
+  cyprès à plusieurs endroits. Sur un milieu fait de blocs, la carte (`placer`) ne pose pas un élément sur les décors du
+  fond : `decor.py` écrit la grille des cases occupées de chaque bloc (16 colonnes, dans `SEGMENTS`), et un élément dont
+  le bas tomberait dessus, ou dont le pied serait trop près d'un arrêt, est décalé de côté, sinon caché ; un élément
+  `principal` (chapelle, statue, drapeau) reste toujours, au besoin avec une règle plus souple. `element.py … sol:<f>`
+  efface peu à peu l'herbe peinte sous l'objet (à partir de la fraction f de sa hauteur), avec son contour et son
+  ombre : le pied se fond dans l'herbe de la carte (fait pour les décors du fou).
 - **Les badges** (`js/badges.js`, `css/badges.css`) : un par chapitre (« Maître de la tour »…), gagné en ouvrant
   le grand coffre de la fin du chapitre (date dans `badgesLe`). Une fois les gains du coffre apparus, la cérémonie
   en plein écran : roulement de tambour pendant qu'une boule de lumière gonfle, éclair, le badge jaillit en tournant
