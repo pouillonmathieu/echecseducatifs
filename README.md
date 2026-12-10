@@ -657,7 +657,10 @@ fenêtre de fin d'épreuve dans les jeux).
   rôle dans l'ordre de `ELEMENTS` (le cyprès y est trois fois ; les deux bords ne commencent pas au même ; jamais deux
   pareils à la suite ; un élément qui ne trouve pas de place sur 1,5 fois sa hauteur laisse passer le suivant), partout
   où il tient (contre le bord, ou un peu plus à l'intérieur), sans toucher les décors du fond, les arrêts, les autres
-  éléments, avec un peu d'herbe libre (5 % de la largeur) entre deux, un sur deux retourné. Sur un milieu fait de blocs, la carte (`placer`) ne pose pas un élément sur les décors du
+  éléments, avec un peu d'herbe libre entre deux, un sur deux retourné. Le chapitre 1 a aussi ses éléments `remplir`
+  (rochers, tonneau et caisse) : son milieu est une bande répétée, dont la grille des décors est dans `BANDES`
+  (`decor.py` l'écrit) ; comme ses bords sont déjà chargés, `REMPLIR` y demande une case libre tout autour de
+  l'élément et plus d'herbe entre deux (`ecart` : 20 % de la largeur, contre 5 % au chapitre 2). Sur un milieu fait de blocs, la carte (`placer`) ne pose pas un élément sur les décors du
   fond : `decor.py` écrit la grille des cases occupées de chaque bloc (16 colonnes, dans `SEGMENTS`), et un élément dont
   le bas tomberait dessus, ou dont le pied serait trop près d'un arrêt, est décalé de côté, sinon caché ; un élément
   `principal` (chapelle, statue, drapeau) reste toujours, au besoin avec une règle plus souple. `element.py … sol:<f>`

@@ -126,6 +126,12 @@ if segments:
     sorties['herbe'] = Image.fromarray(np.concatenate([herbe[-hh:] * (1 - m) + herbe[:hh] * m, herbe[hh:-hh]]).round().astype(np.uint8))
 else:
     sorties['milieu'] = Image.fromarray(bande.round().astype(np.uint8))
+    # la grille des décors de la bande (comme pour les blocs), pour BANDES (aventure/carte.js)
+    z = bande; r, g, b = z[..., 0], z[..., 1], z[..., 2]
+    occupe = ~((g - b > 45) & (g > r - 10)) | ((r + g + b) / 3 < 112)
+    c = z.shape[1] // 16
+    lignes = [''.join('1' if occupe[i:i + c, j:j + c].mean() > 0.12 else '0' for j in range(0, 16 * c, c)) for i in range(0, z.shape[0], c)]
+    print(f"pour BANDES (aventure/carte.js) : {{ h: {z.shape[0]} / {z.shape[1]}, grille: '{'/'.join(lignes)}' }}")
 sorties.update({
     'haut': (lambda x: Image.fromarray(x[:round(garde * x.shape[0])].round().astype(np.uint8)))(charger(haut, 1200)),
     'bas': Image.fromarray(charger(bas, 1200)[round(coupe * 1200 * Image.open(bas).size[1] / Image.open(bas).size[0]):].round().astype(np.uint8)),
