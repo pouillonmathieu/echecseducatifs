@@ -646,7 +646,8 @@ fenêtre de fin d'épreuve dans les jeux).
   (`<chapitre>-seg-<n>.webp`) et la carte (`empiler`) les empile entiers, alternés, en choisissant combien en mettre et par
   lequel commencer, étirés ou tassés d'au plus 10 % ; le reste, de l'herbe neutre (`<chapitre>-herbe.webp`), se répartit
   entre eux. La hauteur des blocs est dans `SEGMENTS`. Les drapeaux bleus du fou : `"teinte": "bleu"` dans
-  `drapeaux.json`. Décors du chapitre 2 : drapeau du fou, chapelle (son fanion flotte), cyprès, statue du fou.
+  `drapeaux.json`. Décors du chapitre 2 : drapeau du fou, chapelle (son fanion flotte), cyprès, statue du fou, à l'échelle de son
+  fond, dessiné plus gros que celui de la tour (un puits : 22 % de large, 27 % de haut ; un cyprès : 7 % × 25 %).
 - **Les badges** (`js/badges.js`, `css/badges.css`) : un par chapitre (« Maître de la tour »…), gagné en ouvrant
   le grand coffre de la fin du chapitre (date dans `badgesLe`). Une fois les gains du coffre apparus, la cérémonie
   en plein écran : roulement de tambour pendant qu'une boule de lumière gonfle, éclair, le badge jaillit en tournant

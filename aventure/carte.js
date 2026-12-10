@@ -16,7 +16,7 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 9, fou: 4 };
+  const DECORS = { tour: 9, fou: 5 };
   // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
   // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
   const SEGMENTS = { fou: [779 / 1024, 574 / 1024] };
@@ -32,8 +32,10 @@
   // largeur, au lieu d'en face de l'arrêt (pour un arrêt au milieu du chemin)
   const ELEMENTS = {
     fou: [
-      { nom: 'drapeau-fou', arret: 2, largeur: 9, x: 36 }, { nom: 'chapelle', arret: 6, largeur: 17 },
-      { nom: 'cypres', arret: 10, largeur: 11 }, { nom: 'statue-fou', arret: 14, largeur: 12 },
+      // (le fond de ce chapitre est dessiné plus gros que celui de la tour : un puits y fait 22 % de large et 27 % de
+      // haut, un cyprès 7 % × 25 %)
+      { nom: 'drapeau-fou', arret: 2, largeur: 15, x: 37 }, { nom: 'chapelle', arret: 6, largeur: 25 },
+      { nom: 'cypres', arret: 10, largeur: 15 }, { nom: 'statue-fou', arret: 14, largeur: 18 },
     ],
     tour: [
       { nom: 'drapeau-tour', arret: 2, largeur: 8 }, { nom: 'bosquet', arret: 4, largeur: 21, x: 76 },
