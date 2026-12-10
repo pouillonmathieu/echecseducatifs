@@ -40,6 +40,9 @@ les réglages sont gardés.
 - L'image de présentation du Play Store (1024 × 500) : `vitrine-1024x500.png`, l'illustration de l'aventure
   (`aventure/vignette.webp`) avec le nom et « Apprends les échecs en t'amusant ! ». Refaite avec
   `outils/logos/vitrine/` (`vitrine.html`, capturée par `node rendre.js` lancé dans ce dossier).
+- Les captures du Play Store (`captures-play/`) : 8 pour le téléphone (`tel-*.jpg`, 1080 × 1920) et 6 pour les
+  tablettes 7 et 10 pouces (`tab-*.jpg`, 2880 × 1620, en paysage), chaque écran dans un cadre vert avec une légende.
+  Refaites avec `outils/logos/vitrine/captures.js` puis `cadres.js` (mode d'emploi en tête des fichiers).
 
 ## Vérifications faites
 
