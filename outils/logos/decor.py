@@ -7,7 +7,9 @@
 #  s'arrête à la fraction f de la hauteur du dernier bloc : comme elle est calée en bas (au-dessus de l'arrivée), on
 #  choisit ainsi ce qui précède l'arrivée, pour ne pas y empiler les mêmes décors ; bas-coupe:<f> : on retire la part f
 #  du haut de l'arrivée, quand ses décors du haut font doublon avec ceux du milieu ; haut-garde:<f> : on ne garde que la
-#  part f du haut de l'entrée, pour retirer ce qui est au bas (des haies dans les coins, qui se verraient dans le fondu))
+#  part f du haut de l'entrée, pour retirer ce qui est au bas (des haies dans les coins, qui se verraient dans le fondu) ;
+#  uniforme : l'éclairage de l'herbe des blocs du milieu est égalisé (une tache de soleil dans un coin se verrait à
+#  chaque répétition) : on retire ses variations très lentes, mesurées sur l'herbe seule)
 # Les blocs du milieu (carrés) sont mis bout à bout, et le dernier raccordé au premier : le milieu se répète sans couture,
 # même si les images d'origine ne se raccordent pas tout à fait. Chaque raccord est une découpe (sur 1/5 de la hauteur) :
 # pour chaque colonne, on passe d'une image à l'autre là où elles se ressemblent le plus, en suivant une ligne continue
@@ -19,7 +21,8 @@ import os, shutil, sys
 import numpy as np
 from PIL import Image
 
-args = [a for a in sys.argv[1:] if not a.startswith(('fin:', 'bas-coupe:', 'haut-garde:'))]
+args = [a for a in sys.argv[1:] if not a.startswith(('fin:', 'bas-coupe:', 'haut-garde:')) and a != 'uniforme']
+uniforme = 'uniforme' in sys.argv[1:]
 garde = next((float(a[11:]) for a in sys.argv[1:] if a.startswith('haut-garde:')), 1)
 coupe = next((float(a[10:]) for a in sys.argv[1:] if a.startswith('bas-coupe:')), 0)
 fin = next((float(a[4:]) for a in sys.argv[1:] if a.startswith('fin:')), None)
@@ -64,6 +67,16 @@ def fondre(a, b, h):  # a puis b, le bas de a (h lignes) raccordé au haut de b
 
 L = 1024
 blocs = [charger(p, L) for p in milieux]
+if uniforme:
+    # la lumière lente de l'herbe (moyenne très floue, sur les pixels d'herbe seulement), ramenée à celle de tous les blocs
+    def lumiere(x):
+        r, g, b = x[..., 0], x[..., 1], x[..., 2]
+        herbe = ((g - r > 8) & (g - b > 40)).astype(float)
+        f = lambda a: ndimage.gaussian_filter(a, 45, mode='wrap')
+        return np.stack([f(x[..., c] * herbe) for c in range(3)], axis=2) / np.maximum(f(herbe), 1e-3)[..., None]
+    lum = [lumiere(x) for x in blocs]
+    cible = np.mean([l.mean(axis=(0, 1)) for l in lum], axis=0)
+    blocs = [np.clip(x - l + cible, 0, 255) for x, l in zip(blocs, lum)]
 h = round(blocs[0].shape[0] / 5)
 bande = blocs[0]
 for b in blocs[1:]:

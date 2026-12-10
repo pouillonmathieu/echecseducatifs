@@ -16,7 +16,10 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 9 };
+  const DECORS = { tour: 9, fou: 2 };
+  // pour chaque décor : le haut du chemin (le premier arrêt juste sous la porte de l'entrée) et le bas du grand coffre
+  // (au milieu de la place d'arrivée), en % de la largeur du chapitre, mesurés sur les images
+  const PLACES = { tour: ['calc(27% - 24px)', 'calc(5% - 40px)'], fou: ['calc(34.5% - 24px)', 'calc(7.4% - 40px)'] };
   // les éléments de décor (aventure/decors/<nom>.webp, outils/logos/element.py) posés à côté d'un arrêt (son numéro
   // dans le chapitre, coffres compris), du côté où le chemin laisse de la place : en face de l'arrêt ; largeur : en % de
   // celle du chapitre, comme le fond (une tour du fond fait environ 8 %, un arbre 10 %) ; x : sa place en % de la
@@ -101,7 +104,11 @@
       const badge = e.badges.includes(ch.id);
       const titre = EN ? ch.titre[1] : ch.titre[0];
       const pieces = ch.piece === 'tour-fou' ? piece('tour', 'blanc') + piece('fou', 'blanc') : piece(ch.piece, 'blanc');
-      if (DECORS[ch.id]) sec.classList.add('avec-decor');
+      if (DECORS[ch.id]) {
+        sec.classList.add('avec-decor');
+        sec.style.setProperty('--entree', PLACES[ch.id][0]);
+        sec.style.setProperty('--place', PLACES[ch.id][1]);
+      }
       sec.innerHTML = `${decor(ch.id)}<header class="bandeau-chapitre">
           <span class="ch-pieces">${pieces}</span>
           <span class="ch-titre"><small>${t('Chapitre', 'Chapter')} ${n + 1}</small><b>${titre}</b></span>

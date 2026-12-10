@@ -637,7 +637,12 @@ fenêtre de fin d'épreuve dans les jeux).
   l'autre, du mât vers la pointe : le vent souffle toujours vers la droite (rien ne bouge si le système demande moins
   d'animations). Le grand coffre de la
   fin est posé au milieu de la place d'arrivée, puis le
-  chapitre dans `DECORS` (`aventure/carte.js`). Pour l'instant : le chapitre 1.
+  chapitre dans `DECORS` (`aventure/carte.js`), avec dans `PLACES` le haut du chemin (le premier arrêt juste sous la
+  porte) et le bas du grand coffre (au milieu de la place), en % de la largeur, mesurés sur ses images. Chapitres 1
+  (la tour : château, remparts, étang) et 2 (le fou : abbaye, cloître, jardin des moines, puits ; `decor.py fou <porte>
+  <cour> <cloître> <jardin> uniforme`, l'option `uniforme` égalisant l'éclairage de l'herbe des blocs du milieu, dont
+  la tache de soleil se voyait à chaque répétition). Les drapeaux bleus du fou : `"teinte": "bleu"` dans
+  `drapeaux.json`.
 - **Les badges** (`js/badges.js`, `css/badges.css`) : un par chapitre (« Maître de la tour »…), gagné en ouvrant
   le grand coffre de la fin du chapitre (date dans `badgesLe`). Une fois les gains du coffre apparus, la cérémonie
   en plein écran : roulement de tambour pendant qu'une boule de lumière gonfle, éclair, le badge jaillit en tournant

@@ -120,5 +120,97 @@ window.DRAPEAUX = {
     "h": 9.25
    }
   ]
+ },
+ "fou-haut": {
+  "l": 1200,
+  "h": 600,
+  "drapeaux": [
+   {
+    "src": "drapeaux/fou-haut-1.webp",
+    "type": "flamme",
+    "x": 38.167,
+    "y": 8.833,
+    "l": 5.583,
+    "h": 6.0
+   },
+   {
+    "src": "drapeaux/fou-haut-2.webp",
+    "type": "flamme",
+    "x": 62.0,
+    "y": 8.833,
+    "l": 5.583,
+    "h": 6.0
+   },
+   {
+    "src": "drapeaux/fou-haut-3.webp",
+    "type": "banniere",
+    "x": 42.25,
+    "y": 49.0,
+    "l": 1.5,
+    "h": 11.333
+   },
+   {
+    "src": "drapeaux/fou-haut-4.webp",
+    "type": "banniere",
+    "x": 56.167,
+    "y": 49.0,
+    "l": 1.5,
+    "h": 11.5
+   }
+  ]
+ },
+ "fou-bas": {
+  "l": 1200,
+  "h": 600,
+  "drapeaux": [
+   {
+    "src": "drapeaux/fou-bas-1.webp",
+    "type": "banniere",
+    "x": 30.083,
+    "y": 62.167,
+    "l": 2.25,
+    "h": 13.833
+   },
+   {
+    "src": "drapeaux/fou-bas-2.webp",
+    "type": "banniere",
+    "x": 37.333,
+    "y": 46.0,
+    "l": 5.25,
+    "h": 19.667
+   },
+   {
+    "src": "drapeaux/fou-bas-3.webp",
+    "type": "banniere",
+    "x": 58.833,
+    "y": 48.5,
+    "l": 2.167,
+    "h": 13.333
+   },
+   {
+    "src": "drapeaux/fou-bas-4.webp",
+    "type": "banniere",
+    "x": 67.667,
+    "y": 62.167,
+    "l": 2.417,
+    "h": 13.833
+   },
+   {
+    "src": "drapeaux/fou-bas-5.webp",
+    "type": "banniere",
+    "x": 35.083,
+    "y": 81.333,
+    "l": 2.667,
+    "h": 14.667
+   },
+   {
+    "src": "drapeaux/fou-bas-6.webp",
+    "type": "banniere",
+    "x": 62.25,
+    "y": 81.167,
+    "l": 2.667,
+    "h": 14.667
+   }
+  ]
  }
 };

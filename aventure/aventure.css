@@ -114,7 +114,7 @@
 .avec-decor .decor-milieu { margin-top: calc(-1 * var(--raccord)); }
 .decor-raccord { position: absolute; left: 0; z-index: 2; width: 100%; height: var(--raccord); pointer-events: none; }
 .raccorde .decor-haut { -webkit-mask: none; mask: none; }
-.avec-decor .chemin { z-index: 1; padding-top: max(58px, calc(27% - 24px)); } /* (le premier arrêt sous la porte) */
+.avec-decor .chemin { z-index: 1; padding-top: max(58px, var(--entree, 58px)); } /* (le premier arrêt sous la porte) */
 /* les éléments de décor (carte.js, ELEMENTS) : leur pied à la hauteur de l'arrêt, en face de lui, sous les arrêts */
 .element-decor {
   position: absolute;
@@ -152,7 +152,7 @@
 @keyframes banniere { 0%, 100% { transform: translateX(calc(.1 * var(--a))); } 50% { transform: translateX(var(--a)); } }
 @media (prefers-reduced-motion: reduce) { .drapeau i { animation: none; } }
 /* le grand coffre de la fin : au milieu de la place d'arrivée (son bas un peu au-dessus du centre de la place) */
-.avec-decor .arret-coffre.grand { transform: none; margin-bottom: calc(5% - 40px); }
+.avec-decor .arret-coffre.grand { transform: none; margin-bottom: var(--place, 0px); }
 .avec-decor .mini-etoiles { padding: 2px 5px; border-radius: 8px; background: rgba(255, 255, 255, .8); }
 .avec-decor .trace-fond { stroke: rgba(255, 248, 225, .9); stroke-width: 8; }
 .avec-decor .trace-faite { stroke: color-mix(in srgb, var(--c) 80%, #fff); stroke-width: 10; }

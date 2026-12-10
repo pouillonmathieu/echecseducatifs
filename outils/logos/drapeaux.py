@@ -17,7 +17,7 @@ DOSSIER = os.path.join(RACINE, 'aventure', 'decors', 'drapeaux')
 JS = os.path.join(RACINE, 'aventure', 'decors', 'drapeaux.js')
 
 
-def _masque(rgb, alpha):
+def _masque(rgb, alpha, teinte='vert'):
     # la toile seule (pas le mât, la barre ni la pierre voisine, qui restent immobiles dans le fond) : ce qui est vert ou
     # doré (le liseré) et s'écarte nettement de la couleur du fond tout autour (la médiane du pourtour de la boîte :
     # herbe, pierre ; pour un élément détouré, le fond est transparent) ; ses trous (le blason) bouchés ; élargie d'1 px
@@ -29,9 +29,10 @@ def _masque(rgb, alpha):
         differe = alpha > 128
     else:
         differe = np.abs(rgb.astype(int) - np.median(bord, axis=0)).sum(axis=2) > 60
-    vert = (g - r > 6) & (g - b > 15)
+    # (teinte : la couleur de la toile, vert ou bleu ; pour une toile bleue, le vert de l'herbe n'est jamais pris)
+    toile = (b - r > 30) & (b - g > 5) if teinte == 'bleu' else (g - r > 6) & (g - b > 15)
     dore = (r >= g - 5) & (r - b > 70) & ((r + g + b) / 3 > 110)
-    m = differe & (vert | dore) & (alpha > 128)
+    m = (differe | (teinte == 'bleu')) & (toile | dore) & (alpha > 128)
     m = ndimage.binary_opening(m, iterations=1)
     lab, n = ndimage.label(ndimage.binary_closing(m, iterations=1))
     if not n:
@@ -66,7 +67,7 @@ def retirer(nom, im):
     for k, d in enumerate(liste, 1):
         x0, y0, x1, y1 = d['boite']
         zone = a[y0:y1, x0:x1]
-        m = _masque(zone[..., :3], zone[..., 3])
+        m = _masque(zone[..., :3], zone[..., 3], d.get('teinte', 'vert'))
         if m is None:
             print('pas de drapeau dans', nom, d['boite'])
             continue
