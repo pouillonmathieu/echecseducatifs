@@ -13,7 +13,9 @@
 #  répétée, chaque bloc du milieu est recadré sur ses décors (aventure/decors/<chapitre>-seg-<n>.webp) et la carte les
 #  empile entiers, un peu étirés ou tassés pour remplir le chapitre : rien n'est coupé au haut ni au bas, et il n'y a
 #  pas de grande bande d'herbe vide ; entre eux, de l'herbe neutre répétée (<chapitre>-herbe.webp) ; l'outil écrit la
-#  hauteur et la grille des décors de chaque bloc, à recopier dans SEGMENTS)
+#  hauteur et la grille des décors de chaque bloc, à recopier dans SEGMENTS ; herbe-bas:<f> : cette herbe neutre est
+#  prise dans la part f du haut de l'arrivée, quand les blocs n'ont pas assez d'herbe libre en haut : une bande trop
+#  courte, répétée, ferait des rayures)
 # Les blocs du milieu (carrés) sont mis bout à bout, et le dernier raccordé au premier : le milieu se répète sans couture,
 # même si les images d'origine ne se raccordent pas tout à fait. Chaque raccord est une découpe (sur 1/5 de la hauteur) :
 # pour chaque colonne, on passe d'une image à l'autre là où elles se ressemblent le plus, en suivant une ligne continue
@@ -25,7 +27,8 @@ import os, shutil, sys
 import numpy as np
 from PIL import Image
 
-args = [a for a in sys.argv[1:] if not a.startswith(('fin:', 'bas-coupe:', 'haut-garde:')) and a not in ('uniforme', 'segments')]
+args = [a for a in sys.argv[1:] if not a.startswith(('fin:', 'bas-coupe:', 'haut-garde:', 'herbe-bas:')) and a not in ('uniforme', 'segments')]
+herbe_bas = next((float(a[10:]) for a in sys.argv[1:] if a.startswith('herbe-bas:')), None)
 uniforme = 'uniforme' in sys.argv[1:]
 segments = 'segments' in sys.argv[1:]
 garde = next((float(a[11:]) for a in sys.argv[1:] if a.startswith('haut-garde:')), 1)
@@ -120,6 +123,14 @@ if segments:
     # l'herbe neutre : le plus grand morceau sans décor en haut d'un bloc, raccordé à lui-même (il se répète)
     x = max(blocs, key=lambda x: lignes_decor(x).min())
     herbe = x[:max(64, lignes_decor(x).min() - marge)]
+    if herbe_bas:  # (herbe-bas:<f> : la part f du haut de l'arrivée, une grande prairie vide, quand les blocs n'en ont pas)
+        y = charger(bas, 1024)
+        a = y[:round(herbe_bas * y.shape[0])]
+        # (suivie de sa copie retournée gauche-droite, raccordée par une découpe : le motif se répète deux fois moins)
+        b = a[:, ::-1]
+        q = a.shape[0] // 4
+        m = couture(a[-q:], b[:q])
+        herbe = np.concatenate([a[:-q], a[-q:] * (1 - m) + b[:q] * m, b[q:]])
     hh = herbe.shape[0] // 4
     m = couture(herbe[-hh:], herbe[:hh])
     print('pour SEGMENTS (aventure/carte.js) :', ', '.join(f"{{ h: {o.size[1]} / 1024, grille: '{gr}' }}" for o, gr in zip([sorties[f'seg-{k}'] for k in range(1, len(blocs) + 1)], grilles)))
