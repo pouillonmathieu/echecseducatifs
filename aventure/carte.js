@@ -16,7 +16,7 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 9, fou: 8 };
+  const DECORS = { tour: 9, fou: 9 };
   // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
   // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
   // (grille : les cases de 1/16 de la largeur où le bloc a des décors ; la carte n'y pose pas ses éléments)
@@ -40,8 +40,16 @@
       { nom: 'drapeau-fou', arret: 0, largeur: 15, x: 20, principal: true },
       { nom: 'chapelle', arret: 6, largeur: 31, principal: true },
       { nom: 'statue-fou', arret: 14, largeur: 18, principal: true },
-      // les cyprès : sur les deux bords, partout où le fond laisse de la place (remplir : leur hauteur / leur largeur)
+      // sur les deux bords, partout où le fond laisse de la place, à tour de rôle dans cet ordre (le cyprès revient plus
+      // souvent), jamais deux pareils à la suite sur un bord (remplir : leur hauteur / leur largeur)
       { nom: 'cypres', largeur: 16, remplir: 400 / 242 },
+      { nom: 'rosier', largeur: 13, remplir: 373 / 400 },
+      { nom: 'banc', largeur: 13, remplir: 269 / 400 },
+      { nom: 'cypres', largeur: 16, remplir: 400 / 242 },
+      { nom: 'ruches', largeur: 11, remplir: 400 / 389 },
+      { nom: 'rochers', largeur: 11, remplir: 252 / 400 },
+      { nom: 'cypres', largeur: 16, remplir: 400 / 242 },
+      { nom: 'tonneau', largeur: 11, remplir: 315 / 400 },
     ],
     tour: [
       { nom: 'drapeau-tour', arret: 2, largeur: 8 }, { nom: 'bosquet', arret: 4, largeur: 21, x: 76 },
@@ -327,7 +335,8 @@
 
   // Les éléments qui remplissent les bords (remplir) : de haut en bas du milieu, sur chaque bord, un élément partout où
   // il tient (contre le bord, ou un peu plus à l'intérieur), sans toucher les décors du fond, les arrêts, les autres
-  // éléments, ni le précédent du même bord ; un sur deux est retourné
+  // éléments, ni ceux déjà posés ; ils viennent à tour de rôle dans l'ordre de ELEMENTS (les deux bords ne commencent
+  // pas au même), jamais deux pareils à la suite sur un bord ; un sur deux est retourné
   function remplirBords(sec, pts) {
     const chemin = sec.querySelector('.chemin');
     chemin.querySelectorAll('.element-decor.remplissage').forEach((e) => e.remove());
@@ -347,28 +356,39 @@
       }
       return true;
     });
+    const taille = (regle) => { const w = r0.width * regle.largeur / 100; return [w, w * regle.remplir]; };
+    const haut = rm.top - r0.top + RACCORD, bas = rm.bottom - r0.top - 40;
+    const poses = []; // [gauche, haut, droite, bas] des éléments déjà posés (leur bas 85 % : ils se chevauchent un peu)
     let n = 0;
-    for (const regle of regles) {
-      const w = r0.width * regle.largeur / 100, h = w * regle.remplir;
-      for (const bord of ['g', 'd']) {
-        let dernier = -Infinity;
-        for (let y = rm.top - r0.top + RACCORD + h * 0.6; y <= rm.bottom - r0.top - 40; y += 12) {
-          if (y - dernier < h * 0.95) continue;
-          const cx = Array.from({ length: 7 }, (_, k) => (bord === 'g' ? w * 0.25 + k * pas : r0.width - w * 0.25 - k * pas)).find((c) =>
-            libre(c, y, w, h)
-            && pts.every(([px, py]) => py < y - h * 0.7 || py > y + 34 || Math.abs(c - px) > w * 0.4 + 34)
-            && boites.every(([a, b, c2, d]) => c + w * 0.45 < a || c - w * 0.45 > c2 || y < b + (d - b) * 0.4 || y - h * 0.6 > d));
-          if (cx === undefined) continue;
-          const el = document.createElement('div');
-          el.className = `element-decor remplissage${n++ % 2 ? ' miroir' : ''}`;
-          el.setAttribute('aria-hidden', 'true');
-          el.style.cssText = `width:${regle.largeur}%;left:${cx}px;top:${y}px`;
-          el.innerHTML = `<img src="${A.RACINE}aventure/decors/${regle.nom}.webp?v=${DECORS[sec.dataset.chapitre]}" alt="" draggable="false">`;
-          chemin.appendChild(el);
-          dernier = y;
-        }
+    const ecart = r0.width * 0.05; // de l'herbe libre entre deux éléments
+    ['g', 'd'].forEach((bord, ib) => {
+      // l'élément attendu ; s'il ne trouve pas de place sur 1,5 fois sa hauteur, on passe au suivant
+      let suivant = ib ? Math.floor(regles.length / 2) : 0, precedent = null, depuis = null;
+      for (let y = haut + Math.min(...regles.map((rg) => taille(rg)[1])) * 0.6; y <= bas; y += 12) {
+        let regle = regles[suivant];
+        if (regle.nom === precedent) { suivant = (suivant + 1) % regles.length; regle = regles[suivant]; }
+        const [w, h] = taille(regle);
+        if (depuis === null) depuis = y;
+        if (y - depuis > h * 1.5) { suivant = (suivant + 1) % regles.length; depuis = null; y -= 12; continue; }
+        if (y - h * 0.6 < haut) continue;
+        const cx = Array.from({ length: 7 }, (_, k) => (bord === 'g' ? w * 0.25 + k * pas : r0.width - w * 0.25 - k * pas)).find((c) =>
+          libre(c, y, w, h)
+          && pts.every(([px, py]) => py < y - h * 0.7 || py > y + 34 || Math.abs(c - px) > w * 0.4 + 34)
+          && boites.every(([a, b, c2, d]) => c + w * 0.45 < a || c - w * 0.45 > c2 || y < b + (d - b) * 0.4 || y - h * 0.6 > d)
+          && poses.every(([a, b, c2, d]) => c + w * 0.42 + ecart < a || c - w * 0.42 - ecart > c2 || y - h * 0.85 > d + ecart || y + ecart < b));
+        if (cx === undefined) continue;
+        const el = document.createElement('div');
+        el.className = `element-decor remplissage${n++ % 2 ? ' miroir' : ''}`;
+        el.setAttribute('aria-hidden', 'true');
+        el.style.cssText = `width:${regle.largeur}%;left:${cx}px;top:${y}px`;
+        el.innerHTML = `<img src="${A.RACINE}aventure/decors/${regle.nom}.webp?v=${DECORS[sec.dataset.chapitre]}" alt="" draggable="false">`;
+        chemin.appendChild(el);
+        poses.push([cx - w * 0.42, y - h * 0.85, cx + w * 0.42, y]);
+        precedent = regle.nom;
+        suivant = (suivant + 1) % regles.length;
+        depuis = null;
       }
-    }
+    });
   }
 
   // le tracé du chemin : une courbe qui passe par le centre de chaque arrêt ; en couleur jusqu'où on est arrivé

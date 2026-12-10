@@ -652,9 +652,12 @@ fenêtre de fin d'épreuve dans les jeux).
   entre eux. La hauteur des blocs est dans `SEGMENTS`. Les drapeaux bleus du fou : `"teinte": "bleu"` dans
   `drapeaux.json`. Décors du chapitre 2 : drapeau du fou, chapelle (son fanion flotte), cyprès, statue du fou, à l'échelle de son
   fond, dessiné plus gros que celui de la tour (un puits : 22 % de large, 27 % de haut ; un cyprès : 7 % × 25 %) ;
-  cyprès sur les bords : un élément `remplir` (sa hauteur / sa largeur) est planté par la carte (`remplirBords`) de
-  haut en bas de chaque bord, partout où il tient (contre le bord, ou un peu plus à l'intérieur), sans toucher les
-  décors du fond, les arrêts, les autres éléments ni le précédent, un sur deux retourné. Sur un milieu fait de blocs, la carte (`placer`) ne pose pas un élément sur les décors du
+  sur les bords, des éléments `remplir` (leur hauteur / leur largeur) : cyprès, rosier, banc de pierre, ruches,
+  rochers, tonneau et caisse de pommes. La carte (`remplirBords`) les plante de haut en bas de chaque bord, à tour de
+  rôle dans l'ordre de `ELEMENTS` (le cyprès y est trois fois ; les deux bords ne commencent pas au même ; jamais deux
+  pareils à la suite ; un élément qui ne trouve pas de place sur 1,5 fois sa hauteur laisse passer le suivant), partout
+  où il tient (contre le bord, ou un peu plus à l'intérieur), sans toucher les décors du fond, les arrêts, les autres
+  éléments, avec un peu d'herbe libre (5 % de la largeur) entre deux, un sur deux retourné. Sur un milieu fait de blocs, la carte (`placer`) ne pose pas un élément sur les décors du
   fond : `decor.py` écrit la grille des cases occupées de chaque bloc (16 colonnes, dans `SEGMENTS`), et un élément dont
   le bas tomberait dessus, ou dont le pied serait trop près d'un arrêt, est décalé de côté, sinon caché ; un élément
   `principal` (chapelle, statue, drapeau) reste toujours, au besoin avec une règle plus souple. `element.py … sol:<f>`
