@@ -656,7 +656,7 @@ fenêtre de fin d'épreuve dans les jeux).
   la largeur), les ruches fixes en bas à droite, la chapelle (40 % de large, décalée à droite : `x`). Sur grand écran
   (chemin de 560 px et plus, où la carte a toujours sa largeur maximale), un élément fixe peut avoir une autre place,
   `large: { arret, x, dy }` (`x: 0` : en face de l'arrêt) : la chapelle y reprend sa première place, en face de son
-  arrêt, plus bas (`dy: 16`), entre le chemin et les cyprès du fond. `placer` marque `data-repli` un élément principal posé avec la règle souple ; sur les bords,
+  arrêt, plus bas (`dy: 22`), entre le chemin et les cyprès du fond. `placer` marque `data-repli` un élément principal posé avec la règle souple ; sur les bords,
   des éléments `remplir` (leur hauteur / leur largeur) : cyprès (23 % de large), rosier (22 %), tonneau et caisse de
   pommes (pas de rochers : ils jureraient avec ceux du fond ; `miroir: true` : toujours retourné, pour suivre la
   perspective du fond, comme les bancs et les ruches ; les autres le sont un sur deux). Ruches détourées avec `element.py … trous:300` : le sol et l'ombre
