@@ -36,6 +36,7 @@
   // de la largeur) ; marge, les cases libres exigées autour d'un élément (le fond du chapitre 1 a des bords déjà chargés :
   // ses éléments ne vont que dans l'herbe bien dégagée) ; min : l'écart au moins, en pixels (sur téléphone) ; pas,
   // jusqu'où ils peuvent s'avancer vers le milieu (par 3 %)
+  const LARGE = 560; // (au-delà, la carte a sa largeur maximale : un élément peut y avoir une autre place, large)
   const REMPLIR = { tour: { ecart: 0.28, min: 120, marge: 0, pas: 11 }, fou: { ecart: 0.03, min: 0, marge: 0, pas: 11 } };
   // les éléments de décor (aventure/decors/<nom>.webp, outils/logos/element.py) posés à côté d'un arrêt (son numéro
   // dans le chapitre, coffres compris), du côté où le chemin laisse de la place : en face de l'arrêt ; largeur : en % de
@@ -46,11 +47,11 @@
       // (le fond de ce chapitre est dessiné plus gros que celui de la tour : un puits y fait 22 % de large et 27 % de
       // haut, un cyprès 7 % × 25 % ; un élément qui tomberait sur un décor du fond est décalé, ou retiré : placer)
       { nom: 'drapeau-fou', arret: 0, largeur: 15, x: 20, principal: true },
-      { nom: 'chapelle', arret: 6, largeur: 40, x: 74, principal: true },
+      { nom: 'chapelle', arret: 6, largeur: 40, x: 74, large: { arret: 3, x: 25 }, principal: true },
       { nom: 'statue-fou', arret: 14, largeur: 18, principal: true },
       // deux bancs fixes (retournés, pour suivre la perspective du fond) : en haut, et en bas, à gauche, face à la statue
       // (dy : un décalage vers le bas, en % de la largeur, si besoin)
-      { nom: 'banc', arret: 1, largeur: 19, miroir: true },
+      { nom: 'banc', arret: 1, largeur: 19, miroir: true, large: { arret: 4, x: 72 } },
       { nom: 'banc', arret: 14, largeur: 19, x: 13, miroir: true, principal: true },
       // les ruches : en bas à droite
       { nom: 'ruches', arret: 13, largeur: 16, x: 84, miroir: true, principal: true },
@@ -208,6 +209,7 @@
         if (el.x) im.dataset.x = el.x;
         if (el.dy) im.dataset.dy = el.dy;
         if (el.principal) im.dataset.principal = '1';
+        if (el.large) im.dataset.large = JSON.stringify(el.large);
         im.style.width = `${el.largeur || 10}%`;
         chemin.appendChild(im);
       });
@@ -353,7 +355,7 @@
     const essais = blocs.length ? [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5].map((k) => x + k * pas) : [x];
     // (un élément principal, s'il ne trouve pas de place, se contente d'un pied à l'écart des arrêts, puis de sa place)
     let cx = essais.find((c) => loinArret(c, 0.7) && libre(c));
-    if (cx === undefined && el.dataset.principal) cx = essais.find((c) => loinArret(c, 0.3) && libre(c)) ?? x;
+    if (cx === undefined && el.dataset.principal) { cx = essais.find((c) => loinArret(c, 0.3) && libre(c)) ?? x; el.dataset.repli = '1'; } else delete el.dataset.repli;
     if (cx === undefined) { el.style.visibility = 'hidden'; return; }
     el.style.left = `${cx}px`;
     el.style.top = `${y}px`;
@@ -437,10 +439,12 @@
       const arrets = [...chemin.querySelectorAll('.arret')];
       const pts = arrets.map((b) => { const r = b.querySelector('.rond').getBoundingClientRect(); return [r.left + r.width / 2 - r0.left, r.top + r.height / 2 - r0.top]; });
       // les éléments de décor : en face de leur arrêt (symétrique par rapport au milieu), posés à sa hauteur
-      chemin.querySelectorAll('.element-decor').forEach((im) => {
-        const p = pts[+im.dataset.arret];
+      chemin.querySelectorAll('.element-decor:not(.remplissage)').forEach((im) => {
+        // (large : une autre place sur grand écran, où la carte a toujours la même largeur)
+        const o = { ...im.dataset, ...(im.dataset.large && r0.width >= LARGE ? JSON.parse(im.dataset.large) : {}) };
+        const p = pts[+o.arret];
         if (!p) return;
-        placer(sec, im, im.dataset.x ? r0.width * im.dataset.x / 100 : r0.width - p[0], p[1] + 24 + r0.width * (+im.dataset.dy || 0) / 100, pts);
+        placer(sec, im, o.x ? r0.width * o.x / 100 : r0.width - p[0], p[1] + 24 + r0.width * (+o.dy || 0) / 100, pts);
       });
       remplirBords(sec, pts);
       // le plus bas devant : les éléments de décor sont rangés de haut en bas (ils ont tous le même z-index, c'est leur
