@@ -1,9 +1,10 @@
 // Les captures du Play Store, étape 1 : les écrans bruts, avec une progression d’exemple (chapitre 1 fini, chapitre 2
 // commencé). Serveur local sur le port 8765 à la racine du dépôt, puis, dans un dossier de travail :
-//   node captures.js 393 760 3 tel3      (téléphone)      node captures.js 1180 820 2 tabp      (tablette, paysage)
+//   [LANGUE=en] node captures.js 393 760 3 tel3      (téléphone)      node captures.js 1180 820 2 tabp      (tablette, paysage)
 // puis node cadres.js (même dossier).
 const { chromium } = require('playwright');
 const [W, H, DSF, dossier] = [+process.argv[2], +process.argv[3], +process.argv[4], process.argv[5]];
+const LANGUE = process.env.LANGUE === 'en' ? 'en/' : ''; // LANGUE=en : les pages anglaises
 const etat = {
   etapes: {}, coffres: [], xp: 1840, pieces: 37, booster: null, badges: ['tour'], badgesLe: { tour: Date.now() - 86400000 },
   tutos: ['crok', 'labyrinthe', 'roi', 'mots', 'tours', 'lecon', 'mat1', 'aveugle', 'cases', 'notation', 'joue'],
@@ -39,7 +40,7 @@ const PAGES = [
   const err = []; p.on('pageerror', (x) => err.push(x.message));
   for (const [nom, u] of PAGES) {
     if (process.argv[6] && !process.argv[6].split(',').includes(nom)) continue;
-    await p.goto('http://localhost:8765/' + u, { waitUntil: 'networkidle' });
+    await p.goto('http://localhost:8765/' + LANGUE + u, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(1800);
     await p.screenshot({ path: `${dossier}/${nom}.png` });

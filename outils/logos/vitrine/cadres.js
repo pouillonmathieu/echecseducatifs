@@ -1,6 +1,6 @@
 // Les captures du Play Store, étape 2 : chaque écran dans un cadre vert avec sa légende (final/tel-N-nom.png en
 // 1080 × 1920, final/tab-N-nom.png en 2880 × 1620). Lancé dans le dossier où captures.js a rangé tel3/ et tabp/ ;
-// les JPEG de android/captures-play/ en sont tirés (qualité 92).
+// les JPEG de android/captures-play/ en sont tirés (qualité 92). LANGUE=en : version anglaise (pages en/).
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
@@ -14,7 +14,19 @@ const TEL = [
   ['mat1', 'Repère le mat en un coup'],
   ['succes', 'Gagne des coffres et des badges'],
 ];
-const TAB = [TEL[0], TEL[1], TEL[2], TEL[3], TEL[4], TEL[5]];
+const TEL_EN = [
+  ['carte', 'An adventure full of surprises'],
+  ['lecon', "Animated lessons, read aloud by Pom'"],
+  ['crok', 'Chomp all the apples!'],
+  ['laby', 'Find the shortest path'],
+  ['roi', 'Catch the king!'],
+  ['accueil', '15 mini-games to practise'],
+  ['mat1', 'Spot the mate in one'],
+  ['succes', 'Win chests and badges'],
+];
+const EN = process.env.LANGUE === 'en'; // LANGUE=en : légendes anglaises, fichiers final/en-…
+const LISTE = EN ? TEL_EN : TEL;
+const TAB = LISTE.slice(0, 6);
 const css = `
 html,body{margin:0}
 .f{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 20% 0%,#3fa86e 0%,#2F8F5B 45%,#1f6b43 100%);font-family:Grandstander,sans-serif}
@@ -36,14 +48,14 @@ html,body{margin:0}
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1500, height: 1000 }, deviceScaleFactor: 2 });
-  for (const [type, liste, dossier] of [['tel', TEL, 'tel3'], ['tab', TAB, 'tabp']]) {
+  for (const [type, liste, dossier] of [['tel', LISTE, 'tel3'], ['tab', TAB, 'tabp']]) {
     let n = 0;
     for (const [nom, leg] of liste) {
       n++;
       await p.setContent(`<html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@900&display=swap"><style>${css}</style></head>
         <body><div class="f ${type}"><div class="leg">${leg}</div><div class="app"><img src="data:image/png;base64,${fs.readFileSync(`${dossier}/${nom}.png`).toString('base64')}"></div></div></body></html>`, { waitUntil: 'networkidle' });
       await p.evaluate(() => document.fonts.ready);
-      await p.locator('.f').screenshot({ path: `final/${type}-${n}-${nom}.png` });
+      await p.locator('.f').screenshot({ path: `final/${EN ? 'en-' : ''}${type}-${n}-${nom}.png` });
     }
   }
   await b.close();

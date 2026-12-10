@@ -42,7 +42,10 @@ les réglages sont gardés.
   `outils/logos/vitrine/` (`vitrine.html`, capturée par `node rendre.js` lancé dans ce dossier).
 - Les captures du Play Store (`captures-play/`) : 8 pour le téléphone (`tel-*.jpg`, 1080 × 1920) et 6 pour les
   tablettes 7 et 10 pouces (`tab-*.jpg`, 2880 × 1620, en paysage), chaque écran dans un cadre vert avec une légende.
-  Refaites avec `outils/logos/vitrine/captures.js` puis `cadres.js` (mode d'emploi en tête des fichiers).
+  Version anglaise : `en-tel-*.jpg`, `en-tab-*.jpg` et `vitrine-1024x500-en.png` (`LANGUE=en` pour les scripts,
+  `node rendre.js en` pour l'image de présentation). Refaites avec `outils/logos/vitrine/captures.js` puis `cadres.js`
+  (mode d'emploi en tête des fichiers).
+- Les textes de la fiche (descriptions courte et complète, français et anglais) : `fiche-play.md`.
 
 ## Vérifications faites
 
