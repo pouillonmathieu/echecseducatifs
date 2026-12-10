@@ -645,7 +645,11 @@ fenêtre de fin d'épreuve dans les jeux).
   porte) et le bas du grand coffre (au milieu de la place), en % de la largeur, mesurés sur ses images. Chapitres 1
   (la tour : château, remparts, étang) et 2 (le fou : abbaye, cloître, jardin des moines, puits ; `decor.py fou <porte>
   <cour> <cloître> <jardin> uniforme`, l'option `uniforme` égalisant l'éclairage de l'herbe des blocs du milieu, dont
-  la tache de soleil se voyait à chaque répétition, et `segments`). **Avec `segments`**, le milieu n'est plus une bande
+  la tache de soleil se voyait à chaque répétition, et `segments`) et 3 (tours et fous : la vallée de l'alliance,
+  palissade entre une tour et un clocher de fou, camp d'entraînement, verger, moulin ; `decor.py tours-fous <porte>
+  <place> <camp> <verger> uniforme segments` ; drapeaux violets, `"teinte": "violet"` : la toile violette, refermée et
+  élargie de 6 px pour son liseré doré, plus ce qui, tout près, se distingue du fond, comme les pointes du contour des
+  fanions). **Avec `segments`**, le milieu n'est plus une bande
   répétée (coupée n'importe où en haut, avec de grandes bandes d'herbe vide) : chaque bloc est recadré sur ses décors
   (`<chapitre>-seg-<n>.webp`) et la carte (`empiler`) les empile entiers, alternés, en choisissant combien en mettre et par
   lequel commencer, étirés ou tassés d'au plus 10 % ; le reste, de l'herbe neutre (`<chapitre>-herbe.webp`), se répartit

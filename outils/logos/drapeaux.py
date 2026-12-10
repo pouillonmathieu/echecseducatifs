@@ -29,15 +29,24 @@ def _masque(rgb, alpha, teinte='vert'):
         differe = alpha > 128
     else:
         differe = np.abs(rgb.astype(int) - np.median(bord, axis=0)).sum(axis=2) > 60
-    # (teinte : la couleur de la toile, vert ou bleu ; pour une toile bleue, le vert de l'herbe n'est jamais pris)
-    toile = (b - r > 30) & (b - g > 5) if teinte == 'bleu' else (g - r > 6) & (g - b > 15)
+    # (teinte : la couleur de la toile, vert, bleu ou violet ; pour une toile bleue ou violette, le vert de l'herbe n'est
+    # jamais pris)
+    if teinte == 'bleu':
+        toile = (b - r > 30) & (b - g > 5)
+    elif teinte == 'violet':
+        toile = (r - g > 12) & (b - g > 30)
+    else:
+        toile = (g - r > 6) & (g - b > 15)
     dore = (r >= g - 5) & (r - b > 70) & ((r + g + b) / 3 > 110)
     # (pour une toile bleue : le bleu, refermé (les blasons et les plis bouchés) puis élargi de 3 px pour son liseré beige et
     # son contour ; jamais l'herbe jaunie par le soleil autour, qui faisait une aura)
-    if teinte == 'bleu':
+    if teinte in ('bleu', 'violet'):
         m = toile & (alpha > 128)
         m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=3))
-        m = ndimage.binary_dilation(m, iterations=3) & (alpha > 128)
+        # (le violet a un liseré doré plus large et un contour plus épais : 6 px)
+        m = ndimage.binary_dilation(m, iterations=6 if teinte == 'violet' else 3) & (alpha > 128)
+        if teinte == 'violet':  # (et, tout près, ce qui se distingue du fond : les pointes du contour des fanions)
+            m |= differe & ndimage.binary_dilation(m, iterations=8) & (alpha > 128)
         lab, n = ndimage.label(m)
         if not n:
             return None

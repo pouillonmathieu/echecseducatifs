@@ -254,5 +254,81 @@ window.DRAPEAUX = {
     "h": 7.527
    }
   ]
+ },
+ "tours-fous-haut": {
+  "l": 1200,
+  "h": 600,
+  "drapeaux": [
+   {
+    "src": "drapeaux/tours-fous-haut-1.webp",
+    "type": "flamme",
+    "x": 34.083,
+    "y": 7.333,
+    "l": 8.583,
+    "h": 8.833
+   },
+   {
+    "src": "drapeaux/tours-fous-haut-2.webp",
+    "type": "flamme",
+    "x": 66.0,
+    "y": 5.333,
+    "l": 8.583,
+    "h": 8.833
+   }
+  ]
+ },
+ "tours-fous-bas": {
+  "l": 1200,
+  "h": 600,
+  "drapeaux": [
+   {
+    "src": "drapeaux/tours-fous-bas-1.webp",
+    "type": "banniere",
+    "x": 37.25,
+    "y": 36.833,
+    "l": 3.0,
+    "h": 12.5
+   },
+   {
+    "src": "drapeaux/tours-fous-bas-2.webp",
+    "type": "banniere",
+    "x": 59.75,
+    "y": 37.0,
+    "l": 3.0,
+    "h": 12.333
+   },
+   {
+    "src": "drapeaux/tours-fous-bas-3.webp",
+    "type": "banniere",
+    "x": 28.25,
+    "y": 51.5,
+    "l": 3.083,
+    "h": 13.167
+   },
+   {
+    "src": "drapeaux/tours-fous-bas-4.webp",
+    "type": "banniere",
+    "x": 68.667,
+    "y": 51.5,
+    "l": 3.25,
+    "h": 13.167
+   },
+   {
+    "src": "drapeaux/tours-fous-bas-5.webp",
+    "type": "banniere",
+    "x": 34.25,
+    "y": 73.667,
+    "l": 3.25,
+    "h": 13.667
+   },
+   {
+    "src": "drapeaux/tours-fous-bas-6.webp",
+    "type": "banniere",
+    "x": 62.333,
+    "y": 73.833,
+    "l": 3.083,
+    "h": 13.5
+   }
+  ]
  }
 };
