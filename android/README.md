@@ -33,7 +33,10 @@ les réglages sont gardés.
 - Si le moteur web du téléphone (« Android System WebView ») est plus ancien que Chrome 90, un message propose de le
   mettre à jour depuis le Play Store (avec un moteur trop ancien, l'échiquier ne s'afficherait pas). Dans
   l'application, le pied de page de l'accueil dit « Les réglages restent sur ce téléphone ».
-- L'icône : la tête et le chapeau de Pom', sur le fond clair des pages (`app/src/main/res/mipmap-*`, et `icone-512.png` pour le Play Store).
+- L'icône : la tête et le chapeau de Pom', sur le fond clair des pages (`app/src/main/res/mipmap-*`). Pour le Play Store,
+  `icone-512.png` est zoomée : la tête et le chapeau remplissent le carré (9 % de marge, Google arrondit les coins).
+  Refaite depuis le dessin vectoriel : `node outils/logos/vitrine/tete-pom.js /tmp/pom.png` puis
+  `python3 outils/logos/vitrine/icone.py /tmp/pom.png`.
 - L'image de présentation du Play Store (1024 × 500) : `vitrine-1024x500.png`, l'illustration de l'aventure
   (`aventure/vignette.webp`) avec le nom et « Apprends les échecs en t'amusant ! ». Refaite avec
   `outils/logos/vitrine/` (`vitrine.html`, capturée par `node rendre.js` lancé dans ce dossier).
