@@ -32,7 +32,19 @@ def _masque(rgb, alpha, teinte='vert'):
     # (teinte : la couleur de la toile, vert ou bleu ; pour une toile bleue, le vert de l'herbe n'est jamais pris)
     toile = (b - r > 30) & (b - g > 5) if teinte == 'bleu' else (g - r > 6) & (g - b > 15)
     dore = (r >= g - 5) & (r - b > 70) & ((r + g + b) / 3 > 110)
-    m = (differe | (teinte == 'bleu')) & (toile | dore) & (alpha > 128)
+    # (pour une toile bleue : le bleu, refermé (les blasons et les plis bouchés) puis élargi de 3 px pour son liseré beige et
+    # son contour ; jamais l'herbe jaunie par le soleil autour, qui faisait une aura)
+    if teinte == 'bleu':
+        m = toile & (alpha > 128)
+        m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=3))
+        m = ndimage.binary_dilation(m, iterations=3) & (alpha > 128)
+        lab, n = ndimage.label(m)
+        if not n:
+            return None
+        tailles = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+        return np.isin(lab, 1 + np.nonzero(tailles > 0.08 * tailles.max())[0])
+    else:
+        m = differe & (toile | dore) & (alpha > 128)
     m = ndimage.binary_opening(m, iterations=1)
     lab, n = ndimage.label(ndimage.binary_closing(m, iterations=1))
     if not n:

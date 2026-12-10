@@ -16,13 +16,16 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 9, fou: 3 };
+  const DECORS = { tour: 9, fou: 4 };
   // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
   // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
   const SEGMENTS = { fou: [779 / 1024, 574 / 1024] };
   // pour chaque décor : le haut du chemin (le premier arrêt juste sous la porte de l'entrée) et le bas du grand coffre
   // (au milieu de la place d'arrivée), en % de la largeur du chapitre, mesurés sur les images
   const PLACES = { tour: ['calc(27% - 24px)', 'calc(5% - 40px)'], fou: ['calc(34.5% - 24px)', 'calc(7.4% - 40px)'] };
+  // la hauteur des images de l'entrée et de l'arrivée (pour une largeur de 1200) : leur place est connue avant qu'elles
+  // arrivent, et le milieu se calcule juste du premier coup
+  const HAUTEURS = { tour: [365, 298], fou: [600, 600] };
   // les éléments de décor (aventure/decors/<nom>.webp, outils/logos/element.py) posés à côté d'un arrêt (son numéro
   // dans le chapitre, coffres compris), du côté où le chemin laisse de la place : en face de l'arrêt ; largeur : en % de
   // celle du chapitre, comme le fond (une tour du fond fait environ 8 %, un arbre 10 %) ; x : sa place en % de la
@@ -60,9 +63,10 @@
       const d = (window.DRAPEAUX || {})[`${id}-${nom}`];
       return d ? `<div class="drapeaux-image" style="${ou}:0;aspect-ratio:${d.l}/${d.h}">${drapeaux(`${id}-${nom}`, DECORS[id])}</div>` : '';
     };
-    return `<div class="decor" aria-hidden="true"><img class="decor-haut" src="${im('haut')}" alt="" draggable="false">
+    const [hh, hb] = HAUTEURS[id] || [600, 600];
+    return `<div class="decor" aria-hidden="true"><img class="decor-haut" src="${im('haut')}" width="1200" height="${hh}" alt="" draggable="false">
       <div class="decor-milieu${SEGMENTS[id] ? ' segments' : ''}" style="background-image:url('${im(SEGMENTS[id] ? 'herbe' : 'milieu')}')"></div>
-      <img class="decor-bas" src="${im('bas')}" alt="" draggable="false">${calque('haut', 'top')}${calque('bas', 'bottom')}</div>`;
+      <img class="decor-bas" src="${im('bas')}" width="1200" height="${hb}" alt="" draggable="false">${calque('haut', 'top')}${calque('bas', 'bottom')}</div>`;
   };
   // le chemin serpente : décalage de chaque arrêt, en part de la demi-largeur
   const DECALAGES = [0, 0.42, 0.68, 0.42, 0, -0.42, -0.68, -0.42];
