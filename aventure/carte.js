@@ -16,7 +16,7 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 9, fou: 6 };
+  const DECORS = { tour: 9, fou: 8 };
   // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
   // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
   // (grille : les cases de 1/16 de la largeur où le bloc a des décors ; la carte n'y pose pas ses éléments)
@@ -37,11 +37,11 @@
     fou: [
       // (le fond de ce chapitre est dessiné plus gros que celui de la tour : un puits y fait 22 % de large et 27 % de
       // haut, un cyprès 7 % × 25 % ; un élément qui tomberait sur un décor du fond est décalé, ou retiré : placer)
-      { nom: 'drapeau-fou', arret: 0, largeur: 15, x: 20, principal: true }, { nom: 'cypres', arret: 2, largeur: 19 },
-      { nom: 'cypres', arret: 4, largeur: 17, x: 76, miroir: true },
-      { nom: 'chapelle', arret: 6, largeur: 31, principal: true }, { nom: 'cypres', arret: 8, largeur: 17, x: 24, miroir: true },
-      { nom: 'cypres', arret: 10, largeur: 19 }, { nom: 'cypres', arret: 12, largeur: 17, x: 77, miroir: true },
+      { nom: 'drapeau-fou', arret: 0, largeur: 15, x: 20, principal: true },
+      { nom: 'chapelle', arret: 6, largeur: 31, principal: true },
       { nom: 'statue-fou', arret: 14, largeur: 18, principal: true },
+      // les cyprès : sur les deux bords, partout où le fond laisse de la place (remplir : leur hauteur / leur largeur)
+      { nom: 'cypres', largeur: 16, remplir: 400 / 242 },
     ],
     tour: [
       { nom: 'drapeau-tour', arret: 2, largeur: 8 }, { nom: 'bosquet', arret: 4, largeur: 21, x: 76 },
@@ -165,7 +165,7 @@
         }
         chemin.appendChild(b);
       });
-      if (DECORS[ch.id]) (ELEMENTS[ch.id] || []).forEach((el) => {
+      if (DECORS[ch.id]) (ELEMENTS[ch.id] || []).filter((el) => !el.remplir).forEach((el) => {
         const im = document.createElement('div');
         im.className = 'element-decor' + (el.miroir ? ' miroir' : '');
         im.setAttribute('aria-hidden', 'true');
@@ -325,6 +325,52 @@
     el.style.top = `${y}px`;
   }
 
+  // Les éléments qui remplissent les bords (remplir) : de haut en bas du milieu, sur chaque bord, un élément partout où
+  // il tient (contre le bord, ou un peu plus à l'intérieur), sans toucher les décors du fond, les arrêts, les autres
+  // éléments, ni le précédent du même bord ; un sur deux est retourné
+  function remplirBords(sec, pts) {
+    const chemin = sec.querySelector('.chemin');
+    chemin.querySelectorAll('.element-decor.remplissage').forEach((e) => e.remove());
+    const regles = (ELEMENTS[sec.dataset.chapitre] || []).filter((e) => e.remplir);
+    const blocs = [...sec.querySelectorAll('.segment')];
+    if (!regles.length || !blocs.length) return;
+    const r0 = chemin.getBoundingClientRect(), rm = sec.querySelector('.decor-milieu').getBoundingClientRect();
+    const r = SEGMENTS[sec.dataset.chapitre], pas = r0.width * 0.03;
+    const boites = [...chemin.querySelectorAll('.element-decor:not(.remplissage)')].filter((e) => e.style.visibility !== 'hidden')
+      .map((e) => { const b = e.getBoundingClientRect(); return [b.left - r0.left, b.top - r0.top, b.right - r0.left, b.bottom - r0.top]; });
+    const libre = (cx, y, w, h) => blocs.every((b) => {
+      const rb = b.getBoundingClientRect(), g = r[+b.dataset.bloc].grille.split('/');
+      const top = rb.top - r0.top, gauche = rb.left - r0.left, cw = rb.width / 16, chh = rb.height / g.length;
+      const x0 = cx - w * 0.45, x1 = cx + w * 0.45, y0 = y - h * 0.6;
+      for (let i = Math.max(0, Math.floor((y0 - top) / chh)); i < Math.min(g.length, Math.ceil((y - top) / chh)); i++) {
+        for (let j = Math.max(0, Math.floor((x0 - gauche) / cw)); j < Math.min(16, Math.ceil((x1 - gauche) / cw)); j++) if (g[i][j] === '1') return false;
+      }
+      return true;
+    });
+    let n = 0;
+    for (const regle of regles) {
+      const w = r0.width * regle.largeur / 100, h = w * regle.remplir;
+      for (const bord of ['g', 'd']) {
+        let dernier = -Infinity;
+        for (let y = rm.top - r0.top + RACCORD + h * 0.6; y <= rm.bottom - r0.top - 40; y += 12) {
+          if (y - dernier < h * 0.95) continue;
+          const cx = Array.from({ length: 7 }, (_, k) => (bord === 'g' ? w * 0.25 + k * pas : r0.width - w * 0.25 - k * pas)).find((c) =>
+            libre(c, y, w, h)
+            && pts.every(([px, py]) => py < y - h * 0.7 || py > y + 34 || Math.abs(c - px) > w * 0.4 + 34)
+            && boites.every(([a, b, c2, d]) => c + w * 0.45 < a || c - w * 0.45 > c2 || y < b + (d - b) * 0.4 || y - h * 0.6 > d));
+          if (cx === undefined) continue;
+          const el = document.createElement('div');
+          el.className = `element-decor remplissage${n++ % 2 ? ' miroir' : ''}`;
+          el.setAttribute('aria-hidden', 'true');
+          el.style.cssText = `width:${regle.largeur}%;left:${cx}px;top:${y}px`;
+          el.innerHTML = `<img src="${A.RACINE}aventure/decors/${regle.nom}.webp?v=${DECORS[sec.dataset.chapitre]}" alt="" draggable="false">`;
+          chemin.appendChild(el);
+          dernier = y;
+        }
+      }
+    }
+  }
+
   // le tracé du chemin : une courbe qui passe par le centre de chaque arrêt ; en couleur jusqu'où on est arrivé
   function tracer() {
     carte.querySelectorAll('.chapitre.avec-decor').forEach(empiler);
@@ -341,6 +387,7 @@
         if (!p) return;
         placer(sec, im, im.dataset.x ? r0.width * im.dataset.x / 100 : r0.width - p[0], p[1] + 24, pts);
       });
+      remplirBords(sec, pts);
       const svg = chemin.querySelector('.trace');
       svg.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);
       svg.setAttribute('width', r0.width);
