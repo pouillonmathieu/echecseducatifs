@@ -669,7 +669,10 @@ fenêtre de fin d'épreuve dans les jeux).
   l'écrit). `REMPLIR`, par chapitre : `ecart`, l'herbe libre entre deux éléments d'un bord (28 % de la largeur au
   chapitre 1, 3 % au chapitre 2), `min`, cet écart au moins en pixels (120 au chapitre 1 : moins serré sur
   téléphone), `marge`, les cases libres exigées autour, `pas`, jusqu'où un élément peut s'avancer vers le chemin
-  (par 3 % de la largeur). Un élément des bords ne touche pas les éléments fixes (tour de guet, drapeaux…). Sur un milieu fait de blocs, la carte (`placer`) ne pose pas un élément sur les décors du
+  (par 3 % de la largeur). Un élément des bords ne touche pas les éléments fixes (tour de guet, drapeaux…). Le fanion
+  de la tente flotte (`drapeaux.json`, comme ceux des fonds ; un élément des bords reçoit ses drapeaux comme un élément
+  fixe). Profondeur : après le placement, la carte range tous les éléments de décor de haut en bas dans la page (même
+  `z-index`), si bien que le plus bas passe toujours devant ; ils restent sous les arrêts. Sur un milieu fait de blocs, la carte (`placer`) ne pose pas un élément sur les décors du
   fond : `decor.py` écrit la grille des cases occupées de chaque bloc (16 colonnes, dans `SEGMENTS`), et un élément dont
   le bas tomberait dessus, ou dont le pied serait trop près d'un arrêt, est décalé de côté, sinon caché ; un élément
   `principal` (chapelle, statue, drapeau) reste toujours, au besoin avec une règle plus souple. `element.py … sol:<f>`

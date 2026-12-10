@@ -240,5 +240,19 @@ window.DRAPEAUX = {
     "h": 8.0
    }
   ]
+ },
+ "tente": {
+  "l": 400,
+  "h": 372,
+  "drapeaux": [
+   {
+    "src": "drapeaux/tente-1.webp",
+    "type": "flamme",
+    "x": 50.25,
+    "y": 2.151,
+    "l": 15.0,
+    "h": 7.527
+   }
+  ]
  }
 };

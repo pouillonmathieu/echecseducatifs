@@ -16,7 +16,7 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 12, fou: 11 };
+  const DECORS = { tour: 13, fou: 12 };
   // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
   // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
   // (grille : les cases de 1/16 de la largeur où le bloc a des décors ; la carte n'y pose pas ses éléments)
@@ -65,7 +65,7 @@
     ],
     tour: [
       { nom: 'drapeau-tour', arret: 2, largeur: 11 }, { nom: 'bosquet', arret: 4, largeur: 21, x: 76 },
-      { nom: 'tour-de-guet', arret: 6, largeur: 17 }, { nom: 'drapeau-tour', arret: 10, largeur: 11 },
+      { nom: 'tour-de-guet', arret: 6, largeur: 24 }, { nom: 'drapeau-tour', arret: 10, largeur: 11 },
       { nom: 'bosquet', arret: 12, largeur: 19, x: 26, miroir: true }, { nom: 'statue-tour', arret: 14, largeur: 15 },
       // sur les bords, entre les décors du fond et le chemin (le fond de ce chapitre est dessiné plus petit : un arbre
       // y fait 10 % de large) ; la charrette, le râtelier et la cible ont deux dessins, un dans chaque sens (famille :
@@ -408,14 +408,14 @@
         const cx = Array.from({ length: npas }, (_, k) => (bord === 'g' ? w * 0.25 + k * pas : r0.width - w * 0.25 - k * pas)).find((c) =>
           libre(c, y, w, h)
           && pts.every(([px, py]) => py < y - h * 0.7 || py > y + 34 || Math.abs(c - px) > w * 0.4 + 34)
-          && boites.every(([a, b, c2, d]) => c + w * 0.45 < a || c - w * 0.45 > c2 || y < b + (d - b) * 0.15 || y - h * 0.85 > d)
+          && boites.every(([a, b, c2, d]) => c + w * 0.45 < a || c - w * 0.45 > c2 || y < b - 6 || y - h * 0.85 > d)
           && poses.every(([a, b, c2, d]) => c + w * 0.42 + ecart < a || c - w * 0.42 - ecart > c2 || y - h * 0.85 > d + ecart || y + ecart < b));
         if (cx === undefined) continue;
         const el = document.createElement('div');
         el.className = `element-decor remplissage${(regle.miroir ?? n++ % 2) ? ' miroir' : ''}`;
         el.setAttribute('aria-hidden', 'true');
         el.style.cssText = `width:${regle.largeur}%;left:${cx}px;top:${y}px`;
-        el.innerHTML = `<img src="${A.RACINE}aventure/decors/${regle.nom}.webp?v=${DECORS[id]}" alt="" draggable="false">`;
+        el.innerHTML = `<img src="${A.RACINE}aventure/decors/${regle.nom}.webp?v=${DECORS[id]}" alt="" draggable="false">${drapeaux(regle.nom, DECORS[id])}`;
         chemin.appendChild(el);
         poses.push([cx - w * 0.42, y - h * 0.85, cx + w * 0.42, y]);
         precedent = regle.famille || regle.nom;
@@ -442,6 +442,10 @@
         placer(sec, im, im.dataset.x ? r0.width * im.dataset.x / 100 : r0.width - p[0], p[1] + 24 + r0.width * (+im.dataset.dy || 0) / 100, pts);
       });
       remplirBords(sec, pts);
+      // le plus bas devant : les éléments de décor sont rangés de haut en bas (ils ont tous le même z-index, c'est leur
+      // ordre qui décide lequel passe devant) ; ils restent sous les arrêts
+      [...chemin.querySelectorAll('.element-decor')].sort((a, b) => (parseFloat(a.style.top) || 0) - (parseFloat(b.style.top) || 0))
+        .forEach((e) => chemin.appendChild(e));
       const svg = chemin.querySelector('.trace');
       svg.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);
       svg.setAttribute('width', r0.width);

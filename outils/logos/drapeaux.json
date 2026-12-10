@@ -243,5 +243,16 @@
    "type": "flamme",
    "teinte": "bleu"
   }
+ ],
+ "tente": [
+  {
+   "boite": [
+    199,
+    6,
+    266,
+    37
+   ],
+   "type": "flamme"
+  }
  ]
 }
