@@ -311,5 +311,40 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ajusterAuTelephone);
   else ajusterAuTelephone();
 
+  // ---------- « Signaler un problème », dans les crédits de toutes les pages ----------
+  // Ouvre un e-mail tout prêt (l'appli Android le passe à l'application d'e-mail du téléphone). Les infos utiles
+  // (page, version, appareil) sont déjà écrites dans le message : c'est l'utilisateur qui choisit de l'envoyer.
+  const CONTACT = 'pom.chess.7@gmail.com';
+  function lienSignaler() {
+    const credits = document.querySelectorAll('details.credits');
+    if (!credits.length) return;
+    const script = document.querySelector('script[src*="commun.js"]');
+    const version = (script && new URL(script.src, location.href).searchParams.get('v')) || '?';
+    const appli = !!window.EchecsAndroid || racine.classList.contains('appli-android');
+    const page = location.pathname.replace(/^\/assets\/site/, '').replace(/^\/test(?=\/)/, '') || '/';
+    const sujet = t("Pom'chess : un problème", "Pom'chess: a problem");
+    const deux = t(' : ', ': ');
+    const corps = t('Bonjour,\n\nVoici le problème que j\'ai rencontré :\n\n\n\n', 'Hello,\n\nHere is the problem I ran into:\n\n\n\n') +
+      t('--- Pour aider à corriger (tu peux laisser ces lignes) ---', '--- To help fix it (you can leave these lines) ---') +
+      '\n' + 'Page' + deux + page + (location.pathname.startsWith('/test/') ? ' (test)' : '') +
+      '\nVersion' + deux + version + (appli ? t(' (application Android)', ' (Android app)') : t(' (site)', ' (website)')) +
+      '\n' + t('Appareil', 'Device') + deux + navigator.userAgent +
+      '\n' + t('Écran', 'Screen') + deux + innerWidth + ' × ' + innerHeight;
+    const href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
+    credits.forEach((d) => {
+      if (d.querySelector('.lien-signaler')) return;
+      const cible = d.querySelector('.credits-contenu') || d;
+      const el = document.createElement(cible === d ? 'p' : 'span');
+      el.className = 'lien-signaler';
+      const a = document.createElement('a');
+      a.href = href;
+      a.textContent = t('Signaler un problème', 'Report a problem');
+      el.appendChild(a);
+      cible.appendChild(el);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lienSignaler);
+  else lienSignaler();
+
   window.Commun = { EN, t, Prefs, PLATEAUX, choisirPlateau, brancherPlateau, themeEffectif, brancherBoutonTheme, brancherTheme, brancherReglages, brancherInterrupteur };
 })();

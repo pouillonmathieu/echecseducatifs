@@ -446,6 +446,10 @@ dans `js/compte.js` (elle est faite pour être publique : ce sont les règles de
 - **Données personnelles** : `confidentialite.html` (RGPD) : données gardées, finalités, base légale, qui voit quoi,
   sous-traitants (Supabase, Brevo, fournisseurs de connexion, GitHub Pages, Google Fonts), durée, droits ; contact :
   pom.chess.7@gmail.com (adresse créée pour Pom'chess).
+- **Signaler un problème** : un lien ajouté par `js/commun.js` dans les crédits de toutes les pages. Il ouvre un e-mail
+  tout prêt vers pom.chess.7@gmail.com (dans l'appli Android, l'application d'e-mail du téléphone), avec la page, la
+  version du site (`?v=` de `commun.js`), site ou appli, l'appareil et la taille de l'écran. Rien n'est envoyé tant
+  que l'utilisateur n'envoie pas l'e-mail lui-même : pas de journal de plantage à déclarer au Play Store.
 - **Application Android** : la permission Internet ne sert qu'aux comptes (seul `*.supabase.co` est joint).
   « Continuer avec Google » ouvre la fenêtre de connexion de Google d'Android (Credential Manager,
   `ConnexionGoogle.java`, pont `EchecsAndroid.connexionGoogle`) : elle donne un jeton d'identité pour le client OAuth
@@ -714,7 +718,7 @@ js/aventure.js        l'aventure : le chemin, la progression, les récompenses, 
 css/commun.css        couleurs (thèmes clair et sombre), typographie, boutons, réglages
 css/jeux.css          composants partagés des jeux : défis, progression, résultats, confettis
 css/accueil.css       page d'accueil
-js/commun.js          préférences, thème clair/sombre, panneau de réglages, interrupteurs
+js/commun.js          préférences, thème clair/sombre, panneau de réglages, interrupteurs, « Signaler un problème »
 js/pieces.js          pièces : valeurs, noms, deux dessins au choix (classiques Cburnett ou simples)
 js/sons.js            petits sons synthétisés, et sons enregistrés annoncés par un jeu (Sons.annoncer)
 js/ui.js              confettis, compteur animé, durées, étoiles

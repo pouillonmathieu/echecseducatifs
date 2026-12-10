@@ -468,3 +468,5 @@ html.jeu-verrouille body > main { filter: blur(6px); pointer-events: none; user-
 .signature .credits-contenu { line-height: 1.35; }
 
 .signature .credit-voix { display: block; margin-top: 2px; font-size: 11px; }
+.credits .lien-signaler { display: block; margin-top: 4px; }
+.credits .lien-signaler a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
