@@ -16,7 +16,7 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 11, fou: 11 };
+  const DECORS = { tour: 12, fou: 11 };
   // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
   // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
   // (grille : les cases de 1/16 de la largeur où le bloc a des décors ; la carte n'y pose pas ses éléments)
@@ -36,7 +36,7 @@
   // de la largeur) ; marge, les cases libres exigées autour d'un élément (le fond du chapitre 1 a des bords déjà chargés :
   // ses éléments ne vont que dans l'herbe bien dégagée) ; min : l'écart au moins, en pixels (sur téléphone) ; pas,
   // jusqu'où ils peuvent s'avancer vers le milieu (par 3 %)
-  const REMPLIR = { tour: { ecart: 0.08, min: 45, marge: 0, pas: 11 }, fou: { ecart: 0.03, min: 0, marge: 0, pas: 11 } };
+  const REMPLIR = { tour: { ecart: 0.28, min: 120, marge: 0, pas: 11 }, fou: { ecart: 0.03, min: 0, marge: 0, pas: 11 } };
   // les éléments de décor (aventure/decors/<nom>.webp, outils/logos/element.py) posés à côté d'un arrêt (son numéro
   // dans le chapitre, coffres compris), du côté où le chemin laisse de la place : en face de l'arrêt ; largeur : en % de
   // celle du chapitre, comme le fond (une tour du fond fait environ 8 %, un arbre 10 %) ; x : sa place en % de la
@@ -64,22 +64,21 @@
       { nom: 'tonneau', largeur: 16, remplir: 315 / 400 },
     ],
     tour: [
-      { nom: 'drapeau-tour', arret: 2, largeur: 8 }, { nom: 'bosquet', arret: 4, largeur: 21, x: 76 },
-      { nom: 'tour-de-guet', arret: 6, largeur: 17 }, { nom: 'drapeau-tour', arret: 10, largeur: 8 },
+      { nom: 'drapeau-tour', arret: 2, largeur: 11 }, { nom: 'bosquet', arret: 4, largeur: 21, x: 76 },
+      { nom: 'tour-de-guet', arret: 6, largeur: 17 }, { nom: 'drapeau-tour', arret: 10, largeur: 11 },
       { nom: 'bosquet', arret: 12, largeur: 19, x: 26, miroir: true }, { nom: 'statue-tour', arret: 14, largeur: 15 },
       // sur les bords, entre les décors du fond et le chemin (le fond de ce chapitre est dessiné plus petit : un arbre
       // y fait 10 % de large) ; la charrette, le râtelier et la cible ont deux dessins, un dans chaque sens (famille :
       // deux du même objet ne se suivent pas ; miroir: false : jamais retourné, la lumière et le bouclier restent justes)
-      { nom: 'tente', largeur: 15, remplir: 372 / 400, miroir: false },
-      { nom: 'boulets', largeur: 10, remplir: 291 / 400 },
+      { nom: 'tente', largeur: 19, remplir: 372 / 400, miroir: false },
+      { nom: 'boulets', largeur: 8, remplir: 291 / 400 },
       { nom: 'charrette-g', famille: 'charrette', largeur: 15, remplir: 319 / 400, miroir: false },
       { nom: 'rochers', largeur: 11, remplir: 252 / 400 },
-      { nom: 'cible-g', famille: 'cible', largeur: 10, remplir: 400 / 366, miroir: false },
-      { nom: 'ratelier-d', famille: 'ratelier', largeur: 12, remplir: 343 / 400, miroir: false },
-      { nom: 'tonneau', largeur: 11, remplir: 315 / 400 },
+      { nom: 'cible-g', famille: 'cible', largeur: 8, remplir: 400 / 366, miroir: false },
+      { nom: 'ratelier-d', famille: 'ratelier', largeur: 9, remplir: 343 / 400, miroir: false },
       { nom: 'charrette-d', famille: 'charrette', largeur: 15, remplir: 319 / 400, miroir: false },
-      { nom: 'cible-d', famille: 'cible', largeur: 10, remplir: 400 / 365, miroir: false },
-      { nom: 'ratelier-g', famille: 'ratelier', largeur: 12, remplir: 400 / 381, miroir: false },
+      { nom: 'cible-d', famille: 'cible', largeur: 8, remplir: 400 / 365, miroir: false },
+      { nom: 'ratelier-g', famille: 'ratelier', largeur: 9, remplir: 400 / 381, miroir: false },
     ],
   };
   // les drapeaux du décor (aventure/decors/drapeaux.js, fait par outils/logos/drapeaux.py) : découpés des images et

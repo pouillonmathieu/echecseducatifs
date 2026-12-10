@@ -663,11 +663,11 @@ fenêtre de fin d'épreuve dans les jeux).
   où il tient (contre le bord, ou un peu plus à l'intérieur), sans toucher les décors du fond, les arrêts, les autres
   éléments, avec un peu d'herbe libre entre deux, un sur deux retourné. Le chapitre 1 a aussi ses éléments `remplir` :
   tente de garde, pile de boulets, charrette de foin, rochers, cible de tir à l'arc, râtelier de lances (bouclier à la
-  tour), tonneau et caisse. La charrette, la cible et le râtelier ont deux dessins, un dans chaque sens (`-g`, `-d`),
+  tour), espacés pour rester légers. La charrette, la cible et le râtelier ont deux dessins, un dans chaque sens (`-g`, `-d`),
   jamais retournés (`miroir: false` : la lumière et le bouclier restent justes) ; `famille` : deux dessins du même
   objet ne se suivent pas. Son milieu est une bande répétée, dont la grille des décors est dans `BANDES` (`decor.py`
-  l'écrit). `REMPLIR`, par chapitre : `ecart`, l'herbe libre entre deux éléments d'un bord (8 % de la largeur au
-  chapitre 1, 3 % au chapitre 2), `min`, cet écart au moins en pixels (45 au chapitre 1 : moins serré sur
+  l'écrit). `REMPLIR`, par chapitre : `ecart`, l'herbe libre entre deux éléments d'un bord (28 % de la largeur au
+  chapitre 1, 3 % au chapitre 2), `min`, cet écart au moins en pixels (120 au chapitre 1 : moins serré sur
   téléphone), `marge`, les cases libres exigées autour, `pas`, jusqu'où un élément peut s'avancer vers le chemin
   (par 3 % de la largeur). Un élément des bords ne touche pas les éléments fixes (tour de guet, drapeaux…). Sur un milieu fait de blocs, la carte (`placer`) ne pose pas un élément sur les décors du
   fond : `decor.py` écrit la grille des cases occupées de chaque bloc (16 colonnes, dans `SEGMENTS`), et un élément dont
