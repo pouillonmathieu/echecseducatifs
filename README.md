@@ -652,10 +652,12 @@ fenêtre de fin d'épreuve dans les jeux).
   entre eux. La hauteur des blocs est dans `SEGMENTS`. Les drapeaux bleus du fou : `"teinte": "bleu"` dans
   `drapeaux.json`. Décors du chapitre 2 : drapeau du fou, chapelle (son fanion flotte), cyprès, statue du fou, à l'échelle de son
   fond, dessiné plus gros que celui de la tour (un puits : 22 % de large, 27 % de haut ; un cyprès : 7 % × 25 %) ;
-  sur les bords, des éléments `remplir` (leur hauteur / leur largeur) : cyprès, rosier, banc de pierre, ruches,
-  tonneau et caisse de pommes (pas de rochers : ils jureraient avec ceux du fond), à l'échelle du fond (un banc ou un
-  rosier : 19 % de large ; `miroir: true` : toujours retourné, pour suivre la perspective du fond, comme le banc et
-  les ruches ; les autres le sont un sur deux). La carte (`remplirBords`) les plante de haut en bas de chaque bord, à tour de
+  deux bancs de pierre fixes (en haut, et en bas à gauche, face à la statue ; `dy` : un décalage vers le bas, en % de
+  la largeur) ; sur les bords, des éléments `remplir` (leur hauteur / leur largeur) : cyprès, rosier, ruches, tonneau
+  et caisse de pommes (pas de rochers : ils jureraient avec ceux du fond), à l'échelle du fond (un banc ou un rosier :
+  19 % de large ; `miroir: true` : toujours retourné, pour suivre la perspective du fond, comme les bancs et les
+  ruches ; les autres le sont un sur deux). Ruches détourées avec `element.py … trous:300` : le sol et l'ombre
+  enfermés entre les pieds du support sont du fond. La carte (`remplirBords`) les plante de haut en bas de chaque bord, à tour de
   rôle dans l'ordre de `ELEMENTS` (le cyprès y est trois fois ; les deux bords ne commencent pas au même ; jamais deux
   pareils à la suite ; un élément qui ne trouve pas de place sur 1,5 fois sa hauteur laisse passer le suivant), partout
   où il tient (contre le bord, ou un peu plus à l'intérieur), sans toucher les décors du fond, les arrêts, les autres

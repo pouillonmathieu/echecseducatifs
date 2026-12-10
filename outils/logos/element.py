@@ -1,7 +1,9 @@
 # Un élément de décor du chemin de l'aventure (dessin sur fond blanc) -> aventure/decors/<nom>.webp, fond transparent,
 # 400 px de haut au plus. Le blanc relié au bord devient transparent ; l'ombre douce posée sous l'objet (gris clair
 # ou beige pâle sur le blanc) devient une ombre brune transparente : elle tombe sur l'herbe au lieu d'y faire une tache.
-#   python3 outils/logos/element.py <image> <nom> [sol:<f>]
+#   python3 outils/logos/element.py <image> <nom> [sol:<f>] [trous:<n>]
+# (trous:<n> : les zones claires enfermées dans l'objet de plus de n pixels, comme le sol et l'ombre entre les pieds
+#  d'un support, sont du fond elles aussi ; seulement pour un objet sans grande surface claire et grise)
 # (sol:<f> : l'herbe peinte sous l'objet, dans la part basse de l'image à partir de la fraction f de sa hauteur, s'efface
 #  peu à peu en s'éloignant de l'objet : son pied se fond dans l'herbe de la carte au lieu d'y poser un tapis)
 # Puis le placer dans ELEMENTS (aventure/carte.js). L'original est gardé dans outils/logos/sources/element-<nom>.<ext>.
@@ -12,6 +14,7 @@ from scipy import ndimage
 
 src, nom = sys.argv[1], sys.argv[2]
 sol = next((float(a[4:]) for a in sys.argv[3:] if a.startswith('sol:')), None)
+trous = next((int(a[6:]) for a in sys.argv[3:] if a.startswith('trous:')), None)
 racine = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 a = np.array(Image.open(src).convert('RGB')).astype(float)
 L = a.min(axis=2); C = a.max(axis=2) - L
@@ -24,6 +27,11 @@ lab2, n2 = ndimage.label((L >= 238) & (C < 20) & ~fond)
 if n2:
     tailles = ndimage.sum(np.ones_like(lab2), lab2, range(1, n2 + 1))
     fond |= np.isin(lab2, 1 + np.nonzero(tailles > 25)[0])
+if trous:
+    lab3, n3 = ndimage.label(clair & ~fond)
+    if n3:
+        tailles = ndimage.sum(np.ones_like(lab3), lab3, range(1, n3 + 1))
+        fond |= np.isin(lab3, 1 + np.nonzero(tailles > trous)[0])
 alpha = np.full(L.shape, 255.0)
 # dans le fond : plus c'est sombre, plus c'est opaque (blanc pur -> transparent)
 alpha[fond] = np.clip((252 - L[fond]) * 1.6, 0, 95)  # (une ombre légère)

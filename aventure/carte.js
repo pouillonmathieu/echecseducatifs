@@ -16,7 +16,7 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 10, fou: 10 };
+  const DECORS = { tour: 10, fou: 11 };
   // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
   // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
   // (grille : les cases de 1/16 de la largeur où le bloc a des décors ; la carte n'y pose pas ses éléments)
@@ -47,13 +47,16 @@
       { nom: 'drapeau-fou', arret: 0, largeur: 15, x: 20, principal: true },
       { nom: 'chapelle', arret: 6, largeur: 31, principal: true },
       { nom: 'statue-fou', arret: 14, largeur: 18, principal: true },
+      // deux bancs fixes (retournés, pour suivre la perspective du fond) : en haut, et en bas, à gauche, face à la statue
+      // (dy : un décalage vers le bas, en % de la largeur, si besoin)
+      { nom: 'banc', arret: 1, largeur: 19, miroir: true },
+      { nom: 'banc', arret: 14, largeur: 19, x: 13, miroir: true, principal: true },
       // sur les deux bords, partout où le fond laisse de la place, à tour de rôle dans cet ordre (le cyprès revient plus
       // souvent), jamais deux pareils à la suite sur un bord (remplir : leur hauteur / leur largeur)
       // (miroir : toujours retourné, pour suivre la perspective du fond ; les autres le sont un sur deux ; pas de rochers
       // ici : ils jureraient avec ceux du fond, dessinés autrement)
       { nom: 'cypres', largeur: 16, remplir: 400 / 242 },
       { nom: 'rosier', largeur: 19, remplir: 373 / 400 },
-      { nom: 'banc', largeur: 19, remplir: 269 / 400, miroir: true },
       { nom: 'cypres', largeur: 16, remplir: 400 / 242 },
       { nom: 'ruches', largeur: 16, remplir: 400 / 389, miroir: true },
       { nom: 'cypres', largeur: 16, remplir: 400 / 242 },
@@ -193,6 +196,7 @@
         im.querySelector('img').addEventListener('load', () => requestAnimationFrame(tracer), { once: true });
         im.dataset.arret = el.arret;
         if (el.x) im.dataset.x = el.x;
+        if (el.dy) im.dataset.dy = el.dy;
         if (el.principal) im.dataset.principal = '1';
         im.style.width = `${el.largeur || 10}%`;
         chemin.appendChild(im);
@@ -426,7 +430,7 @@
       chemin.querySelectorAll('.element-decor').forEach((im) => {
         const p = pts[+im.dataset.arret];
         if (!p) return;
-        placer(sec, im, im.dataset.x ? r0.width * im.dataset.x / 100 : r0.width - p[0], p[1] + 24, pts);
+        placer(sec, im, im.dataset.x ? r0.width * im.dataset.x / 100 : r0.width - p[0], p[1] + 24 + r0.width * (+im.dataset.dy || 0) / 100, pts);
       });
       remplirBords(sec, pts);
       const svg = chemin.querySelector('.trace');
