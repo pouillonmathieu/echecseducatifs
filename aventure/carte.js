@@ -16,7 +16,7 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 10, fou: 9 };
+  const DECORS = { tour: 10, fou: 10 };
   // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
   // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
   // (grille : les cases de 1/16 de la largeur où le bloc a des décors ; la carte n'y pose pas ses éléments)
@@ -34,8 +34,8 @@
   const BANDES = { tour: { h: 1638 / 1024, grille: '1100000000001111/0100000000001111/1100000000000011/1100000000000000/1010000000000001/1111000000000011/1110000000000111/1000000000000001/1000000000000011/0000000000000111/1100000000001111/1100000000000011/1100000000000011/1111000000000011/1111000000000001/1100000000000011/0000000000000011/1000000000000111/1100000000001111/1110000000000111/0000000000000001/1100000000000001/1111000000000000/1111000000000011/1111000000000011/1110000000000011' } };
   // le remplissage des bords (remplirBords), par chapitre : ecart, l'herbe libre entre deux éléments d'un bord (en part
   // de la largeur) ; marge, les cases libres exigées autour d'un élément (le fond du chapitre 1 a des bords déjà chargés :
-  // ses éléments ne vont que dans l'herbe bien dégagée)
-  const REMPLIR = { tour: { ecart: 0.2, marge: 1 }, fou: { ecart: 0.05, marge: 0 } };
+  // ses éléments ne vont que dans l'herbe bien dégagée) ; pas, jusqu'où ils peuvent s'avancer vers le milieu (par 3 %)
+  const REMPLIR = { tour: { ecart: 0.2, marge: 1, pas: 7 }, fou: { ecart: 0.03, marge: 0, pas: 11 } };
   // les éléments de décor (aventure/decors/<nom>.webp, outils/logos/element.py) posés à côté d'un arrêt (son numéro
   // dans le chapitre, coffres compris), du côté où le chemin laisse de la place : en face de l'arrêt ; largeur : en % de
   // celle du chapitre, comme le fond (une tour du fond fait environ 8 %, un arbre 10 %) ; x : sa place en % de la
@@ -49,14 +49,15 @@
       { nom: 'statue-fou', arret: 14, largeur: 18, principal: true },
       // sur les deux bords, partout où le fond laisse de la place, à tour de rôle dans cet ordre (le cyprès revient plus
       // souvent), jamais deux pareils à la suite sur un bord (remplir : leur hauteur / leur largeur)
+      // (miroir : toujours retourné, pour suivre la perspective du fond ; les autres le sont un sur deux ; pas de rochers
+      // ici : ils jureraient avec ceux du fond, dessinés autrement)
       { nom: 'cypres', largeur: 16, remplir: 400 / 242 },
-      { nom: 'rosier', largeur: 13, remplir: 373 / 400 },
-      { nom: 'banc', largeur: 13, remplir: 269 / 400 },
+      { nom: 'rosier', largeur: 19, remplir: 373 / 400 },
+      { nom: 'banc', largeur: 19, remplir: 269 / 400, miroir: true },
       { nom: 'cypres', largeur: 16, remplir: 400 / 242 },
-      { nom: 'ruches', largeur: 11, remplir: 400 / 389 },
-      { nom: 'rochers', largeur: 11, remplir: 252 / 400 },
+      { nom: 'ruches', largeur: 16, remplir: 400 / 389, miroir: true },
       { nom: 'cypres', largeur: 16, remplir: 400 / 242 },
-      { nom: 'tonneau', largeur: 11, remplir: 315 / 400 },
+      { nom: 'tonneau', largeur: 16, remplir: 315 / 400 },
     ],
     tour: [
       { nom: 'drapeau-tour', arret: 2, largeur: 8 }, { nom: 'bosquet', arret: 4, largeur: 21, x: 76 },
@@ -367,7 +368,7 @@
     if (!zones.length) return;
     const boites = [...chemin.querySelectorAll('.element-decor:not(.remplissage)')].filter((e) => e.style.visibility !== 'hidden')
       .map((e) => { const b = e.getBoundingClientRect(); return [b.left - r0.left, b.top - r0.top, b.right - r0.left, b.bottom - r0.top]; });
-    const { ecart: e0, marge } = REMPLIR[id] || { ecart: 0.05, marge: 0 };
+    const { ecart: e0, marge, pas: npas } = REMPLIR[id] || { ecart: 0.05, marge: 0, pas: 7 };
     const libre = (cx, y, w, h) => zones.every(({ top, gauche, largeur, g }) => {
       const c = largeur / 16; // (cases carrées)
       const x0 = cx - w * 0.45 - marge * c, x1 = cx + w * 0.45 + marge * c, y0 = y - h * 0.6 - marge * c, y1 = y + marge * c;
@@ -391,14 +392,14 @@
         if (depuis === null) depuis = y;
         if (y - depuis > h * 1.5) { suivant = (suivant + 1) % regles.length; depuis = null; y -= 12; continue; }
         if (y - h * 0.6 < haut) continue;
-        const cx = Array.from({ length: 7 }, (_, k) => (bord === 'g' ? w * 0.25 + k * pas : r0.width - w * 0.25 - k * pas)).find((c) =>
+        const cx = Array.from({ length: npas }, (_, k) => (bord === 'g' ? w * 0.25 + k * pas : r0.width - w * 0.25 - k * pas)).find((c) =>
           libre(c, y, w, h)
           && pts.every(([px, py]) => py < y - h * 0.7 || py > y + 34 || Math.abs(c - px) > w * 0.4 + 34)
           && boites.every(([a, b, c2, d]) => c + w * 0.45 < a || c - w * 0.45 > c2 || y < b + (d - b) * 0.4 || y - h * 0.6 > d)
           && poses.every(([a, b, c2, d]) => c + w * 0.42 + ecart < a || c - w * 0.42 - ecart > c2 || y - h * 0.85 > d + ecart || y + ecart < b));
         if (cx === undefined) continue;
         const el = document.createElement('div');
-        el.className = `element-decor remplissage${n++ % 2 ? ' miroir' : ''}`;
+        el.className = `element-decor remplissage${(regle.miroir ?? n++ % 2) ? ' miroir' : ''}`;
         el.setAttribute('aria-hidden', 'true');
         el.style.cssText = `width:${regle.largeur}%;left:${cx}px;top:${y}px`;
         el.innerHTML = `<img src="${A.RACINE}aventure/decors/${regle.nom}.webp?v=${DECORS[id]}" alt="" draggable="false">`;
