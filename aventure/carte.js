@@ -47,7 +47,7 @@
       // (le fond de ce chapitre est dessiné plus gros que celui de la tour : un puits y fait 22 % de large et 27 % de
       // haut, un cyprès 7 % × 25 % ; un élément qui tomberait sur un décor du fond est décalé, ou retiré : placer)
       { nom: 'drapeau-fou', arret: 0, largeur: 15, x: 20, principal: true },
-      { nom: 'chapelle', arret: 6, largeur: 40, x: 74, large: { dy: 7 }, principal: true },
+      { nom: 'chapelle', arret: 6, largeur: 40, x: 74, large: { x: 0, dy: 16 }, principal: true },
       { nom: 'statue-fou', arret: 14, largeur: 18, principal: true },
       // deux bancs fixes (retournés, pour suivre la perspective du fond) : en haut, et en bas, à gauche, face à la statue
       // (dy : un décalage vers le bas, en % de la largeur, si besoin)
