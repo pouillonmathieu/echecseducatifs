@@ -283,7 +283,10 @@ l'explication de chaque coup (avec des flèches), la raison de l'abandon et une 
 enregistrés dans la base de l'artefact, puis repris (style seulement) dans `outils/commentaires-coach.json`
 (le texte d'origine est gardé à côté) et intégrés aux données du jeu par `outils/parties-champions.js` : ils
 remplacent l'explication automatique, avec leurs flèches et leurs cases colorées, et décident des coups que l'enfant doit trouver. Un coup
-commenté mais pas « à jouer » est joué tout seul, puis la partie s'arrête pour montrer le commentaire. Dans la
+commenté mais pas « à jouer » est joué tout seul, puis la partie s'arrête pour montrer le commentaire. On peut aussi
+commenter les **coups de l'adversaire** (texte et flèches, sans interrupteur « à trouver ») : juste avant un coup à
+trouver, le commentaire reste affiché (« Le mot du coach », avec ses flèches) pendant que l'enfant cherche, même après
+une erreur ou un indice ; ailleurs, la partie s'arrête sur ce coup pour le montrer. Dans la
 galerie, l'interrupteur « Commentées par le coach » ne montre que ces parties-là.
 Au-dessus de l'échiquier de l'atelier, en petit, **Stockfish** analyse en temps réel la position affichée : les 3
 meilleures lignes (MultiPV 3, jusqu'à la profondeur 24, une ligne chacune), leur évaluation (côté blanc) et une jauge ;

@@ -154,7 +154,7 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
   <header>
     <h1>Atelier du coach</h1>
     <span class="statut" id="statut">Connexion…</span>
-    <p class="aide">Rejoue les parties de « Joue le coup » et écris, pour chaque coup que l'enfant doit trouver, ce que ce coup permet et pourquoi il est meilleur. Écris librement : Claude reprendra seulement le style avant de l'ajouter au jeu.</p>
+    <p class="aide">Rejoue les parties de « Joue le coup » et écris, pour chaque coup que l'enfant doit trouver, ce que ce coup permet et pourquoi il est meilleur. Tu peux aussi commenter les coups de l'adversaire : la menace qu'il crée, ce à quoi l'enfant doit faire attention avant de répondre. Écris librement : Claude reprendra seulement le style avant de l'ajouter au jeu.</p>
   </header>
 
   <div class="choix">
@@ -382,13 +382,15 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
     const k = jeu.vue - 1, fin = jeu.vue === jeu.coups.length;
     let h = '';
     if (k < 0) h = `<h2>Position de départ<small>${echapper(nomCh())} joue avec les ${jeu.couleur === 'w' ? 'Blancs' : 'Noirs'}</small></h2><p class="discret">Avance dans la partie avec les flèches ou en cliquant sur un coup. Les coups marqués d'un point doré sont ceux que l'enfant doit trouver.</p>`;
-    else if (!estChampion(k)) h = `<h2>${Math.floor(k / 2) + 1}${k % 2 ? '…' : '.'} ${echapper(fr(jeu.san[k]))}<small>Coup de ${echapper(nomAdv())}</small></h2><p class="discret">Les commentaires se font sur les coups de ${echapper(nomCh())}.</p>`;
     else {
-      const n = noteDe(k), moment = estMoment(k);
-      h = `<h2>${Math.floor(k / 2) + 1}${k % 2 ? '…' : '.'} ${echapper(fr(jeu.san[k]))}<small>Coup de ${echapper(nomCh())}</small></h2>
-        <div class="ligne-switch"><span>L'enfant doit trouver ce coup</span><button type="button" class="switch" id="sw-moment" role="switch" aria-checked="${moment}" aria-label="L'enfant doit trouver ce coup"></button></div>
-        <label class="libelle" for="texte-coup">Ton explication</label>
-        <textarea id="texte-coup" placeholder="Ce que ce coup permet, la menace qu'il pare ou qu'il crée, pourquoi il est meilleur qu'un autre…">${echapper(n.texte || '')}</textarea>
+      const n = noteDe(k), moment = estMoment(k), champ = estChampion(k);
+      // (un coup de l'adversaire : pas de coup à trouver ; juste avant un coup à trouver, son commentaire reste affiché
+      // pendant que l'enfant cherche, sinon la partie s'arrête dessus pour le montrer)
+      const avantMoment = !champ && k + 1 < jeu.coups.length && estMoment(k + 1);
+      h = `<h2>${Math.floor(k / 2) + 1}${k % 2 ? '…' : '.'} ${echapper(fr(jeu.san[k]))}<small>Coup de ${echapper(champ ? nomCh() : nomAdv())}</small></h2>
+        ${champ ? `<div class="ligne-switch"><span>L'enfant doit trouver ce coup</span><button type="button" class="switch" id="sw-moment" role="switch" aria-checked="${moment}" aria-label="L'enfant doit trouver ce coup"></button></div>` : `<p class="discret">${avantMoment ? `Juste après, l'enfant doit trouver le coup de ${echapper(nomCh())} : ton commentaire restera affiché pendant qu'il cherche, avec tes flèches.` : `La partie s'arrêtera sur ce coup pour montrer ton commentaire, avec tes flèches.`}</p>`}
+        <label class="libelle" for="texte-coup">${champ ? 'Ton explication' : 'Ton commentaire'}</label>
+        <textarea id="texte-coup" placeholder="${champ ? 'Ce que ce coup permet, la menace qu\'il pare ou qu\'il crée, pourquoi il est meilleur qu\'un autre…' : 'Ce que ce coup menace, ce à quoi il faut faire attention, la question à se poser avant de répondre…'}">${echapper(n.texte || '')}</textarea>
         <span class="libelle">Flèches sur l'échiquier</span>
         <p class="discret">Fais glisser le clic droit sur l'échiquier pour une flèche ; un clic droit sur une case la colore. La touche tenue choisit la couleur ; refaire la même chose l'efface.</p>
         <div class="couleurs" id="couleurs">${COULEURS.map(([g, lab, c, touche]) => `<button type="button" class="puce" data-g="${g}" aria-pressed="${g === couleurFleche}"><i style="background:${c}"></i>${lab}<kbd>${touche}</kbd></button>`).join('')}</div>
@@ -416,7 +418,7 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
   // dessiner une flèche : deux clics sur l'échiquier
   plateau.addEventListener('click', (e) => {
     const c = e.target.closest('.case-e'); const k = jeu.vue - 1;
-    if (!c || !modeFleche || k < 0 || !estChampion(k)) return;
+    if (!c || !modeFleche || k < 0) return;
     if (!origine) { origine = c.dataset.case; dessinerPlateau(); dessinerFiche(); return; }
     // même case deux fois : la case est colorée
     modifier(k, { fleches: [...(noteDe(k).fleches || []), [c.dataset.case === origine ? origine : origine + c.dataset.case, couleurFleche]] });
@@ -439,7 +441,7 @@ textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3p
     departFleche = null;
     const sous = document.elementFromPoint(e.clientX, e.clientY);
     const c = sous && sous.closest('#echiquier .case-e');
-    if (!c || k < 0 || !estChampion(k)) return;
+    if (!c || k < 0) return;
     const u = c.dataset.case === de ? de : de + c.dataset.case, g = couleurTouche(e);
     const f = [...(noteDe(k).fleches || [])];
     const i = f.findIndex(x => x[0] === u);

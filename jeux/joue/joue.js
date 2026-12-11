@@ -215,6 +215,8 @@
 
   function arreter() {
     clearTimeout(jeu.minuterie);
+    jeu.coAdverse = null;
+    jeu.motAdverse = '';
     jeu.fleches = [];
     jeu.anim++;
     jeu.selection = null;
@@ -236,6 +238,13 @@
         // un coup commenté par le coach sans être à jouer : on s'arrête pour lire le commentaire
         const co = (jeu.partie.co || {})[ply];
         const texteCo = co && (EN ? co[2] : co[0]);
+        // (le coup de l'adversaire juste avant un coup à trouver : son commentaire reste affiché pendant que l'enfant
+        // cherche, avec ses flèches, sans arrêt de plus)
+        if (texteCo && jeu.moments.has(ply + 1) && jeu.etat === 'lecture') {
+          jeu.coAdverse = { texte: texteCo, fleches: co[1] || [] };
+          planifier();
+          return;
+        }
         if (texteCo && !jeu.moments.has(ply) && jeu.etat === 'lecture') {
           jeu.etat = 'anim';
           consigne(t('Regarde bien', 'Look closely'), coupEcrit(jeu.san[ply], ply % 2 ? 'noir' : 'blanc'), `<span class="mot-coach">${t('Le mot du coach', 'Coach\'s tip')}</span> ${echapper(texteCo)}`, true);
@@ -298,16 +307,26 @@
       jeu.legaux.set(g.slice(0, 2), vers);
     }
     dessiner(jeu.ply);
+    // (le mot du coach sur le coup de l'adversaire qui vient d'être joué, s'il y en a un)
+    const ca = jeu.coAdverse;
+    jeu.motAdverse = ca ? ca.texte : '';
+    jeu.coAdverse = null;
+    jeu.fleches = ca ? ca.fleches : [];
+    dessinerFleches();
     consigneMoment();
     dessinerPoints();
     majBoutons();
   }
 
+  // le mot du coach sur le coup de l'adversaire, à la suite d'une consigne pendant que l'enfant cherche
+  const motAdverse = () => (jeu.motAdverse ? `<span class="mot-coach">${t('Le mot du coach', 'Coach\'s tip')}</span> ${echapper(jeu.motAdverse)}` : '');
+  const avecMot = (texte) => [texte ? echapper(texte) : '', motAdverse()].filter(Boolean).join('<br>');
+
   function consigneMoment() {
     // (pas de consigne « À toi de jouer » : l'échiquier s'entoure de vert ; au niveau facile, le coup à jouer est écrit)
     const san = jeu.san[jeu.ply];
-    if (reglages.niveau === 'facile' || jeu.montre) consigne('', coupEcrit(san, jeu.couleur), '');
-    else consigne('', '', jeu.uniques.has(jeu.ply) ? t('Attention : ici, un seul coup est vraiment bon !', 'Careful: here, only one move is really good!') : '');
+    if (reglages.niveau === 'facile' || jeu.montre) consigne('', coupEcrit(san, jeu.couleur), avecMot(''), true);
+    else consigne('', '', avecMot(jeu.uniques.has(jeu.ply) ? t('Attention : ici, un seul coup est vraiment bon !', 'Careful: here, only one move is really good!') : ''), true);
   }
 
 
@@ -319,11 +338,11 @@
     const legal = jeu.legaux.has(de) && jeu.legaux.get(de).has(a);
     flash(a);
     Sons.refus();
-    if (!legal) { consigne(t('Ce coup n\'est pas possible.', 'That move isn\'t possible.'), reglages.niveau === 'facile' || jeu.montre ? coupEcrit(jeu.san[jeu.ply], jeu.couleur) : '', t('Essaie un autre coup.', 'Try another move.')); return; }
+    if (!legal) { consigne(t('Ce coup n\'est pas possible.', 'That move isn\'t possible.'), reglages.niveau === 'facile' || jeu.montre ? coupEcrit(jeu.san[jeu.ply], jeu.couleur) : '', avecMot(t('Essaie un autre coup.', 'Try another move.')), true); return; }
     jeu.erreurs++;
     window.Pom?.erreur();
-    if (reglages.niveau === 'facile' || jeu.montre) consigne(t('Ce n\'est pas ce coup-là.', 'That\'s not the one.'), coupEcrit(jeu.san[jeu.ply], jeu.couleur), t('Regarde bien la pièce et la case écrites.', 'Look carefully at the piece and the square written.'));
-    else consigne(EN ? `That's not ${possessif(nomCourt())} move.` : `Ce n'est pas le coup de ${nomCourt()}.`, '', jeu.erreurs >= 2 && !jeu.indice ? t('Un indice : la pièce qui doit bouger brille.', 'A hint: the piece that has to move is glowing.') : t('Essaie encore !', 'Try again!'));
+    if (reglages.niveau === 'facile' || jeu.montre) consigne(t('Ce n\'est pas ce coup-là.', 'That\'s not the one.'), coupEcrit(jeu.san[jeu.ply], jeu.couleur), avecMot(t('Regarde bien la pièce et la case écrites.', 'Look carefully at the piece and the square written.')), true);
+    else consigne(EN ? `That's not ${possessif(nomCourt())} move.` : `Ce n'est pas le coup de ${nomCourt()}.`, '', avecMot(jeu.erreurs >= 2 && !jeu.indice ? t('Un indice : la pièce qui doit bouger brille.', 'A hint: the piece that has to move is glowing.') : t('Essaie encore !', 'Try again!')), true);
     if (jeu.erreurs >= 2 && !jeu.indice) donnerIndice();
   }
 
@@ -949,7 +968,7 @@
   $('btn-indice').addEventListener('click', () => window.Pom?.hmm());
   // (téléphone : l'histoire de la partie, repliée sur trois lignes, se déplie quand on la touche)
   $('intro-partie').addEventListener('click', () => $('intro-partie').classList.toggle('ouverte'));
-  $('btn-indice').addEventListener('click', () => { donnerIndice(); if (reglages.niveau === 'difficile' && !jeu.montre) consigne(t('Un indice', 'A hint'), '', t('La pièce qui doit bouger brille.', 'The piece that has to move is glowing.')); });
+  $('btn-indice').addEventListener('click', () => { donnerIndice(); if (reglages.niveau === 'difficile' && !jeu.montre) consigne(t('Un indice', 'A hint'), '', avecMot(t('La pièce qui doit bouger brille.', 'The piece that has to move is glowing.')), true); });
   $('btn-montrer').addEventListener('click', montrer);
   $('btn-continuer').addEventListener('click', continuer);
   $('btn-retourner').addEventListener('click', () => {
