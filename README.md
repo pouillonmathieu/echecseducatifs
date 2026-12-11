@@ -647,7 +647,8 @@ fenêtre de fin d'épreuve dans les jeux).
   <cour> <cloître> <jardin> uniforme`, l'option `uniforme` égalisant l'éclairage de l'herbe des blocs du milieu, dont
   la tache de soleil se voyait à chaque répétition, et `segments`) et 3 (tours et fous : la vallée de l'alliance,
   palissade entre une tour et un clocher de fou, camp d'entraînement, verger, moulin ; `decor.py tours-fous <porte>
-  <place> <camp> <verger> uniforme segments herbe-bas:0.36` : ses blocs n'ont presque pas d'herbe libre en haut (une
+  <place> <camp> <verger> uniforme segments herbe-bas:0.36` (l'entrée rappelle le chapitre précédent au-dessus de la
+  palissade : cyprès, lavande, potagers et puits de l'abbaye ; en dessous, les premiers décors du camp) : ses blocs n'ont presque pas d'herbe libre en haut (une
   bande de 48 px, qui répétée faisait des rayures sous l'entrée et au-dessus de l'arrivée), alors l'herbe neutre est
   prise dans la prairie vide du haut de l'arrivée, suivie de sa copie retournée (le motif se répète moins) ; décors :
   deux drapeaux de l'alliance (leur toile violette flotte), la statue de la tour et du fou près du dernier arrêt, et
