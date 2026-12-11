@@ -650,7 +650,8 @@ fenêtre de fin d'épreuve dans les jeux).
   <place> <camp> <verger> uniforme segments herbe-bas:0.36` (l'entrée rappelle le chapitre précédent au-dessus de la
   palissade : cyprès, lavande, potagers et puits de l'abbaye ; en dessous, les premiers décors du camp) : ses blocs n'ont presque pas d'herbe libre en haut (une
   bande de 48 px, qui répétée faisait des rayures sous l'entrée et au-dessus de l'arrivée), alors l'herbe neutre est
-  prise dans la prairie vide du haut de l'arrivée, suivie de sa copie retournée (le motif se répète moins) ; décors :
+  prise dans la prairie vide du haut de l'arrivée, suivie de sa copie retournée (le motif se répète moins), et
+  éclairée comme l'herbe des blocs (avec `uniforme`), sinon chaque raccord fait une bande plus claire ; décors :
   deux drapeaux de l'alliance (leur toile violette flotte), la statue de la tour et du fou près du dernier arrêt, et
   sur les bords mannequin d'entraînement, bottes de foin, panneau indicateur, avec la charrette de foin, le tonneau de
   pommes et la cible des chapitres 1 et 2 (`REMPLIR` : 22 % de la largeur entre deux, 100 px au moins) ; bottes de

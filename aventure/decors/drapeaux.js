@@ -377,7 +377,7 @@ window.DRAPEAUX = {
     "x": 57.833,
     "y": 36.667,
     "l": 3.0,
-    "h": 13.833
+    "h": 14.167
    },
    {
     "src": "drapeaux/dame-bas-2.webp",
@@ -393,7 +393,7 @@ window.DRAPEAUX = {
     "x": 29.25,
     "y": 53.667,
     "l": 3.417,
-    "h": 15.167
+    "h": 15.833
    },
    {
     "src": "drapeaux/dame-bas-4.webp",
@@ -417,7 +417,7 @@ window.DRAPEAUX = {
     "x": 59.917,
     "y": 69.333,
     "l": 3.0,
-    "h": 15.667
+    "h": 16.333
    }
   ]
  }

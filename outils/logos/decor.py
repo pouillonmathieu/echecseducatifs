@@ -126,6 +126,8 @@ if segments:
     if herbe_bas:  # (herbe-bas:<f> : la part f du haut de l'arrivée, une grande prairie vide, quand les blocs n'en ont pas)
         y = charger(bas, 1024)
         a = y[:round(herbe_bas * y.shape[0])]
+        if uniforme:  # (éclairée comme l'herbe des blocs : sinon chaque raccord fait une bande plus claire ou plus foncée)
+            a = np.clip(a - lumiere(a) + cible, 0, 255)
         # (suivie de sa copie retournée gauche-droite, raccordée par une découpe : le motif se répète deux fois moins)
         b = a[:, ::-1]
         q = a.shape[0] // 4
