@@ -15,7 +15,8 @@
 #  pas de grande bande d'herbe vide ; entre eux, de l'herbe neutre répétée (<chapitre>-herbe.webp) ; l'outil écrit la
 #  hauteur et la grille des décors de chaque bloc, à recopier dans SEGMENTS ; herbe-bas:<f> : cette herbe neutre est
 #  prise dans la part f du haut de l'arrivée, quand les blocs n'ont pas assez d'herbe libre en haut : une bande trop
-#  courte, répétée, ferait des rayures)
+#  courte, répétée, ferait des rayures ; eclat : l'herbe du chapitre ramenée à la luminosité et à la vivacité de celle
+#  du chapitre 2, une même correction pour toutes ses images, quand les images d'origine sont plus ternes)
 # Les blocs du milieu (carrés) sont mis bout à bout, et le dernier raccordé au premier : le milieu se répète sans couture,
 # même si les images d'origine ne se raccordent pas tout à fait. Chaque raccord est une découpe (sur 1/5 de la hauteur) :
 # pour chaque colonne, on passe d'une image à l'autre là où elles se ressemblent le plus, en suivant une ligne continue
@@ -27,8 +28,9 @@ import os, shutil, sys
 import numpy as np
 from PIL import Image
 
-args = [a for a in sys.argv[1:] if not a.startswith(('fin:', 'bas-coupe:', 'haut-garde:', 'herbe-bas:')) and a not in ('uniforme', 'segments')]
+args = [a for a in sys.argv[1:] if not a.startswith(('fin:', 'bas-coupe:', 'haut-garde:', 'herbe-bas:')) and a not in ('uniforme', 'segments', 'eclat')]
 herbe_bas = next((float(a[10:]) for a in sys.argv[1:] if a.startswith('herbe-bas:')), None)
+eclat = 'eclat' in sys.argv[1:]
 uniforme = 'uniforme' in sys.argv[1:]
 segments = 'segments' in sys.argv[1:]
 garde = next((float(a[11:]) for a in sys.argv[1:] if a.startswith('haut-garde:')), 1)
@@ -149,6 +151,22 @@ sorties.update({
     'haut': (lambda x: Image.fromarray(x[:round(garde * x.shape[0])].round().astype(np.uint8)))(charger(haut, 1200)),
     'bas': Image.fromarray(charger(bas, 1200)[round(coupe * 1200 * Image.open(bas).size[1] / Image.open(bas).size[0]):].round().astype(np.uint8)),
 })
+if eclat:
+    # l'herbe de toutes les images du chapitre ramenée à la luminosité et à la vivacité moyennes de celle du chapitre 2
+    # (le fou) : une seule correction pour tout le chapitre, décors compris, qui gardent leur harmonie
+    LUM, VIF = 191.0, 0.625
+    x = np.concatenate([np.array(im.convert('RGB'), float).reshape(-1, 3) for im in sorties.values()])
+    r, g, b = x[:, 0], x[:, 1], x[:, 2]
+    v = x[(g - r > 8) & (g - b > 40)]
+    mx, mn = v.max(1), v.min(1)
+    kv, ks = LUM / mx.mean(), VIF / ((mx - mn) / np.maximum(mx, 1)).mean()
+    print(f'éclat : luminosité ×{kv:.3f}, vivacité ×{ks:.3f}')
+    def aviver(im):
+        a = np.array(im.convert('RGB'), float)
+        m = a.max(axis=2, keepdims=True)
+        a = (m - (m - a) * ks) * kv  # (les écarts au maximum, donc la saturation, ×ks ; puis tout ×kv)
+        return Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8))
+    sorties = {k: aviver(im) for k, im in sorties.items()}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import drapeaux  # (les drapeaux du décor, animés à part)
 for nom, im in sorties.items():

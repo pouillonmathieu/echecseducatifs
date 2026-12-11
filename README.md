@@ -647,11 +647,13 @@ fenêtre de fin d'épreuve dans les jeux).
   <cour> <cloître> <jardin> uniforme`, l'option `uniforme` égalisant l'éclairage de l'herbe des blocs du milieu, dont
   la tache de soleil se voyait à chaque répétition, et `segments`) et 3 (tours et fous : la vallée de l'alliance,
   palissade entre une tour et un clocher de fou, camp d'entraînement, verger, moulin ; `decor.py tours-fous <porte>
-  <place> <camp> <verger> uniforme segments herbe-bas:0.36` (l'entrée rappelle le chapitre précédent au-dessus de la
+  <place> <camp> <verger> uniforme segments herbe-bas:0.36 eclat` (l'entrée rappelle le chapitre précédent au-dessus de la
   palissade : cyprès, lavande, potagers et puits de l'abbaye ; en dessous, les premiers décors du camp) : ses blocs n'ont presque pas d'herbe libre en haut (une
   bande de 48 px, qui répétée faisait des rayures sous l'entrée et au-dessus de l'arrivée), alors l'herbe neutre est
   prise dans la prairie vide du haut de l'arrivée, suivie de sa copie retournée (le motif se répète moins), et
-  éclairée comme l'herbe des blocs (avec `uniforme`), sinon chaque raccord fait une bande plus claire ; décors :
+  éclairée comme l'herbe des blocs (avec `uniforme`), sinon chaque raccord fait une bande plus claire ; `eclat` (chapitres
+  3 et 4, dont les images d'origine étaient plus ternes) : l'herbe ramenée à la luminosité et à la vivacité de celle du
+  chapitre 2, une même correction pour toutes les images du chapitre ; décors :
   deux drapeaux de l'alliance (leur toile violette flotte), la statue de la tour et du fou près du dernier arrêt, et
   sur les bords mannequin d'entraînement, bottes de foin, panneau indicateur, avec la charrette de foin, le tonneau de
   pommes et la cible des chapitres 1 et 2 (`REMPLIR` : 22 % de la largeur entre deux, 100 px au moins) ; bottes de
@@ -659,7 +661,7 @@ fenêtre de fin d'épreuve dans les jeux).
   élargie de 6 px pour son liseré doré, plus ce qui, tout près, se distingue du fond, comme les pointes du contour des
   fanions) et 4 (la dame : les jardins du palais, balustrade entre deux tours couronnées, avec le camp du chapitre 3
   au-dessus ; roseraie et fontaine, kiosque, labyrinthe de haies et étang aux cygnes ; place en étoile à huit branches ;
-  `decor.py dame <porte> <place> <roseraie> <kiosque> uniforme segments herbe-bas:0.4` ; drapeaux framboise,
+  `decor.py dame <porte> <place> <roseraie> <kiosque> uniforme segments herbe-bas:0.4 eclat` ; drapeaux framboise,
   `"teinte": "framboise"`). **Avec `segments`**, le milieu n'est plus une bande
   répétée (coupée n'importe où en haut, avec de grandes bandes d'herbe vide) : chaque bloc est recadré sur ses décors
   (`<chapitre>-seg-<n>.webp`) et la carte (`empiler`) les empile entiers, alternés, en choisissant combien en mettre et par

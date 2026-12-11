@@ -377,7 +377,7 @@ window.DRAPEAUX = {
     "x": 57.833,
     "y": 36.667,
     "l": 3.0,
-    "h": 14.167
+    "h": 14.5
    },
    {
     "src": "drapeaux/dame-bas-2.webp",
