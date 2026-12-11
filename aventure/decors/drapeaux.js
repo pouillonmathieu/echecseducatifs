@@ -330,5 +330,19 @@ window.DRAPEAUX = {
     "h": 13.5
    }
   ]
+ },
+ "drapeau-tf": {
+  "l": 282,
+  "h": 400,
+  "drapeaux": [
+   {
+    "src": "drapeaux/drapeau-tf-1.webp",
+    "type": "flamme",
+    "x": 24.113,
+    "y": 11.0,
+    "l": 75.887,
+    "h": 33.25
+   }
+  ]
  }
 };

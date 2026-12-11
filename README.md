@@ -649,7 +649,10 @@ fenêtre de fin d'épreuve dans les jeux).
   palissade entre une tour et un clocher de fou, camp d'entraînement, verger, moulin ; `decor.py tours-fous <porte>
   <place> <camp> <verger> uniforme segments herbe-bas:0.36` : ses blocs n'ont presque pas d'herbe libre en haut (une
   bande de 48 px, qui répétée faisait des rayures sous l'entrée et au-dessus de l'arrivée), alors l'herbe neutre est
-  prise dans la prairie vide du haut de l'arrivée, suivie de sa copie retournée (le motif se répète moins) ; drapeaux violets, `"teinte": "violet"` : la toile violette, refermée et
+  prise dans la prairie vide du haut de l'arrivée, suivie de sa copie retournée (le motif se répète moins) ; décors :
+  deux drapeaux de l'alliance (leur toile violette flotte), la statue de la tour et du fou près du dernier arrêt, et
+  sur les bords mannequin d'entraînement, bottes de foin, panneau indicateur, avec la charrette de foin, le tonneau de
+  pommes et la cible des chapitres 1 et 2 (`REMPLIR` : 22 % de la largeur entre deux, 100 px au moins) ; drapeaux violets, `"teinte": "violet"` : la toile violette, refermée et
   élargie de 6 px pour son liseré doré, plus ce qui, tout près, se distingue du fond, comme les pointes du contour des
   fanions). **Avec `segments`**, le milieu n'est plus une bande
   répétée (coupée n'importe où en haut, avec de grandes bandes d'herbe vide) : chaque bloc est recadré sur ses décors

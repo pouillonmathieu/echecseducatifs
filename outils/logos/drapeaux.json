@@ -338,5 +338,17 @@
    "type": "banniere",
    "teinte": "violet"
   }
+ ],
+ "drapeau-tf": [
+  {
+   "boite": [
+    68,
+    40,
+    284,
+    179
+   ],
+   "type": "flamme",
+   "teinte": "violet"
+  }
  ]
 }
