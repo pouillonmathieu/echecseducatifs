@@ -656,7 +656,10 @@ fenêtre de fin d'épreuve dans les jeux).
   pommes et la cible des chapitres 1 et 2 (`REMPLIR` : 22 % de la largeur entre deux, 100 px au moins) ; bottes de
   foin détourées avec `element.py … trous:200 clair:120` (leur ombre peinte, beige-gris, est plus foncée que d'habitude) ; drapeaux violets, `"teinte": "violet"` : la toile violette, refermée et
   élargie de 6 px pour son liseré doré, plus ce qui, tout près, se distingue du fond, comme les pointes du contour des
-  fanions). **Avec `segments`**, le milieu n'est plus une bande
+  fanions) et 4 (la dame : les jardins du palais, balustrade entre deux tours couronnées, avec le camp du chapitre 3
+  au-dessus ; roseraie et fontaine, kiosque, labyrinthe de haies et étang aux cygnes ; place en étoile à huit branches ;
+  `decor.py dame <porte> <place> <roseraie> <kiosque> uniforme segments herbe-bas:0.4` ; drapeaux framboise,
+  `"teinte": "framboise"`). **Avec `segments`**, le milieu n'est plus une bande
   répétée (coupée n'importe où en haut, avec de grandes bandes d'herbe vide) : chaque bloc est recadré sur ses décors
   (`<chapitre>-seg-<n>.webp`) et la carte (`empiler`) les empile entiers, alternés, en choisissant combien en mettre et par
   lequel commencer, étirés ou tassés d'au plus 10 % ; si tous les blocs ne tiennent pas mais qu'il manque peu de

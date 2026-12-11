@@ -350,5 +350,89 @@
    "type": "flamme",
    "teinte": "violet"
   }
+ ],
+ "dame-haut": [
+  {
+   "boite": [
+    405,
+    50,
+    510,
+    101
+   ],
+   "type": "flamme",
+   "teinte": "framboise"
+  },
+  {
+   "boite": [
+    792,
+    39,
+    898,
+    89
+   ],
+   "type": "flamme",
+   "teinte": "framboise"
+  }
+ ],
+ "dame-bas": [
+  {
+   "boite": [
+    694,
+    220,
+    730,
+    309
+   ],
+   "type": "banniere",
+   "teinte": "framboise"
+  },
+  {
+   "boite": [
+    470,
+    222,
+    505,
+    307
+   ],
+   "type": "banniere",
+   "teinte": "framboise"
+  },
+  {
+   "boite": [
+    351,
+    322,
+    392,
+    417
+   ],
+   "type": "banniere",
+   "teinte": "framboise"
+  },
+  {
+   "boite": [
+    810,
+    322,
+    847,
+    416
+   ],
+   "type": "banniere",
+   "teinte": "framboise"
+  },
+  {
+   "boite": [
+    441,
+    415,
+    481,
+    520
+   ],
+   "type": "banniere",
+   "teinte": "framboise"
+  },
+  {
+   "boite": [
+    719,
+    416,
+    755,
+    520
+   ],
+   "type": "banniere",
+   "teinte": "framboise"
+  }
  ]
 }
