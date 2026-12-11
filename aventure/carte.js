@@ -312,16 +312,34 @@
   function empiler(sec) {
     const m = sec.querySelector('.decor-milieu.segments'), r = SEGMENTS[sec.dataset.chapitre];
     if (!m || !r) return;
-    const W = m.clientWidth, H = m.clientHeight - RACCORD - 40;
+    // (si tous les blocs ne tiennent pas, mais qu'il ne manque pas beaucoup de place, on écarte un peu les arrêts : le
+    // chapitre s'allonge d'au plus un tiers, et chaque bloc est montré au moins une fois)
+    const chemin = sec.querySelector('.chemin');
+    chemin.style.gap = '';
+    const W = m.clientWidth;
+    let H = m.clientHeight - RACCORD - 40;
     if (W <= 0 || H <= 0) return;
-    let mieux = null;
-    for (let debut = 0; debut < r.length; debut++) for (let n = 1; n <= 16; n++) {
-      const suite = Array.from({ length: n }, (_, i) => (debut + i) % r.length);
-      const S = suite.reduce((t, k) => t + r[k].h * W, 0);
-      const e = Math.min(1.1, Math.max(0.9, H / S)), vide = H - e * S;
-      if (vide < -1) break; // (trop haut, même tassé : des blocs de plus n'y tiendront pas)
-      const cout = Math.abs(e - 1) + 1.5 * vide / H;
-      if (!mieux || cout < mieux.cout) mieux = { cout, suite, e };
+    const choisir = () => {
+      let mieux = null;
+      for (let debut = 0; debut < r.length; debut++) for (let n = 1; n <= 16; n++) {
+        const suite = Array.from({ length: n }, (_, i) => (debut + i) % r.length);
+        const S = suite.reduce((t, k) => t + r[k].h * W, 0);
+        const e = Math.min(1.1, Math.max(0.9, H / S)), vide = H - e * S;
+        if (vide < -1) break; // (trop haut, même tassé : des blocs de plus n'y tiendront pas)
+        const cout = Math.abs(e - 1) + 1.5 * vide / H;
+        if (!mieux || cout < mieux.cout) mieux = { cout, suite, e };
+      }
+      return mieux;
+    };
+    let mieux = choisir();
+    if (mieux && mieux.suite.length < r.length) {
+      const S = r.reduce((t, b) => t + b.h * W, 0), besoin = S * 0.95 - H;
+      const n = chemin.querySelectorAll(':scope > .arret').length;
+      if (besoin > 0 && besoin < H / 3 && n > 1) {
+        chemin.style.gap = `${20 + besoin / (n - 1)}px`;
+        H = m.clientHeight - RACCORD - 40;
+        mieux = choisir() || mieux;
+      }
     }
     if (!mieux) mieux = { suite: [0], e: H / (r[0].h * W) };
     const cle = `${mieux.suite.join(',')}|${mieux.e.toFixed(3)}|${W}`;

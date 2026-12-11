@@ -654,7 +654,9 @@ fenêtre de fin d'épreuve dans les jeux).
   fanions). **Avec `segments`**, le milieu n'est plus une bande
   répétée (coupée n'importe où en haut, avec de grandes bandes d'herbe vide) : chaque bloc est recadré sur ses décors
   (`<chapitre>-seg-<n>.webp`) et la carte (`empiler`) les empile entiers, alternés, en choisissant combien en mettre et par
-  lequel commencer, étirés ou tassés d'au plus 10 % ; le reste, de l'herbe neutre (`<chapitre>-herbe.webp`), se répartit
+  lequel commencer, étirés ou tassés d'au plus 10 % ; si tous les blocs ne tiennent pas mais qu'il manque peu de
+  place (moins d'un tiers de la hauteur), la carte écarte un peu les arrêts (`gap` du chemin) pour que chaque bloc soit
+  montré au moins une fois (sur ordinateur, le chapitre 3 n'aurait sinon que le camp, sans le moulin) ; le reste, de l'herbe neutre (`<chapitre>-herbe.webp`), se répartit
   entre eux. La hauteur des blocs est dans `SEGMENTS`. Les drapeaux bleus du fou : `"teinte": "bleu"` dans
   `drapeaux.json`. Décors du chapitre 2 : drapeau du fou, chapelle (son fanion flotte), cyprès, statue du fou, à l'échelle de son
   fond, dessiné plus gros que celui de la tour (un puits : 22 % de large, 27 % de haut ; un cyprès : 7 % × 25 %) ;
