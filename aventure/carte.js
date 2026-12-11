@@ -16,7 +16,7 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 13, fou: 13, 'tours-fous': 9, dame: 4 };
+  const DECORS = { tour: 13, fou: 13, 'tours-fous': 9, dame: 5 };
   // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
   // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
   // (grille : les cases de 1/16 de la largeur où le bloc a des décors ; la carte n'y pose pas ses éléments)
@@ -71,7 +71,7 @@
       // (le fond de ce chapitre est à l'échelle de celui du chapitre 3 ; pas de fontaine : il y en a deux dans le fond)
       { nom: 'drapeau-dame', arret: 0, largeur: 12, x: 20, principal: true },
       { nom: 'drapeau-dame', arret: 10, largeur: 12 },
-      { nom: 'statue-dame', arret: 18, largeur: 16, principal: true },
+      { nom: 'statue-dame', arret: 18, largeur: 27, principal: true },
       // sur les bords : les décors du jardin, avec le rosier et le cyprès du chapitre 2
       { nom: 'topiaire', largeur: 8, remplir: 400 / 218, miroir: false },
       { nom: 'massif', largeur: 13, remplir: 284 / 400 },
