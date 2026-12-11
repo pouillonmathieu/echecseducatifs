@@ -264,21 +264,24 @@
       const W = haut.clientWidth, Hh = haut.clientHeight, Hm = milieu.clientHeight;
       if (!W || !Hh || !Hm) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const cw = Math.round(W * dpr), ch = Math.round(RACCORD * dpr);
+      // (la toile déborde de DEBORD px sous l'entrée, sur le fond : leurs bords ne se touchent pas, sans liseré au zoom
+      // fractionnaire)
+      const DEBORD = 3, HT = RACCORD + DEBORD;
+      const cw = Math.round(W * dpr), ch = Math.round(HT * dpr);
       const fabriquer = () => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; return c; };
       // l'entrée : ses RACCORD derniers px
       const a = fabriquer(), ca = a.getContext('2d');
       const kh = ih.naturalHeight / Hh;
-      ca.drawImage(ih, 0, (Hh - RACCORD) * kh, ih.naturalWidth, RACCORD * kh, 0, 0, cw, ch);
+      ca.drawImage(ih, 0, (Hh - RACCORD) * kh, ih.naturalWidth, RACCORD * kh, 0, 0, cw, Math.round(RACCORD * dpr));
       // le fond, au même endroit : le haut de .decor-milieu est RACCORD px au-dessus du bas de l'entrée ; le fond y est
       // répété depuis le bas (une période de P px)
       const b = fabriquer(), cb = b.getContext('2d');
       const P = W * im.naturalHeight / im.naturalWidth, km = im.naturalHeight / P;
       let y0 = ((0 - Hm) % P + P) % P; // (la ligne du fond tout en haut de .decor-milieu)
       let fait = 0;
-      while (fait < RACCORD) {
-        const n = Math.min(RACCORD - fait, P - y0);
-        cb.drawImage(im, 0, y0 * km, im.naturalWidth, n * km, 0, fait * dpr, cw, n * dpr);
+      while (fait < HT) {
+        const n = Math.min(HT - fait, P - y0);
+        cb.drawImage(im, 0, y0 * km, im.naturalWidth, n * km, 0, Math.floor(fait * dpr), cw, Math.ceil(n * dpr) + 1);
         fait += n; y0 = 0;
       }
       const da = ca.getImageData(0, 0, cw, ch), db = cb.getImageData(0, 0, cw, ch);
@@ -308,14 +311,19 @@
         const l = ligne[Math.min(gw - 1, Math.floor(x / pas))] * pas;
         for (let y = 0; y < ch; y++) {
           const t = Math.max(0, Math.min(1, (y - l) / f + 0.5)), i = (y * cw + x) * 4;
-          for (let c = 0; c < 3; c++) out.data[i + c] = da.data[i + c] * (1 - t) + db.data[i + c] * t;
-          out.data[i + 3] = 255;
+          // (une rangée qu'un des deux dessins n'a pas couverte, au zoom fractionnaire, est vide : on prend l'autre, sinon
+          // elle sortirait noire ; si aucun ne l'a couverte, elle reste transparente : on voit l'entrée en dessous)
+          const pa = da.data[i + 3] / 255, pb = db.data[i + 3] / 255, wa = (1 - t) * pa, wb = t * pb, s = wa + wb;
+          if (s < 0.01) { out.data[i + 3] = 0; continue; }
+          for (let c = 0; c < 3; c++) out.data[i + c] = (da.data[i + c] * wa + db.data[i + c] * wb) / s;
+          out.data[i + 3] = Math.round(255 * Math.max(pa, pb));
         }
       }
       let toile = sec.querySelector('.decor-raccord');
       if (!toile) { toile = document.createElement('canvas'); toile.className = 'decor-raccord'; sec.querySelector('.decor').appendChild(toile); }
       toile.width = cw; toile.height = ch;
       toile.style.top = `${Hh - RACCORD}px`;
+      toile.style.height = `${HT}px`;
       toile.getContext('2d').putImageData(out, 0, 0);
       sec.classList.add('raccorde');
     } catch (err) { /* (pixels illisibles, image absente) : le fondu en CSS reste */ }
