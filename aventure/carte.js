@@ -16,7 +16,7 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 13, fou: 13, 'tours-fous': 9, dame: 3 };
+  const DECORS = { tour: 13, fou: 13, 'tours-fous': 9, dame: 4 };
   // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
   // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
   // (grille : les cases de 1/16 de la largeur où le bloc a des décors ; la carte n'y pose pas ses éléments)
@@ -39,7 +39,7 @@
   // ses éléments ne vont que dans l'herbe bien dégagée) ; min : l'écart au moins, en pixels (sur téléphone) ; pas,
   // jusqu'où ils peuvent s'avancer vers le milieu (par 3 %)
   const LARGE = 560; // (au-delà, la carte a sa largeur maximale : un élément peut y avoir une autre place, large)
-  const REMPLIR = { tour: { ecart: 0.28, min: 120, marge: 0, pas: 11 }, fou: { ecart: 0.03, min: 0, marge: 0, pas: 11 }, 'tours-fous': { ecart: 0.22, min: 100, marge: 0, pas: 11 } };
+  const REMPLIR = { tour: { ecart: 0.28, min: 120, marge: 0, pas: 11 }, fou: { ecart: 0.03, min: 0, marge: 0, pas: 11 }, 'tours-fous': { ecart: 0.22, min: 100, marge: 0, pas: 11 }, dame: { ecart: 0.22, min: 100, marge: 0, pas: 11 } };
   // les éléments de décor (aventure/decors/<nom>.webp, outils/logos/element.py) posés à côté d'un arrêt (son numéro
   // dans le chapitre, coffres compris), du côté où le chemin laisse de la place : en face de l'arrêt ; largeur : en % de
   // celle du chapitre, comme le fond (une tour du fond fait environ 8 %, un arbre 10 %) ; x : sa place en % de la
@@ -66,6 +66,19 @@
       { nom: 'cypres', largeur: 23, remplir: 400 / 242 },
       { nom: 'cypres', largeur: 23, remplir: 400 / 242 },
       { nom: 'tonneau', largeur: 16, remplir: 315 / 400 },
+    ],
+    dame: [
+      // (le fond de ce chapitre est à l'échelle de celui du chapitre 3 ; pas de fontaine : il y en a deux dans le fond)
+      { nom: 'drapeau-dame', arret: 0, largeur: 12, x: 20, principal: true },
+      { nom: 'drapeau-dame', arret: 10, largeur: 12 },
+      { nom: 'statue-dame', arret: 18, largeur: 16, principal: true },
+      // sur les bords : les décors du jardin, avec le rosier et le cyprès du chapitre 2
+      { nom: 'topiaire', largeur: 8, remplir: 400 / 218, miroir: false },
+      { nom: 'massif', largeur: 13, remplir: 284 / 400 },
+      { nom: 'reverbere', largeur: 5, remplir: 400 / 138, miroir: false },
+      { nom: 'rosier', largeur: 11, remplir: 373 / 400 },
+      { nom: 'vasque', largeur: 10, remplir: 400 / 330 },
+      { nom: 'cypres', largeur: 10, remplir: 400 / 242 },
     ],
     'tours-fous': [
       // (le fond de ce chapitre est à peu près à l'échelle de celui de la tour : un arbre y fait 10 à 12 % de large)

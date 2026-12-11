@@ -665,7 +665,10 @@ fenêtre de fin d'épreuve dans les jeux).
   fanions) et 4 (la dame : les jardins du palais, balustrade entre deux tours couronnées, avec le camp du chapitre 3
   au-dessus ; roseraie et fontaine, kiosque, labyrinthe de haies et étang aux cygnes ; place en étoile à huit branches ;
   `decor.py dame <porte> <place> <roseraie> <kiosque> uniforme segments herbe-bas:0.4 eclat` ; drapeaux framboise,
-  `"teinte": "framboise"`). **Avec `segments`**, le milieu n'est plus une bande
+  `"teinte": "framboise"` ; décors : deux drapeaux de la dame, sa statue près du dernier arrêt, et sur les bords
+  topiaire en forme de dame, massif de roses, réverbère couronné, vasque fleurie, avec le rosier et le cyprès du
+  chapitre 2 ; pas de fontaine, il y en a deux dans le fond ; vasque, statue et massif détourés avec `element.py …
+  plein` : leurs reflets blancs, enfermés dans le marbre, restent au lieu de devenir du fond). **Avec `segments`**, le milieu n'est plus une bande
   répétée (coupée n'importe où en haut, avec de grandes bandes d'herbe vide) : chaque bloc est recadré sur ses décors
   (`<chapitre>-seg-<n>.webp`) et la carte (`empiler`) les empile entiers, alternés, en choisissant combien en mettre et par
   lequel commencer, étirés ou tassés d'au plus 10 % ; si tous les blocs ne tiennent pas mais qu'il manque peu de

@@ -1,9 +1,10 @@
 # Un élément de décor du chemin de l'aventure (dessin sur fond blanc) -> aventure/decors/<nom>.webp, fond transparent,
 # 400 px de haut au plus. Le blanc relié au bord devient transparent ; l'ombre douce posée sous l'objet (gris clair
 # ou beige pâle sur le blanc) devient une ombre brune transparente : elle tombe sur l'herbe au lieu d'y faire une tache.
-#   python3 outils/logos/element.py <image> <nom> [sol:<f>] [trous:<n>] [clair:<L>]
+#   python3 outils/logos/element.py <image> <nom> [sol:<f>] [trous:<n>] [clair:<L>] [plein]
 # (trous:<n> : les zones claires enfermées dans l'objet de plus de n pixels, comme le sol et l'ombre entre les pieds
 #  d'un support, sont du fond elles aussi ; seulement pour un objet sans grande surface claire et grise)
+# (plein : les blancs enfermés dans l'objet restent (les reflets d'une statue de marbre blanc), au lieu de devenir du fond)
 # (clair:<L> : le seuil du « clair » (fond et ombre), 150 par défaut ; plus bas pour une ombre peinte plus foncée,
 #  comme le beige-gris sous les bottes de foin)
 # (sol:<f> : l'herbe peinte sous l'objet, dans la part basse de l'image à partir de la fraction f de sa hauteur, s'efface
@@ -26,8 +27,9 @@ lab, _ = ndimage.label(clair)
 bords = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
 fond = np.isin(lab, bords[bords > 0])
 # les trous blancs enfermés (entre le drapeau et son mât…)
+plein = 'plein' in sys.argv[3:]
 lab2, n2 = ndimage.label((L >= 238) & (C < 20) & ~fond)
-if n2:
+if n2 and not plein:
     tailles = ndimage.sum(np.ones_like(lab2), lab2, range(1, n2 + 1))
     fond |= np.isin(lab2, 1 + np.nonzero(tailles > 25)[0])
 if trous:

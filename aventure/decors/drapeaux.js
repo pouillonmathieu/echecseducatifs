@@ -420,5 +420,19 @@ window.DRAPEAUX = {
     "h": 16.333
    }
   ]
+ },
+ "drapeau-dame": {
+  "l": 242,
+  "h": 400,
+  "drapeaux": [
+   {
+    "src": "drapeaux/drapeau-dame-1.webp",
+    "type": "flamme",
+    "x": 16.529,
+    "y": 6.75,
+    "l": 83.058,
+    "h": 30.75
+   }
+  ]
  }
 };

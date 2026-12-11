@@ -434,5 +434,17 @@
    "type": "banniere",
    "teinte": "framboise"
   }
+ ],
+ "drapeau-dame": [
+  {
+   "boite": [
+    40,
+    24,
+    242,
+    153
+   ],
+   "type": "flamme",
+   "teinte": "framboise"
+  }
  ]
 }
