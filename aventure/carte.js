@@ -16,7 +16,7 @@
   const COULEURS = Object.fromEntries(A.CHAPITRES.map((ch) => [ch.id, ch.couleur]));
   // le décor du chemin d'un chapitre (aventure/decors/<chapitre>-haut|milieu|bas.webp, outils/logos/decor.py) : l'entrée,
   // un fond répété autant qu'il faut, l'arrivée ; le numéro change quand les images changent
-  const DECORS = { tour: 13, fou: 13, 'tours-fous': 5 };
+  const DECORS = { tour: 13, fou: 13, 'tours-fous': 6 };
   // les décors dont le milieu est fait de blocs entiers empilés (outils/logos/decor.py … segments) : la hauteur de chaque
   // bloc, en part de sa largeur ; les autres ont un fond répété (<chapitre>-milieu.webp)
   // (grille : les cases de 1/16 de la largeur où le bloc a des décors ; la carte n'y pose pas ses éléments)
@@ -72,13 +72,13 @@
       { nom: 'drapeau-tf', arret: 8, largeur: 12 },
       { nom: 'statue-tf', arret: 13, largeur: 18, principal: true },
       // sur les bords : les décors du camp, avec la charrette de foin, le tonneau de pommes et la cible des chapitres 1 et 2
-      { nom: 'mannequin', largeur: 9, remplir: 400 / 229 },
+      { nom: 'mannequin', largeur: 6.5, remplir: 400 / 229 },
       { nom: 'foin', largeur: 12, remplir: 261 / 400 },
       { nom: 'charrette-g', famille: 'charrette', largeur: 15, remplir: 319 / 400, miroir: false },
       { nom: 'panneau', largeur: 9, remplir: 400 / 264, miroir: false },
       { nom: 'tonneau', largeur: 11, remplir: 315 / 400 },
       { nom: 'cible-g', famille: 'cible', largeur: 8, remplir: 400 / 366, miroir: false },
-      { nom: 'mannequin', largeur: 9, remplir: 400 / 229 },
+      { nom: 'mannequin', largeur: 6.5, remplir: 400 / 229 },
       { nom: 'charrette-d', famille: 'charrette', largeur: 15, remplir: 319 / 400, miroir: false },
       { nom: 'foin', largeur: 12, remplir: 261 / 400 },
       { nom: 'cible-d', famille: 'cible', largeur: 8, remplir: 400 / 365, miroir: false },

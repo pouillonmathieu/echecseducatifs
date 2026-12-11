@@ -1,9 +1,11 @@
 # Un élément de décor du chemin de l'aventure (dessin sur fond blanc) -> aventure/decors/<nom>.webp, fond transparent,
 # 400 px de haut au plus. Le blanc relié au bord devient transparent ; l'ombre douce posée sous l'objet (gris clair
 # ou beige pâle sur le blanc) devient une ombre brune transparente : elle tombe sur l'herbe au lieu d'y faire une tache.
-#   python3 outils/logos/element.py <image> <nom> [sol:<f>] [trous:<n>]
+#   python3 outils/logos/element.py <image> <nom> [sol:<f>] [trous:<n>] [clair:<L>]
 # (trous:<n> : les zones claires enfermées dans l'objet de plus de n pixels, comme le sol et l'ombre entre les pieds
 #  d'un support, sont du fond elles aussi ; seulement pour un objet sans grande surface claire et grise)
+# (clair:<L> : le seuil du « clair » (fond et ombre), 150 par défaut ; plus bas pour une ombre peinte plus foncée,
+#  comme le beige-gris sous les bottes de foin)
 # (sol:<f> : l'herbe peinte sous l'objet, dans la part basse de l'image à partir de la fraction f de sa hauteur, s'efface
 #  peu à peu en s'éloignant de l'objet : son pied se fond dans l'herbe de la carte au lieu d'y poser un tapis)
 # Puis le placer dans ELEMENTS (aventure/carte.js). L'original est gardé dans outils/logos/sources/element-<nom>.<ext>.
@@ -15,10 +17,11 @@ from scipy import ndimage
 src, nom = sys.argv[1], sys.argv[2]
 sol = next((float(a[4:]) for a in sys.argv[3:] if a.startswith('sol:')), None)
 trous = next((int(a[6:]) for a in sys.argv[3:] if a.startswith('trous:')), None)
+seuil = next((int(a[6:]) for a in sys.argv[3:] if a.startswith('clair:')), 150)
 racine = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 a = np.array(Image.open(src).convert('RGB')).astype(float)
 L = a.min(axis=2); C = a.max(axis=2) - L
-clair = (L >= 150) & (C < 80)  # le fond blanc et l'ombre (gris ou beige pâle), clairs et peu colorés
+clair = (L >= seuil) & (C < 80)  # le fond blanc et l'ombre (gris ou beige pâle), clairs et peu colorés
 lab, _ = ndimage.label(clair)
 bords = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
 fond = np.isin(lab, bords[bords > 0])

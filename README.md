@@ -652,7 +652,8 @@ fenêtre de fin d'épreuve dans les jeux).
   prise dans la prairie vide du haut de l'arrivée, suivie de sa copie retournée (le motif se répète moins) ; décors :
   deux drapeaux de l'alliance (leur toile violette flotte), la statue de la tour et du fou près du dernier arrêt, et
   sur les bords mannequin d'entraînement, bottes de foin, panneau indicateur, avec la charrette de foin, le tonneau de
-  pommes et la cible des chapitres 1 et 2 (`REMPLIR` : 22 % de la largeur entre deux, 100 px au moins) ; drapeaux violets, `"teinte": "violet"` : la toile violette, refermée et
+  pommes et la cible des chapitres 1 et 2 (`REMPLIR` : 22 % de la largeur entre deux, 100 px au moins) ; bottes de
+  foin détourées avec `element.py … trous:200 clair:120` (leur ombre peinte, beige-gris, est plus foncée que d'habitude) ; drapeaux violets, `"teinte": "violet"` : la toile violette, refermée et
   élargie de 6 px pour son liseré doré, plus ce qui, tout près, se distingue du fond, comme les pointes du contour des
   fanions). **Avec `segments`**, le milieu n'est plus une bande
   répétée (coupée n'importe où en haut, avec de grandes bandes d'herbe vide) : chaque bloc est recadré sur ses décors
