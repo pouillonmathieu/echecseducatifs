@@ -39,6 +39,7 @@
     kasparov: { formeYeux: 'enfonces', formeSourcils: 'fronce',  regard: 'intense', nez: 'fort',  nom: 'Garry Kasparov', pays: 'URSS, Russie', epoque: 'né en 1963', monde: true, peau: 'mate', cheveux: 'noir', coiffure: 'courts', sourcils: 1.5, visage: 1.02, menton: 0.86, tenue: 'costume', cravate: '#7A1E1E', yeux: '#3A2A22' },
 
     // ---------- champions d'aujourd'hui ----------
+    sindarov: { nom: 'Javokhir Sindarov', pays: 'Ouzbékistan', epoque: 'né en 2005', monde: true, peau: 'mate', cheveux: 'noir', coiffure: 'courts', visage: 0.94, menton: 0.78, tenue: 'costume', cravate: '#2A4A6A', yeux: '#2E2622', formeYeux: 'amande', formeSourcils: 'droit' },
     carlsen: { nom: 'Magnus Carlsen', pays: 'Norvège', epoque: 'né en 1990', monde: true, peau: 'rose', cheveux: 'chatain', coiffure: 'raie', visage: 0.98, menton: 0.8, tenue: 'costume', cravate: '#2A3A5A', yeux: '#5D7186', formeYeux: 'amande', formeSourcils: 'droit', sourire: 1 },
     gukesh: { nom: 'Gukesh Dommaraju', pays: 'Inde', epoque: 'né en 2006', monde: true, peau: 'olive', cheveux: 'noir', coiffure: 'courts', visage: 0.92, menton: 0.76, tenue: 'col', yeux: '#2E2622', formeYeux: 'ronds', formeSourcils: 'arque', sourcils: 1.2 },
     ding: { nom: 'Ding Liren', pays: 'Chine', epoque: 'né en 1992', monde: true, peau: 'claire', cheveux: 'noir', coiffure: 'courts', lunettes: 'carrees', visage: 1.02, menton: 0.84, tenue: 'costume', cravate: '#3A3A4A', yeux: '#2E2622', formeYeux: 'etroits', formeSourcils: 'droit' },

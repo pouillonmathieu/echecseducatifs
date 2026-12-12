@@ -264,6 +264,12 @@ window.PHOTOS_CHAMPIONS = {
   "licence": "Public domain",
   "url": "https://commons.wikimedia.org/wiki/File:Schlechter,_Carl_1896_-_DPLA_-_832da5245429c37f5e2ffcdf1fa3b902_(cropped).jpg"
  },
+ "sindarov": {
+  "titre": "Javokhir Sindarov at the Naroditsky Memorial Rapid and Blitz 2026 (cropped)",
+  "auteur": "ChessKelly",
+  "licence": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Javokhir_Sindarov_at_the_Naroditsky_Memorial_Rapid_and_Blitz_2026_(cropped).jpg"
+ },
  "smyslov": {
   "titre": "Interpolisschaaktoernooi Tilburg 1819 Smyslov aan zet, Bestanddeelnr 929-3630",
   "auteur": "Koen Suyk / Anefo",

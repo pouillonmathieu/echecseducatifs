@@ -33,7 +33,7 @@ const CHAMPIONS = {
   // aujourd'hui (parties des diffusions Lichess) et championnes (toutes, même avec peu de parties)
   'Magnus Carlsen': 'carlsen', 'Gukesh Dommaraju': 'gukesh', 'Ding Liren': 'ding', 'Ian Nepomniachtchi': 'nepo', 'Fabiano Caruana': 'caruana',
   'Hikaru Nakamura': 'nakamura', 'Rameshbabu Praggnanandhaa': 'pragg', 'Alireza Firouzja': 'firouzja', 'Arjun Erigaisi': 'arjun',
-  'Nodirbek Abdusattorov': 'abdusattorov', 'Judit Polgar': 'polgar', 'Irina Krush': 'krush', 'Alexandra Kosteniuk': 'kosteniuk',
+  'Nodirbek Abdusattorov': 'abdusattorov', 'Javokhir Sindarov': 'sindarov', 'Judit Polgar': 'polgar', 'Irina Krush': 'krush', 'Alexandra Kosteniuk': 'kosteniuk',
   'Koneru Humpy': 'humpy', 'Nana Dzagnidze': 'dzagnidze', 'Kateryna Lagno': 'lagno', 'Anna Muzychuk': 'amuzychuk', 'Ju Wenjun': 'ju',
   'Tan Zhongyi': 'tan', 'Mariya Muzychuk': 'mmuzychuk', 'Lei Tingjie': 'lei', 'Aleksandra Goryachkina': 'goryachkina',
   'Vaishali Rameshbabu': 'vaishali', 'Zhu Jiner': 'zhu', 'Bibisara Assaubayeva': 'assaubayeva', 'Divya Deshmukh': 'divya',

@@ -13,6 +13,8 @@ const { spawn } = require('child_process');
 const { Chess } = require('chess.js');
 
 const BIN = process.argv[2];
+// (un 3e argument n : seulement les parties à partir de la n-ième (0 = la première), ajoutées à l'analyse existante)
+const DEPUIS = process.argv[3] !== undefined ? +process.argv[3] : null;
 if (!BIN) { console.error('Usage : node outils/analyser-parties.js <binaire stockfish>'); process.exit(1); }
 const PROFONDEUR = 16, MOTEURS = 4;
 
@@ -48,6 +50,7 @@ function moteur() {
 const texte = fs.readFileSync(path.join(__dirname, 'parties-champions.pgn'), 'utf8');
 const taches = [];
 texte.split(/\n(?=\[White )/).forEach((bloc, n) => {
+  if (DEPUIS !== null && n < DEPUIS) return;
   const h = {};
   bloc.replace(/^\[(\w+) "(.*)"\]$/gm, (_, k, v) => { h[k] = v; });
   const coups = bloc.replace(/^\[.*\]$/gm, '').replace(/\d+\./g, ' ').replace(/(1-0|0-1)\s*$/, '').split(/\s+/).filter(Boolean);
@@ -62,7 +65,7 @@ texte.split(/\n(?=\[White )/).forEach((bloc, n) => {
 
 (async () => {
   console.log(taches.length, 'positions à analyser');
-  const sortie = {};
+  const sortie = DEPUIS === null ? {} : JSON.parse(fs.readFileSync(path.join(__dirname, 'analyse-parties.json'), 'utf8'));
   let fait = 0;
   await Promise.all(Array.from({ length: MOTEURS }, async () => {
     const m = moteur();

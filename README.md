@@ -257,6 +257,9 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
 - Parties de « Joue le coup » (coups seulement) : 301 parties classiques de grands maîtres, sélection fournie par
   Mathieu Pouillon, complétée par 4 parties de [goatchess](https://github.com/goatchess/goatchess.github.io) ;
   parties récentes tirées des diffusions de tournois de la [base Lichess](https://database.lichess.org/#broadcasts)
+  (dont 8 parties lentes gagnées par Javokhir Sindarov en 2026 : 2 du match du championnat du monde contre Gukesh,
+  4 du tournoi des Candidats, Tata Steel et l'Olympiade ; ajoutées en fin de `parties-champions.pgn`, analysées seules
+  avec `node outils/analyser-parties.js <stockfish> 488`, qui complète `analyse-parties.json`)
   (domaine public, CC0), et parties de Judit Polgar et d'Irina Krush tirées de goatchess et de
   [chessdatabase](https://github.com/Dragjon/chessdatabase) (licence MIT). Les moments où l'enfant joue sont choisis
   par `outils/parties-champions.js` à partir de l'analyse de [Stockfish](https://stockfishchess.org) 16.1
