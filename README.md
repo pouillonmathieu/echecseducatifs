@@ -49,6 +49,11 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   112 positions : mats classiques pour débutants (couloir, berger, lion, étouffée, Légal, Anastasie, Arabie,
   Boden, Damiano, épaulette…), fins de parties célèbres du domaine public (Morphy, Anderssen, Réti…),
   mats tirés de vraies parties jouées sur Lichess, et « presque mats » (fuite, prise, parade, pat).
+  Chaque position commence par le dernier coup, joué en animation (ses deux cases restent marquées) : on voit quel
+  camp vient de jouer, donc lequel a le trait. Pour une partie (célèbre ou Lichess, et leurs « presque mats »), c'est
+  le vrai coup ; pour une position écrite à la main, `outils/positions-mat.js` (`inventerDernier`) invente un coup
+  légal qui y mène : la pièce qui donne échec de préférence, sans prise, d'environ 3 cases, sans que le roi du camp
+  qui a le trait soit en échec avant (`avant`, `dernier` dans `positions.js`).
   Chaque réponse est expliquée ; quand ce n'est pas mat, l'explication cite toutes les défenses (le roi s'enfuit, on prend
   l'attaquant, on bloque l'échec), la première étant montrée sur l'échiquier. Mode libre, défi (10 positions) et défi chrono
   (20 s par position). Bouton « pat » au-dessus de l'échiquier : ajoute un troisième bouton et les positions de pat (sinon absentes).

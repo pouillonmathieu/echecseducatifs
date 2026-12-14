@@ -54,12 +54,39 @@
   }
 
   // ---------- Affichage d'une position ----------
+  // Le dernier coup (position.dernier, depuis position.avant) est joué en animation : on voit quel camp vient de
+  // jouer, donc lequel a le trait ; ses cases restent marquées
+  let jetonAnim = 0;
+  function jouerDernier(position, fin) {
+    const jeton = ++jetonAnim;
+    const [de, a] = position.dernier;
+    Echiquier.dessiner(plateau, position.avant);
+    const finir = () => {
+      if (jeton !== jetonAnim) return;
+      Echiquier.dessiner(plateau, position.fen);
+      Echiquier.marquer(plateau, [de], 'depart');
+      Echiquier.marquer(plateau, [a], 'arrivee');
+      fin();
+    };
+    const caseDe = plateau.querySelector(`[data-case="${de}"]`), caseA = plateau.querySelector(`[data-case="${a}"]`);
+    const piece = caseDe && caseDe.querySelector('.piece-e');
+    if (!piece || !caseA || !piece.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { finir(); return; }
+    setTimeout(() => {
+      if (jeton !== jetonAnim) return;
+      const r1 = caseDe.getBoundingClientRect(), r2 = caseA.getBoundingClientRect();
+      caseDe.style.zIndex = 3;
+      piece.animate([{ transform: 'translate(0, 0)' }, { transform: `translate(${r2.left - r1.left}px, ${r2.top - r1.top}px)` }],
+        { duration: 520, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => { window.Sons?.pose?.(3); finir(); };
+    }, 350);
+  }
+
   function afficher(position) {
     jeu.position = position;
     jeu.repondu = false;
-    Echiquier.dessiner(plateau, position.fen);
     annotations.effacer();
-    if (reglages.echec && position.echec) Echiquier.marquer(plateau, [position.roi], 'roi-attaque');
+    const marquerEchec = () => { if (reglages.echec && position.echec) Echiquier.marquer(plateau, [position.roi], 'roi-attaque'); };
+    if (position.dernier) jouerDernier(position, marquerEchec);
+    else { ++jetonAnim; Echiquier.dessiner(plateau, position.fen); marquerEchec(); }
     const blancs = position.trait === 'blanc';
     // le roi de la question et des boutons est celui du camp concerné
     document.querySelectorAll('#roi-question, .roi-rep').forEach(u => u.setAttribute('href', `#piece-roi-${position.trait}`));
@@ -117,7 +144,8 @@
     retour.classList.toggle('faux', !juste);
     $('reponses').hidden = true;
     retour.hidden = false;
-    // on montre pourquoi sur l'échiquier
+    // on montre pourquoi sur l'échiquier (si l'on a répondu pendant l'animation du dernier coup, on la termine)
+    if (p.dernier) { ++jetonAnim; Echiquier.dessiner(plateau, p.fen); }
     Echiquier.effacer(plateau, 'roi-attaque', 'attaquant', 'depart', 'arrivee');
     if (p.echec) Echiquier.marquer(plateau, [p.roi], 'roi-attaque');
     Echiquier.marquer(plateau, p.attaquants, 'attaquant');

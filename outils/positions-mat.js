@@ -134,7 +134,7 @@ const SOURCES = [
     idee: 'La tour en h7 est trop près du roi et n\'est pas protégée.', idea: 'The rook on h7 is too close to the king and isn\'t protected.' },
   { motif: 'Presque un mat roi et tour', fen: 'R5k1/8/8/6K1/8/8/8/8 b - - 0 1', attendu: false, raison: 'fuite',
     idee: 'Le roi blanc est trop loin pour garder les cases de fuite.', idea: 'The white king is too far away to cover the escape squares.' },
-  { motif: 'Presque un mat en coin', fen: '7k/8/8/8/8/8/1B6/6KR b - - 0 1', attendu: false, raison: 'fuite',
+  { motif: 'Presque un mat en coin', fen: '5B1k/8/8/8/8/8/8/6KR b - - 0 1', attendu: false, raison: 'fuite',
     idee: 'Le fou garde g7, mais personne ne garde g8.', idea: 'The bishop covers g7, but nobody covers g8.' },
   { motif: 'Pat', fen: '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1', attendu: false },
   { motif: 'Pat', fen: 'k7/2Q5/1K6/8/8/8/8/8 b - - 0 1', attendu: false },
@@ -218,6 +218,58 @@ function rejouer(src, saufDernier = false) {
   }
   for (const c of (saufDernier ? coups.slice(0, -1) : coups)) jeu.move(c);
   return { jeu, dernier: coups[coups.length - 1] };
+}
+
+// Le dernier coup, joué en animation au début de la question : on voit ainsi quel camp vient de jouer, et lequel a le
+// trait. Pour une position d'une vraie partie, c'est le coup de la partie ; pour une position écrite à la main, un coup
+// légal inventé qui y mène : de préférence celui de la pièce qui donne échec (ou d'une pièce autre que le roi et les
+// pions), d'au moins deux cases, sans prise, et sans que le roi du camp qui a le trait soit en échec avant ce coup.
+function inventerDernier(fen) {
+  const jeu = new Chess(fen);
+  const trait = jeu.turn(), lui = trait === 'w' ? 'b' : 'w';
+  const cible = jeu.fen().split(' ')[0];
+  const roiTrait = caseDuRoi(jeu, trait);
+  const attaquants = jeu.inCheck() ? jeu.attackers(roiTrait, lui) : [];
+  const pieces = [];
+  for (const rangee of jeu.board()) for (const p of rangee) if (p && p.color === lui) pieces.push(p);
+  const rang = (p) => (attaquants.includes(p.square) ? 0 : p.type === 'k' ? 3 : p.type === 'p' ? 2 : 1);
+  pieces.sort((a, b) => rang(a) - rang(b));
+  const cases = []; for (const c of 'abcdefgh') for (let r = 1; r <= 8; r++) cases.push(c + r);
+  const dist = (a, b) => Math.max(Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), Math.abs(+a[1] - +b[1]));
+  for (const p of pieces) {
+    const essais = [];
+    for (const o of cases) {
+      if (jeu.get(o)) continue;
+      const t = new Chess(); t.clear();
+      for (const rangee of jeu.board()) for (const q of rangee) if (q && q.square !== p.square) t.put({ type: q.type, color: q.color }, q.square);
+      if (!t.put({ type: p.type, color: p.color }, o)) continue;
+      let avant;
+      try { avant = new Chess(t.fen().replace(/ [wb] .*$/, ` ${lui} - - 0 1`)); } catch (e) { continue; }
+      if (avant.isAttacked(roiTrait, lui)) continue; // (le camp qui n'a pas le trait ne peut pas être en échec)
+      let m;
+      try { m = avant.move({ from: o, to: p.square }); } catch (e) { continue; }
+      if (!m || m.captured || m.promotion || avant.fen().split(' ')[0] !== cible) continue;
+      avant.undo();
+      essais.push({ avant: avant.fen(), de: o, d: dist(o, p.square) });
+    }
+    if (!essais.length) continue;
+    // (un coup de 2 à 4 cases se voit bien ; sinon le plus long)
+    essais.sort((a, b) => (Math.abs(a.d - 3) - Math.abs(b.d - 3)) || a.de.localeCompare(b.de));
+    return { avant: essais[0].avant, dernier: [essais[0].de, p.square] };
+  }
+  // (une position écrite à la main peut n'avoir aucun coup légal pour y arriver, comme un double échec impossible :
+  // la question s'affiche alors directement, sans animation)
+  console.log('Pas de dernier coup possible :', fen);
+  return {};
+}
+
+function dernierCoup(src) {
+  if (src.avant) return { avant: src.avant, dernier: src.dernier };
+  if (src.fen) return inventerDernier(src.fen);
+  const { jeu, dernier } = rejouer(src, true);
+  const avant = jeu.fen();
+  const m = jeu.move(dernier);
+  return { avant, dernier: [m.from, m.to] };
 }
 
 function analyser(src) {
@@ -337,6 +389,7 @@ function analyser(src) {
     roi,
     attaquants,
     coup,
+    ...dernierCoup(src),
     ...(src.lien ? { lien: src.lien } : {}),
   };
 }
@@ -350,11 +403,13 @@ function presqueMat(src) {
   const echecs = jeu.moves({ verbose: true }).filter(m => m.san.endsWith('+'));
   if (!echecs.length) return null;
   const choix = echecs.find(m => m.piece === mat.piece && m.to !== mat.to) || echecs[0];
+  const avant = jeu.fen();
   jeu.move(choix.san);
   const nomMat = nomPiece({ type: mat.piece, color: mat.color });
   return {
     motif: `Presque : ${src.motif}`,
     fen: jeu.fen(),
+    avant, dernier: [choix.from, choix.to],
     attendu: false,
     idee: `Dans la partie, c'est ${nomMat} en ${mat.to} qui a donné mat.`,
     idea: `In the game, ${nomPieceEn({ type: mat.piece, color: mat.color })} on ${mat.to} gave mate.`,

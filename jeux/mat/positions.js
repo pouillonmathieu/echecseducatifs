@@ -14,7 +14,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "d8"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "6k1/5ppp/8/3R4/8/8/5PPP/6K1 w - - 0 1",
+  "dernier": [
+   "d5",
+   "d8"
+  ]
  },
  {
   "fen": "6k1/8/8/8/8/8/5PPP/3r2K1",
@@ -30,7 +35,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "d1"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "6k1/8/8/8/3r4/8/5PPP/6K1 b - - 0 1",
+  "dernier": [
+   "d4",
+   "d1"
+  ]
  },
  {
   "fen": "4Q1k1/5ppp/8/8/8/8/8/6K1",
@@ -46,7 +56,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "e8"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "6k1/5ppp/8/1Q6/8/8/8/6K1 w - - 0 1",
+  "dernier": [
+   "b5",
+   "e8"
+  ]
  },
  {
   "fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR",
@@ -62,7 +77,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "f7"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+  "dernier": [
+   "h5",
+   "f7"
+  ]
  },
  {
   "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR",
@@ -78,7 +98,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "h4"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+  "dernier": [
+   "d8",
+   "h4"
+  ]
  },
  {
   "fen": "6rk/5Npp/8/8/8/8/8/6K1",
@@ -94,7 +119,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "f7"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "6rk/6pp/3N4/8/8/8/8/6K1 w - - 0 1",
+  "dernier": [
+   "d6",
+   "f7"
+  ]
  },
  {
   "fen": "7k/8/8/8/8/8/5nPP/6RK",
@@ -110,7 +140,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "f2"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "7k/8/8/8/8/8/6PP/3n2RK b - - 0 1",
+  "dernier": [
+   "d1",
+   "f2"
+  ]
  },
  {
   "fen": "rn1q1bnr/ppp1kB1p/3p2p1/3NN3/4P3/8/PPPP1PPP/R1BbK2R",
@@ -126,7 +161,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "d5"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7",
+  "dernier": [
+   "c3",
+   "d5"
+  ]
  },
  {
   "fen": "5r2/4Nppk/8/8/8/8/8/6KR",
@@ -142,7 +182,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "h1"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "5r2/4Nppk/8/8/8/8/7K/7R w - - 0 1",
+  "dernier": [
+   "h2",
+   "g1"
+  ]
  },
  {
   "fen": "7k/7R/5N2/8/8/8/8/6K1",
@@ -158,7 +203,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "h7"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "7k/4R3/5N2/8/8/8/8/6K1 w - - 0 1",
+  "dernier": [
+   "e7",
+   "h7"
+  ]
  },
  {
   "fen": "2kr4/p2n4/B7/8/5B2/8/8/6K1",
@@ -174,7 +224,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "a6"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "2kr4/p2n4/8/8/5B2/3B4/8/6K1 w - - 0 1",
+  "dernier": [
+   "d3",
+   "a6"
+  ]
  },
  {
   "fen": "5rk1/5p1Q/6P1/8/8/8/8/6K1",
@@ -190,7 +245,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "h7"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "5rk1/5p2/6P1/8/7Q/8/8/6K1 w - - 0 1",
+  "dernier": [
+   "h4",
+   "h7"
+  ]
  },
  {
   "fen": "3rkr2/8/4Q3/8/8/8/8/6K1",
@@ -206,7 +266,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "e6"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "3rkr2/8/8/8/8/1Q6/8/6K1 w - - 0 1",
+  "dernier": [
+   "b3",
+   "e6"
+  ]
  },
  {
   "fen": "4k3/4Q3/4K3/8/8/8/8/8",
@@ -222,7 +287,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "e7"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "4k3/8/4K3/8/1Q6/8/8/8 w - - 0 1",
+  "dernier": [
+   "b4",
+   "e7"
+  ]
  },
  {
   "fen": "R5k1/1R6/8/8/8/8/8/6K1",
@@ -238,7 +308,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "a8"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "6k1/1R6/8/R7/8/8/8/6K1 w - - 0 1",
+  "dernier": [
+   "a5",
+   "a8"
+  ]
  },
  {
   "fen": "R3k3/8/4K3/8/8/8/8/8",
@@ -254,7 +329,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "a8"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "4k3/8/4K3/R7/8/8/8/8 w - - 0 1",
+  "dernier": [
+   "a5",
+   "a8"
+  ]
  },
  {
   "fen": "R5k1/8/6K1/8/8/8/8/8",
@@ -270,7 +350,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "a8"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "6k1/8/6K1/R7/8/8/8/8 w - - 0 1",
+  "dernier": [
+   "a5",
+   "a8"
+  ]
  },
  {
   "fen": "6k1/5pQp/6p1/8/3B4/8/8/6K1",
@@ -286,7 +371,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "g7"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "6k1/5p1p/6p1/4Q3/3B4/8/8/6K1 w - - 0 1",
+  "dernier": [
+   "e5",
+   "g7"
+  ]
  },
  {
   "fen": "6k1/5pQp/8/5N2/8/8/8/6K1",
@@ -302,7 +392,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "g7"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "6k1/5p1p/8/5N2/3Q4/8/8/6K1 w - - 0 1",
+  "dernier": [
+   "d4",
+   "g7"
+  ]
  },
  {
   "fen": "r4rk1/ppp2ppQ/8/8/8/3B4/PPP2PPP/6K1",
@@ -318,7 +413,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "h7"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "r4rk1/ppp2pp1/8/8/4Q3/3B4/PPP2PPP/6K1 w - - 0 1",
+  "dernier": [
+   "e4",
+   "h7"
+  ]
  },
  {
   "fen": "7k/7p/8/8/8/8/1B6/K5R1",
@@ -334,7 +434,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "b2"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "7k/7p/8/8/8/B7/8/K5R1 w - - 0 1",
+  "dernier": [
+   "a3",
+   "b2"
+  ]
  },
  {
   "fen": "7k/6p1/8/8/2B5/8/8/K6R",
@@ -350,7 +455,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "h1"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "7k/6p1/8/8/2B5/8/8/K3R3 w - - 0 1",
+  "dernier": [
+   "e1",
+   "h1"
+  ]
  },
  {
   "fen": "5rk1/5p1p/8/8/8/8/1B6/K5R1",
@@ -366,7 +476,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "g1"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "5rk1/5p1p/8/8/8/8/1B6/K2R4 w - - 0 1",
+  "dernier": [
+   "d1",
+   "g1"
+  ]
  },
  {
   "fen": "7k/7p/8/8/2B5/8/1B6/K7",
@@ -382,7 +497,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "b2"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "7k/7p/8/8/2B5/B7/8/K7 w - - 0 1",
+  "dernier": [
+   "a3",
+   "b2"
+  ]
  },
  {
   "fen": "4r3/4kp2/3Q4/2P5/8/8/8/K7",
@@ -398,7 +518,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "d6"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "4r3/4kp2/Q7/2P5/8/8/8/K7 w - - 0 1",
+  "dernier": [
+   "a6",
+   "d6"
+  ]
  },
  {
   "fen": "1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5",
@@ -414,7 +539,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "d8"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 17",
+  "dernier": [
+   "d1",
+   "d8"
+  ]
  },
  {
   "fen": "rnbB1b1r/ppk2ppp/2p5/4q3/4n3/8/PPP2PPP/2KR1BNR",
@@ -430,7 +560,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "d8"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "rnb2b1r/ppk2ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR w - - 2 11",
+  "dernier": [
+   "g5",
+   "d8"
+  ]
  },
  {
   "fen": "r1bk3r/p2pBpNp/n4n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1",
@@ -446,7 +581,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "e7"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "r1bk3r/p2p1pNp/n2B1n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 w - - 0 23",
+  "dernier": [
+   "d6",
+   "e7"
+  ]
  },
  {
   "fen": "1r3kr1/pbpBBp1p/1b3P2/8/8/2P2q2/P4PPP/3R2K1",
@@ -462,7 +602,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "e7"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "1r3kr1/pbpBnp1p/1b3P2/8/8/B1P2q2/P4PPP/3R2K1 w - - 4 24",
+  "dernier": [
+   "a3",
+   "e7"
+  ]
  },
  {
   "fen": "rn3r2/pbppq1p1/1p2pN2/8/3P2NP/6P1/PPPKBP1R/R5k1",
@@ -478,7 +623,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "a1"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "rn3r2/pbppq1p1/1p2pN2/8/3P2NP/6P1/PPP1BP1R/R3K1k1 w Q - 5 18",
+  "dernier": [
+   "e1",
+   "d2"
+  ]
  },
  {
   "fen": "rn3bnr/pbp2Q2/7k/6qR/3PP3/8/PPP2PP1/RNB1K3",
@@ -494,7 +644,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "h5"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "rn3bnr/pbp2Q2/7k/6qp/3PP3/8/PPP2PP1/RNB1K2R w KQ - 0 14",
+  "dernier": [
+   "h1",
+   "h5"
+  ]
  },
  {
   "fen": "r1b1kbnr/pppp1Npp/8/8/4q3/5n2/PPPPBP1P/RNBQKR2",
@@ -510,7 +665,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "f3"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7",
+  "dernier": [
+   "d4",
+   "f3"
+  ]
  },
  {
   "fen": "r1b1k1nr/pppp1ppp/2n5/4P3/8/2Q2N2/P1P1PPPP/RNq1KB1R",
@@ -526,7 +686,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "c1"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "r1b1k1nr/pppp1ppp/2n5/4P3/8/2Q2N2/PqP1PPPP/RN2KB1R b KQkq - 0 8",
+  "dernier": [
+   "b2",
+   "c1"
+  ]
  },
  {
   "fen": "r1b1kb1r/pp1p1ppp/4p3/8/2BNP1n1/2N4P/PP2QPPq/R1B2RK1",
@@ -542,7 +707,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "h2"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "r1b1kb1r/ppqp1ppp/4p3/8/2BNP1n1/2N4P/PP2QPP1/R1B2RK1 b kq - 0 10",
+  "dernier": [
+   "c7",
+   "h2"
+  ]
  },
  {
   "fen": "3R2k1/5pp1/7p/8/8/8/5PPP/6K1",
@@ -561,6 +731,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "g8",
    "h7"
+  ],
+  "avant": "6k1/5pp1/7p/3R4/8/8/5PPP/6K1 w - - 0 1",
+  "dernier": [
+   "d5",
+   "d8"
   ]
  },
  {
@@ -579,6 +754,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "d4",
+   "d8"
+  ],
+  "avant": "6k1/5ppp/8/3R4/3r4/8/5PPP/6K1 w - - 0 1",
+  "dernier": [
+   "d5",
    "d8"
   ]
  },
@@ -599,6 +779,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "b4",
    "f8"
+  ],
+  "avant": "6k1/5ppp/8/3R4/1b6/8/5PPP/6K1 w - - 0 1",
+  "dernier": [
+   "d5",
+   "d8"
   ]
  },
  {
@@ -617,6 +802,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "e7",
+   "f7"
+  ],
+  "avant": "r1b1kbnr/ppppqppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+  "dernier": [
+   "h5",
    "f7"
   ]
  },
@@ -637,6 +827,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "e8",
    "f7"
+  ],
+  "avant": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+  "dernier": [
+   "h5",
+   "f7"
   ]
  },
  {
@@ -656,6 +851,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "g2",
    "g3"
+  ],
+  "avant": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5P2/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+  "dernier": [
+   "d8",
+   "h4"
   ]
  },
  {
@@ -675,6 +875,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "h8",
    "h7"
+  ],
+  "avant": "6rk/6p1/3N3p/8/8/8/8/6K1 w - - 0 1",
+  "dernier": [
+   "d6",
+   "f7"
   ]
  },
  {
@@ -694,6 +899,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "h7",
    "g8"
+  ],
+  "avant": "5r2/5ppk/8/8/8/8/7K/7R w - - 0 1",
+  "dernier": [
+   "h2",
+   "g1"
   ]
  },
  {
@@ -712,6 +922,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "h8",
+   "h7"
+  ],
+  "avant": "7k/4R3/8/5N2/8/8/8/6K1 w - - 0 1",
+  "dernier": [
+   "e7",
    "h7"
   ]
  },
@@ -732,6 +947,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "c8",
    "b8"
+  ],
+  "avant": "2kr4/p1pn4/8/8/5B2/3B4/8/6K1 w - - 0 1",
+  "dernier": [
+   "d3",
+   "a6"
   ]
  },
  {
@@ -750,6 +970,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "g8",
+   "h7"
+  ],
+  "avant": "5rk1/5p2/8/8/4Q3/8/8/6K1 w - - 0 1",
+  "dernier": [
+   "e4",
    "h7"
   ]
  },
@@ -770,6 +995,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "e8",
    "f8"
+  ],
+  "avant": "3rk3/8/8/8/8/1Q6/8/6K1 w - - 0 1",
+  "dernier": [
+   "b3",
+   "e6"
   ]
  },
  {
@@ -788,6 +1018,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "e8",
+   "e7"
+  ],
+  "avant": "4k3/8/8/8/1Q6/8/8/4K3 w - - 0 1",
+  "dernier": [
+   "b4",
    "e7"
   ]
  },
@@ -808,6 +1043,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "g8",
    "h7"
+  ],
+  "avant": "6k1/7R/8/R7/8/8/8/6K1 w - - 0 1",
+  "dernier": [
+   "a5",
+   "a8"
   ]
  },
  {
@@ -827,10 +1067,15 @@ window.POSITIONS_MAT = [
   "coup": [
    "g8",
    "h7"
+  ],
+  "avant": "6k1/8/8/R5K1/8/8/8/8 w - - 0 1",
+  "dernier": [
+   "a5",
+   "a8"
   ]
  },
  {
-  "fen": "7k/8/8/8/8/8/1B6/6KR",
+  "fen": "5B1k/8/8/8/8/8/8/6KR",
   "trait": "noir",
   "mat": false,
   "pat": false,
@@ -841,12 +1086,16 @@ window.POSITIONS_MAT = [
   "explication_en": "The black king can escape to g8. The bishop covers g7, but nobody covers g8.",
   "roi": "h8",
   "attaquants": [
-   "b2",
    "h1"
   ],
   "coup": [
    "h8",
    "g8"
+  ],
+  "avant": "7k/8/7B/8/8/8/8/6KR w - - 0 1",
+  "dernier": [
+   "h6",
+   "f8"
   ]
  },
  {
@@ -861,7 +1110,12 @@ window.POSITIONS_MAT = [
   "explication_en": "It's stalemate! The black king isn't in check, but Black has no legal move. The game is a draw.",
   "roi": "h8",
   "attaquants": [],
-  "coup": null
+  "coup": null,
+  "avant": "7k/8/6K1/8/2Q5/8/8/8 w - - 0 1",
+  "dernier": [
+   "c4",
+   "f7"
+  ]
  },
  {
   "fen": "k7/2Q5/1K6/8/8/8/8/8",
@@ -875,7 +1129,12 @@ window.POSITIONS_MAT = [
   "explication_en": "It's stalemate! The black king isn't in check, but Black has no legal move. The game is a draw.",
   "roi": "a8",
   "attaquants": [],
-  "coup": null
+  "coup": null,
+  "avant": "k7/8/1K6/8/2Q5/8/8/8 w - - 0 1",
+  "dernier": [
+   "c4",
+   "c7"
+  ]
  },
  {
   "fen": "7k/7P/6K1/8/8/8/8/8",
@@ -889,7 +1148,12 @@ window.POSITIONS_MAT = [
   "explication_en": "It's stalemate! The black king isn't in check, but Black has no legal move. The game is a draw.",
   "roi": "h8",
   "attaquants": [],
-  "coup": null
+  "coup": null,
+  "avant": "7k/8/6KP/8/8/8/8/8 w - - 0 1",
+  "dernier": [
+   "h6",
+   "h7"
+  ]
  },
  {
   "fen": "k7/8/1Q6/8/8/8/8/K7",
@@ -903,7 +1167,12 @@ window.POSITIONS_MAT = [
   "explication_en": "It's stalemate! The black king isn't in check, but Black has no legal move. The game is a draw. The queen covers every square around the king, without giving check.",
   "roi": "a8",
   "attaquants": [],
-  "coup": null
+  "coup": null,
+  "avant": "k7/8/8/8/8/1Q6/8/K7 w - - 0 1",
+  "dernier": [
+   "b3",
+   "b6"
+  ]
  },
  {
   "fen": "k7/1R6/1K6/8/8/8/8/8",
@@ -917,7 +1186,12 @@ window.POSITIONS_MAT = [
   "explication_en": "It's stalemate! The black king isn't in check, but Black has no legal move. The game is a draw. The king can't take the rook: the white king protects it.",
   "roi": "a8",
   "attaquants": [],
-  "coup": null
+  "coup": null,
+  "avant": "k7/4R3/1K6/8/8/8/8/8 w - - 0 1",
+  "dernier": [
+   "e7",
+   "b7"
+  ]
  },
  {
   "fen": "7k/5K2/6B1/8/8/8/8/8",
@@ -931,7 +1205,12 @@ window.POSITIONS_MAT = [
   "explication_en": "It's stalemate! The black king isn't in check, but Black has no legal move. The game is a draw. The white king and bishop cover the three squares around the black king.",
   "roi": "h8",
   "attaquants": [],
-  "coup": null
+  "coup": null,
+  "avant": "7k/5K2/8/8/8/3B4/8/8 w - - 0 1",
+  "dernier": [
+   "d3",
+   "g6"
+  ]
  },
  {
   "fen": "8/8/8/8/8/1k6/p7/K7",
@@ -945,7 +1224,12 @@ window.POSITIONS_MAT = [
   "explication_en": "It's stalemate! The white king isn't in check, but White has no legal move. The game is a draw. The white king is stuck behind the black pawn.",
   "roi": "a1",
   "attaquants": [],
-  "coup": null
+  "coup": null,
+  "avant": "8/8/8/8/8/pk6/8/K7 b - - 0 1",
+  "dernier": [
+   "a3",
+   "a2"
+  ]
  },
  {
   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR",
@@ -959,7 +1243,12 @@ window.POSITIONS_MAT = [
   "explication_en": "The black king isn't even in check: Black can play normally. The queen and bishop are aiming at f7, but it's still only a threat.",
   "roi": "e8",
   "attaquants": [],
-  "coup": null
+  "coup": null,
+  "avant": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3",
+  "dernier": [
+   "d1",
+   "f3"
+  ]
  },
  {
   "fen": "6k1/1bp4p/1p4pB/8/R7/8/1P3PPP/2r3K1",
@@ -977,6 +1266,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "h6",
+   "c1"
+  ],
+  "avant": "6k1/1bp4p/1p4pB/8/R1r5/8/1P3PPP/6K1 b - - 0 1",
+  "dernier": [
+   "c4",
    "c1"
   ]
  },
@@ -997,6 +1291,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "a6",
    "f1"
+  ],
+  "avant": "6k1/1R3p1p/Bp4pb/8/2r5/8/1P3PPP/6K1 b - - 0 1",
+  "dernier": [
+   "c4",
+   "c1"
   ]
  },
  {
@@ -1013,7 +1312,12 @@ window.POSITIONS_MAT = [
   "attaquants": [
    "h1"
   ],
-  "coup": null
+  "coup": null,
+  "avant": "6k1/1p3p1p/1Qb3p1/8/4q3/2B3P1/1P3P1P/6K1 b - - 0 1",
+  "dernier": [
+   "e4",
+   "h1"
+  ]
  },
  {
   "fen": "8/3p4/3P4/8/8/5k2/6r1/7K",
@@ -1027,7 +1331,12 @@ window.POSITIONS_MAT = [
   "explication_en": "It's stalemate! The white king isn't in check, but White has no legal move. The game is a draw. The d6 pawn is blocked, and the king has no square to go to.",
   "roi": "h1",
   "attaquants": [],
-  "coup": null
+  "coup": null,
+  "avant": "8/3p4/3P4/8/8/5k2/3r4/7K b - - 0 1",
+  "dernier": [
+   "d2",
+   "g2"
+  ]
  },
  {
   "fen": "8/3p4/8/3P4/8/5k2/6r1/7K",
@@ -1041,7 +1350,12 @@ window.POSITIONS_MAT = [
   "explication_en": "The white king isn't even in check: White can play normally. The king can't move, but the pawn can advance to d6: so it isn't stalemate.",
   "roi": "h1",
   "attaquants": [],
-  "coup": null
+  "coup": null,
+  "avant": "8/3p4/8/3P4/8/5k2/3r4/7K b - - 0 1",
+  "dernier": [
+   "d2",
+   "g2"
+  ]
  },
  {
   "fen": "1k6/bp6/2b5/8/8/7p/5N1P/3r1BKR",
@@ -1055,7 +1369,12 @@ window.POSITIONS_MAT = [
   "explication_en": "It's stalemate! The white king isn't in check, but White has no legal move. The game is a draw. The knight and the bishop are pinned: if they moved, the king would be in check.",
   "roi": "g1",
   "attaquants": [],
-  "coup": null
+  "coup": null,
+  "avant": "1k6/1p6/2b5/8/3b4/7p/5N1P/3r1BKR b - - 0 1",
+  "dernier": [
+   "d4",
+   "a7"
+  ]
  },
  {
   "fen": "r5rk/pp3Npp/1q6/4p3/2B2p2/8/P5KP/3b3R",
@@ -1072,6 +1391,11 @@ window.POSITIONS_MAT = [
    "f7"
   ],
   "coup": null,
+  "avant": "r5rk/pp4pp/1q6/4p1N1/2B2p2/8/P5KP/3b3R w - - 0 27",
+  "dernier": [
+   "g5",
+   "f7"
+  ],
   "lien": "https://lichess.org/training/48sM8"
  },
  {
@@ -1089,6 +1413,11 @@ window.POSITIONS_MAT = [
    "b3"
   ],
   "coup": null,
+  "avant": "1r3k2/6p1/3p1p1p/p1p5/2RnPPP1/1PK4P/3R2B1/8 b - - 0 38",
+  "dernier": [
+   "b8",
+   "b3"
+  ],
   "lien": "https://lichess.org/training/4YUZ8"
  },
  {
@@ -1106,6 +1435,11 @@ window.POSITIONS_MAT = [
    "e5"
   ],
   "coup": null,
+  "avant": "r6k/7p/p5p1/4r3/PpBB4/7P/6P1/6K1 w - - 1 40",
+  "dernier": [
+   "d4",
+   "e5"
+  ],
   "lien": "https://lichess.org/training/CcFU5"
  },
  {
@@ -1123,6 +1457,11 @@ window.POSITIONS_MAT = [
    "h7"
   ],
   "coup": null,
+  "avant": "7r/kp5R/p3P3/3P4/8/1BP1n1PK/PP6/8 b - - 2 38",
+  "dernier": [
+   "h8",
+   "h7"
+  ],
   "lien": "https://lichess.org/training/DXxPG"
  },
  {
@@ -1140,6 +1479,11 @@ window.POSITIONS_MAT = [
    "f7"
   ],
   "coup": null,
+  "avant": "r5rk/2p1p1bp/p2q2pN/5p2/3pn3/2P5/PP3PPP/R1B1R1K1 w - - 0 18",
+  "dernier": [
+   "h6",
+   "f7"
+  ],
   "lien": "https://lichess.org/training/Dot3c"
  },
  {
@@ -1157,6 +1501,11 @@ window.POSITIONS_MAT = [
    "g2"
   ],
   "coup": null,
+  "avant": "8/1r4pk/7p/4N3/3p1n2/1P5q/3Q1PR1/1R4K1 b - - 1 36",
+  "dernier": [
+   "h3",
+   "g2"
+  ],
   "lien": "https://lichess.org/training/AVgvb"
  },
  {
@@ -1174,6 +1523,11 @@ window.POSITIONS_MAT = [
    "f1"
   ],
   "coup": null,
+  "avant": "5rk1/3B2p1/3b3p/1p1p4/1PpPp1Q1/2P1P2P/3B2P1/5R1K b - - 0 28",
+  "dernier": [
+   "f8",
+   "f1"
+  ],
   "lien": "https://lichess.org/training/5u2uS"
  },
  {
@@ -1191,6 +1545,11 @@ window.POSITIONS_MAT = [
    "e1"
   ],
   "coup": null,
+  "avant": "4r1k1/5ppp/p1R5/8/1P4n1/P5Pb/7P/3BN1K1 b - - 0 26",
+  "dernier": [
+   "e8",
+   "e1"
+  ],
   "lien": "https://lichess.org/training/CuCdN"
  },
  {
@@ -1208,6 +1567,11 @@ window.POSITIONS_MAT = [
    "e1"
   ],
   "coup": null,
+  "avant": "6k1/pp6/5pp1/2P1P3/1P4np/P7/R5P1/3rR1K1 b - - 4 36",
+  "dernier": [
+   "d1",
+   "e1"
+  ],
   "lien": "https://lichess.org/training/1ysCq"
  },
  {
@@ -1225,6 +1589,11 @@ window.POSITIONS_MAT = [
    "h6"
   ],
   "coup": null,
+  "avant": "r4r1k/1p3B2/p1p3Qp/2bp4/3qP3/3P3P/P1P3P1/5R1K w - - 0 24",
+  "dernier": [
+   "g6",
+   "h6"
+  ],
   "lien": "https://lichess.org/training/90EuZ"
  },
  {
@@ -1242,6 +1611,11 @@ window.POSITIONS_MAT = [
    "d3"
   ],
   "coup": null,
+  "avant": "8/5R1p/p5pk/1p2p3/6P1/Q1P3q1/PP2KR2/3r4 b - - 1 33",
+  "dernier": [
+   "g3",
+   "d3"
+  ],
   "lien": "https://lichess.org/training/BZCaG"
  },
  {
@@ -1259,6 +1633,11 @@ window.POSITIONS_MAT = [
    "f2"
   ],
   "coup": null,
+  "avant": "5rk1/1pp3p1/p1n5/4b1NQ/1P6/P2P2PP/R1P4K/4r3 b - - 0 31",
+  "dernier": [
+   "f8",
+   "f2"
+  ],
   "lien": "https://lichess.org/training/0j3nL"
  },
  {
@@ -1276,6 +1655,11 @@ window.POSITIONS_MAT = [
    "h2"
   ],
   "coup": null,
+  "avant": "7k/6r1/1p3B1p/7P/3Q1p1K/5P2/6q1/4R3 b - - 10 56",
+  "dernier": [
+   "g2",
+   "h2"
+  ],
   "lien": "https://lichess.org/training/4tYSR"
  },
  {
@@ -1293,6 +1677,11 @@ window.POSITIONS_MAT = [
    "f8"
   ],
   "coup": null,
+  "avant": "5r1k/6pp/8/2p1p3/3q4/1P6/6PP/5R1K w - - 0 29",
+  "dernier": [
+   "f1",
+   "f8"
+  ],
   "lien": "https://lichess.org/training/EZyxY"
  },
  {
@@ -1310,6 +1699,11 @@ window.POSITIONS_MAT = [
    "g7"
   ],
   "coup": null,
+  "avant": "4r1k1/5p2/p1bbrPpQ/2p5/2Pp4/6NP/PP1B1KP1/8 w - - 1 34",
+  "dernier": [
+   "h6",
+   "g7"
+  ],
   "lien": "https://lichess.org/training/2bft7"
  },
  {
@@ -1327,6 +1721,11 @@ window.POSITIONS_MAT = [
    "e7"
   ],
   "coup": null,
+  "avant": "3Qrk2/6p1/4P2p/5p2/5q2/1B6/P1P3PP/7K w - - 2 43",
+  "dernier": [
+   "e6",
+   "e7"
+  ],
   "lien": "https://lichess.org/training/BHg0i"
  },
  {
@@ -1344,6 +1743,11 @@ window.POSITIONS_MAT = [
    "d8"
   ],
   "coup": null,
+  "avant": "k2q2Q1/pp6/4B3/2n5/3p4/P7/1P6/1K6 w - - 10 57",
+  "dernier": [
+   "g8",
+   "d8"
+  ],
   "lien": "https://lichess.org/training/2dECZ"
  },
  {
@@ -1361,6 +1765,11 @@ window.POSITIONS_MAT = [
    "e1"
   ],
   "coup": null,
+  "avant": "1Q6/2R5/3pk3/3b2p1/8/P2p1n2/5P2/3KBr2 b - - 1 48",
+  "dernier": [
+   "f1",
+   "e1"
+  ],
   "lien": "https://lichess.org/training/8qzHP"
  },
  {
@@ -1378,6 +1787,11 @@ window.POSITIONS_MAT = [
    "g7"
   ],
   "coup": null,
+  "avant": "1q2r2k/R4Qbp/2p3p1/1p1p4/1P6/2P1P3/3B2P1/7K w - - 1 35",
+  "dernier": [
+   "f7",
+   "g7"
+  ],
   "lien": "https://lichess.org/training/1HDGN"
  },
  {
@@ -1395,6 +1809,11 @@ window.POSITIONS_MAT = [
    "e1"
   ],
   "coup": null,
+  "avant": "4r1k1/pR3pp1/7p/3P4/P7/1Q3B2/5KP1/7q b - - 3 28",
+  "dernier": [
+   "h1",
+   "e1"
+  ],
   "lien": "https://lichess.org/training/8G4By"
  },
  {
@@ -1412,6 +1831,11 @@ window.POSITIONS_MAT = [
    "f8"
   ],
   "coup": null,
+  "avant": "3R1r1k/1b2N1pp/8/1r6/p4p2/P1P1b2P/2K3P1/7R w - - 2 33",
+  "dernier": [
+   "d8",
+   "f8"
+  ],
   "lien": "https://lichess.org/training/7v80N"
  },
  {
@@ -1429,6 +1853,11 @@ window.POSITIONS_MAT = [
    "f8"
   ],
   "coup": null,
+  "avant": "5r1k/pp1q3p/4p1pQ/3pP1b1/3Pb1P1/P6P/1P6/6K1 w - - 0 36",
+  "dernier": [
+   "h6",
+   "f8"
+  ],
   "lien": "https://lichess.org/training/EL08H"
  },
  {
@@ -1446,6 +1875,11 @@ window.POSITIONS_MAT = [
    "f1"
   ],
   "coup": null,
+  "avant": "5R2/p1p2pkp/2B3p1/4p3/5P2/B1P1P1Pb/P3NK1P/3r4 b - - 2 22",
+  "dernier": [
+   "d1",
+   "f1"
+  ],
   "lien": "https://lichess.org/training/6QBVA"
  },
  {
@@ -1463,6 +1897,11 @@ window.POSITIONS_MAT = [
    "b7"
   ],
   "coup": null,
+  "avant": "8/kp3Rp1/p1p5/3pq3/1Q6/2P1r3/PP6/2K5 w - - 12 40",
+  "dernier": [
+   "b4",
+   "b7"
+  ],
   "lien": "https://lichess.org/training/A1cta"
  },
  {
@@ -1480,6 +1919,11 @@ window.POSITIONS_MAT = [
    "f8"
   ],
   "coup": null,
+  "avant": "3R1rk1/pp4p1/2p1N2p/8/4Q3/2n1PP1P/1q4P1/6K1 w - - 3 31",
+  "dernier": [
+   "d8",
+   "f8"
+  ],
   "lien": "https://lichess.org/training/909qG"
  },
  {
@@ -1497,6 +1941,11 @@ window.POSITIONS_MAT = [
    "f1"
   ],
   "coup": null,
+  "avant": "r4rk1/4Q1p1/2pBp2p/8/1p6/8/1PP3PP/5N1K b - - 0 26",
+  "dernier": [
+   "f8",
+   "f1"
+  ],
   "lien": "https://lichess.org/training/CzWEi"
  },
  {
@@ -1515,6 +1964,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "c7",
+   "d7"
+  ],
+  "avant": "rnb2b1r/ppk2ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR w - - 2 11",
+  "dernier": [
+   "d1",
    "d7"
   ]
  },
@@ -1535,6 +1989,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "a6",
    "c7"
+  ],
+  "avant": "r1bk3r/p2p1pNp/n2B1n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 w - - 0 23",
+  "dernier": [
+   "d6",
+   "c7"
   ]
  },
  {
@@ -1554,6 +2013,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "f8",
    "g7"
+  ],
+  "avant": "1r3kr1/pbpBnp1p/1b3P2/8/8/B1P2q2/P4PPP/3R2K1 w - - 4 24",
+  "dernier": [
+   "f6",
+   "e7"
   ]
  },
  {
@@ -1572,6 +2036,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "g1",
+   "h1"
+  ],
+  "avant": "rn3r2/pbppq1p1/1p2pN2/8/3P2NP/6P1/PPP1BP1R/R3K1k1 w Q - 5 18",
+  "dernier": [
+   "h2",
    "h1"
   ]
  },
@@ -1592,6 +2061,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "h6",
    "h7"
+  ],
+  "avant": "rn3bnr/pbp2Q2/7k/6qp/3PP3/8/PPP2PP1/RNB1K2R w KQ - 0 14",
+  "dernier": [
+   "f7",
+   "f8"
   ]
  },
  {
@@ -1611,6 +2085,11 @@ window.POSITIONS_MAT = [
   "coup": [
    "d1",
    "c2"
+  ],
+  "avant": "r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7",
+  "dernier": [
+   "d4",
+   "c2"
   ]
  },
  {
@@ -1629,6 +2108,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "b1",
+   "c3"
+  ],
+  "avant": "r1b1k1nr/pppp1ppp/2n5/4P3/8/2Q2N2/PqP1PPPP/RN2KB1R b KQkq - 0 8",
+  "dernier": [
+   "b2",
    "c3"
   ]
  },
@@ -1650,6 +2134,11 @@ window.POSITIONS_MAT = [
    "c3",
    "d3"
   ],
+  "avant": "1r3k2/6p1/3p1p1p/p1p5/2RnPPP1/1PK4P/3R2B1/8 b - - 0 38",
+  "dernier": [
+   "d4",
+   "b5"
+  ],
   "lien": "https://lichess.org/training/4YUZ8"
  },
  {
@@ -1668,6 +2157,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "g1",
+   "h2"
+  ],
+  "avant": "8/1r4pk/7p/4N3/3p1n2/1P5q/3Q1PR1/1R4K1 b - - 1 36",
+  "dernier": [
+   "h3",
    "h2"
   ],
   "lien": "https://lichess.org/training/AVgvb"
@@ -1690,6 +2184,11 @@ window.POSITIONS_MAT = [
    "h8",
    "g7"
   ],
+  "avant": "r4r1k/1p3B2/p1p3Qp/2bp4/3qP3/3P3P/P1P3P1/5R1K w - - 0 24",
+  "dernier": [
+   "g6",
+   "g7"
+  ],
   "lien": "https://lichess.org/training/90EuZ"
  },
  {
@@ -1710,6 +2209,11 @@ window.POSITIONS_MAT = [
    "e2",
    "e3"
   ],
+  "avant": "8/5R1p/p5pk/1p2p3/6P1/Q1P3q1/PP2KR2/3r4 b - - 1 33",
+  "dernier": [
+   "g3",
+   "g4"
+  ],
   "lien": "https://lichess.org/training/BZCaG"
  },
  {
@@ -1728,6 +2232,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "h5",
+   "e2"
+  ],
+  "avant": "5rk1/1pp3p1/p1n5/4b1NQ/1P6/P2P2PP/R1P4K/4r3 b - - 0 31",
+  "dernier": [
+   "e1",
    "e2"
   ],
   "lien": "https://lichess.org/training/0j3nL"
@@ -1750,6 +2259,11 @@ window.POSITIONS_MAT = [
    "f3",
    "g4"
   ],
+  "avant": "7k/6r1/1p3B1p/7P/3Q1p1K/5P2/6q1/4R3 b - - 10 56",
+  "dernier": [
+   "g2",
+   "g4"
+  ],
   "lien": "https://lichess.org/training/4tYSR"
  },
  {
@@ -1768,6 +2282,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "g8",
+   "f8"
+  ],
+  "avant": "4r1k1/5p2/p1bbrPpQ/2p5/2Pp4/6NP/PP1B1KP1/8 w - - 1 34",
+  "dernier": [
+   "h6",
    "f8"
   ],
   "lien": "https://lichess.org/training/2bft7"
@@ -1790,6 +2309,11 @@ window.POSITIONS_MAT = [
    "f8",
    "e8"
   ],
+  "avant": "3Qrk2/6p1/4P2p/5p2/5q2/1B6/P1P3PP/7K w - - 2 43",
+  "dernier": [
+   "d8",
+   "e8"
+  ],
   "lien": "https://lichess.org/training/BHg0i"
  },
  {
@@ -1808,6 +2332,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "b8",
+   "b3"
+  ],
+  "avant": "1Q6/2R5/3pk3/3b2p1/8/P2p1n2/5P2/3KBr2 b - - 1 48",
+  "dernier": [
+   "d5",
    "b3"
   ],
   "lien": "https://lichess.org/training/8qzHP"
@@ -1830,6 +2359,11 @@ window.POSITIONS_MAT = [
    "b8",
    "e8"
   ],
+  "avant": "1q2r2k/R4Qbp/2p3p1/1p1p4/1P6/2P1P3/3B2P1/7K w - - 1 35",
+  "dernier": [
+   "f7",
+   "e8"
+  ],
   "lien": "https://lichess.org/training/1HDGN"
  },
  {
@@ -1848,6 +2382,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "f2",
+   "g2"
+  ],
+  "avant": "4r1k1/pR3pp1/7p/3P4/P7/1Q3B2/5KP1/7q b - - 3 28",
+  "dernier": [
+   "h1",
    "g2"
   ],
   "lien": "https://lichess.org/training/8G4By"
@@ -1870,6 +2409,11 @@ window.POSITIONS_MAT = [
    "h7",
    "g6"
   ],
+  "avant": "3R1r1k/1b2N1pp/8/1r6/p4p2/P1P1b2P/2K3P1/7R w - - 2 33",
+  "dernier": [
+   "e7",
+   "g6"
+  ],
   "lien": "https://lichess.org/training/7v80N"
  },
  {
@@ -1888,6 +2432,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "h8",
+   "g7"
+  ],
+  "avant": "5r1k/pp1q3p/4p1pQ/3pP1b1/3Pb1P1/P6P/1P6/6K1 w - - 0 36",
+  "dernier": [
+   "h6",
    "g7"
   ],
   "lien": "https://lichess.org/training/EL08H"
@@ -1910,6 +2459,11 @@ window.POSITIONS_MAT = [
    "a7",
    "b6"
   ],
+  "avant": "8/kp3Rp1/p1p5/3pq3/1Q6/2P1r3/PP6/2K5 w - - 12 40",
+  "dernier": [
+   "b4",
+   "b6"
+  ],
   "lien": "https://lichess.org/training/A1cta"
  },
  {
@@ -1928,6 +2482,11 @@ window.POSITIONS_MAT = [
   ],
   "coup": [
    "g8",
+   "h7"
+  ],
+  "avant": "3R1rk1/pp4p1/2p1N2p/8/4Q3/2n1PP1P/1q4P1/6K1 w - - 3 31",
+  "dernier": [
+   "e4",
    "h7"
   ],
   "lien": "https://lichess.org/training/909qG"
