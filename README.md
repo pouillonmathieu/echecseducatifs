@@ -411,10 +411,11 @@ dans `js/compte.js` (elle est faite pour être publique : ce sont les règles de
   construction.
 - **Page « Mon compte »** (`compte/compte.js`), connecté : un seul cadre, avec « Bonjour … » et le type de compte, qui
   joue sur cet appareil (compte élève : un bouton par enfant), « Gérer mes classes » (enseignant), les images des
-  badges gagnés et « Voir tout », et « Gérer mes données personnelles ». Ce bouton ouvre, dans le même cadre (adresse
-  `#donnees`, le bouton Retour du téléphone ramène à l'accueil du compte), les informations (prénom, nom), les enfants
-  (ajout, code de classe, réglages du profil), « Recommencer l'aventure », et les données (télécharger, se
-  déconnecter, supprimer le compte). La progression (XP par jeu) n'est plus affichée : elle reste enregistrée sur le
+  badges gagnés et « Voir tout », « Gérer mes données personnelles », et en bas « Recommencer l'aventure » (compte
+  élève : celle de l'enfant qui joue ; avertissement et confirmation) et « Me déconnecter ». « Gérer mes données
+  personnelles » ouvre, dans le même cadre (adresse `#donnees`, le bouton Retour du téléphone ramène à l'accueil du
+  compte), les informations (prénom, nom), les enfants (ajout, code de classe, réglages du profil, recommencer son
+  aventure), et les données (télécharger, supprimer le compte). La progression (XP par jeu) n'est plus affichée : elle reste enregistrée sur le
   serveur, pour les enseignants et dans « Télécharger mes données ».
 - **Succès** (`compte/succes.js`) : sur la page du compte (dans son cadre, ou en haut quand on n'est pas connecté ; on
   y arrive aussi par « Mes succès », dans le menu du logo de l'accueil) : les images des badges gagnés, dans la langue
@@ -732,7 +733,7 @@ fenêtre de fin d'épreuve dans les jeux).
   (ou le profil de l'enfant). L'XP gagnée est aussi notée dans la progression du compte, sous le jeu « aventure »
   (`Compte.noter`) ; dans l'aventure, les réactions de Pom' ne donnent pas d'XP en plus. Les enseignants ouvrent
   l'aventure comme un jeu.
-- **Recommencer de zéro** : connecté, dans « Mon compte » (« Gérer mes données personnelles » → « L'aventure », ou dans
+- **Recommencer de zéro** : connecté, dans « Mon compte » (« Recommencer l'aventure », en bas du cadre, ou dans
   la carte de chaque enfant : sur le serveur, et sur cet appareil si c'est lui qui joue) ; sans compte, dans le
   menu du logo de l'accueil (avec une confirmation). L'XP déjà notée dans la progression du compte reste.
 

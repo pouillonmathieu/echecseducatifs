@@ -288,7 +288,14 @@
           ${classes}
           <a class="bouton-secondaire" href="#donnees" id="btn-gerer">${t('Gérer mes données personnelles', 'Manage my personal data')}</a>
         </div>
+        <div class="actions-compte actions-bas">
+          ${c.type !== 'eleve' || etat.enfant ? `<button class="bouton-secondaire petit-bouton danger" type="button" id="btn-recommencer">${c.type === 'eleve' ? t(`Recommencer l'aventure de ${e(etat.enfant.prenom)}`, `Restart ${e(etat.enfant.prenom)}'s adventure`) : t('Recommencer l\'aventure', 'Restart the adventure')}</button>` : ''}
+          <button class="bouton-secondaire petit-bouton" type="button" id="btn-deconnecter">${t('Me déconnecter', 'Sign me out')}</button>
+        </div>
       </section>`);
+    // (compte élève : l'aventure de l'enfant qui joue sur cet appareil)
+    $('btn-recommencer')?.addEventListener('click', () => recommencerAventure(c.type === 'eleve' ? etat.enfant : null));
+    $('btn-deconnecter').addEventListener('click', async () => { await C.deconnecter(); location.href = C.lienAccueil(); });
     $('btn-gerer').addEventListener('click', (ev) => {
       ev.preventDefault();
       history.pushState({ depuisCompte: true }, '', '#donnees');
@@ -322,13 +329,12 @@
             <button class="bouton-secondaire" type="submit">${t('Enregistrer', 'Save')}</button>
           </form>
         </div>
-        ${c.type === 'eleve' ? sectionEnfants() : `<div class="bloc-compte"><h3>${t('L\'aventure', 'The adventure')}</h3>${boutonAventure(t('Recommencer l\'aventure', 'Restart the adventure'))}</div>`}
+        ${c.type === 'eleve' ? sectionEnfants() : ''}
         <div class="bloc-compte">
           <h3>${t('Mes données', 'My data')}</h3>
           <p class="petit">${t('Prénom, nom, adresse e-mail, et pour chaque enfant son prénom, son nom, sa classe et sa progression. Rien n\'est communiqué à personne.', 'First name, surname, e-mail address, and for each child their first name, surname, class and progress. Nothing is shared with anyone.')} <a href="${lienConfidentialite}">${t('En savoir plus', 'Learn more')}</a></p>
           <div class="actions-compte">
             <button class="bouton-secondaire" type="button" id="btn-telecharger">${t('Télécharger mes données', 'Download my data')}</button>
-            <button class="bouton-secondaire" type="button" id="btn-deconnecter">${t('Se déconnecter', 'Sign out')}</button>
             <button class="bouton-secondaire danger" type="button" id="btn-supprimer">${t('Supprimer mon compte', 'Delete my account')}</button>
           </div>
         </div>
@@ -354,8 +360,8 @@
     </div>`;
   async function recommencerAventure(enfant) {
     const qui = enfant ? enfant.prenom : null;
-    if (!confirm(qui ? t(`Recommencer l'aventure de ${qui} depuis le début ? Ses étoiles, son XP, ses pièces, ses coffres et ses badges de l'aventure seront effacés.`, `Restart ${qui}'s adventure from the beginning? Their adventure stars, XP, coins, chests and badges will be erased.`)
-      : t('Recommencer l\'aventure depuis le début ? Les étoiles, l\'XP, les pièces, les coffres et les badges de l\'aventure seront effacés.', 'Restart the adventure from the beginning? The adventure stars, XP, coins, chests and badges will be erased.'))) return;
+    if (!confirm(qui ? t(`⚠️ Attention : recommencer l'aventure de ${qui} depuis le début ?\n\nSes étoiles, son XP, ses pièces, ses coffres et ses badges de l'aventure seront effacés. On ne pourra pas revenir en arrière.`, `⚠️ Careful: restart ${qui}'s adventure from the beginning?\n\nTheir adventure stars, XP, coins, chests and badges will be erased. This cannot be undone.`)
+      : t('⚠️ Attention : recommencer l\'aventure depuis le début ?\n\nLes étoiles, l\'XP, les pièces, les coffres et les badges de l\'aventure seront effacés. On ne pourra pas revenir en arrière.', '⚠️ Careful: restart the adventure from the beginning?\n\nThe adventure stars, XP, coins, chests and badges will be erased. This cannot be undone.'))) return;
     const ici = enfant ? !!(etat.enfant && etat.enfant.id === enfant.id) : true;
     if (ici) {
       try { localStorage.setItem('echecs.aventure', AVENTURE_VIDE); } catch (err) { /* rien */ }
@@ -420,9 +426,8 @@
       const { error } = await sb.from('comptes').update({ prenom: $('prenom').value.trim(), nom: $('nom').value.trim() }).eq('id', etat.compte.id);
       if (error) erreur(error.message); else { info(t('Enregistré.', 'Saved.')); rafraichir(); }
     });
-    $('btn-deconnecter').addEventListener('click', async () => { await C.deconnecter(); location.href = C.lienAccueil(); });
     $('btn-telecharger').addEventListener('click', telecharger);
-    // (compte basique ou enseignant : le bouton est dans « L'aventure » ; ceux des enfants sont dans leur carte)
+    // (ceux des enfants, dans leur carte ; celui du compte est sur l'accueil du compte)
     contenu.querySelectorAll('[data-action="recommencer-aventure"]').forEach((b) => {
       if (!b.closest('.enfant')) b.addEventListener('click', () => recommencerAventure(null));
     });
