@@ -1,198 +1,492 @@
 [
  {
-  "cle": "9fea86da",
-  "texte": "This is the rook! It looks like the tower of a castle."
+  "cle": "3592ff75",
+  "texte": "This is the rook. It looks like the tower of a castle.",
+  "dit": "This is the rook. It looks like the tower of a castle."
  },
  {
   "cle": "6e7cde7e",
-  "texte": "The rook moves straight: up, down, left or right."
+  "texte": "The rook moves straight: up, down, left or right.",
+  "dit": "The rook moves straight: up, down, left or right."
  },
  {
-  "cle": "290bfbe9",
-  "texte": "It goes as far as it likes in one move! All these squares are within reach."
+  "cle": "80e0cf19",
+  "texte": "It goes as far as it likes in one move!",
+  "dit": "It goes as far as it likes in one move!"
  },
  {
-  "cle": "617cdd1c",
-  "texte": "A file goes from top to bottom, a rank from left to right. The rook slides along its file and its rank."
- },
- {
-  "cle": "1d347ee1",
-  "texte": "It never jumps over a piece: it stops before its friends… but it can capture an enemy piece by landing on its square."
+  "cle": "03257751",
+  "texte": "All these squares are within its reach.",
+  "dit": "All these squares are within its reach."
  },
  {
   "cle": "0e9b3bf5",
-  "texte": "Tap a square the rook can go to."
+  "texte": "Tap a square the rook can go to.",
+  "dit": "Tap a square the rook can go to."
  },
  {
-  "cle": "68efa048",
-  "texte": "Watch out for the other pieces! Tap a square the rook can go to."
+  "cle": "617cdd1c",
+  "texte": "A file goes from top to bottom, a rank from left to right. The rook slides along its file and its rank.",
+  "dit": "A file goes from top to bottom, a rank from left to right. The rook slides along its file and its rank."
  },
  {
-  "cle": "558a960d",
-  "texte": "This is the bishop! It wears a pointed hat with a little slit."
+  "cle": "f50c7705",
+  "texte": "The rook never jumps over a piece: it stops in front of its friends…",
+  "dit": "The rook never jumps over a piece: it stops in front of its friends…"
+ },
+ {
+  "cle": "ed417a0d",
+  "texte": "The rook can capture an enemy piece by landing on its square. That's called a capture.",
+  "dit": "The rook can capture an enemy piece by landing on its square. That's called a capture."
+ },
+ {
+  "cle": "cda36aae",
+  "texte": "This is the bishop. It wears a pointed hat with a little slit.",
+  "dit": "This is the bishop. It wears a pointed hat with a little slit."
  },
  {
   "cle": "291d665f",
-  "texte": "The bishop moves diagonally: on a slant, like sliding down a roof."
+  "texte": "The bishop moves diagonally: on a slant, like sliding down a roof.",
+  "dit": "The bishop moves diagonally: on a slant, like sliding down a roof."
  },
  {
-  "cle": "631435c6",
-  "texte": "It too goes as far as it likes in one move."
- },
- {
-  "cle": "d6aa0301",
-  "texte": "Look: all its squares are the same colour! A diagonal is a slanted line of squares. A bishop born on a dark square always stays on the dark squares."
- },
- {
-  "cle": "92015d97",
-  "texte": "Like the rook, it never jumps over a piece, and it captures an enemy piece by landing on its square."
+  "cle": "6e144717",
+  "texte": "It too goes as far as it likes in one move!",
+  "dit": "It too goes as far as it likes in one move!"
  },
  {
   "cle": "a593e4bd",
-  "texte": "Tap a square the bishop can go to."
+  "texte": "Tap a square the bishop can go to.",
+  "dit": "Tap a square the bishop can go to."
  },
  {
-  "cle": "d26d6050",
-  "texte": "Watch out for the other pieces! Tap a square the bishop can go to."
+  "cle": "062a205e",
+  "texte": "A diagonal is a slanted line of squares.",
+  "dit": "A diagonal is a slanted line of squares."
  },
  {
-  "cle": "492b7f56",
-  "texte": "This is the king, the most important piece in the game! It has a cross on its crown."
+  "cle": "e5c671f1",
+  "texte": "Look: all its squares are the same colour!",
+  "dit": "Look: all its squares are the same colour!"
+ },
+ {
+  "cle": "528870f7",
+  "texte": "A bishop born on a dark square always stays on dark squares.",
+  "dit": "A bishop born on a dark square always stays on dark squares."
+ },
+ {
+  "cle": "25a5c786",
+  "texte": "And a bishop born on a light square always stays on light squares.",
+  "dit": "And a bishop born on a light square always stays on light squares."
+ },
+ {
+  "cle": "6c44fb33",
+  "texte": "Like the rook, it never jumps over a piece: it stops in front of its friends…",
+  "dit": "Like the rook, it never jumps over a piece: it stops in front of its friends…"
+ },
+ {
+  "cle": "70419ccc",
+  "texte": "It can take an enemy piece by landing on its square: that's a capture.",
+  "dit": "It can take an enemy piece by landing on its square: that's a capture."
+ },
+ {
+  "cle": "f2077329",
+  "texte": "This is the king, the most important piece in the game. It has a cross on its crown. Just like me!",
+  "dit": "This is the king, the most important piece in the game. It has a cross on its crown. Just like me!"
  },
  {
   "cle": "64226fab",
-  "texte": "It moves one square at a time, in every direction."
- },
- {
-  "cle": "b577a4ac",
-  "texte": "In chess, you win by catching the enemy king. In “Capture the king”, you're the hunter: catch the black king with your pieces!"
- },
- {
-  "cle": "2937cd87",
-  "texte": "The black king never goes to a square attacked by your pieces: it would be caught there. The red squares are off limits."
- },
- {
-  "cle": "47467c14",
-  "texte": "To catch it, trap it against an edge: the fewer squares it has, the easier it is to take!"
+  "texte": "It moves one square at a time, in every direction.",
+  "dit": "It moves one square at a time, in every direction."
  },
  {
   "cle": "7837a3e0",
-  "texte": "Tap a square this king can go to."
+  "texte": "Tap a square this king can go to.",
+  "dit": "Tap a square this king can go to."
  },
  {
-  "cle": "c55e31e5",
-  "texte": "It stops before its friends, and can capture an enemy piece."
+  "cle": "e695c189",
+  "texte": "In chess, you win by catching the enemy king.",
+  "dit": "In chess, you win by catching the enemy king."
+ },
+ {
+  "cle": "aea0028a",
+  "texte": "In “Capture the king”, you're the hunter: catch the black king with your pieces!",
+  "dit": "In “Capture the king”, you're the hunter: catch the black king with your pieces!"
+ },
+ {
+  "cle": "00fa102e",
+  "texte": "The black king never goes to a square attacked by your pieces: it would be caught there.",
+  "dit": "The black king never goes to a square attacked by your pieces: it would be caught there."
+ },
+ {
+  "cle": "f35c7e97",
+  "texte": "The squares I've coloured are off limits.",
+  "dit": "The squares I've coloured are off limits."
+ },
+ {
+  "cle": "b1a09efc",
+  "texte": "To catch it, trap it against an edge: the fewer free squares it has, the easier it is to take!",
+  "dit": "To catch it, trap it against an edge: the fewer free squares it has, the easier it is to take!"
+ },
+ {
+  "cle": "3097b7b4",
+  "texte": "This is the queen. With her big crown, she's the ruler of the board!",
+  "dit": "This is the queen. With her big crown, she's the ruler of the board!"
+ },
+ {
+  "cle": "b532940a",
+  "texte": "She moves straight, like the rook…",
+  "dit": "She moves straight, like the rook…"
+ },
+ {
+  "cle": "da8ce5a0",
+  "texte": "… and diagonally, like the bishop!",
+  "dit": "… and diagonally, like the bishop!"
+ },
+ {
+  "cle": "29f1a2d7",
+  "texte": "She goes as far as she likes in one move!",
+  "dit": "She goes as far as she likes in one move!"
+ },
+ {
+  "cle": "96bdd865",
+  "texte": "All these squares are within her reach: she's the strongest piece!",
+  "dit": "All these squares are within her reach: she's the strongest piece!"
+ },
+ {
+  "cle": "adade766",
+  "texte": "Tap a square the queen can go to.",
+  "dit": "Tap a square the queen can go to."
+ },
+ {
+  "cle": "d3cdf73d",
+  "texte": "The queen is a rook and a bishop at the same time!",
+  "dit": "The queen is a rook and a bishop at the same time!"
+ },
+ {
+  "cle": "e86e40bd",
+  "texte": "Like the rook and the bishop, she never jumps over a piece: she stops in front of her friends…",
+  "dit": "Like the rook and the bishop, she never jumps over a piece: she stops in front of her friends…"
+ },
+ {
+  "cle": "de194c67",
+  "texte": "The queen is precious: she's worth almost as much as two rooks! Be careful not to lose her.",
+  "dit": "The queen is precious: she's worth almost as much as two rooks! Be careful not to lose her."
+ },
+ {
+  "cle": "606ab7f1",
+  "texte": "She can take an enemy piece by landing on its square: that's a capture.",
+  "dit": "She can take an enemy piece by landing on its square: that's a capture."
+ },
+ {
+  "cle": "df41e8f6",
+  "texte": "Move this rook along its file.",
+  "dit": "Move this rook along its file."
+ },
+ {
+  "cle": "b4640492",
+  "texte": "That's not its file. Try again.",
+  "dit": "That's not its file. Try again."
+ },
+ {
+  "cle": "fd4db506",
+  "texte": "Move this rook along its rank.",
+  "dit": "Move this rook along its rank."
+ },
+ {
+  "cle": "5bc16b26",
+  "texte": "That's not its rank. Try again.",
+  "dit": "That's not its rank. Try again."
+ },
+ {
+  "cle": "94d90772",
+  "texte": "Move this rook to the top of the board.",
+  "dit": "Move this rook to the top of the board."
+ },
+ {
+  "cle": "f156350e",
+  "texte": "Move this bishop to the top of the board.",
+  "dit": "Move this bishop to the top of the board."
+ },
+ {
+  "cle": "dcc7ff64",
+  "texte": "It doesn't jump over its friends: try another way.",
+  "dit": "It doesn't jump over its friends: try another way."
+ },
+ {
+  "cle": "6cb806d4",
+  "texte": "Tap a square the queen can go to, but not a rook.",
+  "dit": "Tap a square the queen can go to, but not a rook."
+ },
+ {
+  "cle": "a577f2eb",
+  "texte": "A rook can't go on a slant: look for a diagonal square.",
+  "dit": "A rook can't go on a slant: look for a diagonal square."
+ },
+ {
+  "cle": "38bc8f27",
+  "texte": "Well done! A rook can't go diagonally, but the queen can.",
+  "dit": "Well done! A rook can't go diagonally, but the queen can."
+ },
+ {
+  "cle": "cc7543c0",
+  "texte": "Tap a square the queen can go to, but not a bishop.",
+  "dit": "Tap a square the queen can go to, but not a bishop."
+ },
+ {
+  "cle": "3fc816c1",
+  "texte": "A bishop can't go straight: look for a square on her file or rank.",
+  "dit": "A bishop can't go straight: look for a square on her file or rank."
+ },
+ {
+  "cle": "75db8195",
+  "texte": "Well done! A bishop can't go straight, but the queen can.",
+  "dit": "Well done! A bishop can't go straight, but the queen can."
+ },
+ {
+  "cle": "d9ac9858",
+  "texte": "Tap a square this bishop can never reach.",
+  "dit": "Tap a square this bishop can never reach."
+ },
+ {
+  "cle": "ece74563",
+  "texte": "Well done! It can never go to these squares.",
+  "dit": "Well done! It can never go to these squares."
+ },
+ {
+  "cle": "025a8598",
+  "texte": "It can get there: look at the colour of the square.",
+  "dit": "It can get there: look at the colour of the square."
+ },
+ {
+  "cle": "e3ef817b",
+  "texte": "Your turn! Move this bishop three times, and look at the colour of its squares.",
+  "dit": "Your turn! Move this bishop three times, and look at the colour of its squares."
+ },
+ {
+  "cle": "2f76f671",
+  "texte": "See? It always stays on the light squares.",
+  "dit": "See? It always stays on the light squares."
+ },
+ {
+  "cle": "5c5a15b9",
+  "texte": "Once it's stuck on the edge, bring the second rook over, taking care that it doesn't get captured.",
+  "dit": "Once it's stuck on the edge, bring the second rook over, taking care that it doesn't get captured."
+ },
+ {
+  "cle": "e53ca0c4",
+  "texte": "Bring it to the edge where the king is stuck, far enough away that it can't take it.",
+  "dit": "Bring it to the edge where the king is stuck, far enough away that it can't take it."
+ },
+ {
+  "cle": "7d1adaf7",
+  "texte": "Well done! All its squares are attacked: it's stuck.",
+  "dit": "Well done! All its squares are attacked: it's stuck."
+ },
+ {
+  "cle": "9dc8bcf1",
+  "texte": "Look, it can't escape any more! Capture it!",
+  "dit": "Look, it can't escape any more! Capture it!"
+ },
+ {
+  "cle": "a9cb41ef",
+  "texte": "Well done, you caught the king!",
+  "dit": "Well done, you caught the king!"
  },
  {
   "cle": "91f4675f",
-  "texte": "Only one of these black pieces can be captured. Tap it!"
+  "texte": "Only one of these black pieces can be captured. Tap it!",
+  "dit": "Only one of these black pieces can be captured. Tap it!"
  },
  {
   "cle": "0d486d85",
-  "texte": "The black king doesn't want to be caught. Tap a square it can go to safely."
+  "texte": "The black king doesn't want to be caught. Tap a square it can go to safely.",
+  "dit": "The black king doesn't want to be caught. Tap a square it can go to safely."
  },
  {
   "cle": "2566d660",
-  "texte": "The rooks attack their whole file and rank."
+  "texte": "The rooks attack their whole file and rank.",
+  "dit": "The rooks attack their whole file and rank."
  },
  {
   "cle": "6b3efd82",
-  "texte": "Well done!"
- },
- {
-  "cle": "258e685d",
-  "texte": "Well done! Here are all the possible squares."
- },
- {
-  "cle": "7bca2a52",
-  "texte": "Not that one: it's out of reach. Try again!"
+  "texte": "Well done!",
+  "dit": "Well done!"
  },
  {
   "cle": "a8bc3020",
-  "texte": "Not there! Try again."
+  "texte": "Not there! Try again.",
+  "dit": "Not there! Try again."
  },
  {
-  "cle": "dc9eb38f",
-  "texte": "This is Chomp'Pom'! Your piece is very hungry: it has to munch all the apples."
+  "cle": "7bca2a52",
+  "texte": "Not that one: it's out of reach. Try again!",
+  "dit": "Not that one: it's out of reach. Try again!"
  },
  {
-  "cle": "ed6cfb15",
-  "texte": "Tap a square to move the piece. When it stops on an apple, crunch, it eats it! Watch."
- },
- {
-  "cle": "6407ccfc",
-  "texte": "The goal: one move per apple. Here you see the apples left, your moves, and the fewest possible."
- },
- {
-  "cle": "8f23fe8b",
-  "texte": "You'll play 5 rounds. Win 3 to pass the challenge. Your turn!"
- },
- {
-  "cle": "dc84cf84",
-  "texte": "This is the maze! Your piece has to get back to its house."
- },
- {
-  "cle": "e9c5dde0",
-  "texte": "Obstacles are in the way: it has to go around them. Tap a square to move it. Watch."
- },
- {
-  "cle": "845bf60c",
-  "texte": "Get there by the shortest path: the counter tells you how many moves it takes."
- },
- {
-  "cle": "e7ec08ff",
-  "texte": "5 mazes: solve 3 to pass the challenge. Your turn!"
- },
- {
-  "cle": "14fdc9df",
-  "texte": "Look at the picture. What's it called?"
- },
- {
-  "cle": "0a5d1e26",
-  "texte": "Tap Listen to hear the word. Watch."
- },
- {
-  "cle": "12221f56",
-  "texte": "Then write it with the letters on the keyboard. Watch."
- },
- {
-  "cle": "1bd1c02e",
-  "texte": "A wrong letter? The box shakes: try another letter. Your turn!"
- },
- {
-  "cle": "7aadefa7",
-  "texte": "Capture the king! With your white pieces, you have to catch the black king."
- },
- {
-  "cle": "5ddda2b3",
-  "texte": "Tap one of your pieces: its squares light up. Then tap the square you want to play it to. Watch."
- },
- {
-  "cle": "c9eecf2c",
-  "texte": "The black king moves every turn. Trap it against an edge: when it can't move any more, take it!"
- },
- {
-  "cle": "c95e717d",
-  "texte": "The fewer moves you play, the more stars you win. Your turn!"
- },
- {
-  "cle": "83f39207",
-  "texte": "Rooks vs bishops! You play the rooks: take 3 bishops before they take 2 of your rooks."
- },
- {
-  "cle": "6f5d7401",
-  "texte": "Rooks vs bishops! You play the bishops: take 2 rooks before they take 3 of your bishops."
- },
- {
-  "cle": "8d604c58",
-  "texte": "Tap one of your pieces: its squares light up. Then tap the square to play it to. Watch."
- },
- {
-  "cle": "080f72f6",
-  "texte": "Careful: a piece on a red square can be taken. Keep your pieces together so they protect each other!"
+  "cle": "e10b40d4",
+  "texte": "This time, you play the bishops! Capture two rooks before the rooks take three of your bishops.",
+  "dit": "This time, you play the bishops! Capture two rooks before the rooks take three of your bishops."
  },
  {
   "cle": "25e897f8",
-  "texte": "Here you see how many pieces are left to take, on each side. Your turn!"
+  "texte": "Here you see how many pieces are left to take, on each side. Your turn!",
+  "dit": "Here you see how many pieces are left to take, on each side. Your turn!"
+ },
+ {
+  "cle": "c00562a0",
+  "texte": "This is Chomp'Pom'. Your piece is very hungry: it has to munch all the apples.",
+  "dit": "This is Chomp'Pom'. Your piece is very hungry: it has to munch all the apples."
+ },
+ {
+  "cle": "ed6cfb15",
+  "texte": "Tap a square to move the piece. When it stops on an apple, crunch, it eats it! Watch.",
+  "dit": "Tap a square to move the piece. When it stops on an apple, crunch, it eats it! Watch."
+ },
+ {
+  "cle": "6407ccfc",
+  "texte": "The goal: one move per apple. Here you see the apples left, your moves, and the fewest possible.",
+  "dit": "The goal: one move per apple. Here you see the apples left, your moves, and the fewest possible."
+ },
+ {
+  "cle": "8f23fe8b",
+  "texte": "You'll play 5 rounds. Win 3 to pass the challenge. Your turn!",
+  "dit": "You'll play 5 rounds. Win 3 to pass the challenge. Your turn!"
+ },
+ {
+  "cle": "90fe392f",
+  "texte": "This is the maze. Your piece has to get back to its house.",
+  "dit": "This is the maze. Your piece has to get back to its house."
+ },
+ {
+  "cle": "e9c5dde0",
+  "texte": "Obstacles are in the way: it has to go around them. Tap a square to move it. Watch.",
+  "dit": "Obstacles are in the way: it has to go around them. Tap a square to move it. Watch."
+ },
+ {
+  "cle": "845bf60c",
+  "texte": "Get there by the shortest path: the counter tells you how many moves it takes.",
+  "dit": "Get there by the shortest path: the counter tells you how many moves it takes."
+ },
+ {
+  "cle": "e7ec08ff",
+  "texte": "5 mazes: solve 3 to pass the challenge. Your turn!",
+  "dit": "5 mazes: solve 3 to pass the challenge. Your turn!"
+ },
+ {
+  "cle": "14fdc9df",
+  "texte": "Look at the picture. What's it called?",
+  "dit": "Look at the picture. What's it called?"
+ },
+ {
+  "cle": "0a5d1e26",
+  "texte": "Tap Listen to hear the word. Watch.",
+  "dit": "Tap Listen to hear the word. Watch."
+ },
+ {
+  "cle": "12221f56",
+  "texte": "Then write it with the letters on the keyboard. Watch.",
+  "dit": "Then write it with the letters on the keyboard. Watch."
+ },
+ {
+  "cle": "1bd1c02e",
+  "texte": "A wrong letter? The box shakes: try another letter. Your turn!",
+  "dit": "A wrong letter? The box shakes: try another letter. Your turn!"
+ },
+ {
+  "cle": "7aadefa7",
+  "texte": "Capture the king! With your white pieces, you have to catch the black king.",
+  "dit": "Capture the king! With your white pieces, you have to catch the black king."
+ },
+ {
+  "cle": "5ddda2b3",
+  "texte": "Tap one of your pieces: its squares light up. Then tap the square you want to play it to. Watch.",
+  "dit": "Tap one of your pieces: its squares light up. Then tap the square you want to play it to. Watch."
+ },
+ {
+  "cle": "c9eecf2c",
+  "texte": "The black king moves every turn. Trap it against an edge: when it can't move any more, take it!",
+  "dit": "The black king moves every turn. Trap it against an edge: when it can't move any more, take it!"
+ },
+ {
+  "cle": "c95e717d",
+  "texte": "The fewer moves you play, the more stars you win. Your turn!",
+  "dit": "The fewer moves you play, the more stars you win. Your turn!"
+ },
+ {
+  "cle": "83f39207",
+  "texte": "Rooks vs bishops! You play the rooks: take 3 bishops before they take 2 of your rooks.",
+  "dit": "Rooks vs bishops! You play the rooks: take 3 bishops before they take 2 of your rooks."
+ },
+ {
+  "cle": "6f5d7401",
+  "texte": "Rooks vs bishops! You play the bishops: take 2 rooks before they take 3 of your bishops.",
+  "dit": "Rooks vs bishops! You play the bishops: take 2 rooks before they take 3 of your bishops."
+ },
+ {
+  "cle": "8d604c58",
+  "texte": "Tap one of your pieces: its squares light up. Then tap the square to play it to. Watch.",
+  "dit": "Tap one of your pieces: its squares light up. Then tap the square to play it to. Watch."
+ },
+ {
+  "cle": "080f72f6",
+  "texte": "Careful: a piece on a red square can be taken. Keep your pieces together so they protect each other!",
+  "dit": "Careful: a piece on a red square can be taken. Keep your pieces together so they protect each other!"
+ },
+ {
+  "cle": "54cf1f10",
+  "texte": "Munch all the apples!",
+  "dit": "Munch all the apples!"
+ },
+ {
+  "cle": "9c639abc",
+  "texte": "Bring your piece back to its house.",
+  "dit": "Bring your piece back to its house."
+ },
+ {
+  "cle": "967b010b",
+  "texte": "Bring the bishop back to its house.",
+  "dit": "Bring the bishop back to its house."
+ },
+ {
+  "cle": "692d5f5d",
+  "texte": "Bring the queen back to her house.",
+  "dit": "Bring the queen back to her house."
+ },
+ {
+  "cle": "7254accf",
+  "texte": "Bring the rook back to its house.",
+  "dit": "Bring the rook back to its house."
+ },
+ {
+  "cle": "e40d0677",
+  "texte": "Catch the king, don't let it get away!",
+  "dit": "Catch the king, don't let it get away!"
+ },
+ {
+  "cle": "b9f269af",
+  "texte": "What's it called? Write the word!",
+  "dit": "What's it called? Write the word!"
+ },
+ {
+  "cle": "ba6567f6",
+  "texte": "Capture three bishops!",
+  "dit": "Capture three bishops!"
+ },
+ {
+  "cle": "720b5d5c",
+  "texte": "Capture two rooks!",
+  "dit": "Capture two rooks!"
+ },
+ {
+  "cle": "6cb465e3",
+  "texte": "See? It always stays on the dark squares.",
+  "dit": "See? It always stays on the dark squares."
+ },
+ {
+  "cle": "48d35941",
+  "texte": "Great, you've got it!",
+  "dit": "Great, you've got it!"
  }
 ]

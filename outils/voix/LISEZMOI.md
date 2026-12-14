@@ -6,9 +6,10 @@ français de « Comment ça s'appelle ? » (`jeux/mots/termes.js`) et les coups 
 mis bout à bout (« Cavalier prend » + « F 3 » + « échec » : `morceaux()` dans `jeux/aveugle/voix.js`, joués à la
 suite par `Parole.enchainer`, avec Web Audio).
 
-Chaque phrase est enregistrée une fois pour toutes avec la voix « Benjamin » d'ElevenLabs (modèle `eleven_v4`,
+Chaque phrase est enregistrée une fois pour toutes avec la voix « Benjamin » d'ElevenLabs (en anglais : « Daniel -
+Warm, Clear & Dynamic Guide », `ynTHHllfDmGsZ3G8QJt9`, voix britannique ; modèle `eleven_v4`,
 crédit « Voix de Pom' : ElevenLabs » en bas de la carte et des leçons). Licence : toutes les phrases ont été
-réenregistrées le 14 décembre 2026 avec l'offre payante Starter, qui permet un usage commercial (les prises faites
+réenregistrées le 14 décembre 2026 avec l'offre payante Starter (et les 98 phrases anglaises enregistrées le même jour), qui permet un usage commercial (les prises faites
 avant, avec l'offre gratuite, ne le permettaient pas, même après passage à une offre payante). Ce droit vaut pour
 les prises faites pendant l'abonnement : toute nouvelle phrase doit donc être enregistrée avec une offre payante
 active (ne pas mélanger avec d'anciennes prises gratuites). Les
@@ -39,7 +40,7 @@ qui donnent des morceaux de durée plausible.
 1. `python3 outils/voix/phrases.py` (ou `… en` pour l'anglais) réécrit `phrases-fr.json` : toutes les phrases à
    enregistrer, avec leur clé. Les variables (`${DEFIS}`, `${moi}`…) sont remplacées par leurs valeurs possibles.
 2. Enregistre les phrases nouvelles (celles dont la clé n'a pas de fichier) avec la voix Benjamin
-   (`F9KUTOne5xOKqAbIU7yg`), et range chaque prise brute sous le nom `<clé>.mp3` dans un dossier.
+   (`F9KUTOne5xOKqAbIU7yg`, ou Daniel `ynTHHllfDmGsZ3G8QJt9` en anglais), et range chaque prise brute sous le nom `<clé>.mp3` dans un dossier.
 3. `outils/voix/preparer.sh <ce dossier> fr` coupe les silences, égalise le volume, compresse (mono 56 kb/s) vers
    `aventure/voix/fr/` et réécrit `voix.json`. Il dit s'il manque des phrases ou s'il y a des fichiers en trop
    (ceux d'une phrase qui n'existe plus : on peut les supprimer).

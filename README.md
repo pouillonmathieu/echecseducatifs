@@ -584,7 +584,7 @@ fenêtre de fin d'épreuve dans les jeux).
 - **La lecture à voix haute** (`js/parole.js`) : les textes des leçons et des tutoriels sont lus, pour les enfants
   qui ne lisent pas encore, avec la voix de Pom' : chaque phrase est enregistrée une fois pour toutes (voix
   « Benjamin » d'ElevenLabs, `aventure/voix/fr/<clé>.mp3`, la clé venant du texte ; crédit en bas de la carte et des
-  leçons ; toutes enregistrées avec l'offre payante, usage commercial permis). Une phrase sans enregistrement (texte modifié depuis, ou en anglais pour l'instant) est lue par la synthèse
+  leçons ; en anglais, la voix « Daniel », britannique, `aventure/voix/en/` ; toutes enregistrées avec l'offre payante, usage commercial permis). Une phrase sans enregistrement (texte modifié depuis) est lue par la synthèse
   vocale du navigateur ou du téléphone. Pour réenregistrer après un changement de texte : `outils/voix/LISEZMOI.md`.
   Réglage « Lire les textes à voix haute » (clé `echecs.lecture`, oui par défaut), et un haut-parleur pour relire. Si
   le navigateur refuse de jouer un son avant un premier toucher, la phrase est redite au premier toucher.
