@@ -89,10 +89,11 @@
   const date = (d) => (d ? new Date(d).toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
 
   let etat = null;
-  // les derniers succès (compte/succes.js) : sous « Bonjour … » quand on est connecté, sinon en haut de l'écran
-  const SUCCES = '<section class="carte-compte compte-succes" data-succes></section>';
-  function afficher(html) {
-    contenu.innerHTML = html.includes('data-succes') ? html : SUCCES + html;
+  // les succès (compte/succes.js) : leurs images et « Voir tout », dans le cadre du compte quand on est connecté,
+  // sinon en haut de l'écran
+  const SUCCES = '<section class="carte-compte compte-succes" data-succes="images" data-titre="1"></section>';
+  function afficher(html, succes = true) {
+    contenu.innerHTML = html.includes('data-succes') || !succes ? html : SUCCES + html;
     if (window.Succes) window.Succes.remplir();
   }
   function erreur(texte) {
@@ -243,62 +244,102 @@
   }
 
   // ---------- Le compte ----------
+  // (la progression du compte et des enfants reste enregistrée sur le serveur et dans « Télécharger mes données »,
+  // mais elle n'est plus affichée ici)
   async function progression(joueurs) {
     if (!joueurs.length) return [];
     const sb = await C.client();
     const { data } = await sb.from('progression').select('*').in('joueur', joueurs);
     return data || [];
   }
-  function tableauProgression(lignes) {
-    const total = lignes.reduce((s, l) => s + l.xp, 0);
-    const parJeu = new Map(lignes.map((l) => [l.jeu, l]));
-    const joues = C.JEUX.filter((j) => parJeu.has(j.id));
-    return `<p class="xp-total"><b>${total}</b> XP</p>` + (joues.length
-      ? `<ul class="liste-niveaux">${joues.map((j) => { const l = parJeu.get(j.id); return `<li><span>${e(j.nom)}</span><span class="niveau">${t('niveau', 'level')} ${C.niveau(l.xp)}</span><span class="xp">${l.xp} XP</span></li>`; }).join('')}</ul>`
-      : `<p class="petit">${t('Pas encore de partie avec ce compte : à toi de jouer !', 'No games yet with this account: your turn to play!')}</p>`);
+
+  // Deux vues dans un seul cadre : l'accueil du compte (« Bonjour … », le type de compte, les succès, « Gérer mes
+  // données personnelles ») et, derrière ce bouton (adresse …#donnees : le bouton Retour du téléphone y ramène),
+  // les informations, les enfants, l'aventure et les données
+  const enGestion = () => location.hash === '#donnees';
+  window.addEventListener('hashchange', () => { if (etat && etat.compte) ecranCompte(); });
+
+  function ecranCompte() {
+    return enGestion() ? ecranGestion() : ecranAccueil();
   }
 
-  async function ecranCompte() {
+  function ecranAccueil() {
     const c = etat.compte;
     const [titre] = TYPES[c.type];
-    const lignes = await progression(c.type === 'eleve' ? etat.enfants.map((x) => x.id) : [c.id]);
-    let corps = '';
-    if (c.type === 'eleve') corps = sectionEnfants(lignes);
-    else corps = `<section class="carte-compte"><h2>${t('Ma progression', 'My progress')}</h2>${tableauProgression(lignes)}${boutonAventure(t('Recommencer l\'aventure', 'Restart the adventure'))}</section>`;
-    if (c.type === 'enseignant') {
-      corps = `<section class="carte-compte carte-enseignant"><h2>${t('Mes classes', 'My classes')}</h2>
-        <p>${t('Crée tes classes, ouvre les jeux au rythme de tes leçons et suis la progression de tes élèves.', 'Create your classes, open the games at the pace of your lessons and follow your pupils\' progress.')}</p>
-        <a class="bouton-principal" href="${C.RACINE}${EN ? 'en/' : ''}enseignant/index.html">${t('Gérer mes classes', 'Manage my classes')}</a></section>` + corps;
+    // (compte élève : qui joue sur cet appareil ; enseignant : ses classes)
+    let quiJoue = '';
+    if (c.type === 'eleve') {
+      quiJoue = etat.enfants.length
+        ? `<div class="qui-joue"><span class="petit">${t('Qui joue sur cet appareil ?', 'Who is playing on this device?')}</span>
+            <div class="choix-enfants">${etat.enfants.map((x) => `<button type="button" class="choix-enfant" data-enfant="${x.id}" aria-pressed="${!!(etat.enfant && etat.enfant.id === x.id)}">${e(x.prenom)}</button>`).join('')}</div></div>`
+        : `<p class="petit">${t('Ajoute le profil de ton enfant dans « Gérer mes données personnelles ».', 'Add your child\'s profile in "Manage my personal data".')}</p>`;
     }
+    const classes = c.type === 'enseignant' ? `<a class="bouton-principal" href="${C.RACINE}${EN ? 'en/' : ''}enseignant/index.html">${t('Gérer mes classes', 'Manage my classes')}</a>` : '';
     afficher(`
-      <section class="carte-compte tete-compte">
-        <div><h2>${t(`Bonjour ${e(c.prenom)} !`, `Hello ${e(c.prenom)}!`)}</h2><p class="petit">${e(c.email || etat.utilisateur.email)}</p></div>
-        <span class="badge-type badge-${c.type}">${titre}</span>
-      </section>
-      ${SUCCES}
-      ${message}
-      ${corps}
-      <section class="carte-compte">
-        <h2>${t('Mes informations', 'My details')}</h2>
-        <form id="form-infos" class="form-compte">
-          <div class="deux-champs">
-            <label><span class="etiquette-champ">${t('Prénom', 'First name')}</span><input id="prenom" required maxlength="60" value="${e(c.prenom)}"></label>
-            <label><span class="etiquette-champ">${t('Nom', 'Surname')}</span><input id="nom" maxlength="60" value="${e(c.nom)}"></label>
-          </div>
-          <p class="petit">${t('Type de compte :', 'Account type:')} <b>${titre}</b> · ${t('compte créé le', 'account created on')} ${date(c.cree_le)}</p>
-          <button class="bouton-secondaire" type="submit">${t('Enregistrer', 'Save')}</button>
-        </form>
-      </section>
-      <section class="carte-compte">
-        <h2>${t('Mes données', 'My data')}</h2>
-        <p class="petit">${t('Prénom, nom, adresse e-mail, et pour chaque enfant son prénom, son nom, sa classe et sa progression. Rien n\'est communiqué à personne.', 'First name, surname, e-mail address, and for each child their first name, surname, class and progress. Nothing is shared with anyone.')} <a href="${lienConfidentialite}">${t('En savoir plus', 'Learn more')}</a></p>
+      <section class="carte-compte compte-unique">
+        <div class="tete-compte">
+          <h2>${t(`Bonjour ${e(c.prenom)} !`, `Hello ${e(c.prenom)}!`)}</h2>
+          <span class="badge-type badge-${c.type}">${titre}</span>
+        </div>
+        ${message}
+        ${quiJoue}
+        <div class="compte-succes" data-succes="images"></div>
         <div class="actions-compte">
-          <button class="bouton-secondaire" type="button" id="btn-telecharger">${t('Télécharger mes données', 'Download my data')}</button>
-          <button class="bouton-secondaire" type="button" id="btn-deconnecter">${t('Se déconnecter', 'Sign out')}</button>
-          <button class="bouton-secondaire danger" type="button" id="btn-supprimer">${t('Supprimer mon compte', 'Delete my account')}</button>
+          ${classes}
+          <a class="bouton-secondaire" href="#donnees" id="btn-gerer">${t('Gérer mes données personnelles', 'Manage my personal data')}</a>
         </div>
       </section>`);
-    brancherCompte(lignes);
+    $('btn-gerer').addEventListener('click', (ev) => {
+      ev.preventDefault();
+      history.pushState({ depuisCompte: true }, '', '#donnees');
+      ecranCompte();
+      window.scrollTo({ top: 0 });
+    });
+    contenu.querySelectorAll('.choix-enfant').forEach((b) => b.addEventListener('click', async () => {
+      await C.choisirEnfant(b.dataset.enfant);
+      info(t('C\'est noté : c\'est cet enfant qui joue sur cet appareil.', 'Got it: this child is playing on this device.'));
+      rafraichir();
+    }));
+    if (messageSuivant) { const m = messageSuivant; info(m); messageSuivant = ''; }
+  }
+
+  function ecranGestion() {
+    const c = etat.compte;
+    const [titre] = TYPES[c.type];
+    afficher(`
+      <section class="carte-compte compte-unique">
+        <a class="lien-retour" href="#" id="retour-compte">← ${t('Retour', 'Back')}</a>
+        <h2>${t('Mes données personnelles', 'My personal data')}</h2>
+        ${message}
+        <div class="bloc-compte">
+          <h3>${t('Mes informations', 'My details')}</h3>
+          <form id="form-infos" class="form-compte">
+            <div class="deux-champs">
+              <label><span class="etiquette-champ">${t('Prénom', 'First name')}</span><input id="prenom" required maxlength="60" value="${e(c.prenom)}"></label>
+              <label><span class="etiquette-champ">${t('Nom', 'Surname')}</span><input id="nom" maxlength="60" value="${e(c.nom)}"></label>
+            </div>
+            <p class="petit">${e(c.email || etat.utilisateur.email)} · ${t('Type de compte :', 'Account type:')} <b>${titre}</b> · ${t('compte créé le', 'account created on')} ${date(c.cree_le)}</p>
+            <button class="bouton-secondaire" type="submit">${t('Enregistrer', 'Save')}</button>
+          </form>
+        </div>
+        ${c.type === 'eleve' ? sectionEnfants() : `<div class="bloc-compte"><h3>${t('L\'aventure', 'The adventure')}</h3>${boutonAventure(t('Recommencer l\'aventure', 'Restart the adventure'))}</div>`}
+        <div class="bloc-compte">
+          <h3>${t('Mes données', 'My data')}</h3>
+          <p class="petit">${t('Prénom, nom, adresse e-mail, et pour chaque enfant son prénom, son nom, sa classe et sa progression. Rien n\'est communiqué à personne.', 'First name, surname, e-mail address, and for each child their first name, surname, class and progress. Nothing is shared with anyone.')} <a href="${lienConfidentialite}">${t('En savoir plus', 'Learn more')}</a></p>
+          <div class="actions-compte">
+            <button class="bouton-secondaire" type="button" id="btn-telecharger">${t('Télécharger mes données', 'Download my data')}</button>
+            <button class="bouton-secondaire" type="button" id="btn-deconnecter">${t('Se déconnecter', 'Sign out')}</button>
+            <button class="bouton-secondaire danger" type="button" id="btn-supprimer">${t('Supprimer mon compte', 'Delete my account')}</button>
+          </div>
+        </div>
+      </section>`, false);
+    $('retour-compte').addEventListener('click', (ev) => {
+      ev.preventDefault();
+      // (revenir en arrière dans l'historique si l'on vient de l'accueil du compte, sinon remplacer l'adresse)
+      if (history.state && history.state.depuisCompte) history.back();
+      else { history.replaceState(null, '', location.pathname + location.search); ecranCompte(); }
+    });
+    brancherCompte();
     if (messageSuivant) { const m = messageSuivant; info(m); messageSuivant = ''; }
   }
 
@@ -329,19 +370,17 @@
     rafraichir();
   }
 
-  function sectionEnfants(lignes) {
-    const xpDe = (id) => lignes.filter((l) => l.joueur === id).reduce((s, l) => s + l.xp, 0);
+  function sectionEnfants() {
     const cartes = etat.enfants.map((x) => {
       const actif = etat.enfant && etat.enfant.id === x.id;
       return `<article class="enfant ${actif ? 'actif' : ''}" data-enfant="${x.id}">
         <div class="enfant-tete">
           <span class="avatar-enfant" aria-hidden="true">${e((x.prenom || '?')[0].toUpperCase())}</span>
-          <div><b>${e(x.prenom)} ${e(x.nom)}</b><small>${x.classes ? t('Classe : ', 'Class: ') + e(x.classes.nom) : t('Pas encore de classe', 'No class yet')} · ${xpDe(x.id)} XP</small></div>
+          <div><b>${e(x.prenom)} ${e(x.nom)}</b><small>${x.classes ? t('Classe : ', 'Class: ') + e(x.classes.nom) : t('Pas encore de classe', 'No class yet')}</small></div>
           ${actif ? `<span class="badge-actif">${t('Joue en ce moment', 'Playing now')}</span>` : `<button class="bouton-principal petit-bouton" type="button" data-action="jouer">${t('C\'est lui ou elle qui joue', 'This child is playing')}</button>`}
         </div>
         ${x.classe ? '' : `<form class="rejoindre" data-action="rejoindre"><input name="code" required maxlength="8" autocapitalize="characters" placeholder="${t('Code de la classe', 'Class code')}" aria-label="${t('Code de la classe (donné par l\'enseignant)', 'Class code (given by the teacher)')}"><button class="bouton-secondaire petit-bouton" type="submit">${t('Rejoindre', 'Join')}</button></form>`}
-        <details class="details-enfant"><summary>${t('Progression et réglages du profil', 'Progress and profile settings')}</summary>
-          ${tableauProgression(lignes.filter((l) => l.joueur === x.id))}
+        <details class="details-enfant"><summary>${t('Réglages du profil', 'Profile settings')}</summary>
           <form class="form-compte" data-action="renommer">
             <div class="deux-champs">
               <label><span class="etiquette-champ">${t('Prénom', 'First name')}</span><input name="prenom" required maxlength="60" value="${e(x.prenom)}"></label>
@@ -357,8 +396,8 @@
         </details>
       </article>`;
     }).join('');
-    return `<section class="carte-compte">
-      <h2>${t('Les enfants', 'The children')}</h2>
+    return `<div class="bloc-compte">
+      <h3>${t('Les enfants', 'The children')}</h3>
       <p class="petit">${t('Un profil par enfant. Choisis qui joue sur cet appareil : ses jeux, ses réglages et sa progression suivent.', 'One profile per child. Choose who is playing on this device: their games, settings and progress follow.')}</p>
       <div class="liste-enfants">${cartes || `<p class="petit">${t('Ajoute ton premier enfant ci-dessous.', 'Add your first child below.')}</p>`}</div>
       <form id="form-enfant" class="form-compte ajout-enfant">
@@ -370,7 +409,7 @@
         <label><span class="etiquette-champ">${t('Code de la classe (facultatif, donné par l\'enseignant)', 'Class code (optional, given by the teacher)')}</span><input id="enfant-code" maxlength="8" autocapitalize="characters"></label>
         <button class="bouton-principal" type="submit">${t('Ajouter', 'Add')}</button>
       </form>
-    </section>`;
+    </div>`;
   }
 
   function brancherCompte() {
@@ -383,7 +422,7 @@
     });
     $('btn-deconnecter').addEventListener('click', async () => { await C.deconnecter(); location.href = C.lienAccueil(); });
     $('btn-telecharger').addEventListener('click', telecharger);
-    // (compte basique ou enseignant : le bouton est dans « Ma progression » ; ceux des enfants sont dans leur carte)
+    // (compte basique ou enseignant : le bouton est dans « L'aventure » ; ceux des enfants sont dans leur carte)
     contenu.querySelectorAll('[data-action="recommencer-aventure"]').forEach((b) => {
       if (!b.closest('.enfant')) b.addEventListener('click', () => recommencerAventure(null));
     });

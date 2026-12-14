@@ -1,7 +1,8 @@
 /* Les succès du joueur (pour l'instant : les badges de l'aventure, js/badges.js), d'après la progression de cet
    appareil (echecs.aventure, qui suit le compte quand on est connecté).
-   - compte/index.html : la section « Mes succès » ([data-succes], placée par compte/compte.js sous « Bonjour … », ou
-     en haut de l'écran quand on n'est pas connecté) : les derniers badges gagnés, et « Voir tout ».
+   - compte/index.html : les succès ([data-succes="images"], placés par compte/compte.js dans le cadre du compte, ou
+     en haut de l'écran quand on n'est pas connecté) : les images des badges gagnés (dans la langue du site), et
+     « Voir tout » ; s'il n'y en a pas encore, le premier à gagner, grisé.
    - compte/succes.html : tous les badges ensemble, ceux gagnés d'abord (en couleur, avec leur date, du plus récent
      au plus ancien), puis ceux à gagner (grisés, avec un cadenas et le chapitre à terminer).
    Toucher un badge gagné le montre en grand (Badges.ceremonie, sans le roulement de tambour). */
@@ -39,6 +40,16 @@
   function remplir() {
     document.querySelectorAll('[data-succes]').forEach((el) => {
       const tous = B.liste(), gagnes = B.gagnes();
+      // (data-succes="images" : les images des badges gagnés seulement, et « Voir tout » ; data-titre : avec le titre)
+      if (el.dataset.succes === 'images') {
+        const titre = el.dataset.titre ? `<h2>${t('Mes succès', 'My achievements')}</h2>` : '';
+        el.innerHTML = `${titre}${gagnes.length
+          ? `<ul class="rangee-badges">${gagnes.map((b) => `<li><button type="button" class="case-badge" data-badge="${b.id}" aria-label="${echapper(b.nom)}" title="${echapper(b.nom)}">${B.html(b.id)}</button></li>`).join('')}</ul>`
+          : `<ul class="rangee-badges"><li class="badge-a-gagner" title="${echapper(tous[0].nom)}">${B.html(tous[0].id)}</li></ul>`}
+          <a class="bouton-secondaire voir-tout" href="succes.html">${t('Voir tout', 'See all')}</a>`;
+        brancher(el);
+        return;
+      }
       const premier = tous[0];
       el.innerHTML = `<div class="tete-succes"><h2>${t('Mes succès', 'My achievements')}</h2>${compteur(gagnes.length, tous.length)}</div>
         ${gagnes.length

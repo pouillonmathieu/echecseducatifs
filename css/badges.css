@@ -226,3 +226,11 @@ button.case-badge:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rg
 .compteur-badges { font-weight: 700; color: var(--encre-douce); font-size: 14px; }
 .succes-vide { display: flex; align-items: center; gap: 14px; }
 .succes-vide .badge-image, .succes-vide .badge-dessin { flex: none; width: 84px; filter: grayscale(1); opacity: .4; }
+/* les succès du compte en images seulement (compte/succes.js, data-succes="images") */
+.rangee-badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rangee-badges .case-badge { padding: 0; border: none; background: none; cursor: pointer; }
+.rangee-badges .badge-image, .rangee-badges .badge-dessin { display: block; width: 84px; height: auto; transition: transform .15s; }
+.rangee-badges .case-badge:hover .badge-image, .rangee-badges .case-badge:hover .badge-dessin { transform: scale(1.06); }
+.rangee-badges .badge-a-gagner .badge-image, .rangee-badges .badge-a-gagner .badge-dessin { filter: grayscale(1); opacity: .4; }
+
+.rangee-badges button.case-badge:hover { box-shadow: none; transform: none; }

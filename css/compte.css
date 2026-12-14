@@ -146,3 +146,20 @@
 .ligne-aventure .petit { margin: 0; }
 
 .voir-tout { align-self: flex-start; }
+
+/* le compte en un seul cadre : « Bonjour … », les succès, « Gérer mes données personnelles » ; derrière ce bouton,
+   les blocs séparés par un filet */
+.compte-unique { gap: 16px; }
+.compte-unique .tete-compte { display: flex; }
+.compte-unique .actions-compte .bouton-principal, .compte-unique .actions-compte .bouton-secondaire { text-decoration: none; }
+.bloc-compte { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--ligne); }
+.bloc-compte h3 { margin: 0; font-size: 17px; }
+.bloc-compte .ligne-aventure { margin-top: 0; padding-top: 0; border-top: none; }
+.qui-joue { display: flex; flex-direction: column; gap: 6px; }
+.choix-enfants { display: flex; flex-wrap: wrap; gap: 8px; }
+.choix-enfant { min-height: 40px; padding: 0 16px; border: 2px solid var(--ligne); border-radius: 999px; background: var(--fond); color: var(--encre); font: inherit; font-weight: 700; cursor: pointer; }
+.choix-enfant[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-doux); color: var(--accent); }
+
+.compte-succes[data-succes="images"] { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.compte-succes[data-succes="images"] h2 { flex-basis: 100%; }
+.compte-succes[data-succes="images"] .voir-tout { align-self: center; }
