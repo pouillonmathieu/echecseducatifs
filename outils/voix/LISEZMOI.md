@@ -7,7 +7,11 @@ mis bout à bout (« Cavalier prend » + « F 3 » + « échec » : `morceaux()`
 suite par `Parole.enchainer`, avec Web Audio).
 
 Chaque phrase est enregistrée une fois pour toutes avec la voix « Benjamin » d'ElevenLabs (modèle `eleven_v4`,
-offre gratuite : usage non commercial, crédit « Voix de Pom' : ElevenLabs » en bas de la carte et des leçons). Les
+crédit « Voix de Pom' : ElevenLabs » en bas de la carte et des leçons). Licence : toutes les phrases ont été
+réenregistrées le 14 décembre 2026 avec l'offre payante Starter, qui permet un usage commercial (les prises faites
+avant, avec l'offre gratuite, ne le permettaient pas, même après passage à une offre payante). Ce droit vaut pour
+les prises faites pendant l'abonnement : toute nouvelle phrase doit donc être enregistrée avec une offre payante
+active (ne pas mélanger avec d'anciennes prises gratuites). Les
 fichiers sont dans `aventure/voix/<langue>/<clé>.mp3`. La clé vient du texte lui-même : le texte sans balises ni
 émojis, espaces réduits, passé dans fnv1a 32 bits. `aventure/voix/<langue>/voix.json` liste les clés enregistrées.
 

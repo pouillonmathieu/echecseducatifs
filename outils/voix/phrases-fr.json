@@ -130,6 +130,51 @@
   "dit": "Pour l'attraper, coince-le contre un bord : moins il a de cases disponibles, plus il est facile à prendre !"
  },
  {
+  "cle": "86cbaf6a",
+  "texte": "Voici la dame. Avec sa grande couronne, c'est la reine de l'échiquier !",
+  "dit": "Voici la dame. Avec sa grande couronne, c'est la reine de l'échiquier !"
+ },
+ {
+  "cle": "cd3fdd49",
+  "texte": "Elle se déplace tout droit, comme la tour…",
+  "dit": "Elle se déplace tout droit, comme la tour…"
+ },
+ {
+  "cle": "a37d4490",
+  "texte": "… et en diagonale, comme le fou !",
+  "dit": "… et en diagonale, comme le fou !"
+ },
+ {
+  "cle": "a13402d2",
+  "texte": "Toutes ces cases sont à sa portée : c'est la pièce la plus forte !",
+  "dit": "Toutes ces cases sont à sa portée : c'est la pièce la plus forte !"
+ },
+ {
+  "cle": "4e1550ed",
+  "texte": "Touche une case où la dame peut aller.",
+  "dit": "Touche une case où la dame peut aller."
+ },
+ {
+  "cle": "d0031e9f",
+  "texte": "La dame, c'est une tour et un fou en même temps !",
+  "dit": "La dame, c'est une tour et un fou en même temps !"
+ },
+ {
+  "cle": "6b28a8e1",
+  "texte": "Comme la tour et le fou, elle ne saute jamais par-dessus une pièce : elle s'arrête devant ses amies…",
+  "dit": "Comme la tour et le fou, elle ne saute jamais par-dessus une pièce : elle s'arrête devant ses amies…"
+ },
+ {
+  "cle": "4e4cad9e",
+  "texte": "La dame est précieuse : elle vaut presque autant que deux tours ! Fais bien attention à ne pas te la faire prendre.",
+  "dit": "La dame est précieuse : elle vaut presque autant que deux tours ! Fais bien attention à ne pas te la faire prendre."
+ },
+ {
+  "cle": "c4f2de0f",
+  "texte": "Elle peut prendre une pièce adverse, en se posant à sa place : c'est une capture.",
+  "dit": "Elle peut prendre une pièce adverse, en se posant à sa place : c'est une capture."
+ },
+ {
   "cle": "e87b23fa",
   "texte": "Déplace cette tour sur sa colonne.",
   "dit": "Déplace cette tour sur sa colonne."
@@ -168,6 +213,36 @@
   "cle": "6d0de384",
   "texte": "Il ne saute pas par-dessus ses amies : essaie un autre chemin.",
   "dit": "Il ne saute pas par-dessus ses amies : essaie un autre chemin."
+ },
+ {
+  "cle": "8c8eba05",
+  "texte": "Touche une case où la dame peut aller, mais pas une tour.",
+  "dit": "Touche une case où la dame peut aller, mais pas une tour."
+ },
+ {
+  "cle": "e54b43b1",
+  "texte": "Une tour ne va pas en biais : cherche une case en diagonale.",
+  "dit": "Une tour ne va pas en biais : cherche une case en diagonale."
+ },
+ {
+  "cle": "f5adb449",
+  "texte": "Bravo ! Une tour ne peut pas aller en diagonale, la dame oui.",
+  "dit": "Bravo ! Une tour ne peut pas aller en diagonale, la dame oui."
+ },
+ {
+  "cle": "b1ac8ce6",
+  "texte": "Touche une case où la dame peut aller, mais pas un fou.",
+  "dit": "Touche une case où la dame peut aller, mais pas un fou."
+ },
+ {
+  "cle": "7036e332",
+  "texte": "Un fou ne va pas tout droit : cherche une case sur sa colonne ou sur sa rangée.",
+  "dit": "Un fou ne va pas tout droit : cherche une case sur sa colonne ou sur sa rangée."
+ },
+ {
+  "cle": "927dc069",
+  "texte": "Bravo ! Un fou ne peut pas aller tout droit, la dame oui.",
+  "dit": "Bravo ! Un fou ne peut pas aller tout droit, la dame oui."
  },
  {
   "cle": "d05bf0b9",
@@ -378,6 +453,11 @@
   "cle": "6a1047a0",
   "texte": "Ramène le fou à sa maison.",
   "dit": "Ramène le fou à sa maison."
+ },
+ {
+  "cle": "12d22a5f",
+  "texte": "Ramène la dame à sa maison.",
+  "dit": "Ramène la dame à sa maison."
  },
  {
   "cle": "e90fbdfa",
