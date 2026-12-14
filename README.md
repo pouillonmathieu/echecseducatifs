@@ -418,7 +418,8 @@ dans `js/compte.js` (elle est faite pour être publique : ce sont les règles de
   aventure), et les données (télécharger, supprimer le compte). La progression (XP par jeu) n'est plus affichée : elle reste enregistrée sur le
   serveur, pour les enseignants et dans « Télécharger mes données ».
 - **Succès** (`compte/succes.js`) : sur la page du compte (dans son cadre, ou en haut quand on n'est pas connecté ; on
-  y arrive aussi par « Mes succès », dans le menu du logo de l'accueil) : les images des badges gagnés, dans la langue
+  y arrive aussi par « Mes succès », dans le menu du logo de l'accueil, qui montre les images des 4 derniers badges
+  gagnés) : les images des badges gagnés, dans la langue
   du site (le premier à gagner, grisé, s'il n'y en a pas encore), et « Voir tout », qui mène à `compte/succes.html` :
   tous les badges ensemble, ceux gagnés d'abord (en couleur, avec leur date), puis ceux à gagner (grisés, avec un
   cadenas et le chapitre à terminer). Toucher un badge gagné le montre en grand. D'après la progression de
@@ -734,8 +735,9 @@ fenêtre de fin d'épreuve dans les jeux).
   (`Compte.noter`) ; dans l'aventure, les réactions de Pom' ne donnent pas d'XP en plus. Les enseignants ouvrent
   l'aventure comme un jeu.
 - **Recommencer de zéro** : connecté, dans « Mon compte » (« Recommencer l'aventure », en bas du cadre, ou dans
-  la carte de chaque enfant : sur le serveur, et sur cet appareil si c'est lui qui joue) ; sans compte, dans le
-  menu du logo de l'accueil (avec une confirmation). L'XP déjà notée dans la progression du compte reste.
+  la carte de chaque enfant : sur le serveur, et sur cet appareil si c'est lui qui joue), avec un avertissement et
+  une confirmation. Le menu du logo de l'accueil n'a plus ce bouton. L'XP déjà notée dans la progression du compte
+  reste.
 
 ## Version anglaise
 
@@ -762,6 +764,12 @@ Les fichiers CSS et JS sont appelés avec un numéro de version (`?v=AAAAMMJJHHM
 logos, illustrations) avec le début de leur empreinte (`?v=xxxxxxxx`, qui ne change que si l'image change). Après une modification, lancer
 `python3 outils/version.py` puis `python3 outils/anglais/generer.py` : les navigateurs rechargent alors les fichiers
 modifiés au lieu de garder l'ancienne version.
+
+Les pages elles-mêmes, GitHub Pages laisse les navigateurs les garder 10 minutes (`Cache-Control: max-age=600`) :
+après une mise à jour, une page déjà vue pouvait revenir dans sa version d'avant. `version.py` écrit donc aussi
+`version.txt` (le même numéro) ; au chargement de chaque page (et au retour par « Précédent »), `js/commun.js` le lit
+sans cache et le compare au `?v=` de son propre fichier : s'il est plus récent, la page se recharge, une seule fois
+par version (`sessionStorage` `echecs.recharge`). Pas dans l'appli Android (le site y est embarqué).
 
 ## Organisation
 

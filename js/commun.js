@@ -346,5 +346,28 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lienSignaler);
   else lienSignaler();
 
+  // ---------- Une page restée en cache dans une ancienne version ----------
+  // GitHub Pages laisse les navigateurs garder une page 10 minutes : après une mise à jour, une page déjà vue (ou
+  // retrouvée par « Précédent ») peut revenir dans sa version d'avant, avec ses anciens fichiers. On compare le numéro
+  // de version de ce fichier (?v=…) à celui du site (version.txt, écrit par outils/version.py, lu sans cache) ; s'il
+  // est plus récent, la page se recharge, une seule fois par version (pas de boucle si le serveur tarde).
+  function verifierVersion() {
+    const script = document.querySelector('script[src*="commun.js"]');
+    if (!script || !/^https?:$/.test(location.protocol) || window.EchecsAndroid) return;
+    const url = new URL(script.src, location.href), ici = url.searchParams.get('v');
+    if (!ici) return;
+    fetch(new URL('../version.txt', url), { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((txt) => {
+      const site = txt.trim();
+      if (!/^\d{12}$/.test(site) || site <= ici) return;
+      try {
+        if (sessionStorage.getItem('echecs.recharge') === site) return;
+        sessionStorage.setItem('echecs.recharge', site);
+      } catch (err) { return; } // (sans stockage, on ne risque pas une boucle)
+      location.reload();
+    }).catch(() => { /* hors ligne : rien */ });
+  }
+  verifierVersion();
+  window.addEventListener('pageshow', (ev) => { if (ev.persisted) verifierVersion(); });
+
   window.Commun = { EN, t, Prefs, PLATEAUX, choisirPlateau, brancherPlateau, themeEffectif, brancherBoutonTheme, brancherTheme, brancherReglages, brancherInterrupteur };
 })();

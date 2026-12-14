@@ -1,5 +1,7 @@
 # Met un numéro de version (?v=AAAAMMJJHHMM) sur tous les fichiers CSS et JS du site appelés par les pages
 # françaises (et l'empreinte du fichier, ?v=xxxxxxxx, sur leurs images), pour que les navigateurs rechargent les fichiers modifiés (sinon ils gardent l'ancien en cache).
+# Écrit aussi version.txt (le même numéro), que js/commun.js compare au sien : GitHub Pages laisse les navigateurs
+# garder une page 10 minutes ; une page restée en cache dans une version plus ancienne se recharge une fois.
 #   python3 outils/version.py        (puis python3 outils/anglais/generer.py pour les pages anglaises)
 import glob, hashlib, os, re, time
 RACINE = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
@@ -18,4 +20,6 @@ for page in ['index.html', 'confidentialite.html', 'compte/index.html', 'compte/
     if n != s:
         open(f, 'w', encoding='utf-8').write(n)
         print(os.path.relpath(f, RACINE))
+# (le numéro de version du site, lu par js/commun.js : une page restée en cache dans une version plus ancienne se recharge)
+open(os.path.join(RACINE, 'version.txt'), 'w').write(V + '\n')
 print('version', V)

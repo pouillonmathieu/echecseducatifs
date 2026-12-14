@@ -17,6 +17,9 @@
 /* le compte, puis « Mes succès », puis un trait avant les réglages */
 .lien-succes { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--ligne); }
 .lien-succes > svg { stroke: var(--or); }
+.lien-succes span.badges-menu { flex-direction: row !important; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.badges-menu[hidden] { display: none !important; }
+.badges-menu .badge-image, .badges-menu .badge-dessin { display: block; width: 46px; height: auto; }
 .lien-compte, .lien-succes { box-sizing: border-box; text-decoration: none; font-weight: 600; }
 .lien-compte span, .lien-succes span { display: flex; flex-direction: column; min-width: 0; }
 .lien-compte small, .lien-succes small { font-size: 12px; font-weight: 500; color: var(--encre-douce); }
@@ -137,11 +140,6 @@
 .panneau-site #reg-son { padding: 8px 8px 8px 10px; }
 .panneau-site .danger { color: var(--alerte); }
 .panneau-site .danger svg { stroke: var(--alerte); }
-.confirmer { padding: 6px 10px 10px; }
-.confirmer p { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
-.confirmer-boutons { display: flex; gap: 8px; }
-.confirmer-boutons button { flex: 1; padding: 9px 10px; font-size: 14px; }
-.danger-plein { background: var(--alerte); border-color: var(--alerte); }
 .panneau-site #reg-pom { padding: 8px 8px 8px 10px; }
 .panneau-site .note-reglages { margin: 4px 10px 4px; }
 @media (max-width: 400px) {
