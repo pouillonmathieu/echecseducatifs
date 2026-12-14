@@ -17,9 +17,9 @@
 /* le compte, puis « Mes succès », puis un trait avant les réglages */
 .lien-succes { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--ligne); }
 .lien-succes > svg { stroke: var(--or); }
-.lien-succes span.badges-menu { flex-direction: row !important; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.lien-succes span.badges-menu { flex: 0 1 auto; flex-direction: row !important; flex-wrap: nowrap; gap: 4px; min-width: 0; margin-left: auto; overflow: hidden; }
 .badges-menu[hidden] { display: none !important; }
-.badges-menu .badge-image, .badges-menu .badge-dessin { display: block; width: 46px; height: auto; }
+.badges-menu .badge-image, .badges-menu .badge-dessin { display: block; flex: none; width: 38px; height: auto; }
 .lien-compte, .lien-succes { box-sizing: border-box; text-decoration: none; font-weight: 600; }
 .lien-compte span, .lien-succes span { display: flex; flex-direction: column; min-width: 0; }
 .lien-compte small, .lien-succes small { font-size: 12px; font-weight: 500; color: var(--encre-douce); }

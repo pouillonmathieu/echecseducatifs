@@ -91,10 +91,22 @@
   let etat = null;
   // les succès (compte/succes.js) : leurs images et « Voir tout », dans le cadre du compte quand on est connecté,
   // sinon en haut de l'écran
-  const SUCCES = '<section class="carte-compte compte-succes" data-succes="images" data-titre="1"></section>';
+  // (sans compte, on y recommence aussi l'aventure de cet appareil, après un avertissement et une confirmation)
+  const SUCCES = `<section class="carte-compte">
+      <div class="compte-succes" data-succes="images" data-titre="1"></div>
+      <div class="actions-compte actions-bas"><button class="bouton-secondaire petit-bouton danger" type="button" id="btn-recommencer-local">${t('Recommencer l\'aventure', 'Restart the adventure')}</button></div>
+    </section>`;
   function afficher(html, succes = true) {
     contenu.innerHTML = html.includes('data-succes') || !succes ? html : SUCCES + html;
     if (window.Succes) window.Succes.remplir();
+    $('btn-recommencer-local')?.addEventListener('click', () => {
+      if (!confirm(t('⚠️ Attention : recommencer l\'aventure depuis le début ?\n\nLes étoiles, l\'XP, les pièces, les coffres et les badges de l\'aventure de cet appareil seront effacés. On ne pourra pas revenir en arrière.', '⚠️ Careful: restart the adventure from the beginning?\n\nThe adventure stars, XP, coins, chests and badges on this device will be erased. This cannot be undone.'))) return;
+      window.Aventure.effacer();
+      if (window.Succes) window.Succes.remplir();
+      const b = $('btn-recommencer-local');
+      b.textContent = t('L\'aventure repart de zéro.', 'The adventure starts again from zero.');
+      b.disabled = true;
+    });
   }
   function erreur(texte) {
     const p = $('message-compte');

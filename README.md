@@ -418,8 +418,8 @@ dans `js/compte.js` (elle est faite pour être publique : ce sont les règles de
   aventure), et les données (télécharger, supprimer le compte). La progression (XP par jeu) n'est plus affichée : elle reste enregistrée sur le
   serveur, pour les enseignants et dans « Télécharger mes données ».
 - **Succès** (`compte/succes.js`) : sur la page du compte (dans son cadre, ou en haut quand on n'est pas connecté ; on
-  y arrive aussi par « Mes succès », dans le menu du logo de l'accueil, qui montre les images des 4 derniers badges
-  gagnés) : les images des badges gagnés, dans la langue
+  y arrive aussi par « Mes succès », dans le menu du logo de l'accueil, qui montre sur la ligne du titre les images des
+  3 derniers badges gagnés) : les images des badges gagnés, dans la langue
   du site (le premier à gagner, grisé, s'il n'y en a pas encore), et « Voir tout », qui mène à `compte/succes.html` :
   tous les badges ensemble, ceux gagnés d'abord (en couleur, avec leur date), puis ceux à gagner (grisés, avec un
   cadenas et le chapitre à terminer). Toucher un badge gagné le montre en grand. D'après la progression de
@@ -736,7 +736,8 @@ fenêtre de fin d'épreuve dans les jeux).
   l'aventure comme un jeu.
 - **Recommencer de zéro** : connecté, dans « Mon compte » (« Recommencer l'aventure », en bas du cadre, ou dans
   la carte de chaque enfant : sur le serveur, et sur cet appareil si c'est lui qui joue), avec un avertissement et
-  une confirmation. Le menu du logo de l'accueil n'a plus ce bouton. L'XP déjà notée dans la progression du compte
+  une confirmation ; sans compte, sur la page « Mon compte », sous les succès (avertissement et confirmation aussi :
+  l'aventure de cet appareil). Le menu du logo de l'accueil n'a plus ce bouton. L'XP déjà notée dans la progression du compte
   reste.
 
 ## Version anglaise

@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500..900&family=Mali:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../css/commun.css?v=202612140913">
-<link rel="stylesheet" href="../css/accueil.css?v=202612140913">
-<script src="../js/commun.js?v=202612140913"></script>
-<script src="../js/compte.js?v=202612140913"></script>
+<link rel="stylesheet" href="../css/commun.css?v=202612140920">
+<link rel="stylesheet" href="../css/accueil.css?v=202612140920">
+<script src="../js/commun.js?v=202612140920"></script>
+<script src="../js/compte.js?v=202612140920"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -48,7 +48,8 @@
         <div class="place-compte" data-place-compte></div>
         <a class="ligne-reglage lien-succes" id="lien-succes" href="compte/succes.html" data-hors-artifact>
           <svg viewBox="0 0 24 24"><path d="M8 3h8v5a4 4 0 0 1-8 0Z"/><path d="M8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4M12 12v4M8.5 20h7l-1-4h-5Z"/></svg>
-          <span>My achievements<small id="compte-succes">Adventure badges</small><span class="badges-menu" id="badges-menu" hidden></span></span>
+          <span>My achievements<small id="compte-succes">Adventure badges</small></span>
+          <span class="badges-menu" id="badges-menu" hidden></span>
         </a>
         <p class="note-reglages">For every game on the site</p>
         <div class="ligne-reglage-bloc">
@@ -247,12 +248,12 @@
   </footer>
 </main>
 
-<script src="../js/pieces.js?v=202612140913"></script>
-<script src="../js/aventure.js?v=202612140913"></script>
-<script src="../js/badges.js?v=202612140913"></script>
+<script src="../js/pieces.js?v=202612140920"></script>
+<script src="../js/aventure.js?v=202612140920"></script>
+<script src="../js/badges.js?v=202612140920"></script>
 <script>
-    // « Mes succès » dans le menu : combien de badges de l'aventure sont gagnés, et les images des derniers (au plus 4,
-    // du plus récent au plus ancien, dans la langue du site)
+    // « Mes succès » dans le menu : combien de badges de l'aventure sont gagnés, et à droite, sur la même ligne, les
+    // images des derniers (au plus 3, du plus récent au plus ancien, dans la langue du site)
     (function () {
       const A = window.Aventure, B = window.Badges;
       const el = document.getElementById('compte-succes');
@@ -261,7 +262,7 @@
       el.textContent = A.t(`${n} badge${n > 1 ? 's' : ''} sur ${total}`, `${n} of ${total} badge${total > 1 ? 's' : ''}`);
       const images = document.getElementById('badges-menu');
       if (!B || !images || !n) return;
-      images.innerHTML = B.gagnes().slice(0, 4).map((b) => B.html(b.id)).join('');
+      images.innerHTML = B.gagnes().slice(0, 3).map((b) => B.html(b.id)).join('');
       images.hidden = false;
     })();
   (function () {
