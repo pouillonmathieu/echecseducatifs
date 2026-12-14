@@ -883,15 +883,29 @@
     try { const g = JSON.parse(sessionStorage.getItem('aventure-gains') || 'null'); if (g && g.id === depart) affichage = { xp: g.xpAvant, pieces: g.piecesAvant }; } catch (err) { /* rien */ }
   }
   construire();
+  // la carte s'ouvre directement sur Pom (pas de passage par le haut) : le navigateur ne remet pas l'ancienne position,
+  // et tant que les images du décor arrivent (elles font bouger la carte), on le garde au centre, sauf si l'enfant fait
+  // déjà défiler
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const cible = depart || (A.prochaine() || {}).cle;
+  let tenir = true;
+  const garder = () => { if (tenir) centrer(cible, false); };
+  centrer(cible, false);
+  requestAnimationFrame(garder);
+  const lacher = () => { tenir = false; };
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => window.addEventListener(e, lacher, { once: true, passive: true }));
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(garder);
+    ro.observe(carte);
+    setTimeout(() => { tenir = false; ro.disconnect(); }, 4000);
+  }
   const debut = depart;
   if (debut) {
     // il saute quand il est prêt (ou tout de suite, s'il ne vient pas), après l'envol des gains
     let parti = false;
-    const go = async () => { if (!parti) { parti = true; await animerGains(debut); await avancer(debut); } };
+    const go = async () => { if (!parti) { parti = true; tenir = false; await animerGains(debut); await avancer(debut); } };
     document.addEventListener('pom-pret', () => setTimeout(go, 200));
     setTimeout(go, 1500);
-  } else {
-    requestAnimationFrame(() => centrer((A.prochaine() || {}).cle, false));
   }
   window.CarteAventure = { construire, tracer };
 })();

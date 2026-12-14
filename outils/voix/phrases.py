@@ -96,6 +96,9 @@ def principal():
     # la phrase de Pom' au début de chaque jeu (phraseDebut)
     debut = aventure[aventure.index('function phraseDebut('):]
     tuto += debut[:debut.index("default: return ''")]
+    # les félicitations de la fin d'une épreuve (FELICITATIONS)
+    feli = aventure[aventure.index('const FELICITATIONS'):]
+    tuto += feli[:feli.index('  ];')]
     DEFIS = re.search(r'const DEFIS = (\d+)', aventure).group(1)
     REUSSITE = re.search(r'const REUSSITE = (\d+)', aventure).group(1)
 

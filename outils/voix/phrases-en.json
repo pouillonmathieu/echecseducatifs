@@ -460,6 +460,11 @@
   "dit": "Bring the rook back to its house."
  },
  {
+  "cle": "28be1ae7",
+  "texte": "This time it gets harder: the black king always plays the best moves!",
+  "dit": "This time it gets harder: the black king always plays the best moves!"
+ },
+ {
   "cle": "e40d0677",
   "texte": "Catch the king, don't let it get away!",
   "dit": "Catch the king, don't let it get away!"
@@ -478,6 +483,76 @@
   "cle": "720b5d5c",
   "texte": "Capture two rooks!",
   "dit": "Capture two rooks!"
+ },
+ {
+  "cle": "c62d88e4",
+  "texte": "Never mind, we learn from our mistakes. Shall we try again?",
+  "dit": "Never mind, we learn from our mistakes. Shall we try again?"
+ },
+ {
+  "cle": "c3e3b5ca",
+  "texte": "Almost! You'll get there, I'm sure.",
+  "dit": "Almost! You'll get there, I'm sure."
+ },
+ {
+  "cle": "bd9a2ee8",
+  "texte": "Oh, too bad! Take a deep breath and try again.",
+  "dit": "Oh, too bad! Take a deep breath and try again."
+ },
+ {
+  "cle": "40045022",
+  "texte": "Even champions miss sometimes. One more try!",
+  "dit": "Even champions miss sometimes. One more try!"
+ },
+ {
+  "cle": "dae67234",
+  "texte": "You did it! Well done, that's a good start.",
+  "dit": "You did it! Well done, that's a good start."
+ },
+ {
+  "cle": "0aed091a",
+  "texte": "One star! Next time, you can win even more.",
+  "dit": "One star! Next time, you can win even more."
+ },
+ {
+  "cle": "1c8589bd",
+  "texte": "You won! With practice, you'll do even better.",
+  "dit": "You won! With practice, you'll do even better."
+ },
+ {
+  "cle": "386e5a04",
+  "texte": "Well done, two stars! You're learning fast.",
+  "dit": "Well done, two stars! You're learning fast."
+ },
+ {
+  "cle": "467419d9",
+  "texte": "Very well played! The third star isn't far away.",
+  "dit": "Very well played! The third star isn't far away."
+ },
+ {
+  "cle": "770d24e8",
+  "texte": "Great! You're really improving.",
+  "dit": "Great! You're really improving."
+ },
+ {
+  "cle": "3a11fe6f",
+  "texte": "Perfect! Three stars, what talent!",
+  "dit": "Perfect! Three stars, what talent!"
+ },
+ {
+  "cle": "5df60c76",
+  "texte": "Wow, not a single mistake! I'm so proud of you.",
+  "dit": "Wow, not a single mistake! I'm so proud of you."
+ },
+ {
+  "cle": "ce59274b",
+  "texte": "Amazing! Even the king of the board couldn't have done better.",
+  "dit": "Amazing! Even the king of the board couldn't have done better."
+ },
+ {
+  "cle": "795525b5",
+  "texte": "Bravo! That's a perfect score.",
+  "dit": "Bravo! That's a perfect score."
  },
  {
   "cle": "6cb465e3",

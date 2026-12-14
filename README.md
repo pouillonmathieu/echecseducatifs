@@ -580,7 +580,13 @@ fenêtre de fin d'épreuve dans les jeux).
   recharge). On revient aux étapes déjà vues avec « ‹ » ou les points. Les jeux vus sont dans `tutos` (progression ;
   `tours-fous` : la première fois qu'on joue les fous, un mini-tutoriel de 2 étapes). Dans l'aventure, le bouton « ? »
   d'un jeu relance ce tutoriel (et non l'aide du mini-jeu). Les autres fois, au début du jeu, Pom' dit le but dans une
-  bulle au-dessus de l'échiquier (« Croque toutes les pommes ! », « Ramène la tour à sa maison. »… : `phraseDebut`).
+  bulle au-dessus de l'échiquier (« Croque toutes les pommes ! », « Ramène la tour à sa maison. »… : `phraseDebut` ;
+  « Capture le roi » au niveau difficile : « Cette fois, ça se complique : le roi noir joue toujours les meilleurs
+  coups ! »). La bulle du tutoriel se place sous la zone montrée, sinon au-dessus, sinon contre le bord de l'écran
+  où elle en cache le moins ; sur téléphone, ses boutons passent sous Pom' et le texte, les points des étapes sur leur
+  propre ligne (« Passer » disparaît à la dernière étape).
+  À la fin d'une épreuve, pendant l'animation de Pom', il dit une phrase tirée au hasard selon le résultat
+  (`FELICITATIONS` : 4 pour une épreuve ratée, 3 pour 1 étoile, 3 pour 2, 4 pour 3 ; enregistrées comme les autres).
 - **La lecture à voix haute** (`js/parole.js`) : les textes des leçons et des tutoriels sont lus, pour les enfants
   qui ne lisent pas encore, avec la voix de Pom' : chaque phrase est enregistrée une fois pour toutes (voix
   « Benjamin » d'ElevenLabs, `aventure/voix/fr/<clé>.mp3`, la clé venant du texte ; crédit en bas de la carte et des
@@ -636,7 +642,9 @@ fenêtre de fin d'épreuve dans les jeux).
   épreuves et tous les coffres (`Aventure.debloquerTout`, sans rien marquer comme fait ; vert et ouvert quand c'est
   débloqué). Au retour d'une épreuve réussie, l'XP puis les pièces gagnées
   s'envolent vers leurs compteurs (mémorisées dans sessionStorage par la fenêtre de fin d'épreuve) ; de même les
-  pièces d'un coffre. Après le dernier chapitre : « La suite du parcours est en construction ».
+  pièces d'un coffre. Après le dernier chapitre : « La suite du parcours est en construction ». La carte s'ouvre
+  directement sur Pom (sans repasser par le haut : `history.scrollRestoration = 'manual'`, et elle le garde au centre
+  pendant que les images du décor arrivent, tant que l'enfant ne fait pas défiler).
 - **Le décor du chemin** : un chapitre peut avoir un fond dessiné en trois blocs : l'entrée en haut (porte du château),
   un fond répété autant qu'il faut selon la longueur du chapitre, l'arrivée en bas (la place du grand coffre). La
   jonction entre l'entrée et le fond, qui dépend de l'écran, est calculée par la page de la même façon (canvas) ; le centre reste calme (le chemin y passe), les décors sont sur les côtés ; en mode

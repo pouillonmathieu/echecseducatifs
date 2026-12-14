@@ -465,6 +465,11 @@
   "dit": "Ramène la tour à sa maison."
  },
  {
+  "cle": "79dd1da0",
+  "texte": "Cette fois, ça se complique : le roi noir joue toujours les meilleurs coups !",
+  "dit": "Cette fois, ça se complique : le roi noir joue toujours les meilleurs coups !"
+ },
+ {
   "cle": "e477e559",
   "texte": "Attrape le roi, ne le laisse pas s'échapper !",
   "dit": "Attrape le roi, ne le laisse pas s'échapper !"
@@ -483,6 +488,76 @@
   "cle": "b49b9e0d",
   "texte": "Capture deux tours !",
   "dit": "Capture deux tours !"
+ },
+ {
+  "cle": "61582b03",
+  "texte": "Ce n'est pas grave, on apprend en se trompant. On réessaie ?",
+  "dit": "Ce n'est pas grave, on apprend en se trompant. On réessaie ?"
+ },
+ {
+  "cle": "48ba7dee",
+  "texte": "Presque ! Tu vas y arriver, j'en suis sûr.",
+  "dit": "Presque ! Tu vas y arriver, j'en suis sûr."
+ },
+ {
+  "cle": "64c3320d",
+  "texte": "Oh, dommage ! Respire un bon coup et recommence.",
+  "dit": "Oh, dommage ! Respire un bon coup et recommence."
+ },
+ {
+  "cle": "b09a4aa9",
+  "texte": "Même les champions ratent parfois. Encore un essai !",
+  "dit": "Même les champions ratent parfois. Encore un essai !"
+ },
+ {
+  "cle": "702f3fc3",
+  "texte": "Réussi ! Bravo, c'est un bon début.",
+  "dit": "Réussi ! Bravo, c'est un bon début."
+ },
+ {
+  "cle": "d4a4d367",
+  "texte": "Une étoile ! La prochaine fois, tu peux en gagner encore plus.",
+  "dit": "Une étoile ! La prochaine fois, tu peux en gagner encore plus."
+ },
+ {
+  "cle": "7da3d82f",
+  "texte": "C'est gagné ! En t'entraînant, tu feras encore mieux.",
+  "dit": "C'est gagné ! En t'entraînant, tu feras encore mieux."
+ },
+ {
+  "cle": "061ead7b",
+  "texte": "Bravo, deux étoiles ! Tu progresses vite.",
+  "dit": "Bravo, deux étoiles ! Tu progresses vite."
+ },
+ {
+  "cle": "fc6ffb74",
+  "texte": "Très bien joué ! La troisième étoile n'est pas loin.",
+  "dit": "Très bien joué ! La troisième étoile n'est pas loin."
+ },
+ {
+  "cle": "e3b9dda8",
+  "texte": "Super ! Tu fais de vrais progrès.",
+  "dit": "Super ! Tu fais de vrais progrès."
+ },
+ {
+  "cle": "d277d1f9",
+  "texte": "Parfait ! Trois étoiles, quel talent !",
+  "dit": "Parfait ! Trois étoiles, quel talent !"
+ },
+ {
+  "cle": "09b7a938",
+  "texte": "Waouh, sans faute ! Je suis fier de toi.",
+  "dit": "Waouh, sans faute ! Je suis fier de toi."
+ },
+ {
+  "cle": "80768908",
+  "texte": "Incroyable ! Même le roi de l'échiquier n'aurait pas fait mieux.",
+  "dit": "Incroyable ! Même le roi de l'échiquier n'aurait pas fait mieux."
+ },
+ {
+  "cle": "78138787",
+  "texte": "Bravo ! C'est la note parfaite.",
+  "dit": "Bravo ! C'est la note parfaite."
  },
  {
   "cle": "a56f057d",

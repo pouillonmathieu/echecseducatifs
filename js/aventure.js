@@ -381,7 +381,9 @@
       case 'labyrinthe': return x.pieces.length > 1 ? t('Ramène ta pièce à sa maison.', 'Bring your piece back to its house.')
         : x.pieces[0] === 'fou' ? t('Ramène le fou à sa maison.', 'Bring the bishop back to its house.')
         : x.pieces[0] === 'dame' ? t('Ramène la dame à sa maison.', 'Bring the queen back to her house.') : t('Ramène la tour à sa maison.', 'Bring the rook back to its house.');
-      case 'roi': return t('Attrape le roi, ne le laisse pas s\'échapper !', 'Catch the king, don\'t let it get away!');
+      case 'roi': return x.niveau === 'difficile'
+        ? t('Cette fois, ça se complique : le roi noir joue toujours les meilleurs coups !', 'This time it gets harder: the black king always plays the best moves!')
+        : t('Attrape le roi, ne le laisse pas s\'échapper !', 'Catch the king, don\'t let it get away!');
       case 'mots': return t('Comment ça s\'appelle ? Écris le mot !', 'What\'s it called? Write the word!');
       case 'tours': return x.camp === 'tours' ? t('Capture trois fous !', 'Capture three bishops!') : t('Capture deux tours !', 'Capture two rooks!');
       default: return '';
@@ -411,7 +413,7 @@
       setTimeout(() => b.remove(), 400);
     };
     setTimeout(() => document.addEventListener('pointerdown', partir, true), 300);
-    setTimeout(partir, 3800);
+    setTimeout(partir, Math.max(3800, 70 * phrase.length));
   }
 
   let enVisite = false;
@@ -448,11 +450,13 @@
         trou.hidden = false;
         Object.assign(trou.style, { left: r.left - 8 + 'px', top: r.top - 8 + 'px', width: r.width + 16 + 'px', height: r.height + 16 + 'px' });
       } else trou.hidden = true;
-      // la bulle : sous la zone s'il y a la place, sinon au-dessus, sinon en bas de l'écran
+      // la bulle : sous la zone s'il y a la place, sinon au-dessus, sinon contre le bord de l'écran (en haut ou en
+      // bas) où elle en cache le moins
       const h = bulle.offsetHeight, H = window.innerHeight;
       bulle.style.top = bulle.style.bottom = '';
       if (r && r.bottom + 16 + h < H) bulle.style.top = r.bottom + 16 + 'px';
       else if (r && r.top - 16 - h > 0) bulle.style.top = r.top - 16 - h + 'px';
+      else if (r && Math.max(0, 12 + h - r.top) < Math.max(0, r.bottom - (H - 12 - h))) bulle.style.top = '12px';
       else bulle.style.bottom = '12px';
     }
     const precedent = v.querySelector('.visite-precedent'), points = [...v.querySelectorAll('.visite-pas button')];
@@ -475,6 +479,7 @@
       v.querySelector('.visite-texte').innerHTML = e.texte;
       majPas(!!e.demo);
       v.querySelector('.visite-suivant').textContent = n === etapes.length - 1 ? t('C\'est parti !', 'Let\'s go!') : t('Suivant', 'Next');
+      v.querySelector('.visite-passer').hidden = n === etapes.length - 1; // (« C'est parti ! » fait la même chose)
       const cible = e.cible && document.querySelector(e.cible);
       if (cible) cible.scrollIntoView({ block: 'nearest' });
       placer();
@@ -541,6 +546,38 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installer); else installer();
 
+  // ce que Pom' dit à la fin d'une épreuve, selon les étoiles (0 : ratée), une phrase au hasard, lue avec son animation
+  const FELICITATIONS = [
+    [
+      t('Ce n\'est pas grave, on apprend en se trompant. On réessaie ?', 'Never mind, we learn from our mistakes. Shall we try again?'),
+      t('Presque ! Tu vas y arriver, j\'en suis sûr.', 'Almost! You\'ll get there, I\'m sure.'),
+      t('Oh, dommage ! Respire un bon coup et recommence.', 'Oh, too bad! Take a deep breath and try again.'),
+      t('Même les champions ratent parfois. Encore un essai !', 'Even champions miss sometimes. One more try!'),
+    ],
+    [
+      t('Réussi ! Bravo, c\'est un bon début.', 'You did it! Well done, that\'s a good start.'),
+      t('Une étoile ! La prochaine fois, tu peux en gagner encore plus.', 'One star! Next time, you can win even more.'),
+      t('C\'est gagné ! En t\'entraînant, tu feras encore mieux.', 'You won! With practice, you\'ll do even better.'),
+    ],
+    [
+      t('Bravo, deux étoiles ! Tu progresses vite.', 'Well done, two stars! You\'re learning fast.'),
+      t('Très bien joué ! La troisième étoile n\'est pas loin.', 'Very well played! The third star isn\'t far away.'),
+      t('Super ! Tu fais de vrais progrès.', 'Great! You\'re really improving.'),
+    ],
+    [
+      t('Parfait ! Trois étoiles, quel talent !', 'Perfect! Three stars, what talent!'),
+      t('Waouh, sans faute ! Je suis fier de toi.', 'Wow, not a single mistake! I\'m so proud of you.'),
+      t('Incroyable ! Même le roi de l\'échiquier n\'aurait pas fait mieux.', 'Amazing! Even the king of the board couldn\'t have done better.'),
+      t('Bravo ! C\'est la note parfaite.', 'Bravo! That\'s a perfect score.'),
+    ],
+  ];
+  function feliciter(etoiles) {
+    const l = FELICITATIONS[etoiles] || [];
+    const phrase = l[Math.floor(Math.random() * l.length)];
+    // (juste après la fanfare ou le son d'échec, pendant que Pom' saute ou encourage)
+    if (phrase && window.Parole) setTimeout(() => window.Parole.dire(phrase), 700);
+  }
+
   // la fin de l'épreuve : r = { reussi, etoiles (1 à 3 si réussi), resume (une phrase : le score) }
   let termine = false;
   function terminer(r) {
@@ -586,6 +623,7 @@
       if (S) S.victoire();
     } else if (S) S.echec();
     if (window.Pom) window.Pom.resultat(etoiles);
+    feliciter(etoiles);
   }
 
   window.Aventure = {
