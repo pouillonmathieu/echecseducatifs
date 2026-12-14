@@ -131,7 +131,7 @@
 
   // ---------- La voix ----------
   // Les pions et Pom' parlent avec des voix enregistrées (outils/voix/LISEZMOI.md : une petite fille pour les pions,
-  // Benjamin pour Pom'), jouées par js/parole.js ; sans enregistrement (en anglais) ou tant que le navigateur ne
+  // Benjamin pour Pom', Daniel en anglais), jouées par js/parole.js ; sans enregistrement ou tant que le navigateur ne
   // permet pas le son, c'est la synthèse vocale.
   const parole = 'speechSynthesis' in window ? window.speechSynthesis : null;
   const P = window.Parole;

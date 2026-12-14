@@ -209,7 +209,7 @@
   function lireMot() {
     if (!jeu.terme) return;
     const b = $('btn-lire');
-    // en français : la voix de Pom', enregistrée (js/parole.js, outils/voix/) ; sinon la synthèse vocale
+    // en français et en anglais : la voix de Pom', enregistrée (js/parole.js, outils/voix/) ; sinon la synthèse vocale
     const P = window.Parole;
     if (P && P.enchainer([texteALire()], {
       langue: reglages.langue,
@@ -236,8 +236,8 @@
   // le bouton : caché sans synthèse vocale ; grisé si l'appareil n'a pas de voix pour cette langue
   function majBoutonLire() {
     const b = $('btn-lire');
-    // en français, la voix de Pom' est enregistrée : pas besoin de la synthèse vocale de l'appareil
-    if (reglages.langue === 'fr' && window.Parole) { b.hidden = false; b.disabled = false; b.title = t('Écouter le mot', 'Listen to the word'); return; }
+    // en français et en anglais, la voix de Pom' est enregistrée : pas besoin de la synthèse vocale de l'appareil
+    if ((reglages.langue === 'fr' || reglages.langue === 'en') && window.Parole) { b.hidden = false; b.disabled = false; b.title = t('Écouter le mot', 'Listen to the word'); return; }
     b.hidden = !parole;
     if (!parole) return;
     const voix = parole.getVoices();

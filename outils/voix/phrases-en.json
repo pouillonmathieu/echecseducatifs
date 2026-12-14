@@ -488,5 +488,917 @@
   "cle": "48d35941",
   "texte": "Great, you've got it!",
   "dit": "Great, you've got it!"
+ },
+ {
+  "cle": "bbf0923c",
+  "texte": "the chessboard",
+  "dit": "The chessboard.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "1556a613",
+  "texte": "the king",
+  "dit": "The king.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "b4a47a46",
+  "texte": "the queen",
+  "dit": "The queen.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "23004ffd",
+  "texte": "the bishop",
+  "dit": "The bishop.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "47e8bcc9",
+  "texte": "the knight",
+  "dit": "The knight.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "537953c9",
+  "texte": "the rook",
+  "dit": "The rook.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "b9f04c8a",
+  "texte": "the pawn",
+  "dit": "The pawn.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "55a39333",
+  "texte": "the square",
+  "dit": "The square.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "e10fb492",
+  "texte": "check!",
+  "dit": "Check!",
+  "jeu": "mots"
+ },
+ {
+  "cle": "792780e1",
+  "texte": "checkmate!",
+  "dit": "Checkmate!",
+  "jeu": "mots"
+ },
+ {
+  "cle": "6ceb2d06",
+  "texte": "White",
+  "dit": "White.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "2b043744",
+  "texte": "Black",
+  "dit": "Black.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "93aec8da",
+  "texte": "the chess clock",
+  "dit": "The chess clock.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "7deff244",
+  "texte": "kingside castling",
+  "dit": "Kingside castling.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "5702ce65",
+  "texte": "queenside castling",
+  "dit": "Queenside castling.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "94bf5048",
+  "texte": "en passant",
+  "dit": "En passant.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "6b4b8a02",
+  "texte": "the file",
+  "dit": "The file.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "f9328eaa",
+  "texte": "the rank",
+  "dit": "The rank.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "b4487d90",
+  "texte": "a fork",
+  "dit": "A fork.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "27671d79",
+  "texte": "a skewer",
+  "dit": "A skewer.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "4fe1e733",
+  "texte": "a pin",
+  "dit": "A pin.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "31a3e786",
+  "texte": "an opening",
+  "dit": "An opening.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "827b1cd5",
+  "texte": "an endgame",
+  "dit": "An endgame.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "7887780d",
+  "texte": "a fianchetto",
+  "dit": "A fianchetto.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "32a23f08",
+  "texte": "an outpost",
+  "dit": "An outpost.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "b6a36630",
+  "texte": "the opposition",
+  "dit": "The opposition.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "9b97a3a2",
+  "texte": "a discovered attack",
+  "dit": "A discovered attack.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "efab6f4b",
+  "texte": "the diagonal",
+  "dit": "The diagonal.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "ad793a37",
+  "texte": "the centre",
+  "dit": "The centre.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "6fdd2cb3",
+  "texte": "stalemate",
+  "dit": "Stalemate.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "c7017466",
+  "texte": "a draw",
+  "dit": "A draw.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "0e4bdf6a",
+  "texte": "promotion",
+  "dit": "Promotion.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "c37a239a",
+  "texte": "a gambit",
+  "dit": "A gambit.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "b094d0a5",
+  "texte": "a sacrifice",
+  "dit": "A sacrifice.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "16ac7272",
+  "texte": "a passed pawn",
+  "dit": "A passed pawn.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "69543f13",
+  "texte": "an exchange",
+  "dit": "An exchange.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "afa56c12",
+  "texte": "zugzwang",
+  "dit": "Zugzwang.",
+  "jeu": "mots"
+ },
+ {
+  "cle": "40f50df6",
+  "texte": "King",
+  "dit": "King,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "b572b269",
+  "texte": "Queen",
+  "dit": "Queen,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "b2297528",
+  "texte": "Rook",
+  "dit": "Rook,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "65235958",
+  "texte": "Bishop",
+  "dit": "Bishop,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "cd17325c",
+  "texte": "Knight",
+  "dit": "Knight,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "cf6479ab",
+  "texte": "Pawn",
+  "dit": "Pawn,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "aaa3cb4e",
+  "texte": "King takes",
+  "dit": "King takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "b08c53e1",
+  "texte": "Queen takes",
+  "dit": "Queen takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "652a66f8",
+  "texte": "Rook takes",
+  "dit": "Rook takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9b7a74a8",
+  "texte": "Bishop takes",
+  "dit": "Bishop takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "b9a883ac",
+  "texte": "Knight takes",
+  "dit": "Knight takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "2f706bd0",
+  "texte": "Pawn A takes",
+  "dit": "Pawn A takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "d60937e1",
+  "texte": "Pawn B takes",
+  "dit": "Pawn B takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "3685c02e",
+  "texte": "Pawn C takes",
+  "dit": "Pawn C takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "0f473f57",
+  "texte": "Pawn D takes",
+  "dit": "Pawn D takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "4f5fa24c",
+  "texte": "Pawn E takes",
+  "dit": "Pawn E takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "cbfb3e5d",
+  "texte": "Pawn F takes",
+  "dit": "Pawn F takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "8611c13a",
+  "texte": "Pawn G takes",
+  "dit": "Pawn G takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "83680ca3",
+  "texte": "Pawn H takes",
+  "dit": "Pawn H takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "342bea3f",
+  "texte": "takes",
+  "dit": "Takes,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "436d0bef",
+  "texte": "A 1",
+  "dit": "A one.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "446d0d82",
+  "texte": "A 2",
+  "dit": "A two.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "456d0f15",
+  "texte": "A 3",
+  "dit": "A three.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "3e6d0410",
+  "texte": "A 4",
+  "dit": "A four.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "3f6d05a3",
+  "texte": "A 5",
+  "dit": "A five.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "406d0736",
+  "texte": "A 6",
+  "dit": "A six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "416d08c9",
+  "texte": "A 7",
+  "dit": "A seven.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "4a6d16f4",
+  "texte": "A 8",
+  "dit": "A eight.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9e208b8a",
+  "texte": "B 1",
+  "dit": "B one.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9d2089f7",
+  "texte": "B 2",
+  "dit": "B two.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9c208864",
+  "texte": "B 3",
+  "dit": "B three.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9b2086d1",
+  "texte": "B 4",
+  "dit": "B four.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9a20853e",
+  "texte": "B 5",
+  "dit": "B five.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "992083ab",
+  "texte": "B 6",
+  "dit": "B six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "98208218",
+  "texte": "B 7",
+  "dit": "B seven.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "97208085",
+  "texte": "B 8",
+  "dit": "B eight.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "209ba5e5",
+  "texte": "C 1",
+  "dit": "C one.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "1d9ba12c",
+  "texte": "C 2",
+  "dit": "C two.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "1e9ba2bf",
+  "texte": "C 3",
+  "dit": "C three.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "1b9b9e06",
+  "texte": "C 4",
+  "dit": "C four.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "1c9b9f99",
+  "texte": "C 5",
+  "dit": "C five.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "199b9ae0",
+  "texte": "C 6",
+  "dit": "C six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "1a9b9c73",
+  "texte": "C 7",
+  "dit": "C seven.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "279bb0ea",
+  "texte": "C 8",
+  "dit": "C eight.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "84b8eee8",
+  "texte": "D 1",
+  "dit": "D one.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "87b8f3a1",
+  "texte": "D 2",
+  "dit": "D two.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "86b8f20e",
+  "texte": "D 3",
+  "dit": "D three.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "89b8f6c7",
+  "texte": "D 4",
+  "dit": "D four.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "88b8f534",
+  "texte": "D 5",
+  "dit": "D five.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "8bb8f9ed",
+  "texte": "D 6",
+  "dit": "D six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "8ab8f85a",
+  "texte": "D 7",
+  "dit": "D seven.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "7db8e3e3",
+  "texte": "D 8",
+  "dit": "D eight.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "07d1da03",
+  "texte": "E 1",
+  "dit": "E one.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "08d1db96",
+  "texte": "E 2",
+  "dit": "E two.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "09d1dd29",
+  "texte": "E 3",
+  "dit": "E three.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "0ad1debc",
+  "texte": "E 4",
+  "dit": "E four.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "0bd1e04f",
+  "texte": "E 5",
+  "dit": "E five.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "0cd1e1e2",
+  "texte": "E 6",
+  "dit": "E six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "0dd1e375",
+  "texte": "E 7",
+  "dit": "E seven.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "0ed1e508",
+  "texte": "E 8",
+  "dit": "E eight.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "61e788de",
+  "texte": "F 1",
+  "dit": "F one.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "60e7874b",
+  "texte": "F 2",
+  "dit": "F two.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "5fe785b8",
+  "texte": "F 3",
+  "dit": "F three.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "66e790bd",
+  "texte": "F 4",
+  "dit": "F four.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "65e78f2a",
+  "texte": "F 5",
+  "dit": "F five.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "64e78d97",
+  "texte": "F 6",
+  "dit": "F six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "63e78c04",
+  "texte": "F 7",
+  "dit": "F seven.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "5ae77dd9",
+  "texte": "F 8",
+  "dit": "F eight.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e50073f9",
+  "texte": "G 1",
+  "dit": "G one.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e2006f40",
+  "texte": "G 2",
+  "dit": "G two.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e30070d3",
+  "texte": "G 3",
+  "dit": "G three.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e80078b2",
+  "texte": "G 4",
+  "dit": "G four.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e9007a45",
+  "texte": "G 5",
+  "dit": "G five.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e600758c",
+  "texte": "G 6",
+  "dit": "G six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e700771f",
+  "texte": "G 7",
+  "dit": "G seven.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "ec007efe",
+  "texte": "G 8",
+  "dit": "G eight.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "96ea250c",
+  "texte": "H 1",
+  "dit": "H one.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "99ea29c5",
+  "texte": "H 2",
+  "dit": "H two.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "98ea2832",
+  "texte": "H 3",
+  "dit": "H three.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "93ea2053",
+  "texte": "H 4",
+  "dit": "H four.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "92ea1ec0",
+  "texte": "H 5",
+  "dit": "H five.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "95ea2379",
+  "texte": "H 6",
+  "dit": "H six.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "94ea21e6",
+  "texte": "H 7",
+  "dit": "H seven.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9fea3337",
+  "texte": "H 8",
+  "dit": "H eight.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "7ed5a2a0",
+  "texte": "A,",
+  "dit": "A,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "00dd2b0b",
+  "texte": "B,",
+  "dit": "B,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "a2da587a",
+  "texte": "C,",
+  "dit": "C,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "24ce592d",
+  "texte": "D,",
+  "dit": "D,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "fecbdec4",
+  "texte": "E,",
+  "dit": "E,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "20d2d00f",
+  "texte": "F,",
+  "dit": "F,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "02d0623e",
+  "texte": "G,",
+  "dit": "G,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "a4eba4c1",
+  "texte": "H,",
+  "dit": "H,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "1feb3090",
+  "texte": "1,",
+  "dit": "One,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "a1f2b8fb",
+  "texte": "2,",
+  "dit": "Two,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "83f04b2a",
+  "texte": "3,",
+  "dit": "Three,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "85e3825d",
+  "texte": "4,",
+  "dit": "Four,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "9fe16cb4",
+  "texte": "5,",
+  "dit": "Five,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "01e8c2bf",
+  "texte": "6,",
+  "dit": "Six,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "a3e5f02e",
+  "texte": "7,",
+  "dit": "Seven,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "86019771",
+  "texte": "8,",
+  "dit": "Eight,",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "b644bece",
+  "texte": "Castles kingside",
+  "dit": "Castles kingside.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "7ac5e947",
+  "texte": "Castles queenside",
+  "dit": "Castles queenside.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "14f6ced4",
+  "texte": "promotes to a queen",
+  "dit": "Promotes to a queen.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "e202f217",
+  "texte": "promotes to a rook",
+  "dit": "Promotes to a rook.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "ee16a937",
+  "texte": "promotes to a bishop",
+  "dit": "Promotes to a bishop.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "f66b9fd3",
+  "texte": "promotes to a knight",
+  "dit": "Promotes to a knight.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "b3711c47",
+  "texte": "check",
+  "dit": "Check.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "f742cc1a",
+  "texte": "checkmate",
+  "dit": "Checkmate.",
+  "jeu": "aveugle"
+ },
+ {
+  "cle": "d2f0df32",
+  "texte": "Little fish, may we cross the Red Sea?",
+  "dit": "Little fish, may we cross the Red Sea?",
+  "jeu": "mer",
+  "voix": "pions"
+ },
+ {
+  "cle": "c78dad21",
+  "texte": "Only if you're wearing blue!",
+  "dit": "Only if you're wearing blue!",
+  "jeu": "mer",
+  "voix": "pom"
+ },
+ {
+  "cle": "25c972a8",
+  "texte": "Only if you're wearing red!",
+  "dit": "Only if you're wearing red!",
+  "jeu": "mer",
+  "voix": "pom"
+ },
+ {
+  "cle": "affcff11",
+  "texte": "Only if you're wearing yellow!",
+  "dit": "Only if you're wearing yellow!",
+  "jeu": "mer",
+  "voix": "pom"
+ },
+ {
+  "cle": "b9d66034",
+  "texte": "Only if you're wearing green!",
+  "dit": "Only if you're wearing green!",
+  "jeu": "mer",
+  "voix": "pom"
+ },
+ {
+  "cle": "9ef7b01f",
+  "texte": "Only if you're wearing orange!",
+  "dit": "Only if you're wearing orange!",
+  "jeu": "mer",
+  "voix": "pom"
  }
 ]

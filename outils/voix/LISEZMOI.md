@@ -29,6 +29,13 @@ ratés : « euh » rend la voix hésitante, « effe » et « ache » sont lus «
 « hache » marchent. « Eux un » est écrit « Eux, un » pour éviter la liaison (« eux-z-un »). Le début d'un coup se
 dit en suspens (« Cavalier, »), la fin en descendant (« Ef trois. »).
 
+En anglais, les coups d'« À l'aveugle » se disent « Knight takes » + « F 3 » + « check », « Pawn E takes » + « D 5 »,
+« Castles kingside », « promotes to a queen » (mêmes morceaux qu'en français, `morceaux()` dans
+`jeux/aveugle/voix.js`). Les lettres restent telles quelles, les chiffres en toutes lettres (« F three. ») : essai
+fait, « A one. » est bien lu « ay one », alors que l'orthographe « Ay » est lue « I ». La voix est britannique :
+« pawn » se dit comme « porn » et « castles » « kahssels », c'est normal (la vérification par reconnaissance
+vocale, réglée sur l'américain, les écrit ainsi).
+
 Pour économiser les crédits, on peut enregistrer plusieurs phrases d'un coup, séparées par une ligne vide, puis
 couper la prise avec `outils/voix/decouper.py` : au milieu des pauses, ou, si la voix enchaîne trop vite, avec les
 mots horodatés de la transcription ElevenLabs (`--mots` ; elle coûte des crédits, à peu près autant que
@@ -54,6 +61,10 @@ prend la voix « Emilie - Pro » (`i6ke7jvmGEVUyV4zjSaT`, `eleven_v4`), avec la 
 `[playful, childlike, cheerful]` devant le texte, puis on la monte d'un ton, timbre compris :
 
     ffmpeg -i prise.mp3 -af "asetrate=44100*1.122,aresample=44100,atempo=0.891" 98d26d24.mp3
+
+En anglais, la bibliothèque a des voix de petite fille : la question (« Little fish, may we cross the Red Sea? »)
+est dite par « Lulu Lollipop » (`ocZQ262SsZb9RIxcQBOj`, même consigne), sans changer le ton ; Pom' répond avec
+Daniel.
 
 Le jeu ne joue les enregistrements que si le navigateur permet déjà le son (`Parole.sonPermis`) : la première
 question vient avant tout toucher, elle est alors dite par la synthèse vocale.

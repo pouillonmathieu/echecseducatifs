@@ -53,7 +53,8 @@ def deplier(t, valeurs):
         raise SystemExit(f'variable inconnue ${{{m.group(1)}}} dans : {t}')
     return [x for v in valeurs[m.group(1)] for x in deplier(t[:m.start()] + str(v) + t[m.end():], valeurs)]
 
-CHIFFRES = {'fr': ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf']}
+CHIFFRES = {'fr': ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'],
+            'en': ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']}
 
 
 def en_lettres(t, langue='fr'):
@@ -61,24 +62,30 @@ def en_lettres(t, langue='fr'):
     return re.sub(r'\b\d\b', lambda m: CHIFFRES[langue][int(m.group())], t)
 
 
-LETTRES = {'A': 'ah', 'B': 'bé', 'C': 'cé', 'D': 'dé', 'E': 'eux', 'F': 'ef', 'G': 'gé', 'H': 'hache'}
+LETTRES = {'fr': {'A': 'ah', 'B': 'bé', 'C': 'cé', 'D': 'dé', 'E': 'eux', 'F': 'ef', 'G': 'gé', 'H': 'hache'},
+           # en anglais, la lettre telle quelle (essai : « A one. » est bien lu « ay one », alors que « Ay » est lu « I »)
+           'en': {c: c for c in 'ABCDEFGH'}}
 
 
-def coordonnees(t):
-    """les lettres des colonnes comme on les dit en français (seules, elles sont lues en anglais)"""
-    return re.sub(r'\b[A-H]\b', lambda m: LETTRES[m.group()], t)
+def coordonnees(t, langue='fr'):
+    """les lettres des colonnes comme on les dit (seules, elles sont lues en anglais, ou mal lues)"""
+    return re.sub(r'\b[A-H]\b', lambda m: LETTRES[langue][m.group()], t)
 
 
 def morceaux_aveugle():
-    """les morceaux dont « À l'aveugle » fait ses phrases : « Cavalier », « Cavalier prend », « Pion E prend », « F 3 »,
-    « B, » (pour distinguer deux pièces), « promotion en dame », « échec »…"""
-    noms = ['Roi', 'Dame', 'Tour', 'Fou', 'Cavalier', 'Pion']
-    l = list(noms) + [f'{n} prend' for n in noms[:-1]] + [f'Pion {c} prend' for c in 'ABCDEFGH'] + ['prend']
+    """les morceaux dont « À l'aveugle » fait ses phrases (jeux/aveugle/voix.js, morceaux()) : « Cavalier »,
+    « Cavalier prend », « Pion E prend », « F 3 », « B, » (pour distinguer deux pièces), « promotion en dame »,
+    « échec »… ; en anglais : « Knight », « Knight takes », « Pawn E takes », « promotes to a queen », « check »…"""
+    if EN:
+        noms, prend, roques, promo, echecs = ['King', 'Queen', 'Rook', 'Bishop', 'Knight', 'Pawn'], 'takes', \
+            ['Castles kingside', 'Castles queenside'], [f'promotes to a {p}' for p in ['queen', 'rook', 'bishop', 'knight']], ['check', 'checkmate']
+    else:
+        noms, prend, roques, promo, echecs = ['Roi', 'Dame', 'Tour', 'Fou', 'Cavalier', 'Pion'], 'prend', \
+            ['Petit roque', 'Grand roque'], [f'promotion en {p}' for p in ['dame', 'tour', 'fou', 'cavalier']], ['échec', 'échec et mat']
+    l = list(noms) + [f'{n} {prend}' for n in noms[:-1]] + [f'{noms[-1]} {c} {prend}' for c in 'ABCDEFGH'] + [prend]
     l += [f'{c} {r}' for c in 'ABCDEFGH' for r in '12345678']
     l += [f'{c},' for c in 'ABCDEFGH'] + [f'{r},' for r in '12345678']
-    l += ['Petit roque', 'Grand roque'] + [f'promotion en {p}' for p in ['dame', 'tour', 'fou', 'cavalier']]
-    l += ['échec', 'échec et mat']
-    return l
+    return l + roques + promo + echecs
 
 
 def principal():
@@ -106,38 +113,39 @@ def principal():
             if n and n not in vus:
                 vus.add(n)
                 phrases.append({'cle': fnv(n), 'texte': n, 'dit': en_lettres(n) if not EN else n})
-    if not EN:
-        # « Comment ça s'appelle ? » : les mots français (jeux/mots/termes.js), lus quand on touche « Écouter »
-        import subprocess
-        mots = json.loads(subprocess.run(['node', '-e', """global.window={};require('./jeux/mots/termes.js');
-            console.log(JSON.stringify(window.TERMES_MOTS.map((x) => x.fr)))"""], cwd=RACINE, capture_output=True, text=True, check=True).stdout)
-        for det, mot in mots:
-            t = mot if not det else det + mot if det.endswith("'") else f'{det} {mot}'
-            n = normaliser(t)
-            if n not in vus:
-                vus.add(n)
-                phrases.append({'cle': fnv(n), 'texte': n, 'dit': n[0].upper() + n[1:] + ('' if n.endswith('!') else '.'), 'jeu': 'mots'})
-        # « À l'aveugle » : les coups sont dits en enchaînant des morceaux (jeux/aveugle/voix.js, morceaux())
-        for m in morceaux_aveugle():
-            n = normaliser(m)
-            if n not in vus:
-                vus.add(n)
-                # le début d'un coup se dit en suspens (« Cavalier, »), la fin en descendant (« F 3. », « échec. »)
-                dit = n[0].upper() + n[1:]
-                fin = re.fullmatch(r'[A-H] [1-8]|Petit roque|Grand roque|promotion .*|échec.*', n)
-                dit = en_lettres(coordonnees(dit if dit.endswith(',') else dit + ('.' if fin else ',')))
-                dit = dit[0].upper() + dit[1:]
-                dit = dit.replace('Eux un', 'Eux, un')  # pas de liaison « eux-z-un »
-                phrases.append({'cle': fnv(n), 'texte': n, 'dit': dit, 'jeu': 'aveugle'})
-        # « La mer rouge » : les pions demandent (voix de petite fille), Pom' répond (jeux/mer/mer.js)
-        mer = (RACINE / 'jeux/mer/mer.js').read_text()
-        question = re.search(r"const QUESTION = t\('([^']*)'", mer).group(1)
-        for t, voix in [(question, 'pions')] + [(f"À condition d'avoir {du} !", 'pom') for du in
-                                                 re.findall(r"du: t\('((?:[^'\\]|\\.)*)'", mer)]:
-            n = normaliser(t.replace("\\'", "'"))
-            if n not in vus:
-                vus.add(n)
-                phrases.append({'cle': fnv(n), 'texte': n, 'dit': n, 'jeu': 'mer', 'voix': voix})
+    # « Comment ça s'appelle ? » : les mots (jeux/mots/termes.js), lus quand on touche « Écouter »
+    import subprocess
+    mots = json.loads(subprocess.run(['node', '-e', f"""global.window={{}};require('./jeux/mots/termes.js');
+        console.log(JSON.stringify(window.TERMES_MOTS.map((x) => x.{LANGUE})))"""], cwd=RACINE, capture_output=True, text=True, check=True).stdout)
+    for det, mot in mots:
+        t = mot if not det else det + mot if det.endswith("'") else f'{det} {mot}'
+        n = normaliser(t)
+        if n not in vus:
+            vus.add(n)
+            phrases.append({'cle': fnv(n), 'texte': n, 'dit': n[0].upper() + n[1:] + ('' if n.endswith('!') else '.'), 'jeu': 'mots'})
+    # « À l'aveugle » : les coups sont dits en enchaînant des morceaux (jeux/aveugle/voix.js, morceaux())
+    fins = r'[A-H] [1-8]|Petit roque|Grand roque|promotion .*|échec.*|Castles .*|promotes .*|check.*'
+    for m in morceaux_aveugle():
+        n = normaliser(m)
+        if n not in vus:
+            vus.add(n)
+            # le début d'un coup se dit en suspens (« Cavalier, »), la fin en descendant (« F 3. », « échec. »)
+            dit = n[0].upper() + n[1:]
+            fin = re.fullmatch(fins, n)
+            dit = en_lettres(coordonnees(dit if dit.endswith(',') else dit + ('.' if fin else ','), LANGUE), LANGUE)
+            dit = dit[0].upper() + dit[1:]
+            dit = dit.replace('Eux un', 'Eux, un')  # pas de liaison « eux-z-un »
+            phrases.append({'cle': fnv(n), 'texte': n, 'dit': dit, 'jeu': 'aveugle'})
+    # « La mer rouge » : les pions demandent (voix de petite fille), Pom' répond (jeux/mer/mer.js)
+    mer = (RACINE / 'jeux/mer/mer.js').read_text()
+    question = js(re.search(r"const QUESTION = t\(" + CHAINE + r"\s*,\s*" + CHAINE, mer).group(2 if EN else 1))
+    du = [js(m.group(2 if EN else 1)) for m in re.finditer(r"du: t\(" + CHAINE + r"\s*,\s*" + CHAINE, mer)]
+    reponse = re.search(r"const reponse = \(c\) => t\(" + CHAINE + r"\s*,\s*" + CHAINE, mer).group(2 if EN else 1)
+    for t, voix in [(question, 'pions')] + [(js(reponse).replace('${COULEURS[c].du}', d), 'pom') for d in du]:
+        n = normaliser(t)
+        if n not in vus:
+            vus.add(n)
+            phrases.append({'cle': fnv(n), 'texte': n, 'dit': n, 'jeu': 'mer', 'voix': voix})
     sortie = RACINE / f'outils/voix/phrases-{LANGUE}.json'
     sortie.write_text(json.dumps(phrases, indent=1, ensure_ascii=False) + '\n')
     print(f'{len(phrases)} phrases, {sum(len(p["texte"]) for p in phrases)} caractères → {sortie.relative_to(RACINE)}')
