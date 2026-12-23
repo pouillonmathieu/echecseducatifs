@@ -15,7 +15,8 @@ les réglages sont gardés.
 
 ## Comment elle est faite
 
-- `app/build.gradle` copie le site (`index.html`, `css/`, `js/`, `jeux/`, `en/`) dans l'application à chaque
+- `app/build.gradle` copie le site (`index.html`, `css/`, `js/`, `jeux/`, `aventure/`, `compte/`, `enseignant/`,
+  `confidentialite.html`, `en/`…) dans l'application à chaque
   construction : rien à recopier à la main, l'application suit le site. Les fichiers `.gz` (tables de « Capture le
   roi ») y sont rangés en `.gzip`, car Android décompresserait les `.gz` et changerait leur nom.
 - `MainActivity.java` affiche le site dans une WebView, à l'adresse `https://appassets.androidplatform.net/assets/site/`
