@@ -99,6 +99,10 @@ def principal():
     # les félicitations de la fin d'une épreuve (FELICITATIONS)
     feli = aventure[aventure.index('const FELICITATIONS'):]
     tuto += feli[:feli.index('  ];')]
+    # la visite guidée de l'accueil (js/profil.js, etapesAccueil)
+    profil = (RACINE / 'js/profil.js').read_text()
+    profil = profil[profil.index('function etapesAccueil('):]
+    tuto += profil[:profil.index('(fin des étapes')]
     DEFIS = re.search(r'const DEFIS = (\d+)', aventure).group(1)
     REUSSITE = re.search(r'const REUSSITE = (\d+)', aventure).group(1)
 

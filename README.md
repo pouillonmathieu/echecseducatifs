@@ -540,6 +540,24 @@ page la voix de Pom', les bruits de pomme, Stockfish).
 Les jeux qui ont un logo dessiné (`jeux/<jeu>/logo.svg` : Crok'Pom', le labyrinthe, Capture le roi, à l'aveugle ; `logo.webp` : le cheval de la reine, mat ou pas mat, mat en un, trouve la case, note le coup, tours contre fous, la balance, comment ça s'appelle ? ; voir
 `outils/logos/LISEZMOI.md`) l'affichent à la place de l'icône, sur leur carte et sur les arrêts de l'aventure.
 
+**Le profil du joueur** (`js/profil.js`, chargé par l'accueil) : à la première visite, Pom' fait une visite guidée de
+l'accueil (même moteur et même voix que les tutoriels de l'aventure : `Aventure.visiter`, `js/aventure.js`) : il se
+présente, demande « Quel est votre niveau aux échecs ? » (5 réponses, de « Je découvre le jeu » à « Je suis un joueur
+confirmé (+ de 1400 elo) »), montre l'aventure (« commence ici », ou « pour réviser » à partir du 3e profil), les
+mini-jeux faits pour ce niveau, puis le menu. Le profil (`echecs.profil`, 1 à 5) se change dans le menu du logo
+(« Mon niveau », avec « Revoir la présentation de Pom' »). D'après le tableau validé par Mathieu (feuille « Jeux par
+niveau de joueur », recopiée dans `JEUX`) :
+- les jeux faits pour ce niveau ont un halo doré et l'étiquette « Pour toi », et passent juste après l'aventure ;
+- les jeux « non disponibles » pour ce niveau sont cachés (« Afficher tous les jeux » les montre, `echecs.accueil.tout`) ;
+- le niveau de chaque jeu est réglé par défaut (Crok'Pom', labyrinthe, mots, Capture le roi, Tours contre fous, cheval
+  de la reine, Joue le coup, quiz des ouvertures, à l'aveugle ; coordonnées et orientation de « Trouve la case », réponse
+  « pat » de « Mat ou pas mat ? », « Note le coup » difficile), mais seulement là où l'enfant n'a rien choisi lui-même :
+  les valeurs posées par le profil sont notées dans `echecs.profil.poses`, et un changement de profil ne remplace que
+  celles-là ;
+- au profil « + de 1400 elo », les tirages au hasard sont restreints (`Commun.hasardProfil`, `js/commun.js`) : pièce du
+  labyrinthe (cavalier ou dame), équipe de « Capture le roi » (roi + 2 fous ou roi + fou + cavalier).
+La visite vue est notée dans `echecs.accueil.visite`.
+
 ## L'aventure
 
 Une initiation complète et progressive, avec les mini-jeux du site (à la manière des jeux éducatifs comme Duolingo).
@@ -579,7 +597,10 @@ fenêtre de fin d'épreuve dans les jeux).
   du beurre » : rien n'est compté (`Aventure.terminer` ne fait rien), et l'épreuve repart de zéro à la fin (la page se
   recharge). On revient aux étapes déjà vues avec « ‹ » ou les points. Les jeux vus sont dans `tutos` (progression ;
   `tours-fous` : la première fois qu'on joue les fous, un mini-tutoriel de 2 étapes). Dans l'aventure, le bouton « ? »
-  d'un jeu relance ce tutoriel (et non l'aide du mini-jeu). Les autres fois, au début du jeu, Pom' dit le but dans une
+  d'un jeu relance ce tutoriel (et non l'aide du mini-jeu). Ces cinq jeux ont aussi leur tutoriel hors de l'aventure,
+  la première fois qu'on les ouvre en mini-jeu (clé `libre-<jeu>` dans `tutos`) : les mêmes étapes, sans celle des
+  parties de l'épreuve, et une dernière qui montre le bouton des réglages (« Touche ce bouton pour changer de pièce ou de
+  niveau… »). Les autres fois, au début du jeu, Pom' dit le but dans une
   bulle au-dessus de l'échiquier (« Croque toutes les pommes ! », « Ramène la tour à sa maison. »… : `phraseDebut` ;
   « Capture le roi » au niveau difficile : « Cette fois, ça se complique : le roi noir joue toujours les meilleurs
   coups ! »). La bulle du tutoriel se place sous la zone montrée, sinon au-dessus, sinon contre le bord de l'écran
@@ -816,6 +837,7 @@ outils/mats-en-un.py  choisit les vraies gaffes et génère jeux/mat1/problemes.
 js/revoir.js          revoir les coups (⏮ ◀ ▶ ⏭, flèches du clavier, lecture automatique)
 js/glisser.js         glisser-déposer une pièce sur l'échiquier
 js/aide.js            l'aide des jeux : le bouton « ? » et le tutoriel de chaque jeu, en étapes (français et anglais)
+js/profil.js          le profil du joueur sur l'accueil : visite guidée de Pom', jeux mis en avant, niveaux par défaut
 js/pom.js             Pom', le coach : sa place dans la page et ses réactions (charge js/pom-moteur.js)
 js/pom-moteur.js      le dessin de Pom' et ses animations (fabriqué par outils/pom/construire.py, ne pas modifier)
 outils/pom/           l'atelier des animations de Pom' et ses outils (voir son LISEZMOI)

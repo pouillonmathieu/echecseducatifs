@@ -238,3 +238,32 @@
   .mini-jeux .icone-aventure { aspect-ratio: 2 / 1; }
   .carte-progres { left: 8px; bottom: 8px; font-size: 12px; }
 }
+
+/* ---------- Le profil du joueur (js/profil.js) ---------- */
+/* les jeux faits pour son niveau : un halo doré et l'étiquette « Pour toi » (placés juste après l'aventure) */
+.carte-jeu.pour-toi { position: relative; border-color: var(--or); box-shadow: 0 0 0 2px var(--or), 0 10px 28px color-mix(in srgb, var(--or) 30%, transparent); }
+.carte-jeu.pour-toi::before {
+  content: attr(data-badge);
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--or);
+  color: #3B2A00;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.carte-jeu[hidden] { display: none; }
+.voir-tous-jeux { display: block; margin: 14px auto 0; }
+.voir-tous-jeux[hidden] { display: none; }
+/* « Mon niveau », dans le menu du logo : 5 petits boutons, et « Revoir la présentation de Pom' » */
+/* (le titre au-dessus, puis les 5 boutons sur toute la largeur, puis le lien) */
+.panneau-site .ligne-reglage-bloc.reglage-profil { flex-direction: column; align-items: stretch; gap: 6px; padding-top: 8px; padding-bottom: 6px; }
+.segments-profil button { flex: 1; min-width: 0; padding-left: 2px; padding-right: 2px; }
+.segments-profil button small { white-space: nowrap; }
+.reglage-profil .revoir-visite { align-self: flex-start; font-size: 13px; }
+.voir-tous-jeux, .revoir-visite { border: none; background: none; padding: 4px 2px; color: var(--encre-douce); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }

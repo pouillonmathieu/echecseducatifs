@@ -369,5 +369,15 @@
   verifierVersion();
   window.addEventListener('pageshow', (ev) => { if (ev.persisted) verifierVersion(); });
 
-  window.Commun = { EN, t, Prefs, PLATEAUX, choisirPlateau, brancherPlateau, themeEffectif, brancherBoutonTheme, brancherTheme, brancherReglages, brancherInterrupteur };
+  // ---------- Le profil du joueur (son niveau aux échecs, choisi dans le tutoriel de l'accueil : js/profil.js) ----------
+  // 1 : je découvre le jeu, 2 : je connais les règles, 3 : 800-1100 elo, 4 : 1100-1400, 5 : plus de 1400 ; 0 : pas choisi.
+  // Quand un jeu tire au hasard (réglage « au hasard »), certains profils restreignent le tirage.
+  const profil = () => { try { const p = +localStorage.getItem('echecs.profil'); return p >= 1 && p <= 5 ? p : 0; } catch (e) { return 0; } };
+  const HASARD_PROFIL = {
+    'labyrinthe.piece': { 5: ['cavalier', 'dame'] },
+    'roi.equipe': { 5: ['roi-fous', 'roi-fou-cavalier'] },
+  };
+  const hasardProfil = (quoi) => (HASARD_PROFIL[quoi] || {})[profil()] || null;
+
+  window.Commun = { EN, t, Prefs, PLATEAUX, choisirPlateau, brancherPlateau, themeEffectif, brancherBoutonTheme, brancherTheme, brancherReglages, brancherInterrupteur, profil, hasardProfil };
 })();

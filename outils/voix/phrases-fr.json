@@ -325,6 +325,46 @@
   "dit": "Pas celle-là : elle est hors de portée. Essaie encore !"
  },
  {
+  "cle": "1d1c7aac",
+  "texte": "Touche ce bouton pour changer de pièce ou de niveau : plus il y a de pommes, plus c'est difficile. À toi !",
+  "dit": "Touche ce bouton pour changer de pièce ou de niveau : plus il y a de pommes, plus c'est difficile. À toi !"
+ },
+ {
+  "cle": "7d09ba63",
+  "texte": "Touche ce bouton pour changer de pièce, d'obstacles ou de niveau. À toi !",
+  "dit": "Touche ce bouton pour changer de pièce, d'obstacles ou de niveau. À toi !"
+ },
+ {
+  "cle": "cda94fbb",
+  "texte": "Touche ce bouton pour changer de langue ou de niveau. À toi !",
+  "dit": "Touche ce bouton pour changer de langue ou de niveau. À toi !"
+ },
+ {
+  "cle": "90314425",
+  "texte": "Touche ce bouton pour choisir ton équipe et le niveau du roi noir. À toi !",
+  "dit": "Touche ce bouton pour choisir ton équipe et le niveau du roi noir. À toi !"
+ },
+ {
+  "cle": "50198776",
+  "texte": "Touche ce bouton pour choisir ton camp, les tours ou les fous, et le niveau. À toi !",
+  "dit": "Touche ce bouton pour choisir ton camp, les tours ou les fous, et le niveau. À toi !"
+ },
+ {
+  "cle": "d2c823d4",
+  "texte": "Une lettre fausse ? La case tremble : essaie une autre lettre.",
+  "dit": "Une lettre fausse ? La case tremble : essaie une autre lettre."
+ },
+ {
+  "cle": "5169c2bb",
+  "texte": "Moins tu joues de coups, plus tu gagnes d'étoiles.",
+  "dit": "Moins tu joues de coups, plus tu gagnes d'étoiles."
+ },
+ {
+  "cle": "98965b78",
+  "texte": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté.",
+  "dit": "Ici, tu vois combien de pièces il reste à prendre, de chaque côté."
+ },
+ {
   "cle": "99733162",
   "texte": "Cette fois, tu joues avec les fous ! Capture deux tours avant que les tours ne prennent trois de tes fous.",
   "dit": "Cette fois, tu joues avec les fous ! Capture deux tours avant que les tours ne prennent trois de tes fous."
@@ -558,6 +598,36 @@
   "cle": "78138787",
   "texte": "Bravo ! C'est la note parfaite.",
   "dit": "Bravo ! C'est la note parfaite."
+ },
+ {
+  "cle": "77a375f2",
+  "texte": "Bonjour, moi c'est Pom' ! Bienvenue dans Pom'chess. Je vais te montrer comment ça marche.",
+  "dit": "Bonjour, moi c'est Pom' ! Bienvenue dans Pom'chess. Je vais te montrer comment ça marche."
+ },
+ {
+  "cle": "88eadae6",
+  "texte": "Quel est votre niveau aux échecs ?",
+  "dit": "Quel est votre niveau aux échecs ?"
+ },
+ {
+  "cle": "995672d6",
+  "texte": "Commence par l'aventure : je t'apprends à jouer pas à pas, pièce par pièce, avec des épreuves et des trésors.",
+  "dit": "Commence par l'aventure : je t'apprends à jouer pas à pas, pièce par pièce, avec des épreuves et des trésors."
+ },
+ {
+  "cle": "80900b2d",
+  "texte": "L'aventure reprend tout depuis le début, pièce par pièce : elle est là si tu veux réviser.",
+  "dit": "L'aventure reprend tout depuis le début, pièce par pièce : elle est là si tu veux réviser."
+ },
+ {
+  "cle": "7deea4e6",
+  "texte": "Et voici les mini-jeux. Ceux qui brillent sont faits pour toi : je les ai mis en premier, et réglés à ton niveau.",
+  "dit": "Et voici les mini-jeux. Ceux qui brillent sont faits pour toi : je les ai mis en premier, et réglés à ton niveau."
+ },
+ {
+  "cle": "8831191f",
+  "texte": "Tu peux changer ton niveau à tout moment, ici, dans le menu. À toi de jouer !",
+  "dit": "Tu peux changer ton niveau à tout moment, ici, dans le menu. À toi de jouer !"
  },
  {
   "cle": "a56f057d",

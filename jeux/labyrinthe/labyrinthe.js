@@ -476,7 +476,9 @@
 
   // ---------- Partie ----------
   function nouveau() {
-    const piece = AV ? auHasard(AV.pieces) : choix.piece === 'hasard' ? auHasard(PIECES) : choix.piece;
+    // (au hasard parmi toutes les pièces, ou parmi celles du profil du joueur : js/commun.js, hasardProfil)
+    const pool = (window.Commun && Commun.hasardProfil && Commun.hasardProfil('labyrinthe.piece')) || PIECES;
+    const piece = AV ? auHasard(AV.pieces) : choix.piece === 'hasard' ? auHasard(pool) : choix.piece;
     if (choix.obstacle === 'hasard') jeu.theme = auHasard(THEMES);
     // (dans l'aventure, certaines épreuves passent au niveau difficile après quelques labyrinthes réussis)
     const monte = AV && AV.difficileApres && defi.resultats.filter((r) => r.ok).length >= AV.difficileApres;

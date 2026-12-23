@@ -153,7 +153,12 @@
     return null;
   }
 
-  const auHasardEquipe = () => { const ids = Object.keys(EQUIPES); return ids[Math.floor(Math.random() * ids.length)]; };
+  // (au hasard parmi toutes les équipes, ou parmi celles du profil du joueur : js/commun.js, hasardProfil)
+  const auHasardEquipe = () => {
+    const profil = (window.Commun && Commun.hasardProfil && Commun.hasardProfil('roi.equipe') || []).filter((id) => EQUIPES[id]);
+    const ids = profil.length ? profil : Object.keys(EQUIPES);
+    return ids[Math.floor(Math.random() * ids.length)];
+  };
   // la position du moment (pour revoir les coups)
   const photo = () => ({ pieces: jeu.pieces.map(p => ({ t: p.t, c: p.c })), kb: jeu.kb, dernier: jeu.dernier, coups: jeu.coups });
   // memePosition : « Recommencer » reprend le même départ

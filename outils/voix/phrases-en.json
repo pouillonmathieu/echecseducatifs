@@ -325,6 +325,46 @@
   "dit": "Not that one: it's out of reach. Try again!"
  },
  {
+  "cle": "a590d3e4",
+  "texte": "Tap this button to change the piece or the level: the more apples, the harder it is. Your turn!",
+  "dit": "Tap this button to change the piece or the level: the more apples, the harder it is. Your turn!"
+ },
+ {
+  "cle": "215e7df8",
+  "texte": "Tap this button to change the piece, the obstacles or the level. Your turn!",
+  "dit": "Tap this button to change the piece, the obstacles or the level. Your turn!"
+ },
+ {
+  "cle": "c5cbd717",
+  "texte": "Tap this button to change the language or the level. Your turn!",
+  "dit": "Tap this button to change the language or the level. Your turn!"
+ },
+ {
+  "cle": "9eacebcf",
+  "texte": "Tap this button to choose your team and the black king's level. Your turn!",
+  "dit": "Tap this button to choose your team and the black king's level. Your turn!"
+ },
+ {
+  "cle": "1e2ac1a6",
+  "texte": "Tap this button to choose your side, rooks or bishops, and the level. Your turn!",
+  "dit": "Tap this button to choose your side, rooks or bishops, and the level. Your turn!"
+ },
+ {
+  "cle": "4fff0665",
+  "texte": "A wrong letter? The box shakes: try another letter.",
+  "dit": "A wrong letter? The box shakes: try another letter."
+ },
+ {
+  "cle": "be5b1ae0",
+  "texte": "The fewer moves you play, the more stars you win.",
+  "dit": "The fewer moves you play, the more stars you win."
+ },
+ {
+  "cle": "07488bd3",
+  "texte": "Here you see how many pieces are left to take, on each side.",
+  "dit": "Here you see how many pieces are left to take, on each side."
+ },
+ {
   "cle": "e10b40d4",
   "texte": "This time, you play the bishops! Capture two rooks before the rooks take three of your bishops.",
   "dit": "This time, you play the bishops! Capture two rooks before the rooks take three of your bishops."
@@ -553,6 +593,36 @@
   "cle": "795525b5",
   "texte": "Bravo! That's a perfect score.",
   "dit": "Bravo! That's a perfect score."
+ },
+ {
+  "cle": "fbc3fbc2",
+  "texte": "Hello, I'm Pom'! Welcome to Pom'chess. Let me show you around.",
+  "dit": "Hello, I'm Pom'! Welcome to Pom'chess. Let me show you around."
+ },
+ {
+  "cle": "f4e2ea2f",
+  "texte": "What is your chess level?",
+  "dit": "What is your chess level?"
+ },
+ {
+  "cle": "11b7492a",
+  "texte": "Start with the adventure: I'll teach you to play step by step, piece by piece, with challenges and treasures.",
+  "dit": "Start with the adventure: I'll teach you to play step by step, piece by piece, with challenges and treasures."
+ },
+ {
+  "cle": "2e7e12af",
+  "texte": "The adventure goes over everything from the start, piece by piece: it's here if you want to revise.",
+  "dit": "The adventure goes over everything from the start, piece by piece: it's here if you want to revise."
+ },
+ {
+  "cle": "ad4ca1d9",
+  "texte": "And here are the mini-games. The glowing ones are made for you: I've put them first and set them to your level.",
+  "dit": "And here are the mini-games. The glowing ones are made for you: I've put them first and set them to your level."
+ },
+ {
+  "cle": "875331ea",
+  "texte": "You can change your level at any time, here in the menu. Your turn to play!",
+  "dit": "You can change your level at any time, here in the menu. Your turn to play!"
  },
  {
   "cle": "6cb465e3",
