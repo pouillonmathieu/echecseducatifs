@@ -760,6 +760,8 @@
     $('rayons').innerHTML = rangs.join('');
   }
   $('btn-boutique').addEventListener('click', () => { majBoutique(); boutique.hidden = false; boutique.querySelector('.fermer-fiche').focus({ preventScroll: true }); });
+  // depuis le bouton de la boutique de l'accueil (aventure/index.html#boutique) : elle s'ouvre tout de suite
+  if (location.hash === '#boutique') { history.replaceState(null, '', location.pathname + location.search); setTimeout(() => $('btn-boutique').click(), 300); }
   boutique.addEventListener('click', (ev) => {
     if (ev.target === boutique || ev.target.closest('.fermer-fiche')) { fermer(boutique); return; }
     const o = ev.target.closest('.offre');

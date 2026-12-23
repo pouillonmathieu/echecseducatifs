@@ -93,12 +93,15 @@
   // sinon en haut de l'écran
   // (sans compte, on y recommence aussi l'aventure de cet appareil, après un avertissement et une confirmation)
   const SUCCES = `<section class="carte-compte">
+      <div class="compte-niveau" data-niveau-joueur></div>
       <div class="compte-succes" data-succes="images" data-titre="1"></div>
       <div class="actions-compte actions-bas"><button class="bouton-secondaire petit-bouton danger" type="button" id="btn-recommencer-local">${t('Recommencer l\'aventure', 'Restart the adventure')}</button></div>
     </section>`;
   function afficher(html, succes = true) {
     contenu.innerHTML = html.includes('data-succes') || !succes ? html : SUCCES + html;
     if (window.Succes) window.Succes.remplir();
+    // le niveau et l'XP de l'aventure, et « Mon niveau aux échecs » (le profil du joueur : js/profil.js)
+    contenu.querySelectorAll('[data-niveau-joueur]').forEach((el) => { if (window.Profil) window.Profil.remplirCompte(el); });
     $('btn-recommencer-local')?.addEventListener('click', () => {
       if (!confirm(t('⚠️ Attention : recommencer l\'aventure depuis le début ?\n\nLes étoiles, l\'XP, les pièces, les coffres et les badges de l\'aventure de cet appareil seront effacés. On ne pourra pas revenir en arrière.', '⚠️ Careful: restart the adventure from the beginning?\n\nThe adventure stars, XP, coins, chests and badges on this device will be erased. This cannot be undone.'))) return;
       window.Aventure.effacer();
@@ -295,6 +298,7 @@
         </div>
         ${message}
         ${quiJoue}
+        <div class="compte-niveau" data-niveau-joueur></div>
         <div class="compte-succes" data-succes="images"></div>
         <div class="actions-compte">
           ${classes}

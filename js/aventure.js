@@ -316,26 +316,30 @@
   const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
   // (Tours contre fous : la première fois qu'on joue les fous, un mini-tutoriel, si l'on a déjà vu celui des tours)
   const cleTuto = (x) => (x.jeu === 'tours' && x.camp === 'fous' ? 'tours-fous' : x.jeu);
+  // la dernière étape d'un mini-jeu qui a des défis : le bouton « Défis » (les défis rapportent de l'XP : gagnerXp)
+  const ETAPE_DEFI = () => ({ cible: '#btn-defis', texte: t('Assez d\'entraînement ? Passe au mode défi pour gagner des points d\'expérience ! À toi !', 'Had enough practice? Switch to challenge mode to earn experience points! Your turn!') });
   function tutoriel(x, complet = false) {
     // en mini-jeu (hors de l'aventure) : les mêmes étapes, sans les parties de l'épreuve ; la dernière montre les
     // réglages (le bouton en haut à droite), où l'on change de niveau
     if (x.libre) {
+      // (les sélecteurs sont en haut de l'écran, à côté de « Défis » : Pom' les montre eux, pas le bouton des réglages)
       const LIBRE = {
-        crok: t('Touche ce bouton pour changer de pièce ou de niveau : plus il y a de pommes, plus c\'est difficile. À toi !', 'Tap this button to change the piece or the level: the more apples, the harder it is. Your turn!'),
-        labyrinthe: t('Touche ce bouton pour changer de pièce, d\'obstacles ou de niveau. À toi !', 'Tap this button to change the piece, the obstacles or the level. Your turn!'),
-        mots: t('Touche ce bouton pour changer de langue ou de niveau. À toi !', 'Tap this button to change the language or the level. Your turn!'),
-        roi: t('Touche ce bouton pour choisir ton équipe et le niveau du roi noir. À toi !', 'Tap this button to choose your team and the black king\'s level. Your turn!'),
-        tours: t('Touche ce bouton pour choisir ton camp, les tours ou les fous, et le niveau. À toi !', 'Tap this button to choose your side, rooks or bishops, and the level. Your turn!'),
+        crok: ['#choix-piece, #choix-difficulte', t('En haut, tu choisis la pièce et le niveau : plus il y a de pommes, plus c\'est difficile.', 'At the top, you choose the piece and the level: the more apples, the harder it is.')],
+        labyrinthe: ['#choix-piece, #choix-obstacle, #choix-difficulte', t('En haut, tu choisis la pièce, les obstacles et le niveau.', 'At the top, you choose the piece, the obstacles and the level.')],
+        mots: ['#reg-langue, #reg-niveau', t('En haut, tu choisis la langue et le niveau.', 'At the top, you choose the language and the level.')],
+        roi: ['#reg-equipe, #reg-niveau', t('En haut, tu choisis ton équipe et le niveau du roi noir.', 'At the top, you choose your team and the black king\'s level.')],
+        tours: ['#reg-camp, #reg-niveau', t('En haut, tu choisis ton camp, les tours ou les fous, et le niveau.', 'At the top, you choose your side, rooks or bishops, and the level.')],
       };
       const SANS_FIN = {
         '#mot': t('Une lettre fausse ? La case tremble : essaie une autre lettre.', 'A wrong letter? The box shakes: try another letter.'),
-        '#bareme': t('Moins tu joues de coups, plus tu gagnes d\'étoiles.', 'The fewer moves you play, the more stars you win.'),
+        '.panneau-roi .compteur, #bareme': t('Moins tu joues de coups, plus tu gagnes d\'étoiles.', 'The fewer moves you play, the more stars you win.'),
         '.restes': t('Ici, tu vois combien de pièces il reste à prendre, de chaque côté.', 'Here you see how many pieces are left to take, on each side.'),
       };
+      if (!LIBRE[x.jeu]) return window.TutosLibres && window.TutosLibres[x.jeu] ? window.TutosLibres[x.jeu]() : null; // (les autres jeux : js/tutos.js)
       const l = tutoriel({ ...x, libre: false }, true);
-      if (!l || !LIBRE[x.jeu]) return null;
+      if (!l) return null;
       return [...l.filter((e) => e.cible !== '#points').map((e) => (SANS_FIN[e.cible] ? { ...e, texte: SANS_FIN[e.cible] } : e)),
-        { cible: '#btn-reglages', texte: LIBRE[x.jeu] }];
+        { cible: LIBRE[x.jeu][0], texte: LIBRE[x.jeu][1] }, ETAPE_DEFI()];
     }
     const moi = x.jeu === 'tours' ? (x.camp === 'tours' ? 'les tours' : 'les fous') : '';
     if (x.jeu === 'tours' && x.camp === 'fous' && !complet && (lire().tutos || []).includes('tours')) {
@@ -376,7 +380,7 @@
         { cible: '#echiquier', texte: t('Touche une de tes pièces : ses cases s\'allument. Puis touche la case où tu veux la jouer. Regarde.', 'Tap one of your pieces: its squares light up. Then tap the square you want to play it to. Watch.'),
           demo: async () => { const e = window.CaptureRoi.etat(); if (e.pieces[0]) cliquer(`#echiquier [data-case="${caseDe(e.pieces[0].c)}"]`); await attendre(1500); } },
         { cible: '#echiquier', texte: t('Le roi noir bouge à chaque coup. <b>Coince-le contre un bord</b> : quand il ne peut plus bouger, prends-le !', 'The black king moves every turn. <b>Trap it against an edge</b>: when it can\'t move any more, take it!') },
-        { cible: '#bareme', texte: t('Moins tu joues de coups, plus tu gagnes d\'étoiles. À toi !', 'The fewer moves you play, the more stars you win. Your turn!') },
+        { cible: '.panneau-roi .compteur, #bareme', texte: t('Moins tu joues de coups, plus tu gagnes d\'étoiles. À toi !', 'The fewer moves you play, the more stars you win. Your turn!') },
       ];
       case 'tours': return [
         { cible: '#echiquier', texte: x.camp === 'tours' ? t('Tours contre fous ! Tu joues <b>les tours</b> : prends <b>3 fous</b> avant qu\'ils prennent 2 de tes tours.', 'Rooks vs bishops! You play <b>the rooks</b>: take <b>3 bishops</b> before they take 2 of your rooks.')
@@ -442,8 +446,12 @@
     if (!etapes) return;
     visiter(etapes, {
       cle: x.libre ? `libre-${cleTuto(x)}` : cleTuto(x),
-      // (la démonstration a joué un coup : le jeu repart de zéro ; sinon, dans l'aventure, Pom' dit le but)
-      apres: (demo) => { if (demo) location.reload(); else if (!x.libre) annoncer(x); },
+      // (la démonstration a joué un coup : le jeu repart de zéro ; sinon, dans l'aventure, Pom' dit le but. En mini-jeu,
+      // si la partie s'est finie pendant le tutoriel, on laisse sa fenêtre de résultats)
+      apres: (demo, interrompu) => {
+        if (x.libre) { if (demo && !interrompu) location.reload(); return; }
+        if (demo) location.reload(); else annoncer(x);
+      },
     });
   }
   // Une visite guidée par Pom' : des étapes { cible, texte, demo?, choix?, surChoix? }. cible : un sélecteur CSS (s'il
@@ -546,12 +554,13 @@
         majPas(false);
       }
     }
-    function finir() {
+    function finir(interrompu = false) {
       if (finie) return;
       finie = true;
       if (P) P.arreter();
       enVisite = false;
       document.removeEventListener('pointerdown', essai, true);
+      observateur.disconnect();
       if (cle) {
         const e = lire();
         e.tutos = [...new Set([...(e.tutos || []), cle])];
@@ -559,14 +568,22 @@
       }
       v.remove();
       window.removeEventListener('resize', placer);
-      if (apres) apres(demoFaite);
+      if (apres) apres(demoFaite, interrompu);
     }
+    // une fenêtre du jeu qui s'ouvre pendant le tutoriel (la partie jouée « pour du beurre » est finie : ses
+    // résultats) : le tutoriel s'arrête, pour ne pas la cacher
+    const ouverte = (el) => !el.hidden && el.getClientRects().length;
+    const dejaOuvertes = new Set([...document.querySelectorAll('.voile')].filter(ouverte));
+    const observateur = new MutationObserver(() => {
+      if ([...document.querySelectorAll('.voile')].some((el) => ouverte(el) && !dejaOuvertes.has(el) && !v.contains(el))) finir(true);
+    });
+    observateur.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'class'] });
     // pendant le tutoriel, on peut jouer « pour du beurre » : le plateau reste jouable (la bulle seule arrête les
     // touchers), et le jeu repart de zéro à la fin
     const essai = (ev) => { if (!ev.target.closest('.visite-bulle')) demoFaite = true; };
     document.addEventListener('pointerdown', essai, true);
     suivant.addEventListener('click', avancer);
-    v.querySelector('.visite-passer').addEventListener('click', finir);
+    v.querySelector('.visite-passer').addEventListener('click', () => finir());
     precedent.addEventListener('click', () => aller(n - 1));
     points.forEach((b, i) => b.addEventListener('click', () => aller(i)));
     const ec = v.querySelector('.visite-ecouter');
@@ -582,7 +599,7 @@
     if (document.readyState === 'complete') lancer(); else window.addEventListener('load', lancer);
   }
   // dans un mini-jeu (hors de l'aventure), la première fois : le même tutoriel, adapté (clé « libre-<jeu> »)
-  const jeuLibre = !epreuve && !parametre && (location.pathname.match(/\/jeux\/(crok|labyrinthe|mots|roi|tours)\//) || [])[1];
+  const jeuLibre = !epreuve && !parametre && (location.pathname.match(/\/jeux\/([a-z0-9]+)\//) || [])[1];
   function tutorielLibre() {
     if (!jeuLibre) return null;
     const lu = (cle, defaut) => { try { return localStorage.getItem(cle) || defaut; } catch (err) { return defaut; } };
@@ -592,7 +609,7 @@
     return x;
   }
   if (jeuLibre && !(lire().tutos || []).includes(`libre-${jeuLibre}`)) {
-    const lancer = () => setTimeout(() => visite(tutorielLibre()), 700);
+    const lancer = () => setTimeout(() => { const x = tutorielLibre(); if (x && tutoriel(x)) visite(x); }, 700);
     if (document.readyState === 'complete') lancer(); else window.addEventListener('load', lancer);
   }
 
@@ -693,6 +710,40 @@
     feliciter(etoiles);
   }
 
+  // ---------- Les défis des mini-jeux rapportent de l'XP, qui s'ajoute à celle de l'aventure ----------
+  // (à la fin d'un défi, ou d'une partie de « La mer rouge » ou « À l'aveugle » : Pom.resultat(étoiles), hors de
+  // l'aventure) : 10 XP, plus 10 par étoile ; une bulle « +30 XP » s'affiche, et « Niveau 3 ! » quand il monte
+  const XP_DEFI = (etoiles) => 10 + 10 * Math.max(0, Math.min(3, etoiles | 0));
+  function gagnerXp(xp) {
+    if (!(xp > 0)) return;
+    const e = lire();
+    const avant = niveau(e.xp);
+    e.xp += xp;
+    ecrire(e);
+    const apres = niveau(e.xp);
+    const b = document.createElement('div');
+    b.className = 'gain-xp-defi';
+    b.setAttribute('role', 'status');
+    b.innerHTML = `<b>+${xp}</b> XP${apres > avant ? `<span>${t(`Niveau ${apres} !`, `Level ${apres}!`)}</span>` : ''}`;
+    document.body.appendChild(b);
+    setTimeout(() => b.classList.add('part'), 3200);
+    setTimeout(() => b.remove(), 3700);
+  }
+  function brancherXpDefis() {
+    const P = window.Pom;
+    if (epreuve || parametre || !P || P.__xpDefis || typeof P.resultat !== 'function') return;
+    P.__xpDefis = true;
+    const o = P.resultat;
+    P.resultat = function (n, ...reste) {
+      try { gagnerXp(XP_DEFI(n)); } catch (err) { /* rien */ }
+      return o.call(this, n, ...reste);
+    };
+  }
+  if (location.pathname.includes('/jeux/')) {
+    brancherXpDefis();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancherXpDefis);
+  }
+
   window.Aventure = {
     CHAPITRES, CHEMIN, DEFIS, REUSSITE, BOUTIQUE, ICONE_PIECE, ICONE_BOOSTER,
     get epreuve() { return epreuve; },
@@ -700,7 +751,8 @@
     revoirTutoriel: () => { if (epreuve && epreuve.jeu !== 'lecon' && tutoriel(epreuve, true)) { visite(epreuve, true); return true; } return false; },
     // le tutoriel d'un mini-jeu, hors de l'aventure (pour les tests), et une visite guidée quelconque (le tutoriel de
     // l'accueil, js/profil.js)
-    tutorielLibre: () => { const x = tutorielLibre(); if (x) { visite(x); return true; } return false; },
+    tutorielLibre: () => { const x = tutorielLibre(); if (x && tutoriel(x)) { visite(x); return true; } return false; },
+    ETAPE_DEFI, gagnerXp, XP_DEFI,
     visiter,
     COPIE_TEST, toutDebloque, debloquerTout,
     lire, ecrire, ouverte, prochaine, niveau, seuil, fait, recompenser, ouvrirCoffre, acheter, fois,

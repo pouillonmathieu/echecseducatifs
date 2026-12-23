@@ -88,6 +88,28 @@ def morceaux_aveugle():
     return l + roques + promo + echecs
 
 
+# ce qu'on fait dire pour quelques phrases où des lettres ou des coups seraient mal lus (« Cf3 », « e4 », « a à h »)
+DITS = {
+    'La lettre donne la colonne, de a à h, et le chiffre la rangée, de 1 à 8.':
+        'La lettre donne la colonne, de ah à hache, et le chiffre la rangée, de un à huit.',
+    'Une case s\'affiche, par exemple e4 : touche-la sur l\'échiquier.':
+        'Une case s\'affiche, par exemple eux quatre : touche-la sur l\'échiquier.',
+    'D\'abord la pièce en majuscule : R pour le roi, D la dame, T la tour, F le fou, C le cavalier, rien pour un pion. Puis la case d\'arrivée, par exemple Cf3.':
+        'D\'abord la pièce en majuscule : erre pour le roi, dé pour la dame, té pour la tour, ef pour le fou, cé pour le cavalier, et rien pour un pion. Puis la case d\'arrivée, par exemple : cé, ef trois.',
+    'Écris ton coup sur la feuille de partie, par exemple Cf3, puis « Jouer ». Tu peux aussi le dire avec le micro.':
+        'Écris ton coup sur la feuille de partie, par exemple cé, ef trois, puis « Jouer ». Tu peux aussi le dire avec le micro.',
+    'Chaque pièce a une valeur : pion 1, cavalier 3, fou 3, tour 5, dame 9.':
+        'Chaque pièce a une valeur : pion un, cavalier trois, fou trois, tour cinq, dame neuf.',
+    'A square appears, for example e4: tap it on the board.': 'A square appears, for example E four: tap it on the board.',
+    'The letter gives the file, from a to h, and the number the rank, from 1 to 8.': 'The letter gives the file, from A to H, and the number the rank, from one to eight.',
+    'First the piece in capitals: K for the king, Q the queen, R the rook, B the bishop, N the knight, nothing for a pawn. Then the destination square, for example Nf3.':
+        'First the piece in capitals: K for the king, Q for the queen, R for the rook, B for the bishop, N for the knight, and nothing for a pawn. Then the destination square, for example: N, F three.',
+    'Write your move on the score sheet, for example Nf3, then “Play”. You can also say it with the microphone.':
+        'Write your move on the score sheet, for example N, F three, then “Play”. You can also say it with the microphone.',
+    'Each piece has a value: pawn 1, knight 3, bishop 3, rook 5, queen 9.': 'Each piece has a value: pawn one, knight three, bishop three, rook five, queen nine.',
+}
+
+
 def principal():
     lecon = (RACINE / 'aventure/lecon.js').read_text()
     aventure = (RACINE / 'js/aventure.js').read_text()
@@ -99,6 +121,9 @@ def principal():
     # les félicitations de la fin d'une épreuve (FELICITATIONS)
     feli = aventure[aventure.index('const FELICITATIONS'):]
     tuto += feli[:feli.index('  ];')]
+    # l'étape « mode défi » des mini-jeux (ETAPE_DEFI), et les tutoriels des mini-jeux hors de l'aventure (js/tutos.js)
+    tuto += '\n' + next(l for l in aventure.splitlines() if 'const ETAPE_DEFI' in l)
+    tuto += '\n' + (RACINE / 'js/tutos.js').read_text()
     # la visite guidée de l'accueil (js/profil.js, etapesAccueil)
     profil = (RACINE / 'js/profil.js').read_text()
     profil = profil[profil.index('function etapesAccueil('):]
@@ -119,7 +144,7 @@ def principal():
             n = normaliser(x)
             if n and n not in vus:
                 vus.add(n)
-                phrases.append({'cle': fnv(n), 'texte': n, 'dit': en_lettres(n) if not EN else n})
+                phrases.append({'cle': fnv(n), 'texte': n, 'dit': DITS.get(n) or (en_lettres(n) if not EN else n)})
     # « Comment ça s'appelle ? » : les mots (jeux/mots/termes.js), lus quand on touche « Écouter »
     import subprocess
     mots = json.loads(subprocess.run(['node', '-e', f"""global.window={{}};require('./jeux/mots/termes.js');

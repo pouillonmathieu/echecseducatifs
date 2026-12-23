@@ -260,10 +260,27 @@
 .carte-jeu[hidden] { display: none; }
 .voir-tous-jeux { display: block; margin: 14px auto 0; }
 .voir-tous-jeux[hidden] { display: none; }
-/* « Mon niveau », dans le menu du logo : 5 petits boutons, et « Revoir la présentation de Pom' » */
-/* (le titre au-dessus, puis les 5 boutons sur toute la largeur, puis le lien) */
-.panneau-site .ligne-reglage-bloc.reglage-profil { flex-direction: column; align-items: stretch; gap: 6px; padding-top: 8px; padding-bottom: 6px; }
-.segments-profil button { flex: 1; min-width: 0; padding-left: 2px; padding-right: 2px; }
-.segments-profil button small { white-space: nowrap; }
-.reglage-profil .revoir-visite { align-self: flex-start; font-size: 13px; }
-.voir-tous-jeux, .revoir-visite { border: none; background: none; padding: 4px 2px; color: var(--encre-douce); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+.voir-tous-jeux { border: none; background: none; padding: 4px 2px; color: var(--encre-douce); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+
+/* le niveau, l'XP et les pièces de l'aventure, et la boutique, à droite du titre (js/profil.js) */
+.accueil > .barre .titre { flex: 1 1 auto; min-width: 0; }
+.stats-accueil { flex: none; display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.stats-lien { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-radius: 14px; color: var(--encre); text-decoration: none; font-variant-numeric: tabular-nums; }
+.stats-lien:hover { background: var(--surface-2); }
+.stats-accueil .stat-niveau, .stats-accueil .stat-pieces { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.stats-accueil .xp-colonne { display: flex; flex-direction: column; gap: 3px; }
+.stats-accueil .stat-texte { font-size: 13px; color: var(--encre-douce); line-height: 1; }
+.stats-accueil .stat-texte b { color: var(--encre); font-size: 15px; }
+.stats-accueil .stat-pieces b { font-size: 16px; }
+.stats-accueil .ico-piece-or { width: 26px; height: 26px; }
+.bouton-boutique-accueil { display: block; padding: 2px; border-radius: 10px; transition: transform .15s; }
+.bouton-boutique-accueil:hover { transform: scale(1.08); }
+.bouton-boutique-accueil img { display: block; width: 40px; height: 40px; }
+@media (max-width: 560px) {
+  .accueil > .barre .titre { font-size: 30px; margin-left: 6px; }
+  .stats-lien { gap: 8px; padding: 4px 4px; }
+  .stats-accueil { gap: 2px; }
+  .stats-accueil .xp-barre { width: 38px; }
+  .bouton-boutique-accueil img { width: 34px; height: 34px; }
+}
+@media (max-width: 380px) { .accueil > .barre .titre { font-size: 26px; } }

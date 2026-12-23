@@ -325,29 +325,29 @@
   "dit": "Pas celle-là : elle est hors de portée. Essaie encore !"
  },
  {
-  "cle": "1d1c7aac",
-  "texte": "Touche ce bouton pour changer de pièce ou de niveau : plus il y a de pommes, plus c'est difficile. À toi !",
-  "dit": "Touche ce bouton pour changer de pièce ou de niveau : plus il y a de pommes, plus c'est difficile. À toi !"
+  "cle": "8fd15cb5",
+  "texte": "En haut, tu choisis la pièce et le niveau : plus il y a de pommes, plus c'est difficile.",
+  "dit": "En haut, tu choisis la pièce et le niveau : plus il y a de pommes, plus c'est difficile."
  },
  {
-  "cle": "7d09ba63",
-  "texte": "Touche ce bouton pour changer de pièce, d'obstacles ou de niveau. À toi !",
-  "dit": "Touche ce bouton pour changer de pièce, d'obstacles ou de niveau. À toi !"
+  "cle": "25786d3b",
+  "texte": "En haut, tu choisis la pièce, les obstacles et le niveau.",
+  "dit": "En haut, tu choisis la pièce, les obstacles et le niveau."
  },
  {
-  "cle": "cda94fbb",
-  "texte": "Touche ce bouton pour changer de langue ou de niveau. À toi !",
-  "dit": "Touche ce bouton pour changer de langue ou de niveau. À toi !"
+  "cle": "026f8d6c",
+  "texte": "En haut, tu choisis la langue et le niveau.",
+  "dit": "En haut, tu choisis la langue et le niveau."
  },
  {
-  "cle": "90314425",
-  "texte": "Touche ce bouton pour choisir ton équipe et le niveau du roi noir. À toi !",
-  "dit": "Touche ce bouton pour choisir ton équipe et le niveau du roi noir. À toi !"
+  "cle": "9f717dcc",
+  "texte": "En haut, tu choisis ton équipe et le niveau du roi noir.",
+  "dit": "En haut, tu choisis ton équipe et le niveau du roi noir."
  },
  {
-  "cle": "50198776",
-  "texte": "Touche ce bouton pour choisir ton camp, les tours ou les fous, et le niveau. À toi !",
-  "dit": "Touche ce bouton pour choisir ton camp, les tours ou les fous, et le niveau. À toi !"
+  "cle": "a326d9e7",
+  "texte": "En haut, tu choisis ton camp, les tours ou les fous, et le niveau.",
+  "dit": "En haut, tu choisis ton camp, les tours ou les fous, et le niveau."
  },
  {
   "cle": "d2c823d4",
@@ -600,14 +600,199 @@
   "dit": "Bravo ! C'est la note parfaite."
  },
  {
+  "cle": "5cbafc35",
+  "texte": "Assez d'entraînement ? Passe au mode défi pour gagner des points d'expérience ! À toi !",
+  "dit": "Assez d'entraînement ? Passe au mode défi pour gagner des points d'expérience ! À toi !"
+ },
+ {
+  "cle": "80ec41d1",
+  "texte": "Voici « Mat ou pas mat ? ». Regarde la position : le roi du camp qui doit jouer est-il échec et mat ?",
+  "dit": "Voici « Mat ou pas mat ? ». Regarde la position : le roi du camp qui doit jouer est-il échec et mat ?"
+ },
+ {
+  "cle": "0e3b79c4",
+  "texte": "Réponds avec ces boutons : « Échec et mat » ou « Pas mat ». Chaque réponse est expliquée.",
+  "dit": "Réponds avec ces boutons : « Échec et mat » ou « Pas mat ». Chaque réponse est expliquée."
+ },
+ {
+  "cle": "9b620483",
+  "texte": "En haut, tu peux ajouter une troisième réponse : le pat.",
+  "dit": "En haut, tu peux ajouter une troisième réponse : le pat."
+ },
+ {
+  "cle": "5f8e5519",
+  "texte": "Un champion vient de faire une gaffe : son adversaire peut faire échec et mat en un seul coup. Trouve ce coup !",
+  "dit": "Un champion vient de faire une gaffe : son adversaire peut faire échec et mat en un seul coup. Trouve ce coup !"
+ },
+ {
+  "cle": "82748444",
+  "texte": "Fais glisser la pièce, ou touche-la puis touche sa case.",
+  "dit": "Fais glisser la pièce, ou touche-la puis touche sa case."
+ },
+ {
+  "cle": "b946c60c",
+  "texte": "Ces boutons rejouent la gaffe et tournent l'échiquier.",
+  "dit": "Ces boutons rejouent la gaffe et tournent l'échiquier."
+ },
+ {
+  "cle": "6efed2f1",
+  "texte": "Bloqué ? « Indice » éclaire la pièce qui donne le mat.",
+  "dit": "Bloqué ? « Indice » éclaire la pièce qui donne le mat."
+ },
+ {
+  "cle": "c9736351",
+  "texte": "Une case s'affiche, par exemple e4 : touche-la sur l'échiquier.",
+  "dit": "Une case s'affiche, par exemple eux quatre : touche-la sur l'échiquier."
+ },
+ {
+  "cle": "b09c2499",
+  "texte": "La lettre donne la colonne, de a à h, et le chiffre la rangée, de 1 à 8.",
+  "dit": "La lettre donne la colonne, de ah à hache, et le chiffre la rangée, de un à huit."
+ },
+ {
+  "cle": "db342f88",
+  "texte": "En haut, tu choisis de quel côté tu regardes l'échiquier : celui des Blancs, des Noirs, ou au hasard.",
+  "dit": "En haut, tu choisis de quel côté tu regardes l'échiquier : celui des Blancs, des Noirs, ou au hasard."
+ },
+ {
+  "cle": "fe8c4c87",
+  "texte": "Le dernier coup se rejoue sur l'échiquier : écris-le, comme sur une feuille de partie.",
+  "dit": "Le dernier coup se rejoue sur l'échiquier : écris-le, comme sur une feuille de partie."
+ },
+ {
+  "cle": "7793db9d",
+  "texte": "D'abord la pièce en majuscule : R pour le roi, D la dame, T la tour, F le fou, C le cavalier, rien pour un pion. Puis la case d'arrivée, par exemple Cf3.",
+  "dit": "D'abord la pièce en majuscule : erre pour le roi, dé pour la dame, té pour la tour, ef pour le fou, cé pour le cavalier, et rien pour un pion. Puis la case d'arrivée, par exemple : cé, ef trois."
+ },
+ {
+  "cle": "66191de1",
+  "texte": "En haut, tu choisis le niveau : au niveau difficile, il y a aussi l'échec, le mat, le roque et la promotion.",
+  "dit": "En haut, tu choisis le niveau : au niveau difficile, il y a aussi l'échec, le mat, le roque et la promotion."
+ },
+ {
+  "cle": "a66424c9",
+  "texte": "Choisis un champion ou une championne : une de ses vraies parties va se jouer sur l'échiquier.",
+  "dit": "Choisis un champion ou une championne : une de ses vraies parties va se jouer sur l'échiquier."
+ },
+ {
+  "cle": "5aabf32d",
+  "texte": "Aux moments importants, la partie s'arrête : c'est toi qui joues à sa place. Au niveau facile, le coup est écrit ; au niveau difficile, il faut le trouver.",
+  "dit": "Aux moments importants, la partie s'arrête : c'est toi qui joues à sa place. Au niveau facile, le coup est écrit ; au niveau difficile, il faut le trouver."
+ },
+ {
+  "cle": "a40fdefc",
+  "texte": "Dans les réglages, derrière ce bouton, tu choisis la vitesse de la partie. À toi !",
+  "dit": "Dans les réglages, derrière ce bouton, tu choisis la vitesse de la partie. À toi !"
+ },
+ {
+  "cle": "5d592428",
+  "texte": "Voici la balance. Pose des pièces de chaque côté : elle penche du côté le plus lourd.",
+  "dit": "Voici la balance. Pose des pièces de chaque côté : elle penche du côté le plus lourd."
+ },
+ {
+  "cle": "df94d124",
+  "texte": "Chaque pièce a une valeur : pion 1, cavalier 3, fou 3, tour 5, dame 9.",
+  "dit": "Chaque pièce a une valeur : pion un, cavalier trois, fou trois, tour cinq, dame neuf."
+ },
+ {
+  "cle": "65778210",
+  "texte": "Équilibre-la : les deux côtés doivent valoir autant ! Touche une pièce sur un plateau pour l'enlever.",
+  "dit": "Équilibre-la : les deux côtés doivent valoir autant ! Touche une pièce sur un plateau pour l'enlever."
+ },
+ {
+  "cle": "f161a961",
+  "texte": "Le cheval de la reine : la dame poursuit le cavalier.",
+  "dit": "Le cheval de la reine : la dame poursuit le cavalier."
+ },
+ {
+  "cle": "640ec1c2",
+  "texte": "En haut, tu choisis ta pièce, la dame ou le cavalier, ou tu joues à deux, et le niveau.",
+  "dit": "En haut, tu choisis ta pièce, la dame ou le cavalier, ou tu joues à deux, et le niveau."
+ },
+ {
+  "cle": "7d92ae1b",
+  "texte": "Attention : le cavalier prend la dame si elle se pose sur une case qu'il attaque !",
+  "dit": "Attention : le cavalier prend la dame si elle se pose sur une case qu'il attaque !"
+ },
+ {
+  "cle": "d878fa3f",
+  "texte": "Les premiers coups d'une ouverture célèbre se jouent sur l'échiquier : reconnais-la !",
+  "dit": "Les premiers coups d'une ouverture célèbre se jouent sur l'échiquier : reconnais-la !"
+ },
+ {
+  "cle": "644ee370",
+  "texte": "Choisis parmi les quatre noms. Après ta réponse, tu découvres l'idée de l'ouverture.",
+  "dit": "Choisis parmi les quatre noms. Après ta réponse, tu découvres l'idée de l'ouverture."
+ },
+ {
+  "cle": "f14ae71a",
+  "texte": "En haut, tu choisis le niveau : facile, moyen ou expert.",
+  "dit": "En haut, tu choisis le niveau : facile, moyen ou expert."
+ },
+ {
+  "cle": "e05f7c1c",
+  "texte": "La mer rouge : fais traverser la mer à tes huit pions, sans te faire attraper par moi !",
+  "dit": "La mer rouge : fais traverser la mer à tes huit pions, sans te faire attraper par moi !"
+ },
+ {
+  "cle": "401366a2",
+  "texte": "À chaque tour, les pions me demandent s'ils peuvent traverser. Je réponds une couleur : seuls les pions de cette couleur peuvent avancer.",
+  "dit": "À chaque tour, les pions me demandent s'ils peuvent traverser. Je réponds une couleur : seuls les pions de cette couleur peuvent avancer."
+ },
+ {
+  "cle": "d220915f",
+  "texte": "Touche les pions qui avancent, puis « Finir le tour ».",
+  "dit": "Touche les pions qui avancent, puis « Finir le tour »."
+ },
+ {
+  "cle": "cdeb06ae",
+  "texte": "J'attrape un pion qui n'a pas la bonne couleur… sauf s'il est défendu par un pion juste derrière lui, en diagonale. Fais des chaînes de pions ! À toi !",
+  "dit": "J'attrape un pion qui n'a pas la bonne couleur… sauf s'il est défendu par un pion juste derrière lui, en diagonale. Fais des chaînes de pions ! À toi !"
+ },
+ {
+  "cle": "452d2ad1",
+  "texte": "À l'aveugle : une vraie partie contre l'ordinateur, sans voir l'échiquier ! Garde la position dans ta tête.",
+  "dit": "À l'aveugle : une vraie partie contre l'ordinateur, sans voir l'échiquier ! Garde la position dans ta tête."
+ },
+ {
+  "cle": "3357cec6",
+  "texte": "Écris ton coup sur la feuille de partie, par exemple Cf3, puis « Jouer ». Tu peux aussi le dire avec le micro.",
+  "dit": "Écris ton coup sur la feuille de partie, par exemple cé, ef trois, puis « Jouer ». Tu peux aussi le dire avec le micro."
+ },
+ {
+  "cle": "fd5d1c2d",
+  "texte": "Garde le doigt appuyé sur ce bouton pour voir l'échiquier un instant.",
+  "dit": "Garde le doigt appuyé sur ce bouton pour voir l'échiquier un instant."
+ },
+ {
+  "cle": "97ceba4f",
+  "texte": "En haut, tu choisis le niveau de l'ordinateur et ta couleur. À toi !",
+  "dit": "En haut, tu choisis le niveau de l'ordinateur et ta couleur. À toi !"
+ },
+ {
+  "cle": "7ff23a56",
+  "texte": "Dice chess : les échecs avec des dés ! Joue sur un vrai échiquier, et lance les dés ici pour savoir quelles pièces tu peux jouer.",
+  "dit": "Dice chess : les échecs avec des dés ! Joue sur un vrai échiquier, et lance les dés ici pour savoir quelles pièces tu peux jouer."
+ },
+ {
+  "cle": "ec9c5d81",
+  "texte": "Les règles illustrées t'expliquent tout, étape par étape.",
+  "dit": "Les règles illustrées t'expliquent tout, étape par étape."
+ },
+ {
+  "cle": "3e84d832",
+  "texte": "Dans les réglages, derrière ce bouton, tu choisis de jouer avec un ou trois dés. À toi !",
+  "dit": "Dans les réglages, derrière ce bouton, tu choisis de jouer avec un ou trois dés. À toi !"
+ },
+ {
   "cle": "77a375f2",
   "texte": "Bonjour, moi c'est Pom' ! Bienvenue dans Pom'chess. Je vais te montrer comment ça marche.",
   "dit": "Bonjour, moi c'est Pom' ! Bienvenue dans Pom'chess. Je vais te montrer comment ça marche."
  },
  {
-  "cle": "88eadae6",
-  "texte": "Quel est votre niveau aux échecs ?",
-  "dit": "Quel est votre niveau aux échecs ?"
+  "cle": "10b154cf",
+  "texte": "Quel est ton niveau aux échecs ?",
+  "dit": "Quel est ton niveau aux échecs ?"
  },
  {
   "cle": "995672d6",
@@ -625,9 +810,14 @@
   "dit": "Et voici les mini-jeux. Ceux qui brillent sont faits pour toi : je les ai mis en premier, et réglés à ton niveau."
  },
  {
-  "cle": "8831191f",
-  "texte": "Tu peux changer ton niveau à tout moment, ici, dans le menu. À toi de jouer !",
-  "dit": "Tu peux changer ton niveau à tout moment, ici, dans le menu. À toi de jouer !"
+  "cle": "2ce7f26e",
+  "texte": "Ici, ton niveau, tes points d'expérience et tes pièces. Tu les gagnes dans l'aventure et dans les défis des mini-jeux. Avec les pièces, achète des boosters dans la boutique !",
+  "dit": "Ici, ton niveau, tes points d'expérience et tes pièces. Tu les gagnes dans l'aventure et dans les défis des mini-jeux. Avec les pièces, achète des boosters dans la boutique !"
+ },
+ {
+  "cle": "15d10741",
+  "texte": "Tu peux changer ton niveau à tout moment dans la page de ton compte, depuis ce menu. À toi de jouer !",
+  "dit": "Tu peux changer ton niveau à tout moment dans la page de ton compte, depuis ce menu. À toi de jouer !"
  },
  {
   "cle": "a56f057d",

@@ -325,29 +325,29 @@
   "dit": "Not that one: it's out of reach. Try again!"
  },
  {
-  "cle": "a590d3e4",
-  "texte": "Tap this button to change the piece or the level: the more apples, the harder it is. Your turn!",
-  "dit": "Tap this button to change the piece or the level: the more apples, the harder it is. Your turn!"
+  "cle": "bb032fc2",
+  "texte": "At the top, you choose the piece and the level: the more apples, the harder it is.",
+  "dit": "At the top, you choose the piece and the level: the more apples, the harder it is."
  },
  {
-  "cle": "215e7df8",
-  "texte": "Tap this button to change the piece, the obstacles or the level. Your turn!",
-  "dit": "Tap this button to change the piece, the obstacles or the level. Your turn!"
+  "cle": "35b2ef4c",
+  "texte": "At the top, you choose the piece, the obstacles and the level.",
+  "dit": "At the top, you choose the piece, the obstacles and the level."
  },
  {
-  "cle": "c5cbd717",
-  "texte": "Tap this button to change the language or the level. Your turn!",
-  "dit": "Tap this button to change the language or the level. Your turn!"
+  "cle": "a40a7497",
+  "texte": "At the top, you choose the language and the level.",
+  "dit": "At the top, you choose the language and the level."
  },
  {
-  "cle": "9eacebcf",
-  "texte": "Tap this button to choose your team and the black king's level. Your turn!",
-  "dit": "Tap this button to choose your team and the black king's level. Your turn!"
+  "cle": "5bc3c56a",
+  "texte": "At the top, you choose your team and the black king's level.",
+  "dit": "At the top, you choose your team and the black king's level."
  },
  {
-  "cle": "1e2ac1a6",
-  "texte": "Tap this button to choose your side, rooks or bishops, and the level. Your turn!",
-  "dit": "Tap this button to choose your side, rooks or bishops, and the level. Your turn!"
+  "cle": "ba868df9",
+  "texte": "At the top, you choose your side, rooks or bishops, and the level.",
+  "dit": "At the top, you choose your side, rooks or bishops, and the level."
  },
  {
   "cle": "4fff0665",
@@ -595,6 +595,191 @@
   "dit": "Bravo! That's a perfect score."
  },
  {
+  "cle": "9064c569",
+  "texte": "Had enough practice? Switch to challenge mode to earn experience points! Your turn!",
+  "dit": "Had enough practice? Switch to challenge mode to earn experience points! Your turn!"
+ },
+ {
+  "cle": "bacdd026",
+  "texte": "This is “Mate or not mate?”. Look at the position: is the king of the side to move checkmated?",
+  "dit": "This is “Mate or not mate?”. Look at the position: is the king of the side to move checkmated?"
+ },
+ {
+  "cle": "3ff71b14",
+  "texte": "Answer with these buttons: “Checkmate” or “Not mate”. Every answer is explained.",
+  "dit": "Answer with these buttons: “Checkmate” or “Not mate”. Every answer is explained."
+ },
+ {
+  "cle": "6def7d6a",
+  "texte": "At the top, you can add a third answer: stalemate.",
+  "dit": "At the top, you can add a third answer: stalemate."
+ },
+ {
+  "cle": "96ced89e",
+  "texte": "A champion has just blundered: the opponent can checkmate in a single move. Find that move!",
+  "dit": "A champion has just blundered: the opponent can checkmate in a single move. Find that move!"
+ },
+ {
+  "cle": "725e3c0c",
+  "texte": "Drag the piece, or tap it and then its square.",
+  "dit": "Drag the piece, or tap it and then its square."
+ },
+ {
+  "cle": "51887790",
+  "texte": "These buttons replay the blunder and flip the board.",
+  "dit": "These buttons replay the blunder and flip the board."
+ },
+ {
+  "cle": "c8a4f073",
+  "texte": "Stuck? “Hint” lights up the piece that gives mate.",
+  "dit": "Stuck? “Hint” lights up the piece that gives mate."
+ },
+ {
+  "cle": "77522613",
+  "texte": "A square appears, for example e4: tap it on the board.",
+  "dit": "A square appears, for example E four: tap it on the board."
+ },
+ {
+  "cle": "ec52e619",
+  "texte": "The letter gives the file, from a to h, and the number the rank, from 1 to 8.",
+  "dit": "The letter gives the file, from A to H, and the number the rank, from one to eight."
+ },
+ {
+  "cle": "9393ce32",
+  "texte": "At the top, you choose which side you look from: White's, Black's, or random.",
+  "dit": "At the top, you choose which side you look from: White's, Black's, or random."
+ },
+ {
+  "cle": "1bda55bb",
+  "texte": "The last move is replayed on the board: write it down, like on a score sheet.",
+  "dit": "The last move is replayed on the board: write it down, like on a score sheet."
+ },
+ {
+  "cle": "75c78312",
+  "texte": "First the piece in capitals: K for the king, Q the queen, R the rook, B the bishop, N the knight, nothing for a pawn. Then the destination square, for example Nf3.",
+  "dit": "First the piece in capitals: K for the king, Q for the queen, R for the rook, B for the bishop, N for the knight, and nothing for a pawn. Then the destination square, for example: N, F three."
+ },
+ {
+  "cle": "b4e14c7f",
+  "texte": "At the top, you choose the level: at the hard level, there is also check, mate, castling and promotion.",
+  "dit": "At the top, you choose the level: at the hard level, there is also check, mate, castling and promotion."
+ },
+ {
+  "cle": "430340ee",
+  "texte": "Choose a champion: one of their real games will play on the board.",
+  "dit": "Choose a champion: one of their real games will play on the board."
+ },
+ {
+  "cle": "faf06be0",
+  "texte": "At the key moments, the game stops: you play instead of the champion. At the easy level, the move is written; at the hard level, you have to find it.",
+  "dit": "At the key moments, the game stops: you play instead of the champion. At the easy level, the move is written; at the hard level, you have to find it."
+ },
+ {
+  "cle": "5c95a545",
+  "texte": "In the settings, behind this button, you choose the speed of the game. Your turn!",
+  "dit": "In the settings, behind this button, you choose the speed of the game. Your turn!"
+ },
+ {
+  "cle": "79b35ced",
+  "texte": "Here are the scales. Put pieces on each side: they tip towards the heavier side.",
+  "dit": "Here are the scales. Put pieces on each side: they tip towards the heavier side."
+ },
+ {
+  "cle": "4557fa64",
+  "texte": "Each piece has a value: pawn 1, knight 3, bishop 3, rook 5, queen 9.",
+  "dit": "Each piece has a value: pawn one, knight three, bishop three, rook five, queen nine."
+ },
+ {
+  "cle": "cd05cc41",
+  "texte": "Balance them: both sides must be worth the same! Tap a piece on a pan to remove it.",
+  "dit": "Balance them: both sides must be worth the same! Tap a piece on a pan to remove it."
+ },
+ {
+  "cle": "05a64da5",
+  "texte": "The queen's horse: the queen chases the knight.",
+  "dit": "The queen's horse: the queen chases the knight."
+ },
+ {
+  "cle": "c1483efe",
+  "texte": "At the top, you choose your piece, the queen or the knight, or two players, and the level.",
+  "dit": "At the top, you choose your piece, the queen or the knight, or two players, and the level."
+ },
+ {
+  "cle": "2786e271",
+  "texte": "Careful: the knight takes the queen if she lands on a square it attacks!",
+  "dit": "Careful: the knight takes the queen if she lands on a square it attacks!"
+ },
+ {
+  "cle": "e926d201",
+  "texte": "The first moves of a famous opening are played on the board: recognise it!",
+  "dit": "The first moves of a famous opening are played on the board: recognise it!"
+ },
+ {
+  "cle": "3ddbd8ff",
+  "texte": "Choose one of the four names. After your answer, you discover the idea of the opening.",
+  "dit": "Choose one of the four names. After your answer, you discover the idea of the opening."
+ },
+ {
+  "cle": "67830b41",
+  "texte": "At the top, you choose the level: easy, medium or expert.",
+  "dit": "At the top, you choose the level: easy, medium or expert."
+ },
+ {
+  "cle": "2df11edc",
+  "texte": "The Red Sea: get your eight pawns across the sea without me catching them!",
+  "dit": "The Red Sea: get your eight pawns across the sea without me catching them!"
+ },
+ {
+  "cle": "8db8c6c6",
+  "texte": "Each turn, the pawns ask me if they can cross. I answer with a colour: only the pawns wearing that colour can move.",
+  "dit": "Each turn, the pawns ask me if they can cross. I answer with a colour: only the pawns wearing that colour can move."
+ },
+ {
+  "cle": "177f382d",
+  "texte": "Tap the pawns that move, then “End the turn”.",
+  "dit": "Tap the pawns that move, then “End the turn”."
+ },
+ {
+  "cle": "58d81dc1",
+  "texte": "I catch a pawn that isn't wearing the right colour… unless it is defended by a pawn just behind it, diagonally. Build pawn chains! Your turn!",
+  "dit": "I catch a pawn that isn't wearing the right colour… unless it is defended by a pawn just behind it, diagonally. Build pawn chains! Your turn!"
+ },
+ {
+  "cle": "398a37b3",
+  "texte": "Blindfold: a real game against the computer, without seeing the board! Keep the position in your head.",
+  "dit": "Blindfold: a real game against the computer, without seeing the board! Keep the position in your head."
+ },
+ {
+  "cle": "b609d550",
+  "texte": "Write your move on the score sheet, for example Nf3, then “Play”. You can also say it with the microphone.",
+  "dit": "Write your move on the score sheet, for example N, F three, then “Play”. You can also say it with the microphone."
+ },
+ {
+  "cle": "59a1afac",
+  "texte": "Hold your finger on this button to see the board for a moment.",
+  "dit": "Hold your finger on this button to see the board for a moment."
+ },
+ {
+  "cle": "8d14bc2f",
+  "texte": "At the top, you choose the computer's level and your colour. Your turn!",
+  "dit": "At the top, you choose the computer's level and your colour. Your turn!"
+ },
+ {
+  "cle": "800e1d4b",
+  "texte": "Dice chess: chess with dice! Play on a real board, and roll the dice here to find out which pieces you can play.",
+  "dit": "Dice chess: chess with dice! Play on a real board, and roll the dice here to find out which pieces you can play."
+ },
+ {
+  "cle": "a896b399",
+  "texte": "The illustrated rules explain everything, step by step.",
+  "dit": "The illustrated rules explain everything, step by step."
+ },
+ {
+  "cle": "25335f0e",
+  "texte": "In the settings, behind this button, you choose to play with one or three dice. Your turn!",
+  "dit": "In the settings, behind this button, you choose to play with one or three dice. Your turn!"
+ },
+ {
   "cle": "fbc3fbc2",
   "texte": "Hello, I'm Pom'! Welcome to Pom'chess. Let me show you around.",
   "dit": "Hello, I'm Pom'! Welcome to Pom'chess. Let me show you around."
@@ -620,9 +805,14 @@
   "dit": "And here are the mini-games. The glowing ones are made for you: I've put them first and set them to your level."
  },
  {
-  "cle": "875331ea",
-  "texte": "You can change your level at any time, here in the menu. Your turn to play!",
-  "dit": "You can change your level at any time, here in the menu. Your turn to play!"
+  "cle": "f7abed71",
+  "texte": "Here are your level, your experience points and your coins. You earn them in the adventure and in the mini-game challenges. With the coins, buy boosters in the shop!",
+  "dit": "Here are your level, your experience points and your coins. You earn them in the adventure and in the mini-game challenges. With the coins, buy boosters in the shop!"
+ },
+ {
+  "cle": "feeb4fd0",
+  "texte": "You can change your level at any time on your account page, from this menu. Your turn to play!",
+  "dit": "You can change your level at any time on your account page, from this menu. Your turn to play!"
  },
  {
   "cle": "6cb465e3",

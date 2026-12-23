@@ -544,8 +544,11 @@ Les jeux qui ont un logo dessiné (`jeux/<jeu>/logo.svg` : Crok'Pom', le labyrin
 l'accueil (même moteur et même voix que les tutoriels de l'aventure : `Aventure.visiter`, `js/aventure.js`) : il se
 présente, demande « Quel est votre niveau aux échecs ? » (5 réponses, de « Je découvre le jeu » à « Je suis un joueur
 confirmé (+ de 1400 elo) »), montre l'aventure (« commence ici », ou « pour réviser » à partir du 3e profil), les
-mini-jeux faits pour ce niveau, puis le menu. Le profil (`echecs.profil`, 1 à 5) se change dans le menu du logo
-(« Mon niveau », avec « Revoir la présentation de Pom' »). D'après le tableau validé par Mathieu (feuille « Jeux par
+mini-jeux faits pour ce niveau, la barre du niveau, de l'XP et des pièces, puis le menu. En haut de l'accueil, à droite du
+titre : le niveau et l'XP de l'aventure, les pièces (un lien vers la carte) et la boutique (`aventure/index.html#boutique`
+ouvre la boutique de la carte). Le profil (`echecs.profil`, 1 à 5) se change dans la page du compte (« Mon niveau aux
+échecs » : Je découvre, Débutant, 800+, 1100+, 1400+, sous le niveau et l'XP, au-dessus des succès ; avec « Revoir la
+présentation de Pom' », qui rouvre l'accueil avec `?visite`). D'après le tableau validé par Mathieu (feuille « Jeux par
 niveau de joueur », recopiée dans `JEUX`) :
 - les jeux faits pour ce niveau ont un halo doré et l'étiquette « Pour toi », et passent juste après l'aventure ;
 - les jeux « non disponibles » pour ce niveau sont cachés (« Afficher tous les jeux » les montre, `echecs.accueil.tout`) ;
@@ -597,10 +600,17 @@ fenêtre de fin d'épreuve dans les jeux).
   du beurre » : rien n'est compté (`Aventure.terminer` ne fait rien), et l'épreuve repart de zéro à la fin (la page se
   recharge). On revient aux étapes déjà vues avec « ‹ » ou les points. Les jeux vus sont dans `tutos` (progression ;
   `tours-fous` : la première fois qu'on joue les fous, un mini-tutoriel de 2 étapes). Dans l'aventure, le bouton « ? »
-  d'un jeu relance ce tutoriel (et non l'aide du mini-jeu). Ces cinq jeux ont aussi leur tutoriel hors de l'aventure,
-  la première fois qu'on les ouvre en mini-jeu (clé `libre-<jeu>` dans `tutos`) : les mêmes étapes, sans celle des
-  parties de l'épreuve, et une dernière qui montre le bouton des réglages (« Touche ce bouton pour changer de pièce ou de
-  niveau… »). Les autres fois, au début du jeu, Pom' dit le but dans une
+  d'un jeu relance ce tutoriel (et non l'aide du mini-jeu). **Tous les mini-jeux** ont aussi leur tutoriel de Pom' hors
+  de l'aventure, la première fois qu'on les ouvre (clé `libre-<jeu>` dans `tutos`), et le bouton « ? » le relance (l'aide
+  en fenêtre de `js/aide.js` ne sert plus que pour un jeu sans tutoriel) : pour les cinq jeux de l'aventure, les mêmes
+  étapes sans celle des parties de l'épreuve ; pour les onze autres, `js/tutos.js`. Pom' montre les sélecteurs du
+  niveau là où ils sont, en haut de l'écran (« En haut, tu choisis la pièce et le niveau… »), et le bouton des réglages
+  seulement pour ce qui est dedans (vitesse de « Joue le coup », nombre de dés). Un jeu qui a des défis finit sur le
+  bouton « Défis » (« Assez d'entraînement ? Passe au mode défi pour gagner des points d'expérience ! »). Si une fenêtre
+  du jeu s'ouvre pendant le tutoriel (la partie jouée « pour du beurre » est finie), le tutoriel s'arrête pour ne pas la
+  cacher. **Les défis rapportent de l'XP**, ajoutée à celle de l'aventure : à la fin d'un défi (ou d'une partie de « La
+  mer rouge » et de « À l'aveugle » : `Pom.resultat`), 10 XP plus 10 par étoile, avec une bulle « +30 XP » (et
+  « Niveau 3 ! ») ; `Aventure.gagnerXp`. Les autres fois, au début du jeu, Pom' dit le but dans une
   bulle au-dessus de l'échiquier (« Croque toutes les pommes ! », « Ramène la tour à sa maison. »… : `phraseDebut` ;
   « Capture le roi » au niveau difficile : « Cette fois, ça se complique : le roi noir joue toujours les meilleurs
   coups ! »). La bulle du tutoriel se place sous la zone montrée, sinon au-dessus, sinon contre le bord de l'écran
@@ -837,7 +847,8 @@ outils/mats-en-un.py  choisit les vraies gaffes et génère jeux/mat1/problemes.
 js/revoir.js          revoir les coups (⏮ ◀ ▶ ⏭, flèches du clavier, lecture automatique)
 js/glisser.js         glisser-déposer une pièce sur l'échiquier
 js/aide.js            l'aide des jeux : le bouton « ? » et le tutoriel de chaque jeu, en étapes (français et anglais)
-js/profil.js          le profil du joueur sur l'accueil : visite guidée de Pom', jeux mis en avant, niveaux par défaut
+js/profil.js          le profil du joueur : visite guidée de l'accueil, jeux mis en avant, niveaux par défaut, page du compte
+js/tutos.js           les tutoriels de Pom' des onze mini-jeux qui ne sont pas dans l'aventure
 js/pom.js             Pom', le coach : sa place dans la page et ses réactions (charge js/pom-moteur.js)
 js/pom-moteur.js      le dessin de Pom' et ses animations (fabriqué par outils/pom/construire.py, ne pas modifier)
 outils/pom/           l'atelier des animations de Pom' et ses outils (voir son LISEZMOI)
