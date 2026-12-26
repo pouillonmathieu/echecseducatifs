@@ -822,5 +822,20 @@
   "Chargement…": "Loading…",
   "Créé par Mathieu Pouillon · Badges dessinés pour Pom'chess ·": "Made by Mathieu Pouillon · Badges drawn for Pom'chess ·",
   "Données personnelles": "Personal data"
+ },
+ "aventure/boutique.html": {
+  "La boutique · Pom'chess": "The shop · Pom'chess",
+  "Retour": "Back",
+  "La boutique": "The shop",
+  "Tu as": "You have",
+  "pièces": "coins",
+  "Gagne des pièces dans l'aventure et dans les trésors, puis dépense-les ici.": "Earn coins in the adventure and from treasures, then spend them here.",
+  "Les boosters": "Boosters",
+  "Un booster multiplie l'expérience (XP) gagnée pendant quelques épreuves réussies. Un seul à la fois !": "A booster multiplies the experience (XP) you earn for a few passed challenges. One at a time!",
+  "Les chapeaux de Pom'": "Pom's hats",
+  "Bientôt : des chapeaux et des accessoires pour habiller Pom'.": "Coming soon: hats and accessories to dress Pom' up.",
+  "Crédits": "Credits",
+  "Créé par Mathieu Pouillon · Pièce, booster et boutique dessinés pour Pom'chess ·": "Made by Mathieu Pouillon · Coin, booster and shop drawn for Pom'chess ·",
+  "Données personnelles": "Personal data"
  }
 }

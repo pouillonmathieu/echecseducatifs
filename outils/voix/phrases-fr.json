@@ -475,14 +475,9 @@
   "dit": "Tours contre fous ! Tu joues les fous : prends deux tours avant qu'elles prennent trois de tes fous."
  },
  {
-  "cle": "f62cdd34",
-  "texte": "Touche une de tes pièces : ses cases s'allument. Puis touche la case où la jouer. Regarde.",
-  "dit": "Touche une de tes pièces : ses cases s'allument. Puis touche la case où la jouer. Regarde."
- },
- {
-  "cle": "96c677c6",
-  "texte": "Attention : une pièce sur une case rouge peut être prise. Garde tes pièces ensemble, pour qu'elles se protègent !",
-  "dit": "Attention : une pièce sur une case rouge peut être prise. Garde tes pièces ensemble, pour qu'elles se protègent !"
+  "cle": "82cc3376",
+  "texte": "Avant de bouger une pièce, assure-toi qu'elle ne va pas se faire capturer !",
+  "dit": "Avant de bouger une pièce, assure-toi qu'elle ne va pas se faire capturer !"
  },
  {
   "cle": "52233b0e",

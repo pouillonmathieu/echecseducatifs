@@ -2,7 +2,7 @@
    s'appelle ? », de « Capture le roi » et de « Tours contre fous » sont dans js/aventure.js, tutoriel). Même moteur :
    la visite guidée de js/aventure.js (Aventure.visiter), lue à voix haute (js/parole.js). Le tutoriel s'ouvre la
    première fois qu'on ouvre le jeu ; le bouton « ? » le relance. Chaque étape : { cible (sélecteur CSS ; plusieurs
-   éléments : la zone les entoure tous), texte }. Les sélecteurs des niveaux sont en haut de l'écran : Pom' les montre
+   éléments : la zone les entoure tous), texte, et pointeur si le doigt doit montrer autre chose que la cible }. Les sélecteurs des niveaux sont en haut de l'écran : Pom' les montre
    eux ; le bouton des réglages, seulement pour ce qui est vraiment dedans. Un jeu qui a des défis finit sur le bouton
    « Défis » (Aventure.ETAPE_DEFI : ils rapportent de l'XP).
    Tous les textes sont enregistrés avec la voix de Pom' : outils/voix/phrases.py lit ce fichier. */
@@ -26,7 +26,7 @@
       ...defi(),
     ],
     cases: () => [
-      { cible: '#consigne, #cadre', texte: t('Une case s\'affiche, par exemple e4 : touche-la sur l\'échiquier.', 'A square appears, for example e4: tap it on the board.') },
+      { cible: '#consigne, #cadre', pointeur: () => { const c = window.Cases && window.Cases.etat().cible; return c ? document.querySelector(`#cadre [data-case="${c}"]`) : null; }, texte: t('Une case s\'affiche, par exemple e4 : touche-la sur l\'échiquier.', 'A square appears, for example e4: tap it on the board.') },
       { cible: '#cadre', texte: t('La lettre donne la colonne, de a à h, et le chiffre la rangée, de 1 à 8.', 'The letter gives the file, from a to h, and the number the rank, from 1 to 8.') },
       { cible: '#reg-orientation', texte: t('En haut, tu choisis de quel côté tu regardes l\'échiquier : celui des Blancs, des Noirs, ou au hasard.', 'At the top, you choose which side you look from: White\'s, Black\'s, or random.') },
       ...defi(),

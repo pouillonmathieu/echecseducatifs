@@ -154,11 +154,11 @@
     const e = A.lire(), n = A.niveau(e.xp), bas = A.seuil(n), haut = A.seuil(n + 1);
     const d = document.createElement('div');
     d.className = 'stats-accueil';
-    d.innerHTML = `<a class="stats-lien" href="aventure/index.html" title="${t(`Niveau ${n} : ${e.xp} XP (niveau ${n + 1} à ${haut} XP). Tes pièces, pour la boutique.`, `Level ${n}: ${e.xp} XP (level ${n + 1} at ${haut} XP). Your coins, for the shop.`)}">
+    d.innerHTML = `<a class="stats-lien" href="compte/index.html" title="${t(`Niveau ${n} : ${e.xp} XP (niveau ${n + 1} à ${haut} XP), et tes pièces : ton compte`, `Level ${n}: ${e.xp} XP (level ${n + 1} at ${haut} XP), and your coins: your account`)}">
         <span class="stat-niveau"><span class="niveau-rond">${n}</span><span class="xp-colonne"><span class="stat-texte"><b>${e.xp}</b> XP</span><span class="xp-barre" aria-hidden="true"><span style="width:${Math.round(100 * (e.xp - bas) / (haut - bas))}%"></span></span></span></span>
         <span class="stat-pieces">${A.ICONE_PIECE}<b>${e.pieces}</b><span class="cache-visuel">${t('pièces', 'coins')}</span></span>
       </a>
-      <a class="bouton-boutique-accueil" href="aventure/index.html#boutique" aria-label="${t('La boutique', 'The shop')}" title="${t('La boutique', 'The shop')}"><img src="${A.RACINE}aventure/boutique.webp" alt="" width="128" height="128" draggable="false"></a>`;
+      <a class="bouton-boutique-accueil" href="aventure/boutique.html" aria-label="${t('La boutique', 'The shop')}" title="${t('La boutique', 'The shop')}"><img src="${A.RACINE}aventure/boutique.webp" alt="" width="128" height="128" draggable="false"></a>`;
     barre.appendChild(d);
   }
 

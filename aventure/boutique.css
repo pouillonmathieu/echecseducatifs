@@ -1,0 +1,108 @@
+/* La boutique (aventure/boutique.html, boutique.js) */
+.ecran-boutique { max-width: 720px; margin: 0 auto; gap: 18px; }
+.ecran-boutique h2 { margin: 0; font-size: 22px; }
+.ico-piece-or { width: 22px; height: 22px; vertical-align: middle; }
+.ico-booster { width: 30px; height: 30px; }
+
+.vitrine {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--or) 22%, var(--surface)), var(--surface));
+  box-shadow: 0 2px 0 var(--ligne);
+}
+.vitrine-image { flex: none; width: 96px; height: 96px; }
+.vitrine-texte { display: flex; flex-direction: column; gap: 4px; }
+.vitrine-solde { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; }
+.vitrine-solde b { font-family: 'Grandstander', var(--police); font-size: 34px; line-height: 1; }
+.vitrine-solde .ico-piece-or { width: 34px; height: 34px; }
+.vitrine-intro { margin: 0; color: var(--encre-douce); line-height: 1.4; }
+
+.rayon-boosters { display: flex; flex-direction: column; gap: 10px; }
+.rayon-intro { margin: 0; color: var(--encre-douce); line-height: 1.4; }
+.boutique-actif {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--or) 18%, transparent);
+  font-weight: 600;
+}
+.etageres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.etagere {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 2px solid var(--ligne);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.etagere-tete { display: flex; align-items: center; gap: 8px; }
+.etagere-tete .ico-booster { flex: none; width: 46px; height: 46px; }
+.etagere-tete h3 { margin: 0; font-size: 16px; }
+.etagere-tete p { margin: 0; font-size: 20px; font-weight: 700; color: color-mix(in srgb, var(--or) 55%, var(--encre)); }
+.offres { display: flex; flex-direction: column; gap: 8px; }
+.offre {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 9px 12px;
+  border: 2px solid var(--ligne);
+  border-radius: 14px;
+  background: var(--fond, #fff);
+  color: var(--encre);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .12s, border-color .12s;
+}
+.offre:hover:not(:disabled) { border-color: var(--or); transform: translateY(-1px); }
+.offre:active:not(:disabled) { transform: scale(.97); }
+.offre:disabled { opacity: .5; cursor: default; }
+.offre-n { font-size: 14px; }
+.offre-prix { display: inline-flex; align-items: center; gap: 4px; font-size: 18px; font-weight: 700; }
+.offre-prix .ico-piece-or { width: 20px; height: 20px; }
+.offre-manque { grid-column: 1 / -1; font-size: 12px; color: var(--encre-douce); }
+
+.bientot { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 2px dashed var(--ligne); border-radius: 18px; }
+.bientot svg { flex: none; width: 42px; height: 42px; fill: none; stroke: var(--encre-douce); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bientot p { display: flex; flex-direction: column; margin: 0; }
+.bientot span { font-size: 14px; color: var(--encre-douce); }
+
+.achat-fait {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: var(--encre);
+  color: #fff;
+  font-weight: 600;
+  opacity: 0;
+  transform: translate(-50%, 20px);
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+}
+.achat-fait.visible { animation: achat-fait 3.2s ease forwards; }
+@keyframes achat-fait { 0% { opacity: 0; transform: translate(-50%, 20px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
+
+@media (max-width: 640px) {
+  .etageres { grid-template-columns: 1fr; }
+  .offres { flex-direction: row; }
+  .offre { flex: 1; grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 8px 4px; }
+  .vitrine { padding: 14px 16px; gap: 14px; }
+  .vitrine-image { width: 72px; height: 72px; }
+}

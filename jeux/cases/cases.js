@@ -376,6 +376,7 @@
 
   // ---------- Démarrage : mode libre, côté blancs par défaut ----------
   TP.injecterSprite();
+  window.Cases = { etat: () => jeu }; // (le tutoriel de Pom' montre la case à trouver : js/tutos.js)
   window.Echecs.injecterSprite();
   lancerLibre();
 })();

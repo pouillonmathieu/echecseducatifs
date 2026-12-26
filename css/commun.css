@@ -472,7 +472,7 @@ html.jeu-verrouille body > main { filter: blur(6px); pointer-events: none; user-
 .credits .lien-signaler a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- Les visites guidées de Pom' (js/aventure.js, visiter) : tutoriels des jeux et de l'accueil ---------- */
-.visite { position: fixed; inset: 0; z-index: 80; pointer-events: none; } /* le jeu reste jouable dessous */
+.visite { position: fixed; inset: 0; z-index: 80; } /* il prend les touchers : on ne joue pas pendant le tutoriel (la bulle seule répond) */
 .visite-bulle { pointer-events: auto; }
 .visite-trou {
   position: fixed;
@@ -585,19 +585,21 @@ html.parole-en-cours .visite-ecouter { background: var(--accent); color: var(--s
 .xp-barre span { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--accent); transition: width .6s; }
 .ico-piece-or { width: 24px; height: 24px; object-fit: contain; vertical-align: middle; }
 
-/* le doigt des visites guidées : il montre l'action à faire (js/aventure.js, pointeur d'une étape), en tapotant */
+/* le doigt des visites guidées : la main de Pom' (son gant, index levé : outils/pom/gants16.json, « index-leve »),
+   qui montre l'action à faire (js/aventure.js, pointeur d'une étape), en tapotant */
 .visite-doigt {
   position: fixed;
   z-index: 1;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 63px;
+  background: url(main-pom.svg) center / contain no-repeat;
   pointer-events: none;
+  transform-origin: 37% 0;
   transition: left .35s, top .35s;
   animation: visite-tape 1.3s ease-in-out infinite;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .35));
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .3));
 }
 .visite-doigt[hidden] { display: none; }
-.visite-doigt svg { display: block; width: 100%; height: 100%; fill: #FFF6E8; stroke: #2A2E38; stroke-width: 2.4; stroke-linejoin: round; }
-@keyframes visite-tape { 0%, 100% { transform: translate(0, 0) scale(1); } 45% { transform: translate(-2px, -9px) scale(1.04); } 60% { transform: translate(0, 0) scale(.94); } }
+@keyframes visite-tape { 0%, 100% { transform: translateY(12px); } 45%, 55% { transform: translateY(0) scale(.94); } }
 @media (prefers-reduced-motion: reduce) { .visite-doigt { animation: none; } }
 .visite-texte .sans-voix { display: block; margin-top: 6px; color: var(--encre-douce); font-size: .88em; }

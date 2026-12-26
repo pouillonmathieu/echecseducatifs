@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Généré par outils/anglais/generer.py depuis aventure/boutique.html : ne pas modifier à la main. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Mathieu Pouillon">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The shop · Pom'chess</title>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500..900&family=Mali:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../css/commun.css?v=202612262337">
+<link rel="stylesheet" href="../../aventure/boutique.css?v=202612262337">
+<script src="../../js/commun.js?v=202612262337"></script>
+<script src="../../js/compte.js?v=202612262337"></script>
+</head>
+<body>
+<main class="ecran ecran-boutique">
+  <header class="barre">
+    <a class="bouton-icone" id="btn-retour" href="index.html" aria-label="Back" title="Back" data-hors-artifact>
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <h1 class="titre">The shop</h1>
+  </header>
+
+  <section class="vitrine">
+    <img class="vitrine-image" src="../../aventure/boutique.webp?v=138a010d" alt="" width="128" height="128" draggable="false">
+    <div class="vitrine-texte">
+      <p class="vitrine-solde"><span>You have</span> <img class="ico-piece-or" src="../../aventure/piece.webp?v=2dc60392" alt="" aria-hidden="true" draggable="false"> <b id="solde">0</b> <span>coins</span></p>
+      <p class="vitrine-intro">Earn coins in the adventure and from treasures, then spend them here.</p>
+    </div>
+  </section>
+
+  <section class="rayon-boosters" aria-labelledby="titre-boosters">
+    <h2 id="titre-boosters">Boosters</h2>
+    <p class="rayon-intro">A booster multiplies the experience (XP) you earn for a few passed challenges. One at a time!</p>
+    <p class="boutique-actif" id="boutique-actif" hidden></p>
+    <div class="etageres" id="etageres"></div>
+  </section>
+
+  <section class="bientot">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34h32l-3-6H11Z"/><path d="M14 28c0-9 4-16 10-16s10 7 10 16"/><path d="M20 20h8"/></svg>
+    <p><b>Pom's hats</b><span>Coming soon: hats and accessories to dress Pom' up.</span></p>
+  </section>
+
+  <p class="achat-fait" id="achat-fait" role="status" aria-live="polite"></p>
+
+  <footer class="signature">
+    <details class="credits">
+      <summary>Credits</summary>
+      <div class="credits-contenu">Made by Mathieu Pouillon · Coin, booster and shop drawn for Pom'chess · <a href="../confidentialite.html">Personal data</a></div>
+    </details>
+  </footer>
+</main>
+<script src="../../js/pieces.js?v=202612262337"></script>
+<script src="../../js/ui.js?v=202612262337"></script>
+<script src="../../js/sons.js?v=202612262337"></script>
+<script src="../../js/aventure.js?v=202612262337"></script>
+<script src="../../aventure/boutique.js?v=202612262337"></script>
+</body>
+</html>

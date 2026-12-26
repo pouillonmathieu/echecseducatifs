@@ -470,14 +470,9 @@
   "dit": "Rooks vs bishops! You play the bishops: take 2 rooks before they take 3 of your bishops."
  },
  {
-  "cle": "8d604c58",
-  "texte": "Tap one of your pieces: its squares light up. Then tap the square to play it to. Watch.",
-  "dit": "Tap one of your pieces: its squares light up. Then tap the square to play it to. Watch."
- },
- {
-  "cle": "080f72f6",
-  "texte": "Careful: a piece on a red square can be taken. Keep your pieces together so they protect each other!",
-  "dit": "Careful: a piece on a red square can be taken. Keep your pieces together so they protect each other!"
+  "cle": "f6eb2a2d",
+  "texte": "Before you move a piece, make sure it won't get captured!",
+  "dit": "Before you move a piece, make sure it won't get captured!"
  },
  {
   "cle": "54cf1f10",

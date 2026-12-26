@@ -545,8 +545,8 @@ l'accueil (même moteur et même voix que les tutoriels de l'aventure : `Aventur
 présente, demande « Quel est votre niveau aux échecs ? » (5 réponses, de « Je découvre le jeu » à « Je suis un joueur
 confirmé (+ de 1400 elo) »), montre l'aventure (« commence ici », ou « pour réviser » à partir du 3e profil), les
 mini-jeux faits pour ce niveau, la barre du niveau, de l'XP et des pièces, puis le menu. En haut de l'accueil, à droite du
-titre : le niveau et l'XP de l'aventure, les pièces (un lien vers la carte) et la boutique (`aventure/index.html#boutique`
-ouvre la boutique de la carte). Le profil (`echecs.profil`, 1 à 5) se change dans la page du compte (« Mon niveau aux
+titre : le niveau et l'XP de l'aventure, les pièces (un lien vers la page du compte) et la boutique (sa page :
+`aventure/boutique.html`). Le profil (`echecs.profil`, 1 à 5) se change dans la page du compte (« Mon niveau aux
 échecs » : Je découvre, Débutant, 800+, 1100+, 1400+, sous le niveau et l'XP, au-dessus des succès ; avec « Revoir la
 présentation de Pom' », qui rouvre l'accueil avec `?visite`). D'après le tableau validé par Mathieu (feuille « Jeux par
 niveau de joueur », recopiée dans `JEUX`) :
@@ -596,9 +596,14 @@ fenêtre de fin d'épreuve dans les jeux).
 - **Les tutoriels** : la première fois qu'un jeu apparaît dans l'aventure (Crok'Pom', le labyrinthe, Comment ça
   s'appelle, Capture le roi, Tours contre fous), Pom' le présente en 4 étapes : la zone dont il parle est mise en
   lumière, le texte est lu à voix haute, et il fait une démonstration sur le vrai plateau (il joue un coup, touche
-  une pièce, écoute le mot, tape une lettre) ; « Passer » arrête. Pendant le tutoriel, le plateau reste jouable « pour
-  du beurre » : rien n'est compté (`Aventure.terminer` ne fait rien), et l'épreuve repart de zéro à la fin (la page se
-  recharge). On revient aux étapes déjà vues avec « ‹ » ou les points. Les jeux vus sont dans `tutos` (progression ;
+  une pièce, écoute le mot, tape une lettre) ; « Passer » arrête. La main de Pom' (son gant, index levé :
+  `css/main-pom.svg`, décalqué de `outils/pom/gants16.json`) tapote sur l'action à faire, à chaque étape : la cible, ou
+  une case précise (ta pièce, la maison, le roi noir, la case à trouver, la touche de la lettre), et pendant une
+  démonstration, ce que Pom' touche. Une démonstration attend la fin de la phrase de Pom', et ne se rejoue pas en
+  revenant à son étape. Pendant le tutoriel, le jeu ne se joue pas (le voile prend les touchers, seule la bulle
+  répond : une partie ne peut plus se finir derrière lui) ; après une démonstration, l'épreuve repart de zéro (la page
+  se recharge). Une étape peut n'apparaître que sur ordinateur (`si`), et un texte être affiché sans être lu
+  (`<span class="sans-voix">`). On revient aux étapes déjà vues avec « ‹ » ou les points. Les jeux vus sont dans `tutos` (progression ;
   `tours-fous` : la première fois qu'on joue les fous, un mini-tutoriel de 2 étapes). Dans l'aventure, le bouton « ? »
   d'un jeu relance ce tutoriel (et non l'aide du mini-jeu). **Tous les mini-jeux** ont aussi leur tutoriel de Pom' hors
   de l'aventure, la première fois qu'on les ouvre (clé `libre-<jeu>` dans `tutos`), et le bouton « ? » le relance (l'aide
@@ -607,8 +612,7 @@ fenêtre de fin d'épreuve dans les jeux).
   niveau là où ils sont, en haut de l'écran (« En haut, tu choisis la pièce et le niveau… »), et le bouton des réglages
   seulement pour ce qui est dedans (vitesse de « Joue le coup », nombre de dés). Un jeu qui a des défis finit sur le
   bouton « Défis » (« Assez d'entraînement ? Passe au mode défi pour gagner des points d'expérience ! »). Si une fenêtre
-  du jeu s'ouvre pendant le tutoriel (la partie jouée « pour du beurre » est finie), le tutoriel s'arrête pour ne pas la
-  cacher. **Les défis rapportent de l'XP**, ajoutée à celle de l'aventure : à la fin d'un défi (ou d'une partie de « La
+  du jeu s'ouvre quand même pendant le tutoriel, le tutoriel s'arrête pour ne pas la cacher. **Les défis rapportent de l'XP**, ajoutée à celle de l'aventure : à la fin d'un défi (ou d'une partie de « La
   mer rouge » et de « À l'aveugle » : `Pom.resultat`), 10 XP plus 10 par étoile, avec une bulle « +30 XP » (et
   « Niveau 3 ! ») ; `Aventure.gagnerXp`. Les autres fois, au début du jeu, Pom' dit le but dans une
   bulle au-dessus de l'échiquier (« Croque toutes les pommes ! », « Ramène la tour à sa maison. »… : `phraseDebut` ;
@@ -645,8 +649,10 @@ fenêtre de fin d'épreuve dans les jeux).
   par étoile. Le niveau suit la même règle que les jeux (niveau 2 à 40 XP, 3 à 160, 4 à 360…). Les coffres
   (ouverts quand on les a atteints) donnent des pièces OU un booster : 20 à 35 pièces, ou parfois (sans booster en
   cours) un booster ×1,5 pour 2 épreuves ou ×2 pour 1 ; le grand coffre de fin de chapitre : un booster ×2,5 pour 3
-  épreuves (ou 100 pièces si on en a déjà un) et le badge du chapitre. La boutique vend les boosters ×1,5, ×2 et ×2,5 pour 1, 2 ou 3 épreuves (de 15 à 85
-  pièces), un seul à la fois ; un booster multiplie l'XP des épreuves réussies. Les chapeaux de Pom' sont annoncés
+  épreuves (ou 100 pièces si on en a déjà un) et le badge du chapitre. La boutique (sa page : `aventure/boutique.html`, `boutique.js`, `boutique.css` ; la flèche
+  ramène à la page d'où l'on vient, l'accueil ou la carte ; l'ancien lien `aventure/index.html#boutique` y mène) vend les
+  boosters ×1,5 (« le petit booster »), ×2 et ×2,5 (« le super booster ») pour 1, 2 ou 3 épreuves (de 15 à 85
+  pièces ; « encore 8 » sous une offre trop chère), un seul à la fois ; un booster multiplie l'XP des épreuves réussies. Les chapeaux de Pom' sont annoncés
   (à faire avec l'atelier des animations de Pom').
 - **La carte** : les chapitres l'un sous l'autre, leur bandeau reste en haut de l'écran ; le chemin serpente (courbe
   pointillée, en couleur jusqu'où on est arrivé). Pom' (le vrai, `js/pom.js` le prend comme sur l'accueil) se tient à
@@ -656,8 +662,8 @@ fenêtre de fin d'épreuve dans les jeux).
   sans texte : « +25 » ou « XP × 1,5 »). La pièce (une pomme sur une pièce d'or) et le booster (un éclair) sont des
   dessins de Mathieu : `aventure/piece.webp` et `aventure/booster.webp` (détourés ; sources dans
   `outils/logos/sources/aventure-piece.webp` et `aventure-booster.png`). La boutique de Mathieu (store jaune, mur rouge : `aventure/boutique.webp`,
-  128 × 128, détourée et recadrée ; source `outils/logos/sources/boutique.png`) ouvre la boutique depuis la barre du
-  haut et accompagne son titre. Les coffres sont les dessins de Mathieu (`aventure/coffre-*.webp` : fermé,
+  128 × 128, détourée et recadrée ; source `outils/logos/sources/boutique.png`) mène à la page de la boutique depuis la
+  barre du haut, et orne sa vitrine. Les coffres sont les dessins de Mathieu (`aventure/coffre-*.webp` : fermé,
   entrouvert, ouvert avec le trésor, ouvert et vide ; détourés et alignés sur le socle ; sources dans
   `outils/logos/sources/coffres/`). À l'ouverture, le coffre fermé tremble, s'entrouvre puis s'ouvre en grand sur le
   trésor, avec une aura dorée qui tourne, des étincelles et un son de « grâce » (`Sons.grace` : un petit chœur
@@ -824,7 +830,7 @@ logo.webp             le logo de Pom'chess (Pom' et son chapeau, détouré de l'
 favicon.ico           l'icône de l'onglet (le même Pom', 16 à 64 px, avec un fin contour blanc pour les barres d'onglets sombres)
 apple-touch-icon.png  l'icône sur l'écran d'accueil d'un iPhone ou d'un iPad (180 px, opaque, comme celle de l'application)
 jeux/index.html       renvoie vers l'accueil (l'ancienne page des mini-jeux)
-aventure/             l'aventure : la carte (index.html, carte.js), les leçons (lecon.html, lecon.js), badges/
+aventure/             l'aventure : la carte (index.html, carte.js), la boutique (boutique.html, boutique.js), les leçons (lecon.html, lecon.js), badges/
 js/aventure.js        l'aventure : le chemin, la progression, les récompenses, la fin d'une épreuve dans un jeu
 css/commun.css        couleurs (thèmes clair et sombre), typographie, boutons, réglages
 css/jeux.css          composants partagés des jeux : défis, progression, résultats, confettis

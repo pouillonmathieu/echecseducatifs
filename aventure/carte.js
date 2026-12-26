@@ -741,42 +741,11 @@
     setTimeout(() => s.remove(), 1800);
   }
 
-  // ---------- La boutique ----------
-  const boutique = $('boutique');
-  function majBoutique() {
-    const e = A.lire();
-    $('solde').textContent = e.pieces;
-    const actif = $('boutique-actif');
-    actif.hidden = !e.booster;
-    if (e.booster) actif.textContent = t(`Ton booster ${fois(e.booster.x)} marche encore pendant ${e.booster.n} épreuve${e.booster.n > 1 ? 's' : ''} réussie${e.booster.n > 1 ? 's' : ''}.`, `Your ${fois(e.booster.x)} booster lasts ${e.booster.n} more passed challenge${e.booster.n > 1 ? 's' : ''}.`);
-    const rangs = [1.5, 2, 2.5].map((x) => {
-      const offres = A.BOUTIQUE.map((b, i) => ({ ...b, i })).filter((b) => b.x === x);
-      return `<div class="rayon"><span class="rayon-x">${ICONE_BOOSTER}${fois(x)}</span>${offres.map((b) => `
-        <button type="button" class="offre" data-i="${b.i}" ${e.booster || e.pieces < b.prix ? 'disabled' : ''}>
-          <span class="offre-n">${b.n} ${b.n > 1 ? t('épreuves', 'challenges') : t('épreuve', 'challenge')}</span>
-          <span class="offre-prix">${ICONE_PIECE}${b.prix}</span>
-        </button>`).join('')}</div>`;
-    });
-    $('rayons').innerHTML = rangs.join('');
-  }
-  $('btn-boutique').addEventListener('click', () => { majBoutique(); boutique.hidden = false; boutique.querySelector('.fermer-fiche').focus({ preventScroll: true }); });
-  // depuis le bouton de la boutique de l'accueil (aventure/index.html#boutique) : elle s'ouvre tout de suite
-  if (location.hash === '#boutique') { history.replaceState(null, '', location.pathname + location.search); setTimeout(() => $('btn-boutique').click(), 300); }
-  boutique.addEventListener('click', (ev) => {
-    if (ev.target === boutique || ev.target.closest('.fermer-fiche')) { fermer(boutique); return; }
-    const o = ev.target.closest('.offre');
-    if (!o || o.disabled) return;
-    if (A.acheter(+o.dataset.i)) {
-      Sons.juste && Sons.juste();
-      majBoutique();
-      majEntete();
-      const b = $('booster');
-      b.classList.remove('nouveau'); void b.offsetWidth; b.classList.add('nouveau');
-    }
-  });
+  // ---------- La boutique : sa page (aventure/boutique.html) ----------
+  // (les anciens liens aventure/index.html#boutique y mènent)
+  if (location.hash === '#boutique') location.replace('boutique.html');
   document.addEventListener('keydown', (ev) => {
     if (ev.key !== 'Escape') return;
-    [boutique].forEach((v) => { if (!v.hidden) fermer(v); });
     if (!voileCoffre.hidden) { if (apresCoffre && !apresCoffre.ouvert) ouvrirLeCoffre(); else coffreFerme(); }
   });
 
