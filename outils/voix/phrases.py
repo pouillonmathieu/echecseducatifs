@@ -18,7 +18,9 @@ def js(s):
     return s[1:-1].replace("\\'", "'").replace('\\`', '`').replace('\\\\', '\\')
 
 def normaliser(html):
-    t = re.sub(r'<[^>]+>', '', html)
+    # (le texte entre <span class="sans-voix"> est affiché, pas lu : js/aventure.js l'enlève aussi)
+    t = re.sub(r'<span class="sans-voix">.*?</span>', '', html, flags=re.S)
+    t = re.sub(r'<[^>]+>', '', t)
     t = t.replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>').replace('&quot;', '"').replace('&nbsp;', ' ')
     t = re.sub('[\U0001F300-\U0001FAFF☀-➿️]', '', t)
     return re.sub(r'\s+', ' ', t).strip()

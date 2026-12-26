@@ -435,6 +435,11 @@
   "dit": "Puis écris-le avec les lettres du clavier. Regarde."
  },
  {
+  "cle": "02999392",
+  "texte": "Si tu joues sur un ordinateur, tu peux aussi utiliser ton clavier.",
+  "dit": "Si tu joues sur un ordinateur, tu peux aussi utiliser ton clavier."
+ },
+ {
   "cle": "317d06c7",
   "texte": "Une lettre fausse ? La case tremble : essaie une autre lettre. À toi !",
   "dit": "Une lettre fausse ? La case tremble : essaie une autre lettre. À toi !"
@@ -445,14 +450,14 @@
   "dit": "Capture le roi ! Avec tes pièces blanches, tu dois attraper le roi noir."
  },
  {
-  "cle": "3d8862bf",
-  "texte": "Touche une de tes pièces : ses cases s'allument. Puis touche la case où tu veux la jouer. Regarde.",
-  "dit": "Touche une de tes pièces : ses cases s'allument. Puis touche la case où tu veux la jouer. Regarde."
+  "cle": "9f714116",
+  "texte": "Après chacun de tes coups, c'est aux Noirs de jouer. Le roi doit se déplacer. Il est obligé !",
+  "dit": "Après chacun de tes coups, c'est aux Noirs de jouer. Le roi doit se déplacer. Il est obligé !"
  },
  {
-  "cle": "f6bc48e4",
-  "texte": "Le roi noir bouge à chaque coup. Coince-le contre un bord : quand il ne peut plus bouger, prends-le !",
-  "dit": "Le roi noir bouge à chaque coup. Coince-le contre un bord : quand il ne peut plus bouger, prends-le !"
+  "cle": "4cd871b9",
+  "texte": "Un petit conseil : essaie de coincer le roi contre un bord pour l'obliger à venir sur une case où tu pourras le capturer. Quand il est à ta portée, prends-le !",
+  "dit": "Un petit conseil : essaie de coincer le roi contre un bord pour l'obliger à venir sur une case où tu pourras le capturer. Quand il est à ta portée, prends-le !"
  },
  {
   "cle": "73479268",

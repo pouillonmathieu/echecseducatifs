@@ -80,3 +80,8 @@ au son suivant : dans un tutoriel, entre deux étapes, le début de la phrase mo
 éveillée pendant qu'on parle et 30 s après (un souffle inaudible à −90 dB en boucle, Web Audio : `eveiller`), et dès le
 début d'une visite guidée (`Parole.eveiller`, appelé par `Aventure.visiter`).
 
+## Texte affiché mais pas lu
+
+Dans un texte de tutoriel, `<span class="sans-voix">…</span>` est affiché (en petit, sur une ligne à part) mais pas lu :
+`phrases.py` l'enlève de la phrase à enregistrer, et `js/aventure.js` (visiter) de la phrase lue.
+

@@ -430,6 +430,11 @@
   "dit": "Then write it with the letters on the keyboard. Watch."
  },
  {
+  "cle": "e50cfe59",
+  "texte": "If you're playing on a computer, you can also use your keyboard.",
+  "dit": "If you're playing on a computer, you can also use your keyboard."
+ },
+ {
   "cle": "1bd1c02e",
   "texte": "A wrong letter? The box shakes: try another letter. Your turn!",
   "dit": "A wrong letter? The box shakes: try another letter. Your turn!"
@@ -440,14 +445,14 @@
   "dit": "Capture the king! With your white pieces, you have to catch the black king."
  },
  {
-  "cle": "5ddda2b3",
-  "texte": "Tap one of your pieces: its squares light up. Then tap the square you want to play it to. Watch.",
-  "dit": "Tap one of your pieces: its squares light up. Then tap the square you want to play it to. Watch."
+  "cle": "de20b80d",
+  "texte": "After each of your moves, it's Black's turn. The king has to move. It has no choice!",
+  "dit": "After each of your moves, it's Black's turn. The king has to move. It has no choice!"
  },
  {
-  "cle": "c9eecf2c",
-  "texte": "The black king moves every turn. Trap it against an edge: when it can't move any more, take it!",
-  "dit": "The black king moves every turn. Trap it against an edge: when it can't move any more, take it!"
+  "cle": "5db1dd35",
+  "texte": "A little tip: try to trap the king against an edge to force it onto a square where you can capture it. When it's within reach, take it!",
+  "dit": "A little tip: try to trap the king against an edge to force it onto a square where you can capture it. When it's within reach, take it!"
  },
  {
   "cle": "c95e717d",

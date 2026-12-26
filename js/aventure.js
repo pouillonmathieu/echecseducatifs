@@ -326,7 +326,7 @@
       const LIBRE = {
         crok: ['#choix-piece, #choix-difficulte', t('En haut, tu choisis la pièce et le niveau : plus il y a de pommes, plus c\'est difficile.', 'At the top, you choose the piece and the level: the more apples, the harder it is.')],
         labyrinthe: ['#choix-piece, #choix-obstacle, #choix-difficulte', t('En haut, tu choisis la pièce, les obstacles et le niveau.', 'At the top, you choose the piece, the obstacles and the level.')],
-        mots: ['#reg-langue, #reg-niveau', t('En haut, tu choisis la langue et le niveau.', 'At the top, you choose the language and the level.')],
+        mots: ['.choix-langue, #reg-niveau', t('En haut, tu choisis la langue et le niveau.', 'At the top, you choose the language and the level.')],
         roi: ['#reg-equipe, #reg-niveau', t('En haut, tu choisis ton équipe et le niveau du roi noir.', 'At the top, you choose your team and the black king\'s level.')],
         tours: ['#reg-camp, #reg-niveau', t('En haut, tu choisis ton camp, les tours ou les fous, et le niveau.', 'At the top, you choose your side, rooks or bishops, and the level.')],
       };
@@ -338,8 +338,10 @@
       if (!LIBRE[x.jeu]) return window.TutosLibres && window.TutosLibres[x.jeu] ? window.TutosLibres[x.jeu]() : null; // (les autres jeux : js/tutos.js)
       const l = tutoriel({ ...x, libre: false }, true);
       if (!l) return null;
+      const doigts = x.jeu === 'mots'; // (Comment ça s'appelle ? : un doigt pendant tout le tutoriel)
       return [...l.filter((e) => e.cible !== '#points').map((e) => (SANS_FIN[e.cible] ? { ...e, texte: SANS_FIN[e.cible] } : e)),
-        { cible: LIBRE[x.jeu][0], texte: LIBRE[x.jeu][1] }, ETAPE_DEFI()];
+        { cible: LIBRE[x.jeu][0], texte: LIBRE[x.jeu][1], pointeur: doigts ? '#reg-niveau' : null },
+        { ...ETAPE_DEFI(), pointeur: doigts ? '#btn-defis' : null }];
     }
     const moi = x.jeu === 'tours' ? (x.camp === 'tours' ? 'les tours' : 'les fous') : '';
     if (x.jeu === 'tours' && x.camp === 'fous' && !complet && (lire().tutos || []).includes('tours')) {
@@ -363,23 +365,30 @@
         { cible: '.compteurs', texte: t('Arrive par le <b>chemin le plus court</b> : le compteur te dit combien de coups il faut.', 'Get there by the <b>shortest path</b>: the counter tells you how many moves it takes.') },
         { cible: '#points', texte: t(`${DEFIS} labyrinthes : réussis-en ${REUSSITE} pour gagner l'épreuve. À toi !`, `${DEFIS} mazes: solve ${REUSSITE} to pass the challenge. Your turn!`) },
       ];
-      case 'mots': return [
-        { cible: '#illus', texte: t('Regarde le dessin. <b>Comment ça s\'appelle ?</b>', 'Look at the picture. <b>What\'s it called?</b>') },
-        { cible: '#btn-lire', texte: t('Touche <b>Écouter</b> pour entendre le mot. Regarde.', 'Tap <b>Listen</b> to hear the word. Watch.'), demo: async () => { cliquer('#btn-lire'); await attendre(2200); } },
-        { cible: '#clavier', texte: t('Puis écris-le avec les lettres du clavier. Regarde.', 'Then write it with the letters on the keyboard. Watch.'),
-          demo: async () => {
-            const e = window.Mots.etat(); const c = e.cars[e.pos] && e.cars[e.pos].c;
-            const touche = [...document.querySelectorAll('#clavier button')].find((b) => b.textContent.trim() === c);
-            if (touche) touche.click(); else if (c) document.dispatchEvent(new KeyboardEvent('keydown', { key: c, bubbles: true }));
-            await attendre(1200);
-          } },
-        { cible: '#mot', texte: t('Une lettre fausse ? La case tremble : essaie une autre lettre. À toi !', 'A wrong letter? The box shakes: try another letter. Your turn!') },
-      ];
+      case 'mots': {
+        // la touche de la prochaine lettre du mot (pour le doigt, et la démonstration)
+        const touche = () => {
+          const e = window.Mots && window.Mots.etat(); const c = e && e.cars[e.pos] && e.cars[e.pos].c;
+          return c ? [...document.querySelectorAll('#clavier button')].find((b) => b.textContent.trim() === c) || null : null;
+        };
+        return [
+          { cible: '#illus', pointeur: '#illus', texte: t('Regarde le dessin. <b>Comment ça s\'appelle ?</b>', 'Look at the picture. <b>What\'s it called?</b>') },
+          { cible: '#btn-lire', pointeur: '#btn-lire', texte: t('Touche <b>Écouter</b> pour entendre le mot. Regarde.', 'Tap <b>Listen</b> to hear the word. Watch.'), demo: async () => { cliquer('#btn-lire'); await attendre(2200); } },
+          { cible: '#clavier', pointeur: touche, texte: t('Puis écris-le avec les lettres du clavier. Regarde.', 'Then write it with the letters on the keyboard. Watch.'),
+            demo: async () => {
+              const b = touche(), e = window.Mots.etat(), c = e.cars[e.pos] && e.cars[e.pos].c;
+              if (b) b.click(); else if (c) document.dispatchEvent(new KeyboardEvent('keydown', { key: c, bubbles: true }));
+              await attendre(1200);
+            } },
+          { cible: '#clavier', pointeur: touche, si: () => window.matchMedia('(hover: hover) and (pointer: fine)').matches,
+            texte: t('Si tu joues sur un ordinateur, tu peux aussi utiliser ton clavier.', 'If you\'re playing on a computer, you can also use your keyboard.') },
+          { cible: '#mot', pointeur: '#mot', texte: t('Une lettre fausse ? La case tremble : essaie une autre lettre. À toi !', 'A wrong letter? The box shakes: try another letter. Your turn!') },
+        ];
+      }
       case 'roi': return [
         { cible: '#echiquier', texte: t('Capture le roi ! Avec tes pièces blanches, tu dois <b>attraper le roi noir</b>.', 'Capture the king! With your white pieces, you have to <b>catch the black king</b>.') },
-        { cible: '#echiquier', texte: t('Touche une de tes pièces : ses cases s\'allument. Puis touche la case où tu veux la jouer. Regarde.', 'Tap one of your pieces: its squares light up. Then tap the square you want to play it to. Watch.'),
-          demo: async () => { const e = window.CaptureRoi.etat(); if (e.pieces[0]) cliquer(`#echiquier [data-case="${caseDe(e.pieces[0].c)}"]`); await attendre(1500); } },
-        { cible: '#echiquier', texte: t('Le roi noir bouge à chaque coup. <b>Coince-le contre un bord</b> : quand il ne peut plus bouger, prends-le !', 'The black king moves every turn. <b>Trap it against an edge</b>: when it can\'t move any more, take it!') },
+        { cible: '#echiquier', texte: t('Après chacun de tes coups, c\'est aux Noirs de jouer. Le roi doit se déplacer. <b>Il est obligé !</b> <span class="sans-voix">(Il n\'y a pas d\'échec ni de pat dans ce jeu : on joue jusqu\'à la capture du roi.)</span>', 'After each of your moves, it\'s Black\'s turn. The king has to move. <b>It has no choice!</b> <span class="sans-voix">(There is no check or stalemate in this game: you play until the king is captured.)</span>') },
+        { cible: '#echiquier', texte: t('Un petit conseil : essaie de <b>coincer le roi contre un bord</b> pour l\'obliger à venir sur une case où tu pourras le capturer. Quand il est à ta portée, prends-le !', 'A little tip: try to <b>trap the king against an edge</b> to force it onto a square where you can capture it. When it\'s within reach, take it!') },
         { cible: '.panneau-roi .compteur, #bareme', texte: t('Moins tu joues de coups, plus tu gagnes d\'étoiles. À toi !', 'The fewer moves you play, the more stars you win. Your turn!') },
       ];
       case 'tours': return [
@@ -460,15 +469,22 @@
   // « Suivant » ; surChoix(valeur) est appelé, puis on passe à l'étape suivante. cle : notée dans e.tutos à la fin.
   // apres(demo) : appelé à la fin (demo : une démonstration a joué, ou l'enfant a touché le jeu).
   const valeur = (v) => (typeof v === 'function' ? v() : v);
+  // Une étape peut aussi avoir : si() (montrée seulement si elle rend vrai, par exemple sur un ordinateur), pointeur
+  // (un sélecteur ou une fonction qui rend l'élément : un doigt animé le montre, l'action à faire), et du texte affiché
+  // mais pas lu (<span class="sans-voix">…</span>). Une démonstration ne se joue qu'une fois par visite (en revenant
+  // à son étape, on ne la rejoue pas), après la phrase de Pom'.
   function visiter(etapes, { cle = null, apres = null } = {}) {
+    if (etapes) etapes = etapes.filter((e) => !e.si || e.si());
     if (!etapes || !etapes.length || enVisite) return false;
     enVisite = true;
     const P = window.Parole;
     // atteint : l'étape la plus loin déjà vue (on revient en arrière avec « ‹ » ou les points, puis on y retourne)
     let n = 0, atteint = 0, demoFaite = false, finie = false, tourV = 0, texteCourant = '';
+    const demosVues = new Set();
     const v = document.createElement('div');
     v.className = 'visite';
     v.innerHTML = `<div class="visite-trou"></div>
+      <div class="visite-doigt" hidden aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M19 24V9.5a3.5 3.5 0 0 1 7 0V21l.4-.1a3.4 3.4 0 0 1 4.1 2.4l.1.4.6-.2a3.3 3.3 0 0 1 4 2.1l.3.9.5-.1a3.2 3.2 0 0 1 3.9 3V36c0 6.6-5.4 11-12 11h-1.6c-3.6 0-6.9-1.8-8.9-4.8l-6.8-10.1a3.4 3.4 0 0 1 5.2-4.4Z"/></svg></div>
       <div class="visite-bulle" role="dialog" aria-modal="true" aria-live="polite">
         <img class="visite-pom" src="${RACINE}jeux/crok/pomme.png" alt="" aria-hidden="true">
         <div class="visite-corps">
@@ -485,6 +501,7 @@
       </div>`;
     document.body.appendChild(v);
     const trou = v.querySelector('.visite-trou'), bulle = v.querySelector('.visite-bulle'), zoneChoix = v.querySelector('.visite-choix');
+    const doigt = v.querySelector('.visite-doigt');
     const cibles = (e) => { const s = valeur(e.cible); return s ? [...document.querySelectorAll(s)].filter((el) => el.getClientRects().length) : []; };
     function placer() {
       const els = cibles(etapes[n]);
@@ -497,6 +514,12 @@
         trou.hidden = false;
         Object.assign(trou.style, { left: r.left - 8 + 'px', top: r.top - 8 + 'px', width: r.right - r.left + 16 + 'px', height: r.bottom - r.top + 16 + 'px' });
       } else trou.hidden = true;
+      // le doigt : sur l'élément de l'action (le bout de l'index au milieu, un peu vers le bas)
+      const p = etapes[n].pointeur;
+      const cibleDoigt = typeof p === 'function' ? p() : p ? document.querySelector(p) : null;
+      const rd = cibleDoigt && cibleDoigt.getClientRects().length ? cibleDoigt.getBoundingClientRect() : null;
+      doigt.hidden = !rd;
+      if (rd) Object.assign(doigt.style, { left: rd.left + rd.width / 2 - 14 + 'px', top: rd.top + Math.min(rd.height * 0.6, rd.height / 2 + 18) - 4 + 'px' });
       // la bulle : sous la zone s'il y a la place, sinon au-dessus, sinon contre le bord de l'écran (en haut ou en
       // bas) où elle en cache le moins ; sans zone, au milieu de l'écran
       const h = bulle.offsetHeight, H = window.innerHeight;
@@ -543,10 +566,17 @@
       const els = cibles(e);
       if (els[0]) els[0].scrollIntoView({ block: 'nearest' });
       placer();
-      if (P) P.dire(texteCourant);
-      if (e.demo) {
+      // (le texte entre <span class="sans-voix"> est affiché, pas lu : outils/voix/phrases.py l'enlève aussi)
+      const lu = texteCourant.replace(/<span class="sans-voix">[\s\S]*?<\/span>/g, '');
+      if (P) P.dire(lu);
+      if (e.demo && !demosVues.has(n)) {
+        demosVues.add(n);
         suivant.disabled = true;
+        // la démonstration attend que Pom' ait fini sa phrase (sinon, le mot lu par « Écouter » la couperait)
         await attendre(1800);
+        for (let k = 0; k < 120 && document.documentElement.classList.contains('parole-en-cours'); k++) await attendre(100);
+        await attendre(300);
+        if (moi !== tourV || finie) return;
         try { await e.demo(); demoFaite = true; } catch (err) { /* rien */ }
         if (moi !== tourV || finie) return;
         placer();
@@ -568,6 +598,8 @@
       }
       v.remove();
       window.removeEventListener('resize', placer);
+      window.removeEventListener('scroll', placer, { capture: true });
+      clearInterval(suivre);
       if (apres) apres(demoFaite, interrompu);
     }
     // une fenêtre du jeu qui s'ouvre pendant le tutoriel (la partie jouée « pour du beurre » est finie : ses
@@ -587,8 +619,11 @@
     precedent.addEventListener('click', () => aller(n - 1));
     points.forEach((b, i) => b.addEventListener('click', () => aller(i)));
     const ec = v.querySelector('.visite-ecouter');
-    if (ec) ec.addEventListener('click', () => P.dire(texteCourant, { force: true }));
+    if (ec) ec.addEventListener('click', () => P.dire(texteCourant.replace(/<span class="sans-voix">[\s\S]*?<\/span>/g, ''), { force: true }));
     window.addEventListener('resize', placer);
+    // (la page défile, un élément change de taille : la zone et le doigt suivent)
+    window.addEventListener('scroll', placer, { capture: true, passive: true });
+    const suivre = setInterval(placer, 400);
     if (P && P.eveiller) P.eveiller(); // (le son ne repart pas en douceur entre deux étapes : js/parole.js)
     montrer();
     return true;
