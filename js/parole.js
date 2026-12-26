@@ -113,6 +113,7 @@
     const a = adresses(morceaux, langue);
     if (!a || !contexteAudio()) return false;
     couper();
+    eveiller();
     const moi = tour;
     Promise.all(a.map(tampon)).then((sons) => {
       if (moi !== tour) return;
@@ -135,8 +136,30 @@
   function precharger(morceaux, langue = ICI) {
     listePour(langue).promesse.then(() => { const a = adresses(morceaux, langue); if (a && contexteAudio()) a.forEach(tampon); });
   }
+  // Garder la sortie audio éveillée : beaucoup d'appareils (téléphones, ordinateurs portables) mettent le son en veille
+  // après quelques secondes de silence, et le réveillent en douceur au son suivant : le début de la phrase monte alors
+  // progressivement. Pendant qu'on parle, et 30 s après (le temps de lire une étape d'un tutoriel), un souffle inaudible
+  // (−90 dB, plutôt que des zéros parfaits, que certains systèmes coupent quand même) tourne en boucle.
+  let eveil = null, finEveil = 0;
+  function eveiller() {
+    const c = contexteAudio();
+    if (!c || c.state !== 'running') return;
+    if (!eveil) {
+      const b = c.createBuffer(1, c.sampleRate, c.sampleRate);
+      const d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 3e-5;
+      eveil = c.createBufferSource();
+      eveil.buffer = b;
+      eveil.loop = true;
+      eveil.connect(c.destination);
+      eveil.start();
+    }
+    clearTimeout(finEveil);
+    finEveil = setTimeout(() => { try { eveil.stop(); } catch (e) { /* déjà arrêté */ } eveil = null; }, 30000);
+  }
   // iPhone, iPad : le son de Web Audio n'est permis qu'après un geste ; on le débloque au premier toucher
-  window.addEventListener('pointerdown', () => { if (ctxA) contexteAudio(); }, true);
+  window.addEventListener('pointerdown', () => { if (ctxA || eveilDemande) { contexteAudio(); if (eveilDemande) eveiller(); } }, true);
+  let eveilDemande = false; // (une visite guidée en cours : la sortie reste éveillée dès le premier toucher)
 
   let enAttente = null, aParle = false, tour = 0;
   function couper() {
@@ -152,6 +175,7 @@
     const t = texte(h);
     if (!t) return;
     couper();
+    eveiller();
     const moi = tour;
     enAttente = t;
     const jouer = (l) => {
@@ -176,6 +200,8 @@
 
   window.Parole = {
     dire, arreter: couper, enchainer, precharger, pret: enregistrees,
+    // la sortie audio reste éveillée (une visite guidée commence : js/aventure.js, visiter)
+    eveiller: () => { eveilDemande = true; eveiller(); },
     get sonPermis() { const c = contexteAudio(); return !!c && c.state === 'running'; },
     get dispo() { return !!DOSSIER || !!synthese; },
     get actif() { return actif; },

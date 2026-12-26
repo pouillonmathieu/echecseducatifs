@@ -71,3 +71,12 @@ question vient avant tout toucher, elle est alors dite par la synthèse vocale.
 
 Une réponse dont le texte affiché change (« Il y avait 7 cases possibles ») se dit avec une phrase fixe
 (« Bravo ! Voici toutes les cases possibles. ») : une seule prise suffit.
+
+## Un début de phrase qui monte doucement
+
+Les fichiers n'ont pas de fondu : la normalisation (`loudnorm`) applique un gain constant (vérifié sur les prises). Mais
+beaucoup d'appareils mettent leur sortie audio en veille après quelques secondes de silence et la réveillent en douceur
+au son suivant : dans un tutoriel, entre deux étapes, le début de la phrase montait. `js/parole.js` garde donc la sortie
+éveillée pendant qu'on parle et 30 s après (un souffle inaudible à −90 dB en boucle, Web Audio : `eveiller`), et dès le
+début d'une visite guidée (`Parole.eveiller`, appelé par `Aventure.visiter`).
+

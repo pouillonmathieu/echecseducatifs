@@ -589,6 +589,7 @@
     const ec = v.querySelector('.visite-ecouter');
     if (ec) ec.addEventListener('click', () => P.dire(texteCourant, { force: true }));
     window.addEventListener('resize', placer);
+    if (P && P.eveiller) P.eveiller(); // (le son ne repart pas en douceur entre deux étapes : js/parole.js)
     montrer();
     return true;
   }
