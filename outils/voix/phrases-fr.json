@@ -795,9 +795,14 @@
   "dit": "Le dernier coup joué est marqué en jaune. L'échiquier est tourné du côté du camp qui doit jouer."
  },
  {
-  "cle": "6913d275",
-  "texte": "Fais glisser le curseur : vers la droite si les Blancs gagnent, vers la gauche si ce sont les Noirs. Un point, c'est comme un pion de plus.",
-  "dit": "Fais glisser le curseur : vers la droite si les Blancs gagnent, vers la gauche si ce sont les Noirs. Un point, c'est comme un pion de plus."
+  "cle": "9a78ce3e",
+  "texte": "Fais glisser la barre à côté de l'échiquier : plus il y a de blanc, plus les Blancs gagnent ; plus il y a de noir, plus les Noirs gagnent. Un point, c'est comme un pion de plus.",
+  "dit": "Fais glisser la barre à côté de l'échiquier : plus il y a de blanc, plus les Blancs gagnent ; plus il y a de noir, plus les Noirs gagnent. Un point, c'est comme un pion de plus."
+ },
+ {
+  "cle": "c2a5c342",
+  "texte": "Ici, tu vois ton estimation en chiffres : +1, c'est un pion d'avance pour les Blancs, −1 pour les Noirs.",
+  "dit": "Ici, tu vois ton estimation en chiffres : +un, c'est un pion d'avance pour les Blancs, −un pour les Noirs."
  },
  {
   "cle": "70f538b7",

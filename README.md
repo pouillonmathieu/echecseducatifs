@@ -17,14 +17,16 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
 
 ## Jeux
 
-- **Qui gagne ?** (`jeux/quigagne/`) : une position tirée d'une vraie partie de tournoi ; l'enfant fait glisser un
-  curseur sur une barre noire et blanche, de −5 (les Noirs gagnent) à +5 (les Blancs gagnent), puis valide. À côté du
+- **Qui gagne ?** (`jeux/quigagne/`) : une position tirée d'une vraie partie de tournoi ; l'enfant règle la barre
+  d'évaluation verticale, à droite de l'échiquier (comme sur les sites d'échecs : le blanc vient du côté des Blancs et
+  la barre se retourne avec l'échiquier ; plus il y a de blanc, plus les Blancs gagnent), de −5 (les Noirs gagnent) à
+  +5 (les Blancs gagnent), en la faisant glisser ou au clavier (flèches, Page haut / bas), puis valide. À côté du
   chiffre, une appréciation (égalité, léger avantage, avantage, gros avantage). On compare à l'évaluation de Stockfish :
   à 0,3 près, 3 étoiles ; à 1 près, 2 ; à 2 près, 1. Pom' explique ensuite l'évaluation (texte lu par la voix du
   navigateur, avec des flèches et des cases sur l'échiquier) et donne le meilleur coup ; l'échelle montre la vraie
-  évaluation et les zones des étoiles. Le dernier coup est rejoué au début, l'échiquier est tourné du côté du camp au
+  évaluation (un trait doré sur la barre) et les zones des étoiles. Le dernier coup est rejoué au début, l'échiquier est tourné du côté du camp au
   trait (bouton pour le tourner) ; « Comment on est arrivé là ? » rejoue toute la partie (pause, coup par coup),
-  et toucher le curseur ramène à la position. Quatre niveaux (facile : l'évaluation suit le matériel ; moyen : proche
+  et toucher la barre ramène à la position. Quatre niveaux (facile : l'évaluation suit le matériel ; moyen : proche
   du matériel, position calme ; difficile : plus fin ; expert : sacrifices, un seul bon coup…). Pas de chrono en mode
   libre ; défi (10 positions, 30 étoiles) et défi chrono (45 s par position). Positions, explications et atelier du
   coach : `outils/quigagne/` (voir son LISEZMOI). Logo provisoire (`jeux/quigagne/logo.svg`).

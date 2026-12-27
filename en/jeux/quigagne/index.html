@@ -11,12 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500..900&family=Mali:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../../../css/commun.css?v=202612271900">
-<link rel="stylesheet" href="../../../css/jeux.css?v=202612271900">
-<link rel="stylesheet" href="../../../css/echiquier.css?v=202612271900">
-<link rel="stylesheet" href="../../../jeux/quigagne/quigagne.css?v=202612271900">
-<script src="../../../js/commun.js?v=202612271900"></script>
-<script src="../../../js/compte.js?v=202612271900"></script>
+<link rel="stylesheet" href="../../../css/commun.css?v=202612271914">
+<link rel="stylesheet" href="../../../css/jeux.css?v=202612271914">
+<link rel="stylesheet" href="../../../css/echiquier.css?v=202612271914">
+<link rel="stylesheet" href="../../../jeux/quigagne/quigagne.css?v=202612271914">
+<script src="../../../js/commun.js?v=202612271914"></script>
+<script src="../../../js/compte.js?v=202612271914"></script>
 </head>
 <body data-mode="libre" data-chrono="non">
 <!-- illustrations : la barre d'évaluation sur un petit échiquier -->
@@ -94,7 +94,17 @@
           </button>
         </div>
       </div>
-      <div data-ajuste id="echiquier" class="plateau-qg"></div>
+      <!-- l'échiquier, et à sa droite la barre d'évaluation verticale (à gauche, c'est la place de Pom') : le blanc vient du côté des Blancs -->
+      <div class="plateau-et-barre" id="plateau-et-barre">
+        <div data-ajuste id="echiquier" class="plateau-qg"></div>
+        <div class="barre-eval" id="barre-eval" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="-5" aria-valuemax="5" aria-valuenow="0"
+             aria-label="Your estimate: the more white, the more White is winning; the more black, the more Black is winning">
+          <div class="barre-blanc" id="barre-blanc"></div>
+          <div class="barre-zones" id="barre-zones" hidden></div>
+          <div class="barre-vraie" id="barre-vraie" hidden></div>
+          <div class="barre-poignee" id="barre-poignee"><span></span></div>
+        </div>
+      </div>
       <!-- « Comment on est arrivé là ? » : la partie rejouée depuis le début -->
       <div class="lecture-partie" id="lecture-partie" hidden>
         <button type="button" class="bouton-icone" id="lp-prec" aria-label="Previous move" title="Previous move"><svg viewBox="0 0 24 24"><path d="M15 6l-7 6 7 6"/></svg></button>
@@ -115,18 +125,8 @@
       </div>
       <p class="dernier-coup" id="dernier-coup"></p>
 
-      <!-- l'échelle : −5 (les Noirs gagnent) à +5 (les Blancs gagnent) -->
+      <!-- ton estimation : de −5 (les Noirs gagnent) à +5 (les Blancs gagnent), réglée avec la barre à côté de l'échiquier -->
       <div class="estimation" id="estimation">
-        <div class="echelle-bouts" aria-hidden="true">
-          <span class="bout bout-noir"><svg viewBox="0 0 100 100"><use href="#piece-roi-noir"/></svg>Black</span>
-          <span class="bout bout-blanc">White<svg viewBox="0 0 100 100"><use href="#piece-roi-blanc"/></svg></span>
-        </div>
-        <div class="echelle" id="echelle">
-          <input type="range" id="curseur" min="-5" max="5" step="0.1" value="0" aria-label="Your estimate: to the left, Black is winning; to the right, White is">
-          <span class="vraie-eval" id="vraie-eval" hidden aria-hidden="true"></span>
-          <span class="zones-etoiles" id="zones-etoiles" hidden aria-hidden="true"></span>
-        </div>
-        <div class="graduations" aria-hidden="true"><span>−5</span><span>−4</span><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span><span>+4</span><span>+5</span></div>
         <p class="lecture" aria-live="polite"><b id="valeur">0</b> <span id="appreciation">Equal</span></p>
         <div class="actions-qg">
           <button type="button" id="btn-partie" class="bouton-secondaire">
@@ -224,16 +224,16 @@
   </div>
 </div>
 
-<script src="../../../js/pieces.js?v=202612271900"></script>
-<script src="../../../js/sons.js?v=202612271900"></script>
-<script src="../../../js/ui.js?v=202612271900"></script>
-<script src="../../../js/echiquier.js?v=202612271900"></script>
-<script src="../../../js/aide.js?v=202612271900"></script>
-<script src="../../../js/pom.js?v=202612271900"></script>
-<script src="../../../js/parole.js?v=202612271900"></script>
-<script src="../../../js/aventure.js?v=202612271900"></script>
-<script src="../../../js/tutos.js?v=202612271900"></script>
-<script src="../../../jeux/quigagne/positions.js?v=202612271900"></script>
-<script src="../../../jeux/quigagne/quigagne.js?v=202612271900"></script>
+<script src="../../../js/pieces.js?v=202612271914"></script>
+<script src="../../../js/sons.js?v=202612271914"></script>
+<script src="../../../js/ui.js?v=202612271914"></script>
+<script src="../../../js/echiquier.js?v=202612271914"></script>
+<script src="../../../js/aide.js?v=202612271914"></script>
+<script src="../../../js/pom.js?v=202612271914"></script>
+<script src="../../../js/parole.js?v=202612271914"></script>
+<script src="../../../js/aventure.js?v=202612271914"></script>
+<script src="../../../js/tutos.js?v=202612271914"></script>
+<script src="../../../jeux/quigagne/positions.js?v=202612271914"></script>
+<script src="../../../jeux/quigagne/quigagne.js?v=202612271914"></script>
 </body>
 </html>

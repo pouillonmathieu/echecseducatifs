@@ -790,9 +790,14 @@
   "dit": "The last move played is marked in yellow. The board is turned towards the side to move."
  },
  {
-  "cle": "e14fbf08",
-  "texte": "Slide the cursor: to the right if White is winning, to the left if Black is. One point is like an extra pawn.",
-  "dit": "Slide the cursor: to the right if White is winning, to the left if Black is. One point is like an extra pawn."
+  "cle": "86dd8f4a",
+  "texte": "Slide the bar next to the board: the more white, the more White is winning; the more black, the more Black is winning. One point is like an extra pawn.",
+  "dit": "Slide the bar next to the board: the more white, the more White is winning; the more black, the more Black is winning. One point is like an extra pawn."
+ },
+ {
+  "cle": "35a67353",
+  "texte": "Here you see your estimate as a number: +1 is a pawn ahead for White, −1 for Black.",
+  "dit": "Here you see your estimate as a number: +1 is a pawn ahead for White, −1 for Black."
  },
  {
   "cle": "3441d90d",

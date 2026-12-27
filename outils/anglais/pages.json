@@ -859,9 +859,9 @@
   "Tourner l'échiquier": "Flip the board",
   "Coup précédent": "Previous move",
   "Coup suivant": "Next move",
-  "Ton estimation : vers la gauche, les Noirs gagnent ; vers la droite, les Blancs": "Your estimate: to the left, Black is winning; to the right, White is",
   "Écouter Pom'": "Listen to Pom'",
   "Écouter": "Listen",
-  "Détail des positions": "Position details"
+  "Détail des positions": "Position details",
+  "Ton estimation : plus il y a de blanc, plus les Blancs gagnent ; plus il y a de noir, plus les Noirs gagnent": "Your estimate: the more white, the more White is winning; the more black, the more Black is winning"
  }
 }

@@ -1,12 +1,13 @@
 /* Qui gagne ?
-   Une position tirée d'une vraie partie de tournoi : qui a l'avantage, et de combien ? L'enfant place le curseur sur
-   l'échelle, de −5 (les Noirs gagnent) à +5 (les Blancs gagnent), puis valide. On compare à l'évaluation de Stockfish :
+   Une position tirée d'une vraie partie de tournoi : qui a l'avantage, et de combien ? L'enfant règle la barre
+   d'évaluation verticale, à côté de l'échiquier (le blanc vient du côté des Blancs : plus il y a de blanc, plus les
+   Blancs gagnent), de −5 (les Noirs gagnent) à +5 (les Blancs gagnent), puis valide. On compare à l'évaluation de Stockfish :
    à 0,3 près, 3 étoiles ; à 1 près, 2 ; à 2 près, 1. Pom' explique ensuite l'évaluation (avec des flèches et des cases
    sur l'échiquier) et montre le meilleur coup.
    Quatre niveaux, selon la position (outils/quigagne/chercher.py) : facile (l'évaluation suit le matériel), moyen (proche
    du matériel, position calme), difficile (plus fin), expert (sacrifices, un seul bon coup…).
    Le dernier coup est rejoué au début ; l'échiquier est tourné du côté du camp au trait (bouton pour le tourner).
-   « Comment on est arrivé là ? » rejoue la partie depuis le début ; toucher le curseur ramène à la position.
+   « Comment on est arrivé là ? » rejoue la partie depuis le début ; toucher la barre ramène à la position.
    Modes : libre (positions à la suite), défi (10 positions, 30 étoiles), défi chrono (45 s par position).
    Les positions viennent de positions.js (fabriqué par outils/quigagne/exporter.py). */
 (function () {
@@ -134,12 +135,10 @@
       t('Dernier coup : ', 'Last move: ') + `<b>${num}.${blancs ? '..' : ''} ${traduireSan(position.dernierSan)}</b>`;
     const q = $('question');
     q.classList.remove('nouvelle'); void q.offsetWidth; q.classList.add('nouvelle');
-    const c = $('curseur');
-    c.disabled = false;
-    c.value = 0;
-    majCurseur();
-    $('vraie-eval').hidden = true;
-    $('zones-etoiles').hidden = true;
+    jeu.verrou = false;
+    regler(0);
+    $('barre-vraie').hidden = true;
+    $('barre-zones').hidden = true;
     $('estimation').hidden = false;
     $('btn-valider').hidden = false;
     $('btn-partie').hidden = false;
@@ -149,19 +148,77 @@
   // la notation : en français, les pièces s'écrivent R D T F C (en anglais K Q R B N)
   const traduireSan = (s) => (EN ? s : s.replace(/[KQRBN]/g, (l) => ({ K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' }[l])));
 
-  // ---------- Le curseur ----------
-  function majCurseur() {
-    const c = $('curseur'), v = +c.value;
-    jeu.estimation = v;
-    c.style.setProperty('--pos', `${((v + 5) / 10) * 100}%`);
-    $('valeur').textContent = nombre(v);
-    $('appreciation').textContent = appreciation(v);
-    c.setAttribute('aria-valuetext', `${nombre(v)}, ${appreciation(v)}`);
+  // ---------- La barre d'évaluation (verticale, à côté de l'échiquier) ----------
+  // Comme la barre d'évaluation des sites d'échecs : le blanc vient du côté des Blancs (en bas quand l'échiquier est vu
+  // des Blancs, en haut sinon) ; plus il y a de blanc, plus les Blancs gagnent. On la règle en la faisant glisser (ou en
+  // la touchant), ou avec les flèches du clavier (haut / bas : dixième de point ; Page haut / bas : un point).
+  const barre = $('barre-eval');
+  const bas = () => jeu.orientation === 'blanc'; // le blanc en bas ?
+  // une valeur (−5 à +5) -> sa place sur la barre, en % depuis le haut
+  const place = (v) => { const f = (Math.max(-5, Math.min(5, v)) + 5) / 10; return (bas() ? 1 - f : f) * 100; };
+  function dessinerBarre() {
+    const v = jeu.estimation, f = ((v + 5) / 10) * 100;
+    const b = $('barre-blanc');
+    b.style.height = `${f}%`;
+    b.style.top = bas() ? 'auto' : '0';
+    b.style.bottom = bas() ? '0' : 'auto';
+    $('barre-poignee').style.top = `${place(v)}%`;
+    if (jeu.repondu && jeu.position) montrerVraie();
   }
-  $('curseur').addEventListener('input', () => { jeu.touche = true; majCurseur(); });
-  // toucher le curseur : on revient à la position à évaluer (si l'on regardait la partie)
-  $('curseur').addEventListener('pointerdown', () => { if (enLecture()) arreterPartie(true); });
-  $('curseur').addEventListener('keydown', () => { if (enLecture()) arreterPartie(true); });
+  function regler(v) {
+    jeu.estimation = Math.round(Math.max(-5, Math.min(5, v)) * 10) / 10;
+    dessinerBarre();
+    $('valeur').textContent = nombre(jeu.estimation);
+    $('appreciation').textContent = appreciation(jeu.estimation);
+    barre.setAttribute('aria-valuenow', jeu.estimation);
+    barre.setAttribute('aria-valuetext', `${nombre(jeu.estimation)}, ${appreciation(jeu.estimation)}`);
+  }
+  function depuisPointeur(e) {
+    const r = barre.getBoundingClientRect();
+    const f = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    regler((bas() ? 1 - f : f) * 10 - 5);
+  }
+  let glisse = false;
+  barre.addEventListener('pointerdown', (e) => {
+    if (jeu.repondu || jeu.verrou) return;
+    if (enLecture()) arreterPartie(true); // (toucher la barre : on revient à la position à évaluer)
+    glisse = true;
+    jeu.touche = true;
+    barre.setPointerCapture(e.pointerId);
+    depuisPointeur(e);
+    e.preventDefault();
+  });
+  barre.addEventListener('pointermove', (e) => { if (glisse) depuisPointeur(e); });
+  const lacher = () => { glisse = false; };
+  barre.addEventListener('pointerup', lacher);
+  barre.addEventListener('pointercancel', lacher);
+  barre.addEventListener('keydown', (e) => {
+    if (jeu.repondu) return;
+    const vers = { ArrowUp: 0.1, ArrowDown: -0.1, PageUp: 1, PageDown: -1 }[e.key];
+    if (vers === undefined && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    if (enLecture()) arreterPartie(true);
+    jeu.touche = true;
+    // (haut et bas suivent la barre telle qu'on la voit : la limite entre le noir et le blanc monte ou descend)
+    if (e.key === 'Home') regler(bas() ? -5 : 5);
+    else if (e.key === 'End') regler(bas() ? 5 : -5);
+    else regler(jeu.estimation + (bas() ? vers : -vers));
+  });
+  // après la réponse : la vraie évaluation (un trait doré) et les zones des étoiles autour
+  function montrerVraie() {
+    const p = jeu.position, ve = $('barre-vraie'), z = $('barre-zones');
+    ve.style.top = `${place(p.eval)}%`;
+    ve.dataset.texte = nombre(p.eval);
+    ve.hidden = false;
+    const h = place(p.eval + 2), l = place(p.eval - 2), haut = Math.min(h, l), basse = Math.max(h, l);
+    z.style.top = `${haut}%`;
+    z.style.height = `${basse - haut}%`;
+    // (les zones, du haut vers le bas de la bande : 1 étoile, 2, 3, 2, 1)
+    const rel = (x) => `${((place(x) - haut) / Math.max(0.01, basse - haut)) * 100}%`;
+    const bornes = [p.eval - 1, p.eval - 0.3, p.eval + 0.3, p.eval + 1].map(rel).sort((a, b) => parseFloat(a) - parseFloat(b));
+    ['--a1', '--a2', '--a3', '--a4'].forEach((k, i) => z.style.setProperty(k, bornes[i]));
+    z.hidden = false;
+  }
 
   // ---------- Réponse ----------
   function valider(tempsEcoule = false) {
@@ -171,22 +228,7 @@
     const p = jeu.position;
     const ecart = Math.abs(jeu.estimation - p.eval);
     const n = tempsEcoule ? 0 : etoilesPour(ecart);
-    const c = $('curseur');
-    c.disabled = true;
-    // la vraie évaluation sur l'échelle, et les zones des étoiles autour
-    const pc = (x) => `${((Math.max(-5, Math.min(5, x)) + 5) / 10) * 100}%`;
-    const ve = $('vraie-eval');
-    ve.style.left = pc(p.eval);
-    ve.dataset.texte = nombre(p.eval);
-    ve.hidden = false;
-    const z = $('zones-etoiles');
-    const g = Math.max(-5, p.eval - 2), d = Math.min(5, p.eval + 2);
-    z.style.left = pc(g);
-    z.style.width = `${((d - g) / 10) * 100}%`;
-    const rel = (x) => `${((x - g) / (d - g)) * 100}%`;
-    z.style.setProperty('--a1', rel(p.eval - 1)); z.style.setProperty('--a2', rel(p.eval - 0.3));
-    z.style.setProperty('--a3', rel(p.eval + 0.3)); z.style.setProperty('--a4', rel(p.eval + 1));
-    z.hidden = false;
+    montrerVraie();
     $('btn-valider').hidden = true;
     $('btn-partie').hidden = true;
     montrerExplication(p, n, ecart, tempsEcoule);
@@ -291,6 +333,7 @@
   // ---------- Tourner l'échiquier ----------
   $('btn-retourner').addEventListener('click', () => {
     jeu.orientation = jeu.orientation === 'blanc' ? 'noir' : 'blanc';
+    dessinerBarre();
     if (enLecture()) voirCoup(lecture.i); else if (jeu.position) montrerPosition();
   });
 
@@ -324,7 +367,7 @@
       document.body.classList.toggle('presse', reste <= 5);
       const s = Math.ceil(reste);
       if (reste <= 5 && s > 0 && s !== defi.dernierTic) { defi.dernierTic = s; Sons.tic(); }
-      // le temps est écoulé : on garde l'estimation si l'enfant a touché le curseur, sinon 0 étoile
+      // le temps est écoulé : on garde l'estimation si l'enfant a touché la barre, sinon 0 étoile
       if (reste <= 0) { valider(!jeu.touche); return; }
       defi.raf = requestAnimationFrame(boucle);
     };
