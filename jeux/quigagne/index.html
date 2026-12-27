@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Mathieu Pouillon">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qui gagne ?</title>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500..900&family=Mali:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../css/commun.css?v=202612271900">
+<link rel="stylesheet" href="../../css/jeux.css?v=202612271900">
+<link rel="stylesheet" href="../../css/echiquier.css?v=202612271900">
+<link rel="stylesheet" href="quigagne.css?v=202612271900">
+<script src="../../js/commun.js?v=202612271900"></script>
+<script src="../../js/compte.js?v=202612271900"></script>
+</head>
+<body data-mode="libre" data-chrono="non">
+<!-- illustrations : la barre d'évaluation sur un petit échiquier -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mini-qg" viewBox="0 0 48 48">
+    <rect x="4" y="4" width="40" height="40" rx="7" style="fill:#FBFBF8;stroke:#2A2E38" stroke-width="1.4"/>
+    <rect x="9" y="9" width="24" height="30" style="fill:var(--plateau-claire)"/>
+    <rect x="21" y="9" width="12" height="15" style="fill:var(--plateau-foncee)"/><rect x="9" y="24" width="12" height="15" style="fill:var(--plateau-foncee)"/>
+    <rect x="35" y="9" width="5" height="30" rx="2" style="fill:#2A2E38"/><rect x="35" y="19" width="5" height="20" rx="2" style="fill:#FFFFFF;stroke:#2A2E38" stroke-width="1"/>
+    <use href="#piece-roi-blanc" x="9" y="24" width="12" height="15"/>
+    <use href="#piece-roi-noir" x="21" y="9" width="12" height="15"/>
+  </symbol>
+  <symbol id="ico-libre" viewBox="0 0 48 48"><use href="#mini-qg" width="48" height="48"/></symbol>
+  <symbol id="ico-defi" viewBox="0 0 48 48">
+    <use href="#mini-qg" width="48" height="48"/>
+    <circle cx="37" cy="37" r="10" style="fill:var(--or);stroke:var(--surface)" stroke-width="2"/>
+    <path d="M37 31.2l1.8 3.7 4 .5-3 2.8.8 4L37 40.2l-3.6 2 .8-4-3-2.8 4-.5Z" style="fill:var(--surface)"/>
+  </symbol>
+  <symbol id="ico-chrono" viewBox="0 0 48 48">
+    <use href="#mini-qg" width="48" height="48"/>
+    <circle cx="37" cy="37" r="10" style="fill:var(--accent);stroke:var(--surface)" stroke-width="2"/>
+    <circle cx="37" cy="38.6" r="5" style="fill:none;stroke:var(--sur-accent)" stroke-width="1.7"/>
+    <path d="M37 38.6l2.3-2.1M37 31.6v1.4M35.4 31.4h3.2M41.2 33.6l1-1" style="fill:none;stroke:var(--sur-accent)" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<main class="ecran ecran-qg">
+  <header class="barre">
+    <a class="bouton-icone seulement-libre" href="../../index.html" aria-label="Retour aux mini-jeux" title="Mini-jeux" data-hors-artifact>
+      <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>
+    </a>
+    <button id="btn-retour" class="bouton-icone bouton-illus seulement-defi" type="button" aria-label="Quitter le défi et revenir au mode libre" title="Mode libre">
+      <svg class="illus" viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-libre"/></svg>
+    </button>
+    <h1 class="titre" id="titre">Qui gagne ?</h1>
+    <button id="btn-defis" class="bouton-defis seulement-libre" type="button" aria-haspopup="dialog" title="Défis">
+      <svg class="illus" viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-defi"/></svg>
+      <span>Défis</span>
+    </button>
+    <div class="reglages">
+      <button id="btn-reglages" class="bouton-icone" type="button" aria-label="Réglages" title="Réglages" aria-controls="panneau-reglages" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+      </button>
+      <div id="panneau-reglages" class="panneau" hidden>
+        <button id="reg-coordonnees" class="ligne-reglage" type="button">
+          <svg viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3.5 6v2M3.5 11v2M10 21h2M15 21h2"/></svg>
+          <span>Lettres et chiffres</span><span class="interrupteur" aria-hidden="true"></span>
+        </button>
+        <button id="reg-son" class="ligne-reglage" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>
+          <span>Son</span><span class="interrupteur" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- progression des défis -->
+  <div class="bandeau-defi seulement-defi">
+    <ol id="points" class="points" aria-label="Progression des défis"></ol>
+    <div class="minuteur seulement-chrono" aria-hidden="true"><div id="minuteur-barre"></div></div>
+  </div>
+
+  <section class="jeu-qg">
+    <div class="colonne-plateau">
+      <div class="choix-jeu">
+        <div class="choix-ligne choix-niveau seulement-libre" id="reg-niveau" role="group" aria-label="Niveau">
+          <button type="button" class="avec-texte" data-niveau="facile" title="L'évaluation suit le matériel : compte les pièces"><svg viewBox="0 0 24 24" class="barres" aria-hidden="true"><rect x="2" y="17" width="4" height="4" rx="1.2" class="pleine"/><rect x="7.5" y="13" width="4" height="8" rx="1.2" class="vide"/><rect x="13" y="9" width="4" height="12" rx="1.2" class="vide"/><rect x="18.5" y="5" width="4" height="16" rx="1.2" class="vide"/></svg><span class="texte-choix">Facile</span></button>
+          <button type="button" class="avec-texte" data-niveau="moyen" title="Proche du matériel : un petit plus en développement, sécurité du roi ou pions"><svg viewBox="0 0 24 24" class="barres" aria-hidden="true"><rect x="2" y="17" width="4" height="4" rx="1.2" class="pleine"/><rect x="7.5" y="13" width="4" height="8" rx="1.2" class="pleine"/><rect x="13" y="9" width="4" height="12" rx="1.2" class="vide"/><rect x="18.5" y="5" width="4" height="16" rx="1.2" class="vide"/></svg><span class="texte-choix">Moyen</span></button>
+          <button type="button" class="avec-texte" data-niveau="difficile" title="Des différences plus fines : un temps d'avance, une case importante"><svg viewBox="0 0 24 24" class="barres" aria-hidden="true"><rect x="2" y="17" width="4" height="4" rx="1.2" class="pleine"/><rect x="7.5" y="13" width="4" height="8" rx="1.2" class="pleine"/><rect x="13" y="9" width="4" height="12" rx="1.2" class="pleine"/><rect x="18.5" y="5" width="4" height="16" rx="1.2" class="vide"/></svg><span class="texte-choix">Difficile</span></button>
+          <button type="button" class="avec-texte" data-niveau="expert" title="Positions piégeuses : sacrifices, un seul bon coup"><svg viewBox="0 0 24 24" class="barres" aria-hidden="true"><rect x="2" y="17" width="4" height="4" rx="1.2" class="pleine"/><rect x="7.5" y="13" width="4" height="8" rx="1.2" class="pleine"/><rect x="13" y="9" width="4" height="12" rx="1.2" class="pleine"/><rect x="18.5" y="5" width="4" height="16" rx="1.2" class="pleine"/></svg><span class="texte-choix">Expert</span></button>
+        </div>
+        <div class="choix-ligne">
+          <button type="button" id="btn-retourner" aria-label="Tourner l'échiquier" title="Tourner l'échiquier">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M7 17l-3-3M7 17l3-3"/><path d="M17 20V7M17 7l-3 3M17 7l3 3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div data-ajuste id="echiquier" class="plateau-qg"></div>
+      <!-- « Comment on est arrivé là ? » : la partie rejouée depuis le début -->
+      <div class="lecture-partie" id="lecture-partie" hidden>
+        <button type="button" class="bouton-icone" id="lp-prec" aria-label="Coup précédent" title="Coup précédent"><svg viewBox="0 0 24 24"><path d="M15 6l-7 6 7 6"/></svg></button>
+        <button type="button" class="bouton-icone" id="lp-pause" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+        <button type="button" class="bouton-icone" id="lp-suiv" aria-label="Coup suivant" title="Coup suivant"><svg viewBox="0 0 24 24"><path d="M9 6l7 6-7 6"/></svg></button>
+        <span class="lp-coup" id="lp-coup" aria-live="polite"></span>
+        <button type="button" class="bouton-secondaire" id="lp-fin">Revenir à la position</button>
+      </div>
+    </div>
+
+    <div class="panneau-qg">
+      <div class="question" id="question">
+        <span class="trait-rond" id="trait-rond" aria-hidden="true"></span>
+        <div class="question-textes">
+          <span class="question-titre">Qui gagne ?</span>
+          <span class="question-trait" id="question-trait">Trait aux Blancs</span>
+        </div>
+      </div>
+      <p class="dernier-coup" id="dernier-coup"></p>
+
+      <!-- l'échelle : −5 (les Noirs gagnent) à +5 (les Blancs gagnent) -->
+      <div class="estimation" id="estimation">
+        <div class="echelle-bouts" aria-hidden="true">
+          <span class="bout bout-noir"><svg viewBox="0 0 100 100"><use href="#piece-roi-noir"/></svg>Noirs</span>
+          <span class="bout bout-blanc">Blancs<svg viewBox="0 0 100 100"><use href="#piece-roi-blanc"/></svg></span>
+        </div>
+        <div class="echelle" id="echelle">
+          <input type="range" id="curseur" min="-5" max="5" step="0.1" value="0" aria-label="Ton estimation : vers la gauche, les Noirs gagnent ; vers la droite, les Blancs">
+          <span class="vraie-eval" id="vraie-eval" hidden aria-hidden="true"></span>
+          <span class="zones-etoiles" id="zones-etoiles" hidden aria-hidden="true"></span>
+        </div>
+        <div class="graduations" aria-hidden="true"><span>−5</span><span>−4</span><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span><span>+4</span><span>+5</span></div>
+        <p class="lecture" aria-live="polite"><b id="valeur">0</b> <span id="appreciation">Égalité</span></p>
+        <div class="actions-qg">
+          <button type="button" id="btn-partie" class="bouton-secondaire">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/></svg>
+            Comment on est arrivé là ?
+          </button>
+          <button type="button" id="btn-valider" class="bouton-principal">Valider</button>
+        </div>
+      </div>
+
+      <div class="retour" id="retour" hidden aria-live="polite">
+        <div class="retour-tete">
+          <div class="etoiles-position" id="etoiles-position" aria-hidden="true"></div>
+          <p class="verdict" id="verdict"></p>
+        </div>
+        <p class="detail-eval" id="detail-eval"></p>
+        <div class="mot-pom">
+          <img class="mot-pom-tete" src="../crok/pomme.png?v=a67cd88b" alt="" draggable="false">
+          <div class="mot-pom-corps">
+            <p class="explication" id="explication"></p>
+            <p class="meilleur" id="meilleur"></p>
+          </div>
+          <button type="button" class="bouton-icone ecouter-pom" id="btn-ecouter" aria-label="Écouter Pom'" title="Écouter"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/></svg></button>
+        </div>
+        <p class="source-partie" id="source-partie"></p>
+        <button id="btn-suivant" class="bouton-principal" type="button">
+          Suivant
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <p class="score-libre seulement-libre" aria-live="polite">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8Z"/></svg>
+        <span id="score-libre">0</span>
+      </p>
+    </div>
+  </section>
+
+  <footer class="signature">
+    <details class="credits">
+      <summary>Crédits</summary>
+      <div class="credits-contenu">Créé par Mathieu Pouillon · Positions tirées de vraies parties de tournoi (base des tournois retransmis de Lichess, domaine public) · Évaluations : Stockfish</div>
+    </details>
+  </footer>
+</main>
+
+<!-- choix du défi -->
+<div id="choix-defi" class="voile" hidden>
+  <div class="carte-choix" role="dialog" aria-modal="true" aria-labelledby="choix-titre">
+    <div class="carte-choix-tete">
+      <h2 id="choix-titre">Défis</h2>
+      <button id="btn-fermer-choix" class="bouton-icone" type="button" aria-label="Fermer" title="Fermer">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="carte-choix-intro">10 positions : qui gagne, et de combien ?</p>
+    <div class="tuiles">
+      <button id="mode-defi" class="tuile" type="button">
+        <svg class="illus" viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-defi"/></svg>
+        <span class="tuile-titre">Sans chrono</span>
+        <span class="tuile-sous">Prends ton temps</span>
+      </button>
+      <button id="mode-chrono" class="tuile" type="button">
+        <svg class="illus" viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-chrono"/></svg>
+        <span class="tuile-titre">Chrono</span>
+        <span class="tuile-sous">45 secondes par position</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- résultats des défis -->
+<div id="resultats" class="voile" hidden>
+  <div class="pluie" id="pluie" aria-hidden="true"></div>
+  <div class="carte-resultats" role="dialog" aria-modal="true" aria-labelledby="res-titre">
+    <div class="etoiles" id="etoiles" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8Z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8Z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8Z"/></svg>
+    </div>
+    <h2 id="res-titre" class="res-titre">Bravo !</h2>
+    <p class="res-score"><span id="res-score">0</span><span class="res-sur">/ 30</span></p>
+    <ol id="res-liste" class="res-liste" aria-label="Détail des positions"></ol>
+    <p id="res-temps" class="res-temps"></p>
+    <div class="res-actions">
+      <button id="btn-rejouer" class="bouton-principal" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/></svg>
+        Rejouer
+      </button>
+      <button id="btn-menu" class="bouton-secondaire" type="button">
+        <svg class="illus" viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-libre"/></svg>
+        Mode libre
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../../js/pieces.js?v=202612271900"></script>
+<script src="../../js/sons.js?v=202612271900"></script>
+<script src="../../js/ui.js?v=202612271900"></script>
+<script src="../../js/echiquier.js?v=202612271900"></script>
+<script src="../../js/aide.js?v=202612271900"></script>
+<script src="../../js/pom.js?v=202612271900"></script>
+<script src="../../js/parole.js?v=202612271900"></script>
+<script src="../../js/aventure.js?v=202612271900"></script>
+<script src="../../js/tutos.js?v=202612271900"></script>
+<script src="positions.js?v=202612271900"></script>
+<script src="quigagne.js?v=202612271900"></script>
+</body>
+</html>

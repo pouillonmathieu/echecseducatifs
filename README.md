@@ -17,6 +17,17 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
 
 ## Jeux
 
+- **Qui gagne ?** (`jeux/quigagne/`) : une position tirée d'une vraie partie de tournoi ; l'enfant fait glisser un
+  curseur sur une barre noire et blanche, de −5 (les Noirs gagnent) à +5 (les Blancs gagnent), puis valide. À côté du
+  chiffre, une appréciation (égalité, léger avantage, avantage, gros avantage). On compare à l'évaluation de Stockfish :
+  à 0,3 près, 3 étoiles ; à 1 près, 2 ; à 2 près, 1. Pom' explique ensuite l'évaluation (texte lu par la voix du
+  navigateur, avec des flèches et des cases sur l'échiquier) et donne le meilleur coup ; l'échelle montre la vraie
+  évaluation et les zones des étoiles. Le dernier coup est rejoué au début, l'échiquier est tourné du côté du camp au
+  trait (bouton pour le tourner) ; « Comment on est arrivé là ? » rejoue toute la partie (pause, coup par coup),
+  et toucher le curseur ramène à la position. Quatre niveaux (facile : l'évaluation suit le matériel ; moyen : proche
+  du matériel, position calme ; difficile : plus fin ; expert : sacrifices, un seul bon coup…). Pas de chrono en mode
+  libre ; défi (10 positions, 30 étoiles) et défi chrono (45 s par position). Positions, explications et atelier du
+  coach : `outils/quigagne/` (voir son LISEZMOI). Logo provisoire (`jeux/quigagne/logo.svg`).
 - **Le labyrinthe** (`jeux/labyrinthe/`) : une seule pièce (cavalier, fou, tour ou dame) doit rentrer à sa maison en
   contournant des obstacles (pierres, eau, lave ou buissons), par le chemin le plus court. Seuls les coups réguliers
   sont acceptés (le cavalier saute par-dessus les obstacles sans s'y poser). Obstacles posés au hasard ; un parcours
@@ -274,6 +285,9 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   (résultat dans `outils/explications.json`) et sont rédigées par le jeu. Les portraits sont dessinés par le
   site (`jeux/joue/portraits.js`), sans aucune photo. Les introductions des parties célèbres
   (`jeux/joue/intros.js`) sont rédigées pour ce site à partir de faits historiques.
+- Positions de « Qui gagne ? » : parties de la [base des retransmissions Lichess](https://database.lichess.org/#broadcasts)
+  (domaine public, CC0), évaluées avec [Stockfish](https://stockfishchess.org) 18 et classées par
+  `outils/quigagne/chercher.py` ; explications rédigées pour ce site (brouillons de Claude relus par le coach).
 - Positions de « Mat en un » : parties de la [base des retransmissions Lichess](https://database.lichess.org/#broadcasts)
   (domaine public, CC0) et parties en ligne lues avec l'[API publique de Chess.com](https://www.chess.com/news/view/published-data-api)
   (coups seulement, avec un lien vers chaque partie), vérifiées avec [python-chess](https://github.com/niklasf/python-chess) (licence GPL, utilisé
@@ -284,6 +298,8 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   utilisé par le site lui-même.
 
 ## Atelier du coach
+
+(« Qui gagne ? » a son propre atelier : `outils/quigagne/atelier/`, voir `outils/quigagne/LISEZMOI.md`.)
 
 `outils/coach/index.html` est une page à part (publiée comme artefact Claude, privée) pour écrire ses propres
 commentaires : on rejoue les parties de « Joue le coup », on choisit les coups que l'enfant doit trouver, on écrit
@@ -850,6 +866,7 @@ outils/ouvertures.js  génère jeux/ouvertures/donnees.js (ouvertures, textes, v
 outils/mats-en-un-recherche.py  cherche les mats en un laissés par des grands maîtres (retransmissions Lichess)
 outils/mats-en-un-chesscom.py  la même chose dans les parties en ligne des grands maîtres sur Chess.com
 outils/mats-en-un.py  choisit les vraies gaffes et génère jeux/mat1/problemes.js
+outils/quigagne/        « Qui gagne ? » : chercher et classer les positions (Stockfish), les choisir, les expliquer, l'atelier du coach (voir son LISEZMOI)
 js/revoir.js          revoir les coups (⏮ ◀ ▶ ⏭, flèches du clavier, lecture automatique)
 js/glisser.js         glisser-déposer une pièce sur l'échiquier
 js/aide.js            l'aide des jeux : le bouton « ? » et le tutoriel de chaque jeu, en étapes (français et anglais)

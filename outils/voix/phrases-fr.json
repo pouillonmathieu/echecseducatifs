@@ -785,6 +785,36 @@
   "dit": "Dans les réglages, derrière ce bouton, tu choisis de jouer avec un ou trois dés. À toi !"
  },
  {
+  "cle": "ec815ba1",
+  "texte": "Qui gagne ? Voici une position d'une vraie partie de tournoi. Qui a l'avantage, les Blancs ou les Noirs ? Et de combien ?",
+  "dit": "Qui gagne ? Voici une position d'une vraie partie de tournoi. Qui a l'avantage, les Blancs ou les Noirs ? Et de combien ?"
+ },
+ {
+  "cle": "0a15ed7a",
+  "texte": "Le dernier coup joué est marqué en jaune. L'échiquier est tourné du côté du camp qui doit jouer.",
+  "dit": "Le dernier coup joué est marqué en jaune. L'échiquier est tourné du côté du camp qui doit jouer."
+ },
+ {
+  "cle": "6913d275",
+  "texte": "Fais glisser le curseur : vers la droite si les Blancs gagnent, vers la gauche si ce sont les Noirs. Un point, c'est comme un pion de plus.",
+  "dit": "Fais glisser le curseur : vers la droite si les Blancs gagnent, vers la gauche si ce sont les Noirs. Un point, c'est comme un pion de plus."
+ },
+ {
+  "cle": "70f538b7",
+  "texte": "Puis valide. Plus tu es près de l'évaluation de l'ordinateur, plus tu gagnes d'étoiles : à 0,3 près, trois étoiles !",
+  "dit": "Puis valide. Plus tu es près de l'évaluation de l'ordinateur, plus tu gagnes d'étoiles : à zéro,trois près, trois étoiles !"
+ },
+ {
+  "cle": "e2d52ccd",
+  "texte": "Pour mieux comprendre, « Comment on est arrivé là ? » rejoue toute la partie.",
+  "dit": "Pour mieux comprendre, « Comment on est arrivé là ? » rejoue toute la partie."
+ },
+ {
+  "cle": "965e50a3",
+  "texte": "En haut, tu choisis le niveau. Au niveau facile, il suffit de bien compter les pièces.",
+  "dit": "En haut, tu choisis le niveau. Au niveau facile, il suffit de bien compter les pièces."
+ },
+ {
   "cle": "77a375f2",
   "texte": "Bonjour, moi c'est Pom' ! Bienvenue dans Pom'chess. Je vais te montrer comment ça marche.",
   "dit": "Bonjour, moi c'est Pom' ! Bienvenue dans Pom'chess. Je vais te montrer comment ça marche."

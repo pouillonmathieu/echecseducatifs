@@ -77,5 +77,14 @@
       { cible: '#btn-apprendre, #btn-regles', texte: t('Les règles illustrées t\'expliquent tout, étape par étape.', 'The illustrated rules explain everything, step by step.') },
       { cible: '#btn-reglages', texte: t('Dans les réglages, derrière ce bouton, tu choisis de jouer avec un ou trois dés. À toi !', 'In the settings, behind this button, you choose to play with one or three dice. Your turn!') },
     ],
+    quigagne: () => [
+      { cible: '#echiquier', texte: t('Qui gagne ? Voici une position d\'une vraie partie de tournoi. Qui a l\'avantage, les Blancs ou les Noirs ? Et de combien ?', 'Who\'s winning? Here is a position from a real tournament game. Who has the advantage, White or Black? And by how much?') },
+      { cible: '#dernier-coup, #question', texte: t('Le dernier coup joué est marqué en jaune. L\'échiquier est tourné du côté du camp qui doit jouer.', 'The last move played is marked in yellow. The board is turned towards the side to move.') },
+      { cible: '#echelle', pointeur: '#curseur', texte: t('Fais glisser le curseur : vers la droite si les Blancs gagnent, vers la gauche si ce sont les Noirs. Un point, c\'est comme un pion de plus.', 'Slide the cursor: to the right if White is winning, to the left if Black is. One point is like an extra pawn.') },
+      { cible: '#btn-valider', texte: t('Puis valide. Plus tu es près de l\'évaluation de l\'ordinateur, plus tu gagnes d\'étoiles : à 0,3 près, trois étoiles !', 'Then confirm. The closer you are to the computer\'s evaluation, the more stars you win: within 0.3, three stars!') },
+      { cible: '#btn-partie', texte: t('Pour mieux comprendre, « Comment on est arrivé là ? » rejoue toute la partie.', 'To understand better, “How did we get here?” replays the whole game.') },
+      { cible: '#reg-niveau', texte: t('En haut, tu choisis le niveau. Au niveau facile, il suffit de bien compter les pièces.', 'At the top, you choose the level. At the easy level, you just need to count the pieces carefully.') },
+      ...defi(),
+    ],
   };
 })();

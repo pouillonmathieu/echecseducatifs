@@ -780,6 +780,36 @@
   "dit": "In the settings, behind this button, you choose to play with one or three dice. Your turn!"
  },
  {
+  "cle": "890597f4",
+  "texte": "Who's winning? Here is a position from a real tournament game. Who has the advantage, White or Black? And by how much?",
+  "dit": "Who's winning? Here is a position from a real tournament game. Who has the advantage, White or Black? And by how much?"
+ },
+ {
+  "cle": "9bd2651e",
+  "texte": "The last move played is marked in yellow. The board is turned towards the side to move.",
+  "dit": "The last move played is marked in yellow. The board is turned towards the side to move."
+ },
+ {
+  "cle": "e14fbf08",
+  "texte": "Slide the cursor: to the right if White is winning, to the left if Black is. One point is like an extra pawn.",
+  "dit": "Slide the cursor: to the right if White is winning, to the left if Black is. One point is like an extra pawn."
+ },
+ {
+  "cle": "3441d90d",
+  "texte": "Then confirm. The closer you are to the computer's evaluation, the more stars you win: within 0.3, three stars!",
+  "dit": "Then confirm. The closer you are to the computer's evaluation, the more stars you win: within 0.3, three stars!"
+ },
+ {
+  "cle": "499af0f9",
+  "texte": "To understand better, “How did we get here?” replays the whole game.",
+  "dit": "To understand better, “How did we get here?” replays the whole game."
+ },
+ {
+  "cle": "4c3c09df",
+  "texte": "At the top, you choose the level. At the easy level, you just need to count the pieces carefully.",
+  "dit": "At the top, you choose the level. At the easy level, you just need to count the pieces carefully."
+ },
+ {
   "cle": "fbc3fbc2",
   "texte": "Hello, I'm Pom'! Welcome to Pom'chess. Let me show you around.",
   "dit": "Hello, I'm Pom'! Welcome to Pom'chess. Let me show you around."

@@ -179,7 +179,9 @@
   "Depuis « Mon compte »": "From “My account”",
   "Annuler": "Cancel",
   "Mes succès": "My achievements",
-  "Les badges de l'aventure": "Adventure badges"
+  "Les badges de l'aventure": "Adventure badges",
+  "Qui gagne ?": "Who's winning?",
+  "Devine qui a l'avantage, et de combien, dans une vraie partie.": "Guess who has the advantage, and by how much, in a real game."
  },
  "identiques": [
   "Auto",
@@ -837,5 +839,29 @@
   "Crédits": "Credits",
   "Créé par Mathieu Pouillon · Pièce, booster et boutique dessinés pour Pom'chess ·": "Made by Mathieu Pouillon · Coin, booster and shop drawn for Pom'chess ·",
   "Données personnelles": "Personal data"
+ },
+ "jeux/quigagne/index.html": {
+  "Qui gagne ?": "Who's winning?",
+  "Moyen": "Medium",
+  "Expert": "Expert",
+  "Revenir à la position": "Back to the position",
+  "Trait aux Blancs": "White to move",
+  "Égalité": "Equal",
+  "Comment on est arrivé là ?": "How did we get here?",
+  "Valider": "Confirm",
+  "Créé par Mathieu Pouillon · Positions tirées de vraies parties de tournoi (base des tournois retransmis de Lichess, domaine public) · Évaluations : Stockfish": "Made by Mathieu Pouillon · Positions from real tournament games (Lichess broadcast database, public domain) · Evaluations: Stockfish",
+  "10 positions : qui gagne, et de combien ?": "10 positions: who's winning, and by how much?",
+  "45 secondes par position": "45 seconds per position",
+  "L'évaluation suit le matériel : compte les pièces": "The evaluation follows the material: count the pieces",
+  "Proche du matériel : un petit plus en développement, sécurité du roi ou pions": "Close to the material: a small extra in development, king safety or pawns",
+  "Des différences plus fines : un temps d'avance, une case importante": "Subtler differences: a tempo ahead, a key square",
+  "Positions piégeuses : sacrifices, un seul bon coup": "Tricky positions: sacrifices, a single good move",
+  "Tourner l'échiquier": "Flip the board",
+  "Coup précédent": "Previous move",
+  "Coup suivant": "Next move",
+  "Ton estimation : vers la gauche, les Noirs gagnent ; vers la droite, les Blancs": "Your estimate: to the left, Black is winning; to the right, White is",
+  "Écouter Pom'": "Listen to Pom'",
+  "Écouter": "Listen",
+  "Détail des positions": "Position details"
  }
 }

@@ -48,6 +48,7 @@
     ouvertures: { etat: ['x', '', '*', '*', '*'], reglages: [{}, ...['facile', 'facile', 'moyen', 'expert'].map((v) => ({ 'echecs.ouvertures.niveau': v }))] },
     aveugle: { etat: ['x', '', '', '*', '*'], reglages: [{}, ...['1', '1', '1', '3'].map((v) => ({ 'echecs.aveugle.niveau': v }))] },
     des: { etat: ['x', '', '*', '*', '*'] },
+    quigagne: { etat: ['x', '', '*', '*', '*'], reglages: [{}, ...['facile', 'moyen', 'difficile', 'expert'].map((v) => ({ 'echecs.quigagne.niveau': v }))] },
   };
 
   const profil = () => (window.Commun && Commun.profil ? Commun.profil() : 0);

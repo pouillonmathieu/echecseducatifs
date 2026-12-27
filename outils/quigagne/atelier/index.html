@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier du coach · Qui gagne ?</title>
+<meta name="claude:search" content="Atelier pour relire les positions du jeu « Qui gagne ? » : chaque position d'une vraie partie avec son évaluation Stockfish, l'explication de Pom' à corriger (français et anglais), des flèches et des cases à dessiner sur l'échiquier, une analyse Stockfish en direct et une bibliothèque de phrases-types réutilisables. Ressemble à un tableau d'analyse avec une fiche de relecture.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+/* Atelier du coach · Qui gagne ? : la liste des positions en haut ; l'échiquier et l'analyse à gauche ; la fiche de
+   relecture à droite (évaluation, explication de Pom', dessins, phrases-types). Mêmes couleurs que le site. */
+:root {
+  --fond: #F3F4F6; --surface: #FFFFFF; --surface-2: #E8EBF0; --ligne: #D8DCE3;
+  --encre: #1A1E27; --encre-douce: #626979; --accent: #2E7D5B; --accent-doux: #DCEEE5; --sur-accent: #FFFFFF;
+  --or: #C8922E; --or-doux: #F6EBD3; --alerte: #C8323C;
+  --case-claire: #ECECD7; --case-foncee: #739A62; --cadre: #FBFBF8; --texte-cadre: #2A2E38;
+  --police: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --piece-blanc: #FFFFFF; --piece-blanc-trait: #1A1E27; --piece-noir: #2B303B; --piece-noir-trait: #1A1E27; --piece-noir-detail: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #2B2E35; --surface: #363A42; --surface-2: #41464F; --ligne: #545A65;
+    --encre: #F2F4F7; --encre-douce: #BCC2CD; --accent: #62C99A; --accent-doux: #284638; --sur-accent: #0D1A13;
+    --or: #E8BE68; --or-doux: #4A3F2A; --alerte: #F6957F; --cadre: #3A3E46; --texte-cadre: #E6E8EC; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--encre); font-family: var(--police); font-size: 15px; }
+.page { max-width: 1200px; margin: 0 auto; padding-block: 16px 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.statut { margin-left: auto; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); color: var(--encre-douce); font-size: 13px; font-weight: 500; }
+.statut.ok { background: var(--accent-doux); color: var(--accent); }
+.statut.erreur { background: color-mix(in srgb, var(--alerte) 16%, var(--surface)); color: var(--alerte); }
+.aide { margin: 0; max-width: 80ch; color: var(--encre-douce); line-height: 1.45; }
+
+.choix { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.choix label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--encre-douce); text-transform: uppercase; letter-spacing: .04em; }
+select, textarea, input[type=text], input[type=search] { font: inherit; color: var(--encre); background: var(--surface); border: 1px solid var(--ligne); border-radius: 10px; }
+select { min-height: 42px; padding: 0 10px; max-width: 100%; }
+#choix-position { min-width: min(100%, 380px); }
+textarea { width: 100%; min-height: 110px; padding: 10px 12px; line-height: 1.45; resize: vertical; }
+input[type=text], input[type=search] { min-height: 38px; padding: 0 10px; width: 100%; }
+textarea:focus-visible, select:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+.progres { margin: 0; font-size: 14px; color: var(--encre-douce); }
+.barre-progres { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.barre-progres i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+
+.atelier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); gap: 24px; align-items: start; }
+.gauche { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.droite { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+/* échiquier (repris du site) */
+.plateau { position: relative; width: min(100%, 560px, calc(100dvh - 260px)); min-width: min(100%, 280px); align-self: center; }
+.echiquier { container-type: inline-size; display: grid; grid-template-columns: minmax(0, .45fr) repeat(8, minmax(0, 1fr)) minmax(0, .2fr); grid-template-rows: minmax(0, .2fr) repeat(8, minmax(0, 1fr)) minmax(0, .45fr); aspect-ratio: 1; border-radius: 12px; background: var(--cadre); color: var(--texte-cadre); box-shadow: 0 0 0 1px var(--ligne); user-select: none; overflow: hidden; }
+.echiquier .coord { display: grid; place-items: center; font-size: 2.9cqi; font-weight: 600; opacity: .8; }
+.case-e { position: relative; display: grid; place-items: center; cursor: pointer; }
+.case-e.claire { background: var(--case-claire); }
+.case-e.foncee { background: var(--case-foncee); }
+.piece-e { position: relative; z-index: 1; width: 92%; height: 92%; }
+.case-e::after { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.case-e.depart::after { opacity: 1; background: rgba(242, 184, 39, .3); box-shadow: inset 0 0 0 4px #F2B827; }
+.case-e.arrivee::after { opacity: 1; background: rgba(242, 184, 39, .55); box-shadow: inset 0 0 0 4px #F2B827; }
+.case-e.origine::after { opacity: 1; box-shadow: inset 0 0 0 5px #2F7FD0; }
+.fleches { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+.fleche { stroke-linecap: round; opacity: .85; }
+.f-menace { stroke: #E2622A; fill: #E2622A; } .f-adversaire { stroke: #5A6474; fill: #5A6474; }
+.f-suite { stroke: #2FA36B; fill: #2FA36B; } .f-danger { stroke: #C8323C; fill: #C8323C; }
+.pointe { stroke: none; }
+.case-e.choisie::after { opacity: 1; background: rgba(47, 127, 208, .38); }
+.case-e.cible::before { content: ""; position: absolute; inset: 0; z-index: 2; margin: auto; width: 28%; height: 28%; border-radius: 50%; background: rgba(26, 30, 39, .3); pointer-events: none; }
+.case-e.cible.prise::before { width: 88%; height: 88%; background: none; box-shadow: inset 0 0 0 4px rgba(26, 30, 39, .3); }
+#echiquier .case-e { touch-action: none; }
+.piece-fantome { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -50%) scale(1.08); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.case-e.glissee .piece-e { opacity: .3; }
+
+.navigation { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px solid var(--ligne); border-radius: 10px; background: var(--surface); color: var(--encre); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
+.btn:hover:not(:disabled) { background: var(--surface-2); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.btn.or { border-color: var(--or); }
+.btn.petit { min-height: 30px; padding: 0 8px; font-size: 13px; }
+.btn.plein { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+.vue-libelle { min-width: 11em; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* analyse Stockfish */
+.analyse { align-self: center; width: min(100%, 560px); display: flex; flex-direction: column; gap: 4px; padding: 6px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--ligne); font-size: 13px; }
+.analyse-tete { display: flex; align-items: center; gap: 8px; height: 22px; }
+.analyse-tete b { font-weight: 700; }
+.analyse-etat { min-width: 7.5em; font-size: 12px; color: var(--encre-douce); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.switch { position: relative; width: 46px; height: 28px; flex: none; border: 0; border-radius: 999px; background: var(--ligne); cursor: pointer; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #FFF; transition: transform .15s; }
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"]::after { transform: translateX(18px); }
+.switch.petit { width: 34px; height: 20px; }
+.switch.petit::after { top: 2px; left: 2px; width: 16px; height: 16px; }
+.switch.petit[aria-checked="true"]::after { transform: translateX(14px); }
+.switch.rouge[aria-checked="true"] { background: var(--alerte); }
+.jauge { position: relative; flex: 1; height: 6px; border-radius: 999px; background: #2B303B; overflow: hidden; box-shadow: inset 0 0 0 1px var(--ligne); }
+.jauge i { position: absolute; inset: 0 auto 0 0; width: 50%; background: #F4F4EE; transition: width .4s; }
+.lignes-sf { display: flex; flex-direction: column; height: 66px; overflow: hidden; }
+.lignes-sf .discret { font-size: 13px; line-height: 22px; }
+.ligne-sf { display: flex; align-items: center; gap: 6px; height: 22px; white-space: nowrap; overflow: hidden; }
+.eval { flex: none; min-width: 3.9em; padding: 0 4px; border-radius: 5px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; line-height: 18px; }
+.eval.blanc { background: #F4F4EE; color: #1A1E27; box-shadow: inset 0 0 0 1px var(--ligne); }
+.eval.noir { background: #2B303B; color: #FFF; }
+.pv { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv button { padding: 0 2px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.pv button:hover { background: var(--surface-2); }
+.pv .n { color: var(--encre-douce); padding-left: 3px; }
+.essai { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, #2F7FD0 13%, var(--surface)); font-size: 14px; }
+.essai[hidden] { display: none; }
+.essai .coups-essai { flex: 1 1 12em; }
+.discret { color: var(--encre-douce); font-size: 14px; }
+.aide-essai { margin: 0; text-align: center; font-size: 13px; }
+
+/* la fiche */
+.fiche { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--ligne); }
+.fiche h2 { margin: 0; font-size: 19px; font-weight: 700; }
+.fiche h2 small { display: block; font-size: 13px; font-weight: 500; color: var(--encre-douce); }
+.fiche p { margin: 0; line-height: 1.45; }
+.chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.chiffre { display: flex; flex-direction: column; padding: 6px 8px; border-radius: 10px; background: var(--surface-2); }
+.chiffre b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.chiffre span { font-size: 12px; color: var(--encre-douce); }
+.libelle { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--encre-douce); }
+.ligne-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 12px; background: var(--surface-2); }
+.ligne-switch span { font-weight: 600; }
+.ligne-switch.relue { background: var(--accent-doux); }
+details.faits summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+details.faits pre { margin: 8px 0 0; white-space: pre-wrap; font: inherit; font-size: 13px; line-height: 1.5; color: var(--encre-douce); }
+.couleurs { display: flex; flex-wrap: wrap; gap: 6px; }
+.puce { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 2px solid transparent; border-radius: 999px; background: var(--surface-2); color: var(--encre); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.puce i { width: 12px; height: 12px; border-radius: 50%; }
+.puce[aria-pressed="true"] { border-color: var(--encre); }
+.puce kbd { padding: 0 5px; border-radius: 4px; background: var(--surface); color: var(--encre-douce); font: inherit; font-size: 11px; font-weight: 600; }
+.liste-fleches { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.liste-fleches button { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border: 1px solid var(--ligne); border-radius: 8px; background: var(--surface); color: var(--encre); font: inherit; font-size: 13px; cursor: pointer; }
+.consigne-fleche { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, #2F7FD0 14%, var(--surface)); font-size: 14px; }
+.outils-texte { display: flex; flex-wrap: wrap; gap: 6px; }
+.brouillon { padding: 6px 10px; border-radius: 10px; background: var(--or-doux); font-size: 13px; }
+
+/* phrases-types */
+.phrases { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.phrase { display: flex; align-items: flex-start; gap: 6px; padding: 6px 8px; border: 1px solid var(--ligne); border-radius: 10px; }
+.phrase-texte { flex: 1; min-width: 0; font-size: 14px; line-height: 1.4; }
+.phrase-texte small { display: block; color: var(--encre-douce); font-size: 12px; }
+.phrase-texte .tag { display: inline-block; margin-right: 4px; padding: 0 6px; border-radius: 6px; background: var(--surface-2); color: var(--encre-douce); font-size: 11px; font-weight: 600; }
+.phrase-actions { display: flex; flex-direction: column; gap: 4px; }
+.phrase-actions button { padding: 2px 8px; border: 1px solid var(--ligne); border-radius: 7px; background: var(--surface); color: var(--encre); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.phrase-actions button.inserer { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+.nouvelle-phrase { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 10px; background: var(--surface-2); }
+.nouvelle-phrase textarea { min-height: 54px; }
+.rangee { display: flex; gap: 6px; }
+
+@media (max-width: 900px) {
+  .atelier { grid-template-columns: 1fr; }
+  .plateau { width: min(100%, 520px); }
+}
+@media (prefers-reduced-motion: reduce) { .switch::after { transition: none; } }
+</style>
+
+<div class="page">
+  <header>
+    <h1>Atelier du coach · Qui gagne ?</h1>
+    <span class="statut" id="statut">Connexion…</span>
+    <p class="aide">Relis chaque position du jeu « Qui gagne ? ». Vérifie l'évaluation et le niveau, corrige l'explication de Pom' (elle est lue à l'enfant juste après sa réponse), dessine des flèches et des cases qui l'illustrent, puis coche « Relue ». Les phrases-types, en bas à droite, se réutilisent d'une position à l'autre : un clic sur « Insérer » les ajoute là où se trouve le curseur dans le texte.</p>
+  </header>
+
+  <div class="choix">
+    <label for="filtre-niveau">Niveau<select id="filtre-niveau"><option value="">Tous</option><option value="facile">Facile</option><option value="moyen">Moyen</option><option value="difficile">Difficile</option><option value="expert">Expert</option></select></label>
+    <label for="filtre-etat">À voir<select id="filtre-etat"><option value="">Toutes</option><option value="arelire">À relire</option><option value="relue">Relues</option><option value="retiree">Retirées</option></select></label>
+    <label for="choix-position">Position<select id="choix-position"></select></label>
+    <button class="btn" id="pos-prec" type="button" title="Position précédente">◀</button>
+    <button class="btn" id="pos-suiv" type="button" title="Position suivante">▶</button>
+  </div>
+  <div class="barre-progres" aria-hidden="true"><i id="barre-progres"></i></div>
+  <p class="progres" id="progres"></p>
+
+  <div class="atelier">
+    <div class="gauche">
+      <section class="analyse" id="analyse" aria-label="Analyse de Stockfish">
+        <div class="analyse-tete"><b>Stockfish</b><div class="jauge" id="sf-jauge" title="Avantage : blanc à gauche, noir à droite" aria-hidden="true"><i></i></div><span class="analyse-etat" id="sf-etat">Démarrage…</span><button type="button" class="switch petit" id="sf-marche" role="switch" aria-checked="true" aria-label="Analyse en temps réel" title="Analyse en temps réel"></button></div>
+        <div class="lignes-sf" id="sf-lignes" aria-live="polite"></div>
+      </section>
+      <div class="plateau" id="plateau"><div id="echiquier"></div></div>
+      <div class="navigation">
+        <button class="btn" id="nav-debut" type="button" title="Début de la partie"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7Z"/></svg></button>
+        <button class="btn" id="nav-prec" type="button" title="Coup précédent (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="vue-libelle" id="vue-libelle"></span>
+        <button class="btn" id="nav-suiv" type="button" title="Coup suivant (→)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="btn or" id="nav-position" type="button" title="La position à évaluer">Position à évaluer</button>
+        <button class="btn" id="nav-tourner" type="button" title="Tourner l'échiquier"><svg viewBox="0 0 24 24"><path d="M7 4v13M7 17l-3-3M7 17l3-3"/><path d="M17 20V7M17 7l-3 3M17 7l3 3"/></svg></button>
+      </div>
+      <div class="essai" id="essai" hidden></div>
+      <p class="discret aide-essai">Pour tester une idée : fais glisser une pièce (ou clique-la, puis sa case d'arrivée), ou clique un coup d'une ligne de Stockfish. Les dessins se font sur la position à évaluer.</p>
+    </div>
+
+    <div class="droite">
+      <section class="fiche" id="fiche" aria-live="polite"></section>
+      <section class="fiche" id="fiche-phrases">
+        <span class="libelle">Phrases-types</span>
+        <input type="search" id="cherche-phrase" placeholder="Chercher une phrase…">
+        <ul class="phrases" id="phrases"></ul>
+        <details>
+          <summary class="discret" style="cursor:pointer">Ajouter une phrase-type</summary>
+          <div class="nouvelle-phrase">
+            <textarea id="np-fr" placeholder="La phrase en français (par exemple : Les Blancs ont un pion de plus, mais leur roi est en danger.)"></textarea>
+            <textarea id="np-en" placeholder="Sa traduction en anglais (facultatif : Claude la fera sinon)"></textarea>
+            <div class="rangee">
+              <input type="text" id="np-tag" placeholder="Thème (matériel, roi, pions, développement…)">
+              <button class="btn plein" id="np-ajouter" type="button">Ajouter</button>
+            </div>
+            <button class="btn petit" id="np-selection" type="button">Reprendre le texte sélectionné dans l'explication</button>
+          </div>
+        </details>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="js/pieces.js"></script>
+<script src="js/echiquier.js"></script>
+<script src="js/chess.js"></script>
+<script src="positions.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const POS = window.ATELIER_QG || [];
+  const PHRASES_BASE = window.PHRASES_QG || [];
+  const plateau = $('echiquier');
+  const LETTRES = { K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' };
+  const fr = (san) => san.replace(/[KQRBN]/g, (c) => LETTRES[c]);
+  const echapper = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const COULEURS = [['suite', 'Vert', '#2FA36B', 'clic droit'], ['menace', 'Orange', '#E2622A', 'Maj'], ['danger', 'Rouge', '#C8323C', 'Ctrl'], ['adversaire', 'Gris', '#5A6474', 'Alt']];
+  const NIVEAUX = { facile: 'Facile', moyen: 'Moyen', difficile: 'Difficile', expert: 'Expert' };
+  const nombre = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(2).replace('.', ',');
+
+  // ---------- état ----------
+  let notes = {};       // id -> ce que le coach a enregistré { fr, en, annotations, niveau, relue, retiree }
+  let phrases = {};     // id -> { fr, en, tag }
+  let db = null;
+  const jeu = { p: null, coups: [], san: [], fens: [], vue: 0, orientation: 'blanc' };
+  let courant = null, sale = false;
+  let couleurFleche = 'suite', origine = null, modeFleche = false, essai = null, choisie = null;
+
+  // la note d'une position : ce que le coach a écrit, sinon le brouillon de Claude
+  const noteDe = (p) => notes[p.id] || null;
+  const valeur = (p, k) => { const n = noteDe(p); return n && n[k] !== undefined ? n[k] : { fr: p.fr, en: p.en, annotations: p.annotations, niveau: p.niveau, relue: false, retiree: false }[k]; };
+
+  // ---------- liste des positions ----------
+  function visibles() {
+    const niv = $('filtre-niveau').value, etat = $('filtre-etat').value;
+    return POS.filter((p) => (!niv || valeur(p, 'niveau') === niv) && (!etat
+      || (etat === 'relue' && valeur(p, 'relue') && !valeur(p, 'retiree'))
+      || (etat === 'retiree' && valeur(p, 'retiree'))
+      || (etat === 'arelire' && !valeur(p, 'relue') && !valeur(p, 'retiree'))));
+  }
+  function remplirListe() {
+    const l = visibles(), sel = jeu.p && jeu.p.id;
+    $('choix-position').innerHTML = l.map((p, i) => {
+      const marque = valeur(p, 'retiree') ? '✕ ' : valeur(p, 'relue') ? '✓ ' : '';
+      return `<option value="${p.id}">${marque}${i + 1}. ${NIVEAUX[valeur(p, 'niveau')]} · ${nombre(p.eval)} · ${echapper(p.blancs)} – ${echapper(p.noirs)}</option>`;
+    }).join('') || '<option value="">Aucune position</option>';
+    if (sel && l.some((p) => p.id === sel)) $('choix-position').value = sel;
+    const relues = POS.filter((p) => valeur(p, 'relue') && !valeur(p, 'retiree')).length, retirees = POS.filter((p) => valeur(p, 'retiree')).length;
+    $('progres').textContent = `${POS.length} positions · ${relues} relue${relues > 1 ? 's' : ''} · ${retirees} retirée${retirees > 1 ? 's' : ''} · ${POS.length - relues - retirees} à relire`;
+    $('barre-progres').style.width = `${Math.round(100 * (relues + retirees) / Math.max(1, POS.length))}%`;
+  }
+  $('filtre-niveau').addEventListener('change', () => { remplirListe(); const l = visibles(); if (l.length && !l.some((p) => p.id === (jeu.p && jeu.p.id))) ouvrir(l[0]); });
+  $('filtre-etat').addEventListener('change', () => { remplirListe(); const l = visibles(); if (l.length && !l.some((p) => p.id === (jeu.p && jeu.p.id))) ouvrir(l[0]); });
+  $('choix-position').addEventListener('change', (e) => { const p = POS.find((x) => x.id === e.target.value); if (p) ouvrir(p); });
+  function voisine(sens) {
+    const l = visibles(), i = l.findIndex((p) => p.id === (jeu.p && jeu.p.id));
+    const p = l[i + sens];
+    if (p) ouvrir(p);
+  }
+  $('pos-prec').addEventListener('click', () => voisine(-1));
+  $('pos-suiv').addEventListener('click', () => voisine(1));
+
+  function ouvrir(p) {
+    enregistrerMaintenant();
+    jeu.p = p;
+    jeu.coups = p.coups.split(' ');
+    jeu.san = p.san.split(' ');
+    const ch = new Chess(); jeu.fens = [ch.fen()];
+    for (const u of jeu.coups) { ch.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); jeu.fens.push(ch.fen()); }
+    jeu.orientation = p.trait;
+    courant = { fr: valeur(p, 'fr') || '', en: valeur(p, 'en') || '', annotations: JSON.parse(JSON.stringify(valeur(p, 'annotations') || [])), niveau: valeur(p, 'niveau'), relue: !!valeur(p, 'relue'), retiree: !!valeur(p, 'retiree') };
+    sale = false;
+    $('choix-position').value = p.id;
+    try { localStorage.setItem('atelier-qg.position', p.id); } catch (e) { /* rien */ }
+    voir(jeu.coups.length);
+    dessinerFiche();
+  }
+
+  // ---------- affichage ----------
+  const enPosition = () => jeu.vue === jeu.coups.length && !essai;
+  function voir(n) {
+    jeu.vue = Math.max(0, Math.min(jeu.coups.length, n));
+    origine = null; essai = null; choisie = null;
+    afficherEssai(); analyser(); dessinerPlateau();
+    const k = jeu.vue;
+    $('vue-libelle').textContent = k === jeu.coups.length ? 'Position à évaluer' : k === 0 ? 'Départ' : `${Math.ceil(k / 2)}${k % 2 ? '.' : '…'} ${fr(jeu.san[k - 1])}`;
+    $('nav-debut').disabled = $('nav-prec').disabled = k === 0;
+    $('nav-suiv').disabled = $('nav-position').disabled = k === jeu.coups.length;
+  }
+  const fenVue = () => (essai ? essai.fens[essai.fens.length - 1] : jeu.fens[jeu.vue]);
+  function dessinerPlateau() {
+    Echiquier.dessiner(plateau, fenVue(), { orientation: jeu.orientation });
+    const der = essai ? essai.coups[essai.coups.length - 1].uci : jeu.vue > 0 ? jeu.coups[jeu.vue - 1] : null;
+    if (der) { Echiquier.marquer(plateau, [der.slice(0, 2)], 'depart'); Echiquier.marquer(plateau, [der.slice(2, 4)], 'arrivee'); }
+    if (origine) Echiquier.marquer(plateau, [origine], 'origine');
+    if (choisie) {
+      Echiquier.marquer(plateau, [choisie], 'choisie');
+      for (const m of new Chess(fenVue()).moves({ square: choisie, verbose: true })) {
+        const c = plateau.querySelector(`[data-case="${m.to}"]`);
+        if (c) c.classList.add('cible', ...(m.captured ? ['prise'] : []));
+      }
+    }
+    dessinerFleches();
+  }
+  const VOILES = { menace: 'rgba(226, 98, 42, .62)', adversaire: 'rgba(90, 100, 116, .55)', suite: 'rgba(47, 163, 107, .6)', danger: 'rgba(200, 50, 60, .6)' };
+  function dessinerFleches() {
+    const vieux = $('plateau').querySelector('.fleches'); if (vieux) vieux.remove();
+    const liste = enPosition() && courant ? courant.annotations : [];
+    plateau.querySelectorAll('.case-e[data-voile]').forEach((c) => { c.style.backgroundImage = ''; delete c.dataset.voile; });
+    for (const [u, g] of liste.filter((f) => f[0].length === 2)) {
+      const c = plateau.querySelector(`[data-case="${u}"]`);
+      if (c) { c.style.backgroundImage = `linear-gradient(${VOILES[g]}, ${VOILES[g]})`; c.dataset.voile = g; }
+    }
+    if (!liste.some((f) => f[0].length >= 4)) return;
+    const r0 = plateau.getBoundingClientRect();
+    let h = `<svg class="fleches" viewBox="0 0 ${r0.width} ${r0.height}" aria-hidden="true"><defs>`;
+    for (const [g] of COULEURS) h += `<marker id="p-${g}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0 10 5 0 10Z" class="pointe f-${g}"/></marker>`;
+    h += '</defs>';
+    for (const [u, g] of liste.filter((f) => f[0].length >= 4)) {
+      const a = plateau.querySelector(`[data-case="${u.slice(0, 2)}"]`), b = plateau.querySelector(`[data-case="${u.slice(2, 4)}"]`);
+      if (!a || !b) continue;
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      const x1 = ra.left + ra.width / 2 - r0.left, y1 = ra.top + ra.height / 2 - r0.top;
+      let x2 = rb.left + rb.width / 2 - r0.left, y2 = rb.top + rb.height / 2 - r0.top;
+      const d = Math.hypot(x2 - x1, y2 - y1) || 1; x2 -= (x2 - x1) / d * ra.width * .28; y2 -= (y2 - y1) / d * ra.width * .28;
+      h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="fleche f-${g}" stroke-width="${ra.width * .15}" marker-end="url(#p-${g})"/>`;
+    }
+    $('plateau').insertAdjacentHTML('beforeend', h + '</svg>');
+  }
+  window.addEventListener('resize', dessinerFleches);
+
+  // ---------- la fiche ----------
+  function dessinerFiche() {
+    const p = jeu.p;
+    if (!p) { $('fiche').innerHTML = '<p class="discret">Aucune position.</p>'; return; }
+    const c = courant;
+    const num = Math.ceil(p.ply / 2), blanc = p.trait === 'blanc';
+    const modifie = !!noteDe(p);
+    $('fiche').innerHTML = `
+      <h2>${echapper(p.blancs)} – ${echapper(p.noirs)}<small>${echapper(p.tournoi)}${p.annee ? ', ' + p.annee : ''} · après ${num}.${blanc ? '..' : ''} ${echapper(fr(p.dernierSan))} · trait aux ${blanc ? 'Blancs' : 'Noirs'}</small></h2>
+      <div class="chiffres">
+        <div class="chiffre"><b>${nombre(p.eval)}</b><span>Stockfish (prof. 18)</span></div>
+        <div class="chiffre"><b>${p.mat > 0 ? '+' : p.mat < 0 ? '−' : ''}${Math.abs(p.mat)}</b><span>Matériel</span></div>
+        <div class="chiffre"><b>${echapper(fr(p.meilleur || ''))}</b><span>Meilleur coup</span></div>
+      </div>
+      <label class="libelle" for="niveau-pos">Niveau</label>
+      <select id="niveau-pos">${Object.entries(NIVEAUX).map(([k, v]) => `<option value="${k}" ${k === c.niveau ? 'selected' : ''}>${v}${k === p.niveau ? ' (calculé)' : ''}</option>`).join('')}</select>
+      <details class="faits"><summary>Ce que disent les chiffres</summary><pre>${echapper(p.faits || '')}</pre></details>
+      ${modifie ? '' : '<p class="brouillon">Brouillon écrit par Claude : corrige-le librement.</p>'}
+      <label class="libelle" for="texte-fr">Explication de Pom' (français)</label>
+      <textarea id="texte-fr" placeholder="Ce qui fait pencher la balance : le matériel, le roi, les pions, l'activité des pièces…">${echapper(c.fr)}</textarea>
+      <label class="libelle" for="texte-en">En anglais</label>
+      <textarea id="texte-en" placeholder="Laisse vide : Claude traduira ton texte français.">${echapper(c.en)}</textarea>
+      <span class="libelle">Flèches et cases sur l'échiquier</span>
+      <p class="discret">Clic droit glissé : une flèche ; clic droit sur une case : la case colorée. La touche tenue choisit la couleur ; refaire la même chose l'efface. Les dessins apparaissent avec l'explication.</p>
+      <div class="couleurs" id="couleurs">${COULEURS.map(([g, lab, col, touche]) => `<button type="button" class="puce" data-g="${g}" aria-pressed="${g === couleurFleche}"><i style="background:${col}"></i>${lab}<kbd>${touche}</kbd></button>`).join('')}</div>
+      <button type="button" class="btn" id="btn-fleche">${modeFleche ? 'Arrêter de dessiner' : 'Dessiner au clic (tablette)'}</button>
+      ${modeFleche ? `<p class="consigne-fleche">${origine ? 'Clique maintenant sur la case d\'arrivée (ou encore sur la même case pour la colorer).' : 'Clique sur la case de départ de la flèche, ou sur la case à colorer.'}</p>` : ''}
+      <ul class="liste-fleches" id="liste-fleches">${c.annotations.map(([u, g], i) => `<li><button type="button" data-i="${i}" title="Retirer"><i style="display:inline-block;width:10px;height:10px;border-radius:${u.length === 2 ? '2px' : '50%'};background:${(COULEURS.find((x) => x[0] === g) || COULEURS[0])[2]}"></i>${u.length === 2 ? `case ${u}` : `${u.slice(0, 2)} → ${u.slice(2, 4)}`} ✕</button></li>`).join('')}</ul>
+      <div class="ligne-switch ${c.relue ? 'relue' : ''}"><span>Relue : prête pour le jeu</span><button type="button" class="switch" id="sw-relue" role="switch" aria-checked="${c.relue}" aria-label="Relue"></button></div>
+      <div class="ligne-switch"><span>Retirer cette position du jeu</span><button type="button" class="switch rouge" id="sw-retiree" role="switch" aria-checked="${c.retiree}" aria-label="Retirer cette position"></button></div>`;
+    $('texte-fr').addEventListener('input', (e) => modifier({ fr: e.target.value }));
+    $('texte-en').addEventListener('input', (e) => modifier({ en: e.target.value }));
+    $('texte-fr').addEventListener('focus', () => { dernierChamp = 'texte-fr'; });
+    $('texte-en').addEventListener('focus', () => { dernierChamp = 'texte-en'; });
+    $('niveau-pos').addEventListener('change', (e) => { modifier({ niveau: e.target.value }); remplirListe(); });
+    $('sw-relue').addEventListener('click', () => { modifier({ relue: !courant.relue }); dessinerFiche(); remplirListe(); });
+    $('sw-retiree').addEventListener('click', () => { modifier({ retiree: !courant.retiree }); dessinerFiche(); remplirListe(); });
+    $('couleurs').addEventListener('click', (e) => { const b = e.target.closest('.puce'); if (!b) return; couleurFleche = b.dataset.g; $('couleurs').querySelectorAll('.puce').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); });
+    $('btn-fleche').addEventListener('click', () => { modeFleche = !modeFleche; origine = null; if (modeFleche && !enPosition()) voir(jeu.coups.length); dessinerPlateau(); dessinerFiche(); });
+    $('liste-fleches').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const f = [...courant.annotations]; f.splice(+b.dataset.i, 1); modifier({ annotations: f }); dessinerPlateau(); dessinerFiche(); });
+  }
+
+  // dessins : au clic (tablette) ou au clic droit, sur la position à évaluer
+  function basculer(u, g) {
+    const f = [...courant.annotations];
+    const i = f.findIndex((x) => x[0] === u);
+    if (i >= 0 && f[i][1] === g) f.splice(i, 1);
+    else if (i >= 0) f[i] = [u, g];
+    else f.push([u, g]);
+    modifier({ annotations: f });
+  }
+  plateau.addEventListener('click', (e) => {
+    const c = e.target.closest('.case-e');
+    if (!c || !modeFleche || !enPosition()) return;
+    if (!origine) { origine = c.dataset.case; dessinerPlateau(); dessinerFiche(); return; }
+    basculer(c.dataset.case === origine ? origine : origine + c.dataset.case, couleurFleche);
+    origine = null; dessinerPlateau(); dessinerFiche();
+  });
+  const couleurTouche = (e) => (e.shiftKey ? 'menace' : e.ctrlKey || e.metaKey ? 'danger' : e.altKey ? 'adversaire' : 'suite');
+  let departFleche = null;
+  plateau.addEventListener('contextmenu', (e) => e.preventDefault());
+  plateau.addEventListener('pointerdown', (e) => { if (e.button !== 2) return; const c = e.target.closest('.case-e'); departFleche = c ? c.dataset.case : null; });
+  window.addEventListener('pointerup', (e) => {
+    if (e.button !== 2 || !departFleche) return;
+    const de = departFleche; departFleche = null;
+    if (!enPosition()) { voir(jeu.coups.length); }
+    const sous = document.elementFromPoint(e.clientX, e.clientY);
+    const c = sous && sous.closest('#echiquier .case-e');
+    if (!c) return;
+    basculer(c.dataset.case === de ? de : de + c.dataset.case, couleurTouche(e));
+    dessinerPlateau(); dessinerFiche();
+  });
+
+  // ---------- navigation dans la partie ----------
+  $('nav-debut').addEventListener('click', () => voir(0));
+  $('nav-prec').addEventListener('click', () => voir(jeu.vue - 1));
+  $('nav-suiv').addEventListener('click', () => voir(jeu.vue + 1));
+  $('nav-position').addEventListener('click', () => voir(jeu.coups.length));
+  $('nav-tourner').addEventListener('click', () => { jeu.orientation = jeu.orientation === 'blanc' ? 'noir' : 'blanc'; dessinerPlateau(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('textarea, select, input')) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); if (essai) annulerEssai(); else voir(jeu.vue - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); voir(jeu.vue + 1); }
+  });
+
+  // ---------- coups d'essai ----------
+  function suiteSan(fen, ucis) {
+    const ch = new Chess(fen), r = [];
+    for (const u of ucis) {
+      const num = +ch.fen().split(' ')[5], blanc = ch.turn() === 'w';
+      const m = ch.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' });
+      if (!m) break;
+      r.push({ n: blanc ? `${num}.` : !r.length ? `${num}…` : '', san: fr(m.san), uci: u, fen: ch.fen() });
+    }
+    return r;
+  }
+  function jouerEssai(ucis) {
+    if (!essai && ucis.length === 1 && ucis[0] === jeu.coups[jeu.vue]) { voir(jeu.vue + 1); return; }
+    const suite = suiteSan(fenVue(), ucis);
+    if (!suite.length) return;
+    if (!essai) essai = { base: jeu.vue, coups: [], fens: [jeu.fens[jeu.vue]] };
+    for (const c of suite) { essai.coups.push(c); essai.fens.push(c.fen); }
+    choisie = null; origine = null;
+    dessinerPlateau(); afficherEssai(); analyser();
+  }
+  function annulerEssai() {
+    if (!essai) return;
+    essai.coups.pop(); essai.fens.pop();
+    if (!essai.coups.length) essai = null;
+    choisie = null;
+    dessinerPlateau(); afficherEssai(); analyser();
+  }
+  function afficherEssai() {
+    const el = $('essai');
+    el.hidden = !essai;
+    if (!essai) { el.innerHTML = ''; return; }
+    const coups = essai.coups.map((c, i) => { const n = i > 0 && c.n.endsWith('…') ? '' : c.n; return `${n ? `<span class="discret">${n}</span> ` : ''}${echapper(c.san)}`; }).join(' ');
+    el.innerHTML = `<span class="coups-essai"><b>Essai :</b> ${coups}</span>
+      <button type="button" class="btn petit" id="essai-annuler" title="Annuler le dernier coup (←)">Annuler</button>
+      <button type="button" class="btn petit" id="essai-quitter">Revenir</button>`;
+    $('essai-annuler').addEventListener('click', annulerEssai);
+    $('essai-quitter').addEventListener('click', () => voir(jeu.vue));
+  }
+  let glisse = null, apresGlisse = false;
+  plateau.addEventListener('click', (e) => {
+    if (modeFleche) return;
+    if (apresGlisse) { apresGlisse = false; return; }
+    const c = e.target.closest('.case-e'); if (!c) return;
+    const ch = new Chess(fenVue()), sq = c.dataset.case;
+    if (choisie) {
+      const m = ch.moves({ square: choisie, verbose: true }).find((x) => x.to === sq);
+      if (m) { jouerEssai([m.from + m.to + (m.promotion ? 'q' : '')]); return; }
+    }
+    const p = ch.get(sq);
+    choisie = p && p.color === ch.turn() && sq !== choisie ? sq : null;
+    dessinerPlateau();
+  });
+  plateau.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || modeFleche) return;
+    const c = e.target.closest('.case-e'); if (!c) return;
+    const ch = new Chess(fenVue()), p = ch.get(c.dataset.case);
+    if (!p || p.color !== ch.turn()) return;
+    glisse = { de: c.dataset.case, x: e.clientX, y: e.clientY, id: e.pointerId, el: null };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!glisse || e.pointerId !== glisse.id) return;
+    if (!glisse.el) {
+      if (Math.hypot(e.clientX - glisse.x, e.clientY - glisse.y) < 6) return;
+      choisie = glisse.de; dessinerPlateau();
+      const c = plateau.querySelector(`[data-case="${glisse.de}"]`), piece = c && c.querySelector('.piece-e');
+      if (!piece) { glisse = null; return; }
+      const r = c.getBoundingClientRect();
+      glisse.el = piece.cloneNode(true);
+      glisse.el.classList.add('piece-fantome');
+      glisse.el.style.width = glisse.el.style.height = `${r.width * .92}px`;
+      document.body.appendChild(glisse.el);
+      c.classList.add('glissee');
+    }
+    glisse.el.style.left = `${e.clientX}px`; glisse.el.style.top = `${e.clientY}px`;
+  });
+  function finGlisse(e) {
+    if (!glisse || e.pointerId !== glisse.id) return;
+    const g = glisse; glisse = null;
+    if (!g.el) return;
+    g.el.remove();
+    apresGlisse = true; setTimeout(() => { apresGlisse = false; }, 0);
+    const sous = e.type === 'pointerup' && document.elementFromPoint(e.clientX, e.clientY);
+    const c = sous && sous.closest('#echiquier .case-e');
+    const m = c && new Chess(fenVue()).moves({ square: g.de, verbose: true }).find((x) => x.to === c.dataset.case);
+    choisie = null;
+    if (m) jouerEssai([m.from + m.to + (m.promotion ? 'q' : '')]);
+    else dessinerPlateau();
+  }
+  window.addEventListener('pointerup', finGlisse);
+  window.addEventListener('pointercancel', finGlisse);
+
+  // ---------- Stockfish (18 « lite », un seul fil, dans un Worker : les 3 meilleures lignes) ----------
+  const PROFONDEUR = 22;
+  const SF = { w: null, pret: false, enCours: false, fen: null, voulu: null, lignes: [], marche: true, profondeur: 0 };
+  try { SF.marche = localStorage.getItem('atelier-qg.stockfish') !== 'non'; } catch (e) { /* rien */ }
+  const etatSF = (t) => { $('sf-etat').textContent = t; };
+  function demarrerSF() {
+    if (SF.w || !SF.marche) return;
+    try { SF.w = new Worker('stockfish/stockfish-18-lite-single.js'); } catch (e) { etatSF('Stockfish ne peut pas démarrer ici'); return; }
+    SF.w.onmessage = (e) => recevoir(String(e.data));
+    SF.w.onerror = () => { etatSF('Stockfish n\'a pas pu se charger'); SF.w = null; };
+    SF.w.postMessage('uci');
+  }
+  function recevoir(l) {
+    if (l === 'uciok') { SF.w.postMessage('setoption name MultiPV value 3'); SF.w.postMessage('isready'); return; }
+    if (l === 'readyok') { if (!SF.pret) { SF.pret = true; lancer(); } return; }
+    if (l.startsWith('bestmove')) { SF.enCours = false; afficherLignes(); lancer(); return; }
+    if (!l.startsWith('info') || !l.includes(' pv ') || SF.fen !== SF.voulu) return;
+    if (/ (upperbound|lowerbound) /.test(l)) return;
+    const t = l.split(' '), v = (k) => t[t.indexOf(k) + 1];
+    const i = (+v('multipv') || 1) - 1, d = +v('depth');
+    const signe = SF.fen.split(' ')[1] === 'w' ? 1 : -1;
+    const mat = t.includes('mate') ? signe * +v('mate') : null, cp = t.includes('cp') ? signe * +v('cp') : null;
+    SF.lignes[i] = { d, mat, cp, pv: t.slice(t.indexOf('pv') + 1) };
+    SF.profondeur = Math.max(SF.profondeur, d);
+    programmerLignes();
+  }
+  function lancer() {
+    if (!SF.pret || !SF.marche || !SF.voulu) return;
+    if (SF.enCours) { if (SF.fen !== SF.voulu) SF.w.postMessage('stop'); return; }
+    if (SF.fen === SF.voulu) return;
+    SF.fen = SF.voulu; SF.lignes = []; SF.profondeur = 0; SF.enCours = true;
+    SF.w.postMessage(`position fen ${SF.fen}`);
+    SF.w.postMessage(`go depth ${PROFONDEUR}`);
+  }
+  function analyser() { SF.voulu = fenVue(); afficherLignes(); lancer(); }
+  let rafLignes = 0;
+  const programmerLignes = () => { if (!rafLignes) rafLignes = requestAnimationFrame(() => { rafLignes = 0; afficherLignes(); }); };
+  const texteEval = (l) => (l.mat !== null ? (l.mat === 0 ? '#' : `${l.mat > 0 ? '' : '−'}#${Math.abs(l.mat)}`) : nombre(l.cp / 100));
+  const pourBlanc = (l) => (l.mat !== null ? (l.mat > 0 ? 1 : 0) : 1 / (1 + Math.exp(-l.cp / 250)));
+  function afficherLignes() {
+    const el = $('sf-lignes');
+    if (!SF.marche) { el.innerHTML = '<p class="discret">Analyse arrêtée.</p>'; etatSF('Arrêtée'); return; }
+    if (!SF.pret) { el.innerHTML = '<p class="discret">Stockfish arrive…</p>'; return; }
+    if (SF.fen !== SF.voulu || !SF.lignes.length) { el.innerHTML = '<p class="discret">Analyse…</p>'; etatSF('Analyse…'); return; }
+    el.innerHTML = SF.lignes.filter(Boolean).map((l, i) => {
+      const coups = suiteSan(SF.fen, l.pv.slice(0, 14));
+      const noir = l.mat !== null ? l.mat < 0 : l.cp < 0;
+      return `<div class="ligne-sf"><span class="eval ${noir ? 'noir' : 'blanc'}">${texteEval(l)}</span><span class="pv">${coups.map((c, j) => `${c.n ? `<span class="n">${c.n}</span>` : ''}<button type="button" data-l="${i}" data-j="${j}" title="Jouer la ligne jusqu'ici">${echapper(c.san)}</button>`).join('')}</span></div>`;
+    }).join('');
+    $('sf-jauge').firstChild.style.width = `${Math.round(100 * pourBlanc(SF.lignes[0]))}%`;
+    etatSF(`profondeur ${SF.profondeur}${SF.enCours ? '' : ' · terminé'}`);
+  }
+  $('sf-lignes').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-l]'); if (!b) return;
+    const l = SF.lignes[+b.dataset.l]; if (!l) return;
+    jouerEssai(l.pv.slice(0, +b.dataset.j + 1));
+  });
+  $('sf-marche').setAttribute('aria-checked', String(SF.marche));
+  $('sf-marche').addEventListener('click', () => {
+    SF.marche = !SF.marche;
+    $('sf-marche').setAttribute('aria-checked', String(SF.marche));
+    try { localStorage.setItem('atelier-qg.stockfish', SF.marche ? 'oui' : 'non'); } catch (e) { /* rien */ }
+    if (SF.marche) { SF.fen = null; demarrerSF(); analyser(); } else { if (SF.w && SF.enCours) SF.w.postMessage('stop'); SF.fen = null; afficherLignes(); }
+  });
+  demarrerSF();
+
+  // ---------- phrases-types ----------
+  let dernierChamp = 'texte-fr';
+  function toutesPhrases() {
+    // celles du coach (enregistrées), puis les premières proposées par Claude (tant que le coach ne les a pas retirées)
+    const l = Object.entries(phrases).filter(([, v]) => !v.supprimee).map(([id, v]) => ({ id, ...v }));
+    for (const b of PHRASES_BASE) if (!phrases[b.id]) l.push(b);
+    return l;
+  }
+  let enEdition = null, aRetirer = null;
+  function dessinerPhrases() {
+    const q = $('cherche-phrase').value.trim().toLowerCase();
+    const l = toutesPhrases().filter((p) => !q || (p.fr + ' ' + (p.en || '') + ' ' + (p.tag || '')).toLowerCase().includes(q))
+      .sort((a, b) => (a.tag || '').localeCompare(b.tag || '') || a.fr.localeCompare(b.fr));
+    $('phrases').innerHTML = l.map((p) => p.id === enEdition
+      ? `<li class="phrase" data-id="${p.id}"><div class="nouvelle-phrase" style="flex:1">
+          <textarea data-c="fr">${echapper(p.fr)}</textarea><textarea data-c="en" placeholder="En anglais (facultatif)">${echapper(p.en || '')}</textarea>
+          <div class="rangee"><input type="text" data-c="tag" value="${echapper(p.tag || '')}" placeholder="Thème"><button type="button" class="btn plein petit" data-a="garder">Enregistrer</button><button type="button" class="btn petit" data-a="annuler">Annuler</button></div></div></li>`
+      : `<li class="phrase" data-id="${p.id}"><div class="phrase-texte">${p.tag ? `<span class="tag">${echapper(p.tag)}</span>` : ''}${echapper(p.fr)}${p.en ? `<small>${echapper(p.en)}</small>` : ''}</div>
+      <div class="phrase-actions"><button type="button" class="inserer" data-a="inserer" title="Insérer dans l'explication, à l'endroit du curseur">Insérer</button><button type="button" data-a="modifier">Modifier</button><button type="button" data-a="supprimer">${aRetirer === p.id ? 'Sûr ?' : 'Retirer'}</button></div></li>`).join('')
+      || '<li class="discret">Aucune phrase-type pour l\'instant.</li>';
+  }
+  $('cherche-phrase').addEventListener('input', dessinerPhrases);
+  function inserer(texte) {
+    const t = $(dernierChamp) || $('texte-fr');
+    if (!t) return;
+    const a = t.selectionStart ?? t.value.length, b = t.selectionEnd ?? t.value.length;
+    const avant = t.value.slice(0, a), apres = t.value.slice(b);
+    const sep1 = avant && !/\s$/.test(avant) ? ' ' : '', sep2 = apres && !/^\s/.test(apres) ? ' ' : '';
+    t.value = avant + sep1 + texte + sep2 + apres;
+    const pos = (avant + sep1 + texte).length;
+    t.focus(); t.setSelectionRange(pos, pos);
+    t.dispatchEvent(new Event('input'));
+  }
+  // (le bouton garde le curseur du texte : on retient le champ avant que le clic ne lui prenne le focus)
+  $('phrases').addEventListener('pointerdown', (e) => { if (e.target.closest('button[data-a="inserer"]')) e.preventDefault(); });
+  $('phrases').addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const li = b.closest('.phrase'), id = li.dataset.id, p = toutesPhrases().find((x) => x.id === id);
+    if (!p) return;
+    const a = b.dataset.a;
+    if (a !== 'supprimer') aRetirer = null;
+    if (a === 'inserer') inserer(dernierChamp === 'texte-en' && p.en ? p.en : p.fr);
+    if (a === 'modifier') { enEdition = id; dessinerPhrases(); }
+    if (a === 'annuler') { enEdition = null; dessinerPhrases(); }
+    if (a === 'garder') {
+      const v = (c) => li.querySelector(`[data-c="${c}"]`).value.trim();
+      enEdition = null;
+      if (v('fr')) await enregistrerPhrase(id, { fr: v('fr'), en: v('en'), tag: v('tag') });
+      else dessinerPhrases();
+    }
+    // retirer : un deuxième clic confirme
+    if (a === 'supprimer') {
+      if (aRetirer === id) { aRetirer = null; await enregistrerPhrase(id, { ...p, supprimee: true }); }
+      else { aRetirer = id; dessinerPhrases(); }
+    }
+  });
+  $('np-selection').addEventListener('click', () => {
+    const t = $('texte-fr'); if (!t) return;
+    const s = t.value.slice(t.selectionStart, t.selectionEnd).trim();
+    if (s) $('np-fr').value = s;
+  });
+  $('np-ajouter').addEventListener('click', async () => {
+    const f = $('np-fr').value.trim(); if (!f) return;
+    await enregistrerPhrase('p' + Date.now().toString(36), { fr: f, en: $('np-en').value.trim(), tag: $('np-tag').value.trim() });
+    $('np-fr').value = $('np-en').value = '';
+  });
+  async function enregistrerPhrase(id, v) {
+    phrases[id] = v;
+    dessinerPhrases();
+    try {
+      if (db) await db.doc(`phrases/${id}`).set(v);
+      else localStorage.setItem('atelier-qg.phrases', JSON.stringify(phrases));
+    } catch (e) { statut('La phrase n\'est pas encore enregistrée', 'erreur'); }
+  }
+
+  // ---------- enregistrement ----------
+  function modifier(champs) {
+    Object.assign(courant, champs);
+    // (la liste et les compteurs suivent tout de suite, avant même l'enregistrement)
+    if (jeu.p) notes[jeu.p.id] = { ...(notes[jeu.p.id] || {}), ...courant };
+    programmer();
+  }
+  let minuterie = 0, enCours = false, encore = false;
+  function programmer() { sale = true; statut('Modifications…', ''); clearTimeout(minuterie); minuterie = setTimeout(enregistrerMaintenant, 900); }
+  async function enregistrerMaintenant() {
+    clearTimeout(minuterie);
+    if (!sale || !courant || !jeu.p) return;
+    if (enCours) { encore = true; return; }
+    enCours = true; sale = false;
+    const id = jeu.p.id;
+    const corps = { ...courant, eval: jeu.p.eval, partie: `${jeu.p.blancs} – ${jeu.p.noirs}`, maj: new Date().toISOString() };
+    notes[id] = corps;
+    try {
+      if (db) await db.doc(`positions/${id}`).set(corps);
+      else localStorage.setItem('atelier-qg.notes', JSON.stringify(notes));
+      statut(db ? 'Enregistré' : 'Enregistré dans ce navigateur', 'ok');
+    } catch (e) {
+      sale = true;
+      statut(e && e.code === 'invalid_argument' ? 'Tu n\'as pas le droit d\'écrire ici' : 'Pas encore enregistré, nouvel essai…', 'erreur');
+      setTimeout(enregistrerMaintenant, 4000);
+    }
+    enCours = false;
+    if (encore) { encore = false; enregistrerMaintenant(); }
+  }
+  window.addEventListener('pagehide', enregistrerMaintenant);
+  function statut(t, cls) { $('statut').textContent = t; $('statut').className = 'statut' + (cls ? ' ' + cls : ''); }
+
+  // ---------- démarrage ----------
+  window.Echecs.injecterSprite();
+  let depart = POS[0];
+  try { const id = localStorage.getItem('atelier-qg.position'); depart = POS.find((p) => p.id === id) || POS[0]; } catch (e) { /* rien */ }
+  remplirListe();
+  if (depart) ouvrir(depart);
+  dessinerPhrases();
+
+  (async () => {
+    db = window.claude && window.claude.use ? await window.claude.use('db') : null;
+    if (!db) {
+      try { notes = JSON.parse(localStorage.getItem('atelier-qg.notes') || '{}'); phrases = JSON.parse(localStorage.getItem('atelier-qg.phrases') || '{}'); } catch (e) { notes = {}; phrases = {}; }
+      statut('Sauvegarde en ligne indisponible : tes notes restent dans ce navigateur', 'erreur');
+      remplirListe(); if (jeu.p) ouvrir(jeu.p); dessinerPhrases();
+      return;
+    }
+    const delai = setTimeout(() => statut('La sauvegarde ne répond pas encore…', 'erreur'), 10000);
+    let premier = true;
+    db.collection('positions').onSnapshot((snap) => {
+      clearTimeout(delai);
+      for (const d of snap.docs) notes[d.id] = d.data();
+      if (premier || !snap.metadata.hasPendingWrites) statut('Enregistré', 'ok');
+      // la position ouverte : on reprend ce qui est enregistré si on n'est pas en train d'écrire
+      if (jeu.p && !sale && document.activeElement.tagName !== 'TEXTAREA') {
+        const p = jeu.p;
+        courant = { fr: valeur(p, 'fr') || '', en: valeur(p, 'en') || '', annotations: JSON.parse(JSON.stringify(valeur(p, 'annotations') || [])), niveau: valeur(p, 'niveau'), relue: !!valeur(p, 'relue'), retiree: !!valeur(p, 'retiree') };
+        dessinerFiche(); dessinerPlateau();
+      }
+      remplirListe();
+      premier = false;
+    }, () => { clearTimeout(delai); statut('La sauvegarde en ligne s\'est arrêtée : recharge la page', 'erreur'); });
+    db.collection('phrases').onSnapshot((snap) => {
+      for (const d of snap.docs) phrases[d.id] = d.data();
+      dessinerPhrases();
+    });
+  })();
+})();
+</script>
+</html>

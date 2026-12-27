@@ -1,0 +1,177 @@
+/* Qui gagne ? : l'échiquier à gauche ; à droite, la question, l'échelle des Noirs (−5) aux Blancs (+5) avec son
+   curseur, puis l'évaluation de Stockfish et le mot de Pom' (l'un sous l'autre sur téléphone). */
+.ecran-qg { max-width: 1080px; }
+
+body[data-chrono="oui"] .seulement-sans-chrono,
+body:not([data-chrono="oui"]) .seulement-chrono { display: none !important; }
+
+.jeu-qg {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  align-items: start;
+  gap: 26px;
+}
+.colonne-plateau { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.plateau-qg {
+  width: min(100%, 560px, calc(100vh - 250px));
+  width: min(100%, 560px, calc(100dvh - 250px));
+}
+.panneau-qg { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+/* la question et le trait */
+.question {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+}
+.question.nouvelle { animation: nouvelle .4s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes nouvelle { from { transform: scale(.95); opacity: .3; } }
+.trait-rond { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #2A2E38; background: #FFFFFF; }
+.trait-rond.noir { background: #2A2E38; border-color: #2A2E38; }
+.question-textes { display: flex; flex-direction: column; }
+.question-titre { font-family: 'Grandstander', var(--police); font-size: 22px; font-weight: 700; line-height: 1.1; }
+.question-trait { font-size: 14px; color: var(--encre-douce); }
+.dernier-coup { margin: -4px 0 0; font-size: 15px; color: var(--encre-douce); }
+.dernier-coup b { color: var(--encre); }
+.trait-court { display: none; }
+.trait-court .trait-rond { display: inline-block; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; border-width: 1.5px; }
+
+/* l'échelle */
+.estimation, .retour {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+}
+.echelle-bouts { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--encre-douce); }
+.bout { display: inline-flex; align-items: center; gap: 4px; }
+.bout svg { width: 26px; height: 26px; }
+.echelle { position: relative; height: 44px; }
+#curseur {
+  --pos: 50%;
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+/* la barre : noire à gauche du curseur, blanche à droite (comme la barre d'évaluation des sites d'échecs) */
+#curseur::-webkit-slider-runnable-track {
+  height: 26px;
+  border-radius: 13px;
+  border: 2px solid #2A2E38;
+  background: linear-gradient(90deg, #2A2E38 0 var(--pos), #FFFFFF var(--pos) 100%);
+}
+#curseur::-moz-range-track {
+  height: 22px;
+  border-radius: 13px;
+  border: 2px solid #2A2E38;
+  background: linear-gradient(90deg, #2A2E38 0 var(--pos), #FFFFFF var(--pos) 100%);
+}
+#curseur::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 34px;
+  height: 34px;
+  margin-top: -6px;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  background: var(--accent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+}
+#curseur::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  background: var(--accent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+}
+#curseur:focus-visible { outline: none; }
+#curseur:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent); }
+#curseur:disabled { cursor: default; }
+/* après la réponse : les zones des étoiles autour de la vraie évaluation, et son repère */
+.zones-etoiles { position: absolute; top: 50%; height: 34px; transform: translateY(-50%); border-radius: 10px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0 0, color-mix(in srgb, var(--or) 22%, transparent) 0 var(--a1), color-mix(in srgb, var(--or) 40%, transparent) var(--a1) var(--a2), color-mix(in srgb, var(--or) 70%, transparent) var(--a2) var(--a3), color-mix(in srgb, var(--or) 40%, transparent) var(--a3) var(--a4), color-mix(in srgb, var(--or) 22%, transparent) var(--a4) 100%);
+  mix-blend-mode: multiply; }
+.vraie-eval { position: absolute; top: -4px; bottom: -4px; width: 6px; margin-left: -3px; border-radius: 3px; background: var(--or); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; z-index: 2; }
+.vraie-eval::after { content: attr(data-texte); position: absolute; top: -24px; left: 50%; transform: translateX(-50%); padding: 1px 7px; border-radius: 8px; background: var(--or); color: #2A2E38; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.graduations { display: flex; justify-content: space-between; margin: -2px 6px 0; font-size: 12px; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+.graduations span { width: 0; display: flex; justify-content: center; }
+.lecture { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 2px 0 0; min-height: 30px; }
+.lecture b { font-family: 'Grandstander', var(--police); font-size: 26px; font-variant-numeric: tabular-nums; }
+.lecture span { font-weight: 600; color: var(--encre-douce); }
+.actions-qg { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.actions-qg .bouton-secondaire { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.actions-qg .bouton-secondaire svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#btn-valider { flex: 1; min-width: 120px; }
+
+/* la partie rejouée */
+.lecture-partie { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; width: min(100%, 560px); }
+.lp-coup { min-width: 110px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lecture-partie .bouton-secondaire { padding: 8px 12px; font-size: 14px; }
+body.revoit-partie .plateau-qg { outline: 3px dashed color-mix(in srgb, var(--or) 70%, transparent); outline-offset: 4px; border-radius: 12px; }
+
+/* le retour */
+.retour { gap: 10px; border-width: 2px; animation: nouvelle .35s cubic-bezier(.2, 1.3, .4, 1); }
+.retour.e3, .retour.e2 { border-color: var(--accent); }
+.retour.e1 { border-color: var(--or); }
+.retour.e0 { border-color: var(--alerte); }
+.retour-tete { display: flex; align-items: center; gap: 10px; }
+.etoiles-position { display: flex; gap: 2px; }
+.etoiles-position svg { width: 28px; height: 28px; fill: var(--surface-2); stroke: var(--ligne); stroke-width: 1; }
+.etoiles-position svg.allumee { fill: var(--or); stroke: color-mix(in srgb, var(--or) 70%, #000); animation: etoile-pop .4s cubic-bezier(.2, 1.6, .4, 1) both; }
+.etoiles-position svg:nth-child(2) { animation-delay: .12s; }
+.etoiles-position svg:nth-child(3) { animation-delay: .24s; }
+@keyframes etoile-pop { from { transform: scale(.2); } }
+.verdict { margin: 0; font-size: 19px; font-weight: 700; }
+.detail-eval { margin: 0; font-size: 15px; color: var(--encre-douce); }
+.detail-eval b { color: var(--encre); }
+.mot-pom { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--accent-doux); }
+.mot-pom-tete { flex: none; width: 40px; height: 40px; object-fit: contain; }
+.mot-pom-corps { flex: 1; min-width: 0; }
+.explication { margin: 0; line-height: 1.5; }
+.meilleur { margin: 6px 0 0; font-size: 14px; color: var(--encre-douce); }
+.meilleur b { color: var(--encre); }
+.ecouter-pom { flex: none; width: 36px; height: 36px; }
+.source-partie { margin: 0; font-size: 13px; color: var(--encre-douce); }
+#btn-suivant svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.score-libre { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: color-mix(in srgb, var(--or) 70%, var(--encre)); font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+.score-libre svg { width: 22px; height: 22px; fill: var(--or); }
+
+/* minuteur (défi chrono) */
+.minuteur { flex: 1; height: 14px; border: 1px solid var(--ligne); border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+#minuteur-barre { height: 100%; border-radius: 7px; background: var(--accent); transform-origin: left center; transition: background .3s; }
+body.presse #minuteur-barre { background: var(--alerte); }
+.bandeau-defi .points { flex: none; }
+.res-liste .res-t { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .jeu-qg { grid-template-columns: 1fr; gap: 12px; align-content: start; }
+  .plateau-qg { width: min(100%, 520px, calc(100dvh - 330px)); min-width: min(100%, 290px); }
+  .panneau-qg { gap: 10px; width: min(100%, 520px); justify-self: center; }
+  .question { display: none; }
+  .trait-court { display: inline; }
+  .echelle-bouts { font-size: 13px; }
+  .bout svg { width: 22px; height: 22px; }
+  .echelle { height: 40px; }
+  .lecture { min-height: 0; margin: 0; }
+  .lecture b { font-size: 22px; }
+  .dernier-coup { margin: 0; text-align: center; }
+  .estimation, .retour { padding: 10px 12px 12px; }
+  .choix-niveau .texte-choix { display: none; }
+}
