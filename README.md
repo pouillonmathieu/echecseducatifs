@@ -25,7 +25,7 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   chiffre, une appréciation (égalité, léger avantage, avantage, gros avantage). On compare à l'évaluation de Stockfish :
   à 0,3 près, 3 étoiles ; à 1 près, 2 ; à 2 près, 1. Pom' explique ensuite l'évaluation (texte lu par la voix du
   navigateur, avec des flèches et des cases sur l'échiquier) et donne le meilleur coup ; l'échelle montre la vraie
-  évaluation (un trait doré sur la barre) et les zones des étoiles. Le dernier coup est rejoué au début, l'échiquier est tourné du côté du camp au
+  évaluation (un trait doré sur la barre). Le dernier coup est rejoué au début, l'échiquier est tourné du côté du camp au
   trait (bouton pour le tourner) ; « Comment on est arrivé là ? » rejoue toute la partie (pause, coup par coup),
   et toucher la barre ramène à la position. Quatre niveaux (facile : l'évaluation suit le matériel ; moyen : proche
   du matériel, position calme ; difficile : plus fin ; expert : sacrifices, un seul bon coup…). Pas de chrono en mode

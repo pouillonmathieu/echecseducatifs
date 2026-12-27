@@ -138,7 +138,6 @@
     jeu.verrou = false;
     regler(0);
     $('barre-vraie').hidden = true;
-    $('barre-zones').hidden = true;
     $('estimation').hidden = false;
     $('btn-valider').hidden = false;
     $('btn-partie').hidden = false;
@@ -204,20 +203,12 @@
     else if (e.key === 'End') regler(bas() ? 5 : -5);
     else regler(jeu.estimation + (bas() ? vers : -vers));
   });
-  // après la réponse : la vraie évaluation (un trait doré) et les zones des étoiles autour
+  // après la réponse : la vraie évaluation, un trait doré sur la barre
   function montrerVraie() {
-    const p = jeu.position, ve = $('barre-vraie'), z = $('barre-zones');
+    const p = jeu.position, ve = $('barre-vraie');
     ve.style.top = `${place(p.eval)}%`;
     ve.dataset.texte = nombre(p.eval);
     ve.hidden = false;
-    const h = place(p.eval + 2), l = place(p.eval - 2), haut = Math.min(h, l), basse = Math.max(h, l);
-    z.style.top = `${haut}%`;
-    z.style.height = `${basse - haut}%`;
-    // (les zones, du haut vers le bas de la bande : 1 étoile, 2, 3, 2, 1)
-    const rel = (x) => `${((place(x) - haut) / Math.max(0.01, basse - haut)) * 100}%`;
-    const bornes = [p.eval - 1, p.eval - 0.3, p.eval + 0.3, p.eval + 1].map(rel).sort((a, b) => parseFloat(a) - parseFloat(b));
-    ['--a1', '--a2', '--a3', '--a4'].forEach((k, i) => z.style.setProperty(k, bornes[i]));
-    z.hidden = false;
   }
 
   // ---------- Réponse ----------

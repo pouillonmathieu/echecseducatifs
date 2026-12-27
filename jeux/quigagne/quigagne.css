@@ -86,11 +86,9 @@ body:not([data-chrono="oui"]) .seulement-chrono { display: none !important; }
 .barre-poignee span { position: absolute; left: 50%; top: 0; width: 30px; height: 30px; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid var(--surface); background: var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
 body.revoit-partie .barre-poignee span { animation: poignee 1.4s ease-in-out infinite; }
 @keyframes poignee { 50% { transform: translate(-50%, -50%) scale(1.15); } }
-/* après la réponse : la vraie évaluation (trait doré) et les zones des étoiles */
+/* après la réponse : la vraie évaluation (trait doré) */
 .barre-vraie { position: absolute; left: -10px; right: -10px; height: 5px; margin-top: -2.5px; z-index: 2; border-radius: 3px; background: var(--or); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
-.barre-zones { position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(217, 164, 65, .3) 0 var(--a1), rgba(217, 164, 65, .55) var(--a1) var(--a2), rgba(217, 164, 65, .85) var(--a2) var(--a3), rgba(217, 164, 65, .55) var(--a3) var(--a4), rgba(217, 164, 65, .3) var(--a4) 100%); }
-.barre-zones[hidden], .barre-vraie[hidden] { display: none; }
+.barre-vraie[hidden] { display: none; }
 
 .lecture { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 2px 0 0; min-height: 30px; }
 .lecture b { font-family: 'Grandstander', var(--police); font-size: 26px; font-variant-numeric: tabular-nums; }
