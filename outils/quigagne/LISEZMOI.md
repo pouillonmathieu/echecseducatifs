@@ -24,6 +24,18 @@ Stockfish sur une échelle de −5 (les Noirs gagnent) à +5 (les Blancs gagnent
 - `--desequilibre` : seulement des positions où le matériel n'est pas égal ; `--facile` : en plus, un tri rapide
   (profondeur 10) ne garde pour l'analyse profonde que celles dont l'évaluation est proche du matériel.
 
+Les positions candidates trouvées (toutes recherches confondues, sans doublon) sont gardées dans `candidats.jsonl`
+(une position par ligne, avec la partie jusque-là et l'analyse), pour pouvoir en choisir d'autres plus tard.
+
+### Réévaluer plus profondément : `reevaluer.py`
+
+    python3 outils/quigagne/reevaluer.py <stockfish> [profondeur]
+
+Réanalyse toutes les candidates (les positions du jeu d'abord) à la profondeur demandée (22 par défaut), met à jour
+l'évaluation, les écarts, les lignes et le niveau, garde l'ancienne évaluation (`eval_avant`). Le travail se reprend
+là où il s'est arrêté (`candidats-22.jsonl`), qui remplace `candidats.jsonl` à la fin. Ensuite, `choisir.py` sur
+`candidats.jsonl` met à jour les évaluations des positions du jeu.
+
 ## 2. Choisir : `choisir.py`
 
     python3 outils/quigagne/choisir.py <candidats.jsonl>… <combien par niveau> [--faits faits.txt]
