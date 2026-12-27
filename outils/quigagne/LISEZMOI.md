@@ -10,7 +10,7 @@ Stockfish sur une échelle de −5 (les Noirs gagnent) à +5 (les Blancs gagnent
 
 - Les parties : la base des tournois retransmis de Lichess (https://database.lichess.org/#broadcasts), dans le
   domaine public (CC0) : de vraies parties sur échiquier, classiques ou rapides, entre joueurs classés 2000 et plus.
-- Stockfish 18 (binaire officiel, https://github.com/official-stockfish/Stockfish/releases), profondeur 18, les 5
+- Stockfish 18 (binaire officiel, https://github.com/official-stockfish/Stockfish/releases), profondeur 18 (puis 22 avec reevaluer.py), les 5
   meilleurs coups (MultiPV 5). Évaluation entre −5 et +5, pas de mat, au moins 20 demi-coups joués, pas d'échec,
   pas en plein échange (le meilleur coup ne reprend pas sur la case du dernier coup).
 - Les niveaux (critères du coach) :

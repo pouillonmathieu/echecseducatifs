@@ -214,8 +214,8 @@
   ]
  },
  "7443a021": {
-  "fr": "Le matériel est égal. Les pions blancs d5 et e4 prennent beaucoup de place au centre, et le fou noir c8 n'est pas encore sorti. Les Blancs vont roquer et mettre leurs tours au centre. Léger avantage blanc.",
-  "en": "Material is equal. White's pawns on d5 and e4 take up lots of space in the centre, and the black bishop on c8 hasn't come out yet. White will castle and bring the rooks to the centre. Slight edge for White.",
+  "fr": "Le matériel est égal, et pourtant les Blancs ont plus qu'un pion d'avance ! Leurs pions d5 et e4 prennent beaucoup de place au centre, et le fou noir c8 n'est pas encore sorti. Les Blancs vont roquer et mettre leurs tours au centre. Avantage blanc.",
+  "en": "Material is equal, and yet White is more than a pawn ahead! White's pawns on d5 and e4 take up lots of space in the centre, and the black bishop on c8 hasn't come out yet. White will castle and bring the rooks to the centre. White is better.",
   "annotations": [
    [
     "d5",
@@ -1130,8 +1130,8 @@
   "annotations": []
  },
  "6d2ec65a": {
-  "fr": "Une tour de chaque côté. Les Blancs ont deux pions, les Noirs trois, dont le pion d6 qui est passé. Un pion de plus pour les Noirs : environ −1.",
-  "en": "One rook each. White has two pawns, Black three, including the passed d6 pawn. One extra pawn for Black: about −1.",
+  "fr": "Une tour de chaque côté, et les Noirs ont un pion de plus : le pion d6, qui est passé. Dans une finale de tours, un pion passé vaut plus qu'un pion ordinaire, car la tour peut l'accompagner jusqu'à la promotion. Avantage noir, un peu plus qu'un pion.",
+  "en": "One rook each, and Black has an extra pawn: the d6 pawn, which is passed. In a rook endgame, a passed pawn is worth more than an ordinary pawn, because the rook can escort it all the way to promotion. Black is better, by a bit more than a pawn.",
   "annotations": [
    [
     "d6",
@@ -1140,8 +1140,8 @@
   ]
  },
  "2b8ba88f": {
-  "fr": "Une dame de chaque côté. Mais les Noirs ont cinq pions contre trois : deux pions de plus, dont deux pions passés à l'aile dame (a5 et b6). Environ −2 : avantage noir.",
-  "en": "One queen each. But Black has five pawns against three: two extra pawns, including two passed pawns on the queenside (a5 and b6). About −2: Black is better.",
+  "fr": "Une dame de chaque côté, et les Noirs ont deux pions de plus. Mais ce n'est pas tout : ces deux pions, a5 et b6, sont passés et se soutiennent, et ils vont avancer ensemble vers la promotion. C'est pour ça que l'avantage noir vaut plus que deux pions : gros avantage noir.",
+  "en": "One queen each, and Black has two extra pawns. But that's not all: those two pawns, a5 and b6, are passed and support each other, and they'll march together towards promotion. That's why Black's advantage is worth more than two pawns: Black is winning.",
   "annotations": [
    [
     "a5",
@@ -1236,5 +1236,70 @@
   "fr": "Les pièces sont les mêmes des deux côtés. Compte les pions : 6 pour les Blancs, 5 pour les Noirs. Un pion de plus : environ +1, avantage blanc.",
   "en": "The pieces are the same on both sides. Count the pawns: 6 for White, 5 for Black. One extra pawn: about +1, White is better.",
   "annotations": []
+ },
+ "5a15abbd": {
+  "fr": "Les pièces sont les mêmes des deux côtés. Compte les pions : 5 pour les Blancs, 6 pour les Noirs. Un pion de plus pour les Noirs : environ −1.",
+  "en": "The pieces are the same on both sides. Count the pawns: 5 for White, 6 for Black. One extra pawn for Black: about −1.",
+  "annotations": []
+ },
+ "263e0d76": {
+  "fr": "Une tour et un cavalier de chaque côté. Mais les Blancs ont trois pions, et les Noirs aucun : trois pions de plus, environ +3. Gros avantage blanc.",
+  "en": "A rook and a knight each. But White has three pawns, and Black none: three extra pawns, about +3. White is winning.",
+  "annotations": [
+   [
+    "b4",
+    "suite"
+   ],
+   [
+    "f2",
+    "suite"
+   ],
+   [
+    "g4",
+    "suite"
+   ]
+  ]
+ },
+ "723ca14e": {
+  "fr": "Une tour de chaque côté. Les Blancs ont trois pions, les Noirs un seul : deux pions de plus, environ +2. Et le pion blanc e7 est tout près de la promotion !",
+  "en": "One rook each. White has three pawns, Black only one: two extra pawns, about +2. And White's e7 pawn is very close to promotion!",
+  "annotations": [
+   [
+    "e7",
+    "suite"
+   ],
+   [
+    "e7e8",
+    "menace"
+   ]
+  ]
+ },
+ "4b60e604": {
+  "fr": "Les Blancs ont un cavalier de plus, les Noirs un pion de plus : 3 − 1, cela fait deux points d'avance pour les Blancs. Et le cavalier blanc, en e4, est très bien placé au centre. Gros avantage blanc, un peu plus que deux points.",
+  "en": "White has an extra knight, Black an extra pawn: 3 − 1 makes two points ahead for White. And the white knight on e4 is very well placed in the centre. White is winning, by a bit more than two points.",
+  "annotations": [
+   [
+    "e4",
+    "suite"
+   ]
+  ]
+ },
+ "d733d1ce": {
+  "fr": "Les Noirs ont un pion de plus, et deux cavaliers très menaçants en d4 et e4 : ils attaquent la tour f2 et le cavalier e2. Un seul coup tient : Fxd4 !, qui élimine l'un des deux. Ensuite, les Noirs restent un peu mieux ; avec n'importe quel autre coup, ils gagneraient.",
+  "en": "Black has an extra pawn, and two very threatening knights on d4 and e4: they attack the f2 rook and the e2 knight. Only one move holds: Bxd4!, removing one of them. After that, Black is still slightly better; with any other move, Black would win.",
+  "annotations": [
+   [
+    "e3d4",
+    "suite"
+   ],
+   [
+    "e4f2",
+    "danger"
+   ],
+   [
+    "d4e2",
+    "danger"
+   ]
+  ]
  }
 }

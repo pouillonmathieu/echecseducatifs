@@ -361,7 +361,7 @@ details.faits pre { margin: 8px 0 0; white-space: pre-wrap; font: inherit; font-
     $('fiche').innerHTML = `
       <h2>${echapper(p.blancs)} – ${echapper(p.noirs)}<small>${echapper(p.tournoi)}${p.annee ? ', ' + p.annee : ''} · après ${num}.${blanc ? '..' : ''} ${echapper(fr(p.dernierSan))} · trait aux ${blanc ? 'Blancs' : 'Noirs'}</small></h2>
       <div class="chiffres">
-        <div class="chiffre"><b>${nombre(p.eval)}</b><span>Stockfish (prof. 18)</span></div>
+        <div class="chiffre"><b>${nombre(p.eval)}</b><span>Stockfish (prof. 22)</span></div>
         <div class="chiffre"><b>${p.mat > 0 ? '+' : p.mat < 0 ? '−' : ''}${Math.abs(p.mat)}</b><span>Matériel</span></div>
         <div class="chiffre"><b>${echapper(fr(p.meilleur || ''))}</b><span>Meilleur coup</span></div>
       </div>

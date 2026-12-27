@@ -4,5 +4,7 @@
  "568fed90": "même partie que 2676fecf (dame contre deux fous, échec perpétuel)",
  "17c986f4": "même partie que 55debc79 (finale de cavaliers)",
  "13516bce": "même partie que d171b563",
- "bb917b61": "même partie que ad05981c"
+ "bb917b61": "même partie que ad05981c",
+ "e886b524": "à la profondeur 22, l'évaluation passe à +6,1 : hors de l'échelle (−5 à +5)",
+ "85149296": "à la profondeur 22, la position devient instable (les 4 meilleurs coups ne se valent plus) : plus une position facile"
 }
