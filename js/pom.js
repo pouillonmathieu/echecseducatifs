@@ -51,7 +51,8 @@
   // fenêtre des résultats, sous les étoiles.
   // Le dessin fait 900 × 1300 unités : le corps est centré en x = 510, ses bras au repos tiennent dans 430 unités de
   // large, et son ombre (ses pieds) est à y = 968, soit 1268 unités sous le haut du dessin.
-  const ANCRES = ['#echiquier', '#cadre', '#balance', '.colonne-illus', '.ecran-des .milieu', '.jeu-mots', 'main.ecran'];
+  // (Qui gagne ? : la barre d'évaluation mise à gauche de l'échiquier, Pom' se met à gauche d'elle)
+  const ANCRES = ['.plateau-et-barre.barre-gauche', '#echiquier', '#cadre', '#balance', '.colonne-illus', '.ecran-des .milieu', '.jeu-mots', 'main.ecran'];
   const ECART = 14, HAUTEUR_MAX = 470, HAUTEUR_MIN = 200;
   function ancre() {
     for (const sel of ANCRES) {

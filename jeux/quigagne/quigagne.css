@@ -50,6 +50,9 @@ body:not([data-chrono="oui"]) .seulement-chrono { display: none !important; }
 
 /* l'échiquier et la barre d'évaluation, côte à côte */
 .plateau-et-barre { display: flex; align-items: flex-start; justify-content: center; gap: 10px; width: min(100%, 610px, calc(100dvh - 200px)); }
+.plateau-et-barre.barre-gauche { flex-direction: row-reverse; } /* (réglage « Barre à gauche », pour les gauchers) */
+/* (ce réglage n'existe que sur téléphone et tablette : sur ordinateur, la barre reste à droite) */
+@media not (pointer: coarse) { #reg-barre-gauche { display: none; } }
 .plateau-et-barre .plateau-qg { flex: 0 1 auto; width: calc(100% - 50px); min-width: 0; }
 .barre-eval {
   position: relative;

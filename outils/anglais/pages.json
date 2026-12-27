@@ -862,6 +862,8 @@
   "Écouter Pom'": "Listen to Pom'",
   "Écouter": "Listen",
   "Détail des positions": "Position details",
-  "Ton estimation : plus il y a de blanc, plus les Blancs gagnent ; plus il y a de noir, plus les Noirs gagnent": "Your estimate: the more white, the more White is winning; the more black, the more Black is winning"
+  "Ton estimation : plus il y a de blanc, plus les Blancs gagnent ; plus il y a de noir, plus les Noirs gagnent": "Your estimate: the more white, the more White is winning; the more black, the more Black is winning",
+  "Barre à gauche de l'échiquier": "Bar on the left of the board",
+  "Pour les gauchers": "For left-handers"
  }
 }

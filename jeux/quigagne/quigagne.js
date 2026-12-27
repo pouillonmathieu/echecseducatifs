@@ -23,7 +23,7 @@
   const DUREE = 45;
   const NIVEAUX = ['facile', 'moyen', 'difficile', 'expert'];
   const lireNiveau = () => { try { const v = localStorage.getItem('echecs.quigagne.niveau'); return NIVEAUX.includes(v) ? v : 'facile'; } catch (e) { return 'facile'; } };
-  const reglages = { niveau: lireNiveau(), coordonnees: Prefs.lire('echecs.quigagne.coordonnees', true) };
+  const reglages = { niveau: lireNiveau(), coordonnees: Prefs.lire('echecs.quigagne.coordonnees', true), barreGauche: Prefs.lire('echecs.quigagne.barre-gauche', false) };
 
   const jeu = { mode: 'libre', position: null, repondu: false, pioche: [], etoiles: 0, partie: 0, orientation: 'blanc', estimation: 0, touche: false };
   const defi = { chrono: false, liste: [], numero: 0, resultats: [], debut: 0, fin: 0, raf: 0, dernierTic: 0 };
@@ -463,6 +463,15 @@
   brancherReglages($('btn-reglages'), $('panneau-reglages'));
   const appliquer = () => document.body.classList.toggle('sans-coordonnees', !reglages.coordonnees);
   brancherInterrupteur($('reg-coordonnees'), reglages.coordonnees, (v) => { reglages.coordonnees = v; Prefs.ecrire('echecs.quigagne.coordonnees', v); appliquer(); });
+  // la barre à gauche de l'échiquier, pour les gauchers, sur téléphone et tablette seulement (écran tactile) ; à droite
+  // par défaut, et toujours sur ordinateur (Pom' se tient à gauche de l'échiquier ; sur tablette, il se décale)
+  const tactile = window.matchMedia('(pointer: coarse)');
+  const appliquerBarre = () => {
+    $('plateau-et-barre').classList.toggle('barre-gauche', reglages.barreGauche && tactile.matches);
+    window.dispatchEvent(new Event('resize'));
+    if (jeu.repondu) montrerDessins();
+  };
+  brancherInterrupteur($('reg-barre-gauche'), reglages.barreGauche, (v) => { reglages.barreGauche = v; Prefs.ecrire('echecs.quigagne.barre-gauche', v); appliquerBarre(); });
   brancherInterrupteur($('reg-son'), Sons.actif, (v) => { Sons.actif = v; });
   window.addEventListener('resize', () => { if (jeu.repondu) montrerDessins(); });
 
@@ -472,6 +481,8 @@
   // ---------- Démarrage ----------
   window.Echecs.injecterSprite();
   appliquer();
+  appliquerBarre();
+  tactile.addEventListener?.('change', appliquerBarre);
   majNiveau();
   if (TOUTES.length) lancerLibre();
 })();

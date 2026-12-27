@@ -18,7 +18,8 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
 ## Jeux
 
 - **Qui gagne ?** (`jeux/quigagne/`) : une position tirée d'une vraie partie de tournoi ; l'enfant règle la barre
-  d'évaluation verticale, à droite de l'échiquier (comme sur les sites d'échecs : le blanc vient du côté des Blancs et
+  d'évaluation verticale, à droite de l'échiquier (à gauche sur téléphone et tablette avec le réglage « Barre à gauche
+  de l'échiquier », pour les gauchers ; sur ordinateur, elle reste à droite, Pom' étant à gauche) (comme sur les sites d'échecs : le blanc vient du côté des Blancs et
   la barre se retourne avec l'échiquier ; plus il y a de blanc, plus les Blancs gagnent), de −5 (les Noirs gagnent) à
   +5 (les Blancs gagnent), en la faisant glisser ou au clavier (flèches, Page haut / bas), puis valide. À côté du
   chiffre, une appréciation (égalité, léger avantage, avantage, gros avantage). On compare à l'évaluation de Stockfish :
