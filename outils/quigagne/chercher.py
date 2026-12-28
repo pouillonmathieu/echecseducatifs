@@ -5,7 +5,9 @@
 
 Avec --desequilibre, on ne garde que des positions où le matériel n'est pas égal (1 à 5 points d'écart) : le niveau
 facile y trouve des positions où il faut vraiment compter les pièces. Avec --facile, en plus, seules les positions dont
-l'évaluation rapide est proche du matériel (à 0,6 près) passent à l'analyse profonde.
+l'évaluation rapide est proche du matériel (à 0,7 près) passent à l'analyse profonde. Avec --composition : les
+positions où les pièces des deux camps ne sont pas les mêmes (tour contre mineure, dame contre deux tours…) ou avec un
+gros écart de matériel (3 points et plus), avec le même tri rapide.
 
 Les parties : la base des tournois retransmis de Lichess (https://database.lichess.org/#broadcasts, domaine public,
 CC0) : de vraies parties sur échiquier. On garde les parties classiques ou rapides entre joueurs classés (2000+), sans
@@ -20,14 +22,15 @@ l'analyse (profondeur 18, les 5 meilleurs coups, MultiPV 5). On note :
   sacrifice  le dernier coup laisse une pièce (cavalier ou plus) en prise, sans avoir pris aussi cher
 Les positions en plein échange (le meilleur coup reprend sur la case du dernier coup) sont écartées.
 Le classement (critères du coach) :
-  facile     l'évaluation est la balance matérielle (à 0,5 près), et 4 coups différents se valent (à 1 près)
+  facile     l'évaluation est la balance matérielle (à 0,6 près, plus 0,1 par point d'écart de matériel : à 1,1 près
+             pour 5 points), et 4 coups différents se valent (à 1,5 près)
   moyen      à 1 pion près de la balance, et 5 coups différents se valent (à 0,5 près)
   difficile  4 coups différents se valent à 1 près ; l'écart avec la balance va de 0,5 à 2,5 pions
   expert     un sacrifice au dernier coup, ou un seul bon coup (écart de 1,5 avec le 2e), ou un gros écart (2+) avec la
              balance
 Le fichier de sortie a une ligne JSON par position retenue (le niveau, les mesures, la partie jusque-là, les faits utiles
 pour l'explication : outils/quigagne/faits.py)."""
-import io, json, random, sys
+import io, json, os, random, sys
 import chess, chess.engine, chess.pgn, zstandard
 
 VALEUR = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9, chess.KING: 0}
@@ -47,6 +50,25 @@ def en_prise(b, case):
     if not att:
         return False
     return not b.attackers(p.color, case) or min(att) < VALEUR[p.piece_type]
+
+
+def composition(b, couleur):
+    """les pièces d'un camp, sans les pions (cavalier et fou comptent comme « pièce mineure »)"""
+    return (len(b.pieces(chess.QUEEN, couleur)), len(b.pieces(chess.ROOK, couleur)),
+            len(b.pieces(chess.KNIGHT, couleur)) + len(b.pieces(chess.BISHOP, couleur)))
+
+
+GROS = False
+
+
+def differentes(b, coups):
+    """après ces coups : les pièces des deux camps ne sont pas les mêmes, ou le matériel diffère de 3 points et plus"""
+    for c in coups:
+        b.push(c)
+    m = abs(materiel(b))
+    if GROS:
+        return 3 <= m <= 5
+    return (composition(b, chess.WHITE) != composition(b, chess.BLACK) or m >= 3) and m <= 5
 
 
 def score(info, couleur):
@@ -89,7 +111,8 @@ def niveau(m):
     d = abs(m['eval'] - m['mat'])
     if m['sacrifice'] or (m['seul'] is not None and m['seul'] >= 1.5) or d >= 2:
         return 'expert'
-    if d <= 0.5 and m['ecart4'] is not None and m['ecart4'] <= 1:
+    # (facile : plus l'écart de matériel est grand, plus Stockfish y ajoute ; la tolérance grandit avec lui)
+    if d <= 0.6 + 0.1 * abs(m['mat']) and m['ecart4'] is not None and m['ecart4'] <= 1.5:
         return 'facile'
     if m['ecart5'] is not None and m['ecart5'] <= 0.5 and d <= 1:
         return 'moyen'
@@ -100,14 +123,22 @@ def niveau(m):
 
 def main():
     # --desequilibre : seulement les positions où le matériel n'est pas égal (pour le niveau facile : compter les pièces)
-    deseq = '--desequilibre' in sys.argv or '--facile' in sys.argv
+    # --composition : seulement les positions où les pièces ne sont pas les mêmes (tour contre pièce mineure, tour contre
+    # deux mineures, dame contre deux tours…), ou avec un gros écart (3 points et plus) : toutes les positions de la
+    # partie sont regardées (sans moteur), puis 3 au plus par partie passent au tri rapide
+    compo = '--composition' in sys.argv or '--gros' in sys.argv
+    # --gros : seulement les gros écarts de matériel (3 à 5 points), les plus rares
+    global GROS
+    GROS = '--gros' in sys.argv
+    deseq = '--desequilibre' in sys.argv or '--facile' in sys.argv or compo
     # --facile : en plus, l'évaluation rapide doit être proche du matériel (à 0,6 près) : seules ces positions passent à
     # l'analyse profonde (le niveau facile, sans y passer des heures)
     facile = '--facile' in sys.argv
-    args = [a for a in sys.argv[1:] if a not in ('--desequilibre', '--facile')]
+    args = [a for a in sys.argv[1:] if a not in ('--desequilibre', '--facile', '--composition', '--gros')]
+    facile = facile or compo
     moteur, sortie, fichiers = args[0], args[1], args[2:]
     sf = chess.engine.SimpleEngine.popen_uci(moteur)
-    sf.configure({'Threads': 4, 'Hash': 256})
+    sf.configure({'Threads': int(os.environ.get('FILS', 4)), 'Hash': 256})
     vus, n = 0, {'facile': 0, 'moyen': 0, 'difficile': 0, 'expert': 0}
     with open(sortie, 'a') as out:
         for g in parties(fichiers):
@@ -116,10 +147,14 @@ def main():
             coups = list(g.mainline_moves())
             if len(coups) < 40:
                 continue
-            plies = random.sample(range(20, len(coups) - 6), min(8 if deseq else 2, len(coups) - 26))
+            if compo:
+                plies = [p for p in range(20, len(coups) - 6) if differentes(g.board(), coups[:p])]
+                random.shuffle(plies)
+            else:
+                plies = sorted(random.sample(range(20, len(coups) - 6), min(8 if deseq else 2, len(coups) - 26)))
             gardees = 0
-            for ply in sorted(plies):
-                if deseq and gardees >= 2:
+            for ply in plies:
+                if deseq and gardees >= (3 if compo else 2):
                     break
                 b = g.board()
                 san = []
@@ -128,7 +163,7 @@ def main():
                     b.push(c)
                 if b.is_check() or b.is_game_over():
                     continue
-                if deseq and not (1 <= abs(materiel(b)) <= 5):
+                if deseq and not compo and not (1 <= abs(materiel(b)) <= 5):
                     continue
                 gardees += 1
                 vus += 1
@@ -136,7 +171,7 @@ def main():
                 e = score(rapide, chess.WHITE)
                 if e is None or abs(e) > 5:
                     continue
-                if facile and abs(e - materiel(b)) > 0.6:
+                if facile and abs(e - materiel(b)) > 0.7:
                     continue
                 infos = sf.analyse(b, chess.engine.Limit(depth=18), multipv=5)
                 trait = b.turn

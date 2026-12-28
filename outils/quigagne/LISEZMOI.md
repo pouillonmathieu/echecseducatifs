@@ -14,15 +14,19 @@ Stockfish sur une échelle de −5 (les Noirs gagnent) à +5 (les Blancs gagnent
   meilleurs coups (MultiPV 5). Évaluation entre −5 et +5, pas de mat, au moins 20 demi-coups joués, pas d'échec,
   pas en plein échange (le meilleur coup ne reprend pas sur la case du dernier coup).
 - Les niveaux (critères du coach) :
-  - **facile** : l'évaluation est la balance matérielle (pion 1, cavalier et fou 3, tour 5, dame 9) à 0,5 près, et
-    4 coups différents se valent (à 1 près) ;
+  - **facile** : l'évaluation est la balance matérielle (pion 1, cavalier et fou 3, tour 5, dame 9) à 0,6 près, plus
+    0,1 par point d'écart de matériel (à 1,1 près pour 5 points : plus l'avance est grosse, plus Stockfish y ajoute),
+    et 4 coups différents se valent (à 1,5 près) ;
   - **moyen** : à 1 pion près de la balance, et 5 coups différents se valent (à 0,5 près) : une position calme, où la
     différence s'explique (développement, roi, pions, espace) ;
   - **difficile** : 4 coups différents se valent à 1 près, et l'écart avec la balance va de 0,5 à 2,5 ;
   - **expert** : un sacrifice au dernier coup, un seul bon coup (1,5 d'écart avec le 2e), ou un écart de 2 et plus
     avec la balance.
 - `--desequilibre` : seulement des positions où le matériel n'est pas égal ; `--facile` : en plus, un tri rapide
-  (profondeur 10) ne garde pour l'analyse profonde que celles dont l'évaluation est proche du matériel.
+  (profondeur 10) ne garde pour l'analyse profonde que celles dont l'évaluation est proche du matériel ;
+  `--composition` : les positions où les pièces des deux camps ne sont pas les mêmes (tour contre mineure, tour contre
+  deux mineures, dame contre deux tours, dame contre trois mineures…) ou avec un gros écart ; `--gros` : seulement les
+  écarts de 3 à 5 points (les plus rares). `FILS=2` : deux fils pour Stockfish (pour lancer deux recherches à la fois).
 
 Les positions candidates trouvées (toutes recherches confondues, sans doublon) sont gardées dans `candidats.jsonl`
 (une position par ligne, avec la partie jusque-là et l'analyse), pour pouvoir en choisir d'autres plus tard.
@@ -38,18 +42,23 @@ là où il s'est arrêté (`candidats-22.jsonl`), qui remplace `candidats.jsonl`
 
 ## 2. Choisir : `choisir.py`
 
-    python3 outils/quigagne/choisir.py <candidats.jsonl>… <combien par niveau> [--faits faits.txt]
+    python3 outils/quigagne/choisir.py <candidats.jsonl>… <combien par niveau> [--facile <combien>] [--faits faits.txt]
 
 Par niveau, des positions de parties toutes différentes (une partie ne sert qu'une fois, tous niveaux confondus), des
 deux camps au trait, des évaluations variées ; aux niveaux facile et moyen, des positions calmes (aucune pièce en
-prise) ; au niveau facile, d'abord celles où le matériel n'est pas égal. Les positions déjà choisies sont gardées (avec
+prise). Le niveau facile (`--facile 100`) est rempli tranche par tranche d'évaluation, de −5 à +5 (pour 100 : 14
+autour de 0, 10 à ±1, ±2 et ±3, 8 à ±4, 5 à ±5 ; une tranche trop pauvre laisse sa place aux autres), avec des types
+de déséquilibre variés et autant de positions au trait des Blancs que des Noirs. Le niveau choisi par le coach dans
+l'atelier l'emporte sur celui de `positions.json`. Les positions déjà choisies sont gardées (avec
 leur niveau). `exclues.json` : les positions écartées à la relecture, avec la raison. Écrit `positions.json`, avec pour
 chaque position un résumé des faits (matériel, développement, roi, pions, mobilité, la meilleure suite).
 
 ## 3. Expliquer : `explications.json`, `ajouter-explications.py`
 
 `explications.json` : `{ id: { fr, en, annotations } }`, les brouillons de Claude (2 ou 3 phrases, au tutoiement).
-`ajouter-explications.py <fichier.json>` les ajoute ; ses « dessins » s'écrivent simplement : un coup (`Nf3`) devient
+`expliquer-facile.py` écrit celles des positions faciles qui n'en ont pas : Pom' fait compter (les pièces qui ne
+s'annulent pas, en vert sur l'échiquier ; un fou et un cavalier s'annulent ; les pions ; l'avance), puis dit si
+Stockfish trouve l'avance un peu plus grande ou plus petite. `ajouter-explications.py <fichier.json>` ajoute les autres ; ses « dessins » s'écrivent simplement : un coup (`Nf3`) devient
 une flèche verte, `e4:danger` une case rouge, `g1f3:menace` une flèche orange.
 
 ## 4. L'atelier du coach : `atelier/`

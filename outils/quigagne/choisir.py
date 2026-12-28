@@ -2,7 +2,7 @@
 """Qui gagne ? : choisir les positions du jeu parmi les candidates (outils/quigagne/chercher.py), et préparer les faits
 utiles pour écrire leur explication.
 
-    python3 outils/quigagne/choisir.py <candidats.jsonl>… <combien par niveau> [--faits faits.txt]
+    python3 outils/quigagne/choisir.py <candidats.jsonl>… <combien par niveau> [--facile <combien>] [--faits faits.txt]
 
 Choix : par niveau (aux niveaux facile et moyen, seulement des positions calmes : aucune pièce en prise), des
 positions de parties différentes, des deux camps au trait, avec des évaluations variées (on
@@ -60,6 +60,68 @@ def calme(c):
 
 
 EXCLUES = os.path.join(ICI, 'exclues.json')
+
+# Niveau facile : des quotas par tranche d'évaluation (arrondie à l'entier, de −5 à +5), pour couvrir toute l'échelle.
+# Pour 100 positions : 14 autour de 0, 10 à ±1, ±2 et ±3, 8 à ±4, 5 à ±5 (adaptés à un autre nombre).
+QUOTAS_FACILE = {0: 14, 1: 10, 2: 10, 3: 10, 4: 8, 5: 5}
+
+
+def quotas_facile(n):
+    q = {b: QUOTAS_FACILE[abs(b)] for b in range(-5, 6)}
+    total = sum(q.values())
+    return {b: max(1, round(v * n / total)) for b, v in q.items()}
+
+
+def case_eval(e):
+    return max(-5, min(5, round(e)))
+
+
+def signature(c):
+    """le type de déséquilibre des pièces, vu du camp qui a le plus (dame, tours, mineures en plus ou en moins)"""
+    b = chess.Board(c['fen'])
+    f = lambda col: (len(b.pieces(chess.QUEEN, col)), len(b.pieces(chess.ROOK, col)),
+                     len(b.pieces(chess.KNIGHT, col)) + len(b.pieces(chess.BISHOP, col)))
+    d = tuple(x - y for x, y in zip(f(chess.WHITE), f(chess.BLACK)))
+    return max(d, tuple(-x for x in d))
+
+
+def choisir_facile(cands, n, deja, exclues, prises):
+    """le niveau facile, tranche par tranche (quotas_facile), avec des types de déséquilibre variés et les deux camps au
+    trait ; les positions déjà choisies restent toutes. Une tranche sans assez de positions laisse sa place aux autres."""
+    ok = lambda c: c['niveau'] == 'facile' and ident(c['fen']) not in exclues and calme(c)
+    garde = [c for c in cands if ok(c) and ident(c['fen']) in deja]
+    pool = [c for c in cands if ok(c) and ident(c['fen']) not in deja and partie(c) not in prises]
+    random.shuffle(pool)
+    prises |= {partie(c) for c in garde}
+    q = quotas_facile(n)
+    compte = {b: 0 for b in q}
+    sigs, traits = {}, {True: 0, False: 0}
+    def noter(c):
+        compte[case_eval(c['eval'])] += 1
+        sigs[signature(c)] = sigs.get(signature(c), 0) + 1
+        traits[' w ' in c['fen']] += 1
+    for c in garde:
+        noter(c)
+    while len(garde) < n and pool:
+        manque = {b: q[b] - compte[b] for b in q}
+        # la tranche qui manque le plus (en proportion), parmi celles où il reste des positions
+        dispo = {case_eval(c['eval']) for c in pool}
+        cases = [b for b in q if b in dispo and manque[b] > 0] or [b for b in q if b in dispo]
+        if not cases:
+            break
+        b = max(cases, key=lambda b: (manque[b] / q[b], random.random()))
+        choix = [c for c in pool if case_eval(c['eval']) == b and partie(c) not in prises]
+        if not choix:
+            pool = [c for c in pool if case_eval(c['eval']) != b]
+            continue
+        choix.sort(key=lambda c: (sigs.get(signature(c), 0), traits[' w ' in c['fen']], random.random()))
+        c = choix[0]
+        pool.remove(c)
+        garde.append(c)
+        prises.add(partie(c))
+        noter(c)
+    return garde
+
 
 
 def choisir(cands, niveau, n, deja, exclues, prises):
@@ -135,7 +197,10 @@ def faits(c):
 
 def main():
     fichiers = [a for a in sys.argv[1:] if a.endswith('.jsonl')]
-    n = int(next(a for a in sys.argv[1:] if a.isdigit()))
+    args = sys.argv[1:]
+    if '--facile' in args:
+        del args[args.index('--facile'):args.index('--facile') + 2]
+    n = int(next(a for a in args if a.isdigit()))
     cands = [json.loads(l) for f in fichiers for l in open(f)]
     vus = set()
     cands = [c for c in cands if not (c['fen'] in vus or vus.add(c['fen']))]
@@ -143,15 +208,21 @@ def main():
     if os.path.exists(SORTIE):
         deja = {p['id']: p for p in json.load(open(SORTIE))}
     # le niveau : celui des règles d'aujourd'hui (chercher.py), sauf pour les positions déjà choisies, qui gardent le leur
+    coach = json.load(open(os.path.join(ICI, 'explications-coach.json'))) if os.path.exists(os.path.join(ICI, 'explications-coach.json')) else {}
+    for i, e in coach.items():
+        if i in deja and e.get('niveau'):
+            deja[i]['niveau'] = e['niveau']
     from chercher import niveau as calculer
     for c in cands:
         i = ident(c['fen'])
         c['niveau'] = deja[i]['niveau'] if i in deja else calculer(c)
     cands = [c for c in cands if c['niveau']]
     exclues = json.load(open(EXCLUES)) if os.path.exists(EXCLUES) else {}
+    # --facile N : un autre nombre de positions pour le niveau facile (quotas par tranche d'évaluation)
+    nf = int(sys.argv[sys.argv.index('--facile') + 1]) if '--facile' in sys.argv else n
     choix, prises = [], {partie(c) for c in cands if ident(c['fen']) in deja}
     for niv in ('facile', 'moyen', 'difficile', 'expert'):
-        choix += choisir(cands, niv, n, deja, exclues, prises)
+        choix += choisir_facile(cands, nf, deja, exclues, prises) if niv == 'facile' else choisir(cands, niv, n, deja, exclues, prises)
     sortie = []
     for c in choix:
         i = ident(c['fen'])

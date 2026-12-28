@@ -23,7 +23,8 @@ def main():
     sortie = os.path.join(ICI, f'candidats-{prof}.jsonl')
     cands = [json.loads(l) for l in open(source)]
     jeu = {p['fen'] for p in json.load(open(os.path.join(ICI, 'positions.json')))}
-    cands.sort(key=lambda c: c['fen'] not in jeu)
+    # d'abord les positions du jeu, puis les candidates faciles à gros écart de matériel (les plus rares), puis le reste
+    cands.sort(key=lambda c: (c['fen'] not in jeu, not (c.get('niveau') == 'facile' and abs(c['mat']) >= 2)))
     faites = set()
     if os.path.exists(sortie):
         faites = {json.loads(l)['fen'] for l in open(sortie)}
