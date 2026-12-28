@@ -57,8 +57,11 @@ chaque position un résumé des faits (matériel, développement, roi, pions, mo
 
 `explications.json` : `{ id: { fr, en, annotations } }`, les brouillons de Claude (2 ou 3 phrases, au tutoiement).
 `expliquer-facile.py` écrit celles des positions faciles qui n'en ont pas : Pom' fait compter (les pièces qui ne
-s'annulent pas, en vert sur l'échiquier ; un fou et un cavalier s'annulent ; les pions ; l'avance), puis dit si
-Stockfish trouve l'avance un peu plus grande ou plus petite. `ajouter-explications.py <fichier.json>` ajoute les autres ; ses « dessins » s'écrivent simplement : un coup (`Nf3`) devient
+s'annulent pas, en vert sur l'échiquier ; un fou et un cavalier s'annulent ; une tour contre une pièce mineure, c'est
+« un échange gagné » ; les pions ; l'avance, à la façon du coach : « un léger avantage d'un point environ », « un
+avantage de deux points environ », « trois points d'avance : gros avantage ! »), puis dit si l'ordinateur trouve
+l'avance un peu plus grande ou plus petite (écart d'au moins 0,5). Avec `--reecrire`, il réécrit les textes qu'il a
+déjà écrits (marqués `auto`), jamais ceux que le coach a corrigés. `ajouter-explications.py <fichier.json>` ajoute les autres ; ses « dessins » s'écrivent simplement : un coup (`Nf3`) devient
 une flèche verte, `e4:danger` une case rouge, `g1f3:menace` une flèche orange.
 
 ## 4. L'atelier du coach : `atelier/`
