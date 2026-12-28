@@ -94,7 +94,7 @@
   "relue": true
  },
  "2b8ba88f": {
-  "relue": true
+  "relue": false
  },
  "343ef46d": {
   "relue": true
@@ -199,7 +199,7 @@
   "relue": true
  },
  "6d2ec65a": {
-  "relue": true
+  "relue": false
  },
  "723ca14e": {
   "fr": "Une tour de chaque côté. Les Blancs ont trois pions, les Noirs un seul : deux pions de plus, environ +2. Et le pion blanc e7 est tout près de la promotion !",
@@ -239,7 +239,8 @@
     "menace"
    ]
   ],
-  "relue": true
+  "relue": true,
+  "retiree": true
  },
  "b262d2e8": {
   "relue": true
