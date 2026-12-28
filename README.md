@@ -30,7 +30,7 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
   et toucher la barre ramène à la position. Quatre niveaux (facile : l'évaluation suit le matériel ; moyen : proche
   du matériel, position calme ; difficile : plus fin ; expert : sacrifices, un seul bon coup…). Pas de chrono en mode
   libre ; défi (10 positions, 30 étoiles) et défi chrono (45 s par position). Positions, explications et atelier du
-  coach : `outils/quigagne/` (voir son LISEZMOI). Logo provisoire (`jeux/quigagne/logo.svg`).
+  coach : `outils/quigagne/` (voir son LISEZMOI). Logo : `jeux/quigagne/logo.webp`.
 - **Le labyrinthe** (`jeux/labyrinthe/`) : une seule pièce (cavalier, fou, tour ou dame) doit rentrer à sa maison en
   contournant des obstacles (pierres, eau, lave ou buissons), par le chemin le plus court. Seuls les coups réguliers
   sont acceptés (le cavalier saute par-dessus les obstacles sans s'y poser). Obstacles posés au hasard ; un parcours
@@ -556,7 +556,7 @@ le bouton du menu : la ligne du compte (« Se connecter », ou le prénom ; ajou
 licence des pièces) sont repliés derrière « Crédits » (`<details class="credits">`, styles dans `css/commun.css`), qu'on touche
 pour les ouvrir. Toutes les autres pages font de même avec leur signature (`footer.signature` : l'auteur, et selon la
 page la voix de Pom', les bruits de pomme, Stockfish).
-Les jeux qui ont un logo dessiné (`jeux/<jeu>/logo.svg` : Crok'Pom', le labyrinthe, Capture le roi, à l'aveugle ; `logo.webp` : le cheval de la reine, mat ou pas mat, mat en un, trouve la case, note le coup, tours contre fous, la balance, comment ça s'appelle ? ; voir
+Les jeux qui ont un logo dessiné (`jeux/<jeu>/logo.svg` : Crok'Pom', le labyrinthe, Capture le roi, à l'aveugle ; `logo.webp` : le cheval de la reine, mat ou pas mat, mat en un, trouve la case, note le coup, tours contre fous, la balance, comment ça s'appelle ?, qui gagne ? ; voir
 `outils/logos/LISEZMOI.md`) l'affichent à la place de l'icône, sur leur carte et sur les arrêts de l'aventure.
 
 **Le profil du joueur** (`js/profil.js`, chargé par l'accueil) : à la première visite, Pom' fait une visite guidée de
