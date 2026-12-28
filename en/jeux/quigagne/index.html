@@ -11,12 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500..900&family=Mali:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../../../css/commun.css?v=202612282221">
-<link rel="stylesheet" href="../../../css/jeux.css?v=202612282221">
-<link rel="stylesheet" href="../../../css/echiquier.css?v=202612282221">
-<link rel="stylesheet" href="../../../jeux/quigagne/quigagne.css?v=202612282221">
-<script src="../../../js/commun.js?v=202612282221"></script>
-<script src="../../../js/compte.js?v=202612282221"></script>
+<link rel="stylesheet" href="../../../css/commun.css?v=202612282249">
+<link rel="stylesheet" href="../../../css/jeux.css?v=202612282249">
+<link rel="stylesheet" href="../../../css/echiquier.css?v=202612282249">
+<link rel="stylesheet" href="../../../jeux/quigagne/quigagne.css?v=202612282249">
+<script src="../../../js/commun.js?v=202612282249"></script>
+<script src="../../../js/compte.js?v=202612282249"></script>
 </head>
 <body data-mode="libre" data-chrono="non">
 <!-- illustrations : la barre d'évaluation sur un petit échiquier -->
@@ -108,8 +108,9 @@
           <div class="barre-poignee" id="barre-poignee"><span></span></div>
         </div>
       </div>
-      <!-- « Comment on est arrivé là ? » : la partie rejouée depuis le début -->
+      <!-- « Comment on est arrivé là ? » : les 10 derniers coups rejoués (|< : le début de la partie) -->
       <div class="lecture-partie" id="lecture-partie" hidden>
+        <button type="button" class="bouton-icone" id="lp-debut" aria-label="Start of the game" title="Start of the game"><svg viewBox="0 0 24 24"><path d="M7 6v12M17 6l-7 6 7 6"/></svg></button>
         <button type="button" class="bouton-icone" id="lp-prec" aria-label="Previous move" title="Previous move"><svg viewBox="0 0 24 24"><path d="M15 6l-7 6 7 6"/></svg></button>
         <button type="button" class="bouton-icone" id="lp-pause" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
         <button type="button" class="bouton-icone" id="lp-suiv" aria-label="Next move" title="Next move"><svg viewBox="0 0 24 24"><path d="M9 6l7 6-7 6"/></svg></button>
@@ -132,11 +133,11 @@
       <div class="estimation" id="estimation">
         <p class="lecture" aria-live="polite"><b id="valeur">0</b> <span id="appreciation">Equal</span></p>
         <div class="actions-qg">
+          <button type="button" id="btn-valider" class="bouton-principal">Confirm</button>
           <button type="button" id="btn-partie" class="bouton-secondaire">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/></svg>
             How did we get here?
           </button>
-          <button type="button" id="btn-valider" class="bouton-principal">Confirm</button>
         </div>
       </div>
 
@@ -227,16 +228,16 @@
   </div>
 </div>
 
-<script src="../../../js/pieces.js?v=202612282221"></script>
-<script src="../../../js/sons.js?v=202612282221"></script>
-<script src="../../../js/ui.js?v=202612282221"></script>
-<script src="../../../js/echiquier.js?v=202612282221"></script>
-<script src="../../../js/aide.js?v=202612282221"></script>
-<script src="../../../js/pom.js?v=202612282221"></script>
-<script src="../../../js/parole.js?v=202612282221"></script>
-<script src="../../../js/aventure.js?v=202612282221"></script>
-<script src="../../../js/tutos.js?v=202612282221"></script>
-<script src="../../../jeux/quigagne/positions.js?v=202612282221"></script>
-<script src="../../../jeux/quigagne/quigagne.js?v=202612282221"></script>
+<script src="../../../js/pieces.js?v=202612282249"></script>
+<script src="../../../js/sons.js?v=202612282249"></script>
+<script src="../../../js/ui.js?v=202612282249"></script>
+<script src="../../../js/echiquier.js?v=202612282249"></script>
+<script src="../../../js/aide.js?v=202612282249"></script>
+<script src="../../../js/pom.js?v=202612282249"></script>
+<script src="../../../js/parole.js?v=202612282249"></script>
+<script src="../../../js/aventure.js?v=202612282249"></script>
+<script src="../../../js/tutos.js?v=202612282249"></script>
+<script src="../../../jeux/quigagne/positions.js?v=202612282249"></script>
+<script src="../../../jeux/quigagne/quigagne.js?v=202612282249"></script>
 </body>
 </html>

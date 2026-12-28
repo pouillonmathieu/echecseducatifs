@@ -270,13 +270,20 @@
     lancerPosition();
   }
 
-  // ---------- « Comment on est arrivé là ? » : la partie depuis le début ----------
+  // ---------- « Comment on est arrivé là ? » : les 10 derniers coups (|< pour voir le début de la partie) ----------
+  const DERNIERS_COUPS = 10;
   const lecture = { i: 0, minuterie: 0, enPause: false };
   const enLecture = () => document.body.classList.contains('revoit-partie');
+  const finPartie = () => positionsPartie(jeu.position).length - 1;
+  const debutLecture = () => Math.max(0, finPartie() - DERNIERS_COUPS);
   function voirCoup(i) {
     const p = jeu.position, fens = positionsPartie(p), san = p.san.split(' ');
     lecture.i = Math.max(0, Math.min(fens.length - 1, i));
     dessiner(fens[lecture.i]);
+    document.body.classList.toggle('lecture-finie', lecture.i === fens.length - 1);
+    $('lp-debut').disabled = lecture.i === 0;
+    $('lp-prec').disabled = lecture.i === 0;
+    $('lp-suiv').disabled = lecture.i === fens.length - 1;
     if (lecture.i > 0) {
       const u = p.coups.split(' ')[lecture.i - 1];
       Echiquier.marquer(plateau, [u.slice(0, 2)], 'depart');
@@ -288,15 +295,16 @@
   function avancer() {
     clearTimeout(lecture.minuterie);
     if (lecture.enPause || !enLecture()) return;
-    const fin = positionsPartie(jeu.position).length - 1;
-    if (lecture.i >= fin) { arreterPartie(true); return; }
+    // (à la fin, on reste sur la position, avec les boutons pour revoir les coups)
+    if (lecture.i >= finPartie()) { lecture.enPause = true; majPause(); return; }
     voirCoup(lecture.i + 1);
     Sons?.pose?.(1);
-    lecture.minuterie = setTimeout(avancer, lecture.i < 16 ? 450 : 750);
+    lecture.minuterie = setTimeout(avancer, 750);
   }
   function majPause() {
     $('lp-pause').innerHTML = lecture.enPause ? '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>';
-    $('lp-pause').setAttribute('aria-label', lecture.enPause ? t('Reprendre', 'Play') : t('Pause', 'Pause'));
+    $('lp-pause').setAttribute('aria-label', lecture.enPause ? t('Rejouer', 'Play') : t('Pause', 'Pause'));
+    $('lp-pause').title = $('lp-pause').getAttribute('aria-label');
   }
   function lancerPartie() {
     if (!jeu.position || jeu.repondu) return;
@@ -305,21 +313,30 @@
     lecture.enPause = false;
     majPause();
     annotations.effacer();
-    voirCoup(0);
+    voirCoup(debutLecture());
     lecture.minuterie = setTimeout(avancer, 600);
   }
   function arreterPartie(revenir) {
     clearTimeout(lecture.minuterie);
     if (!enLecture()) return;
-    document.body.classList.remove('revoit-partie');
+    document.body.classList.remove('revoit-partie', 'lecture-finie');
     $('lecture-partie').hidden = true;
     if (revenir && jeu.position) montrerPosition();
   }
+  const pause = () => { lecture.enPause = true; majPause(); clearTimeout(lecture.minuterie); };
   $('btn-partie').addEventListener('click', lancerPartie);
   $('lp-fin').addEventListener('click', () => arreterPartie(true));
-  $('lp-pause').addEventListener('click', () => { lecture.enPause = !lecture.enPause; majPause(); if (!lecture.enPause) avancer(); else clearTimeout(lecture.minuterie); });
-  $('lp-prec').addEventListener('click', () => { lecture.enPause = true; majPause(); clearTimeout(lecture.minuterie); voirCoup(lecture.i - 1); });
-  $('lp-suiv').addEventListener('click', () => { lecture.enPause = true; majPause(); clearTimeout(lecture.minuterie); voirCoup(lecture.i + 1); });
+  $('lp-pause').addEventListener('click', () => {
+    lecture.enPause = !lecture.enPause;
+    majPause();
+    if (lecture.enPause) { clearTimeout(lecture.minuterie); return; }
+    // (relancer depuis la fin : on revoit les 10 derniers coups)
+    if (lecture.i >= finPartie()) voirCoup(debutLecture());
+    lecture.minuterie = setTimeout(avancer, 450);
+  });
+  $('lp-debut').addEventListener('click', () => { pause(); voirCoup(0); });
+  $('lp-prec').addEventListener('click', () => { pause(); voirCoup(lecture.i - 1); });
+  $('lp-suiv').addEventListener('click', () => { pause(); voirCoup(lecture.i + 1); });
 
   // ---------- Tourner l'échiquier ----------
   $('btn-retourner').addEventListener('click', () => {

@@ -83,7 +83,7 @@
       { cible: '#barre-eval', pointeur: '#barre-poignee span', texte: t('Fais glisser la barre à côté de l\'échiquier : plus il y a de blanc, plus les Blancs gagnent ; plus il y a de noir, plus les Noirs gagnent. Un point, c\'est comme un pion de plus.', 'Slide the bar next to the board: the more white, the more White is winning; the more black, the more Black is winning. One point is like an extra pawn.') },
       { cible: '#estimation .lecture', texte: t('Ici, tu vois ton estimation en chiffres : +1, c\'est un pion d\'avance pour les Blancs, −1 pour les Noirs.', 'Here you see your estimate as a number: +1 is a pawn ahead for White, −1 for Black.') },
       { cible: '#btn-valider', texte: t('Puis valide. Plus tu es près de l\'évaluation de l\'ordinateur, plus tu gagnes d\'étoiles : à 0,3 près, trois étoiles !', 'Then confirm. The closer you are to the computer\'s evaluation, the more stars you win: within 0.3, three stars!') },
-      { cible: '#btn-partie', texte: t('Pour mieux comprendre, « Comment on est arrivé là ? » rejoue toute la partie.', 'To understand better, “How did we get here?” replays the whole game.') },
+      { cible: '#btn-partie', texte: t('Pour mieux comprendre, « Comment on est arrivé là ? » rejoue les 10 derniers coups (et le bouton |< montre le début de la partie).', 'To understand better, “How did we get here?” replays the last 10 moves (and the |< button shows the start of the game).') },
       { cible: '#reg-niveau', texte: t('En haut, tu choisis le niveau. Au niveau facile, il suffit de bien compter les pièces.', 'At the top, you choose the level. At the easy level, you just need to count the pieces carefully.') },
       ...defi(),
     ],
