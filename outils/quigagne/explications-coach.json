@@ -1,14 +1,22 @@
 {
  "01bcdc14": {
-  "relue": true
+  "relue": true,
+  "fr": "Chaque camp a une tour, et un fou contre un cavalier, qui valent tous les deux 3 points. Mais les Noirs ont deux pions, les Blancs un seul. En tout, les Noirs ont donc un léger avantage d'un point environ.",
+  "en": "Each side has a rook, and a bishop against a knight, both worth 3 points. But Black has two pawns and White only one. In total, Black therefore has a slight advantage of about one point.",
+  "annotations": [
+   [
+    "h7",
+    "adversaire"
+   ]
+  ]
  },
  "0ad5bfa5": {
-  "fr": "Deux cavaliers et un fou contre un cavalier et deux fous : c'est pareil, 9 points chacun. Mais compte les pions : 6 contre 7. Un pion de plus pour les Noirs : environ −1.",
-  "relue": true,
-  "en": "Two knights and a bishop against a knight and two bishops: that's the same, 9 points each. But count the pawns: 6 against 7. One extra pawn for Black: about −1."
+  "fr": "Deux cavaliers et un fou contre un cavalier et deux fous : c'est pareil, 9 points chacun. Mais compte les pions : 6 contre 7. En tout, les Noirs ont donc un léger avantage d'un point environ.",
+  "relue": false,
+  "en": "Two knights and a bishop against a knight and two bishops: the same, 9 points each. But count the pawns: 6 against 7. In total, Black therefore has a slight advantage of about one point."
  },
  "0b48065d": {
-  "relue": true
+  "relue": false
  },
  "0d0e99fa": {
   "fr": "Une tour et un fou de chaque côté. Les Blancs ont deux pions, les Noirs trois. Mais les fous sont de couleurs différentes : ces finales sont très souvent nulles, même avec un pion de plus. Cela limite l'avantage des Noirs.",
@@ -71,11 +79,11 @@
     "danger"
    ]
   ],
-  "relue": true
+  "relue": false
  },
  "263e0d76": {
-  "fr": "Une tour et un cavalier de chaque côté. Mais les Blancs ont trois pions, et les Noirs aucun : trois pions de plus, environ +3. Gros avantage blanc.",
-  "en": "A rook and a knight each. But White has three pawns, and Black none: three extra pawns, about +3. White is winning.",
+  "fr": "Une tour et un cavalier de chaque côté. Mais les Blancs ont trois pions, et les Noirs aucun : trois pions de plus. En tout, les Blancs ont donc trois points d'avance : gros avantage !",
+  "en": "A rook and a knight on each side. But White has three pawns and Black none: three extra pawns. In total, White is therefore three points ahead: a big advantage!",
   "annotations": [
    [
     "b4",
@@ -91,13 +99,13 @@
    ]
   ],
   "niveau": "facile",
-  "relue": true
+  "relue": false
  },
  "2b8ba88f": {
   "relue": false
  },
  "343ef46d": {
-  "relue": true
+  "relue": false
  },
  "400fdf00": {
   "fr": "Les Noirs ont un pion de plus, mais un roi exposé à plusieurs menaces, avec des cases noires un peu faibles (le pion g7 est cloué, et il n'y a plus de fou de cases noires). L'avantage est léger.",
@@ -135,11 +143,11 @@
   "en": "The pieces are the same on both sides. Count the pawns: 7 for White, 6 for Black. But two white pawns are doubled on the e-file, and the white king isn't safe yet: the advantage is a little less than a pawn."
  },
  "4c274dd3": {
-  "relue": true
+  "relue": false
  },
  "5a15abbd": {
-  "fr": "Les pièces sont les mêmes des deux côtés. Compte les pions : 5 pour les Blancs, 6 pour les Noirs. Un pion de plus pour les Noirs : environ −1.",
-  "en": "The pieces are the same on both sides. Count the pawns: 5 for White, 6 for Black. One extra pawn for Black: about −1.",
+  "fr": "Les pièces sont les mêmes des deux côtés. Compte les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc un léger avantage d'un point environ.",
+  "en": "The pieces are the same on both sides. Count the pawns: 5 for White, 6 for Black. In total, Black therefore has a slight advantage of about one point.",
   "annotations": [
    [
     "e5",
@@ -196,14 +204,14 @@
     "danger"
    ]
   ],
-  "relue": true
+  "relue": false
  },
  "6d2ec65a": {
   "relue": false
  },
  "723ca14e": {
-  "fr": "Une tour de chaque côté. Les Blancs ont trois pions, les Noirs un seul : deux pions de plus, environ +2. Et le pion blanc e7 est tout près de la promotion !",
-  "en": "One rook each. White has three pawns, Black only one: two extra pawns, about +2. And White's e7 pawn is very close to promotion!",
+  "fr": "Une tour de chaque côté. Les Blancs ont trois pions, les Noirs un seul : deux pions de plus. En tout, les Blancs ont donc un avantage de deux points environ. Et le pion blanc e7 est tout près de la promotion !",
+  "en": "One rook each. White has three pawns, Black only one: two extra pawns. In total, White therefore has an advantage of about two points. And the white e7 pawn is very close to promotion!",
   "annotations": [
    [
     "e7",
@@ -215,10 +223,10 @@
    ]
   ],
   "niveau": "facile",
-  "relue": true
+  "relue": false
  },
  "776d3dd7": {
-  "fr": "Un cavalier contre un fou : 3 points chacun, c'est pareil. Le reste aussi, sauf les pions : 7 pour les Blancs, 6 pour les Noirs. Un pion de plus : léger avantage blanc.",
+  "fr": "Un cavalier contre un fou : 3 points chacun, c'est pareil. Le reste aussi, sauf les pions : 7 pour les Blancs, 6 pour les Noirs. En tout, les Blancs ont donc un léger avantage d'un point environ.",
   "annotations": [
    [
     "b2",
@@ -226,7 +234,7 @@
    ]
   ],
   "relue": true,
-  "en": "A knight against a bishop: 3 points each, the same. Everything else too, except the pawns: 7 for White, 6 for Black. One extra pawn: slight edge for White."
+  "en": "A knight against a bishop: 3 points each, the same. Everything else too, except the pawns: 7 for White, 6 for Black. In total, White therefore has a slight advantage of about one point."
  },
  "85149296": {
   "annotations": [
@@ -243,10 +251,10 @@
   "retiree": true
  },
  "b262d2e8": {
-  "relue": true
+  "relue": false
  },
  "bc6202f6": {
-  "fr": "Deux cavaliers et un fou contre un cavalier et deux fous : 9 points chacun. Mais les Blancs ont 7 pions, les Noirs 6. Les pions noirs c4 et a4 sont défendus par les cavaliers : les Blancs ne peuvent pas les prendre. Un pion de plus : environ +1, avantage blanc.",
+  "fr": "Deux cavaliers et un fou contre un cavalier et deux fous : 9 points chacun. Mais les Blancs ont 7 pions, les Noirs 6. Les pions c4 et a4 sont défendus par les cavaliers, les Blancs ne peuvent pas recapturer. En tout, les Blancs ont donc un léger avantage d'un point environ.",
   "annotations": [
    [
     "e3c4",
@@ -258,7 +266,7 @@
    ]
   ],
   "relue": true,
-  "en": "Two knights and a bishop against a knight and two bishops: 9 points each. But White has 7 pawns, Black 6. Black's c4 and a4 pawns are defended by the knights: White can't take them. One extra pawn: about +1, White is better."
+  "en": "Two knights and a bishop against a knight and two bishops: 9 points each. But White has 7 pawns, Black 6. The c4 and a4 pawns are defended by the knights: White can't take them. In total, White therefore has a slight advantage of about one point."
  },
  "e69706a9": {
   "fr": "Un pion de plus pour les Blancs, et bientôt un second après l'inévitable Dxh5. Les Blancs doivent jouer précisément. Le pion b n'est pas prenable dans cette position, car la dame doit garder le pion d5, et le cavalier et le fou doivent garder la case e7.",
@@ -297,13 +305,16 @@
   "relue": true
  },
  "ee1fa017": {
-  "relue": true
+  "relue": false
  },
  "f24748e5": {
-  "relue": true
+  "relue": true,
+  "fr": "Deux tours chacun, et un cavalier contre un fou (3 points chacun). Mais les Blancs ont 5 pions, les Noirs 4. En tout, les Blancs ont donc un léger avantage d'un point environ.",
+  "en": "Two rooks each, and a knight against a bishop (3 points each). But White has 5 pawns, Black 4. In total, White therefore has a slight advantage of about one point.",
+  "annotations": []
  },
  "f42ef988": {
-  "fr": "Les pièces sont les mêmes des deux côtés. Compte les pions : 7 pour les Blancs, 6 pour les Noirs. Les pions blancs b sont doublés, ce qui retire un peu de valeur au pion de plus : léger avantage blanc. Le pion b5 ne peut pas être capturé maintenant car il est défendu deux fois.",
+  "fr": "Les pièces sont les mêmes des deux côtés. Compte les pions : 7 pour les Blancs, 6 pour les Noirs. Mais les pions blancs b sont doublés, ce qui retire un peu de valeur au pion de plus : les Blancs ont donc un léger avantage, un peu moins d'un point. Le pion b5 ne peut pas être capturé maintenant car il est défendu deux fois.",
   "annotations": [
    [
     "b5",
@@ -322,7 +333,175 @@
     "suite"
    ]
   ],
-  "relue": true,
-  "en": "The pieces are the same on both sides. Count the pawns: 7 for White, 6 for Black. White's b-pawns are doubled, which takes a little value off the extra pawn: slight edge for White. The b5 pawn can't be captured right now because it is defended twice."
+  "relue": false,
+  "en": "The pieces are the same on both sides. Count the pawns: 7 for White, 6 for Black. But White's b-pawns are doubled, which takes a little value away from the extra pawn: White therefore has a slight advantage, a bit less than one point. The b5 pawn can't be captured right now because it is defended twice."
+ },
+ "01597f07": {
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Il reste 5 pions de chaque côté. En tout, les Noirs ont donc un avantage de deux points environ.",
+  "en": "Black has won the exchange: a rook (5 points) for a bishop (3 points). There are 5 pawns left on each side. In total, Black therefore has an advantage of about two points.",
+  "annotations": [
+   [
+    "b4",
+    "suite"
+   ],
+   [
+    "e8",
+    "suite"
+   ]
+  ],
+  "relue": true
+ },
+ "0ef30c67": {
+  "fr": "Les Blancs ont un cavalier (3 points), les Noirs une tour (5 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc trois points d'avance : gros avantage !",
+  "en": "White has a knight (3 points), Black a rook (5 points). The pawns: 5 for White, 6 for Black. In total, Black is therefore three points ahead: a big advantage!",
+  "annotations": [
+   [
+    "g3",
+    "suite"
+   ],
+   [
+    "a8",
+    "suite"
+   ]
+  ],
+  "relue": true
+ },
+ "2034430e": {
+  "fr": "Un camp ne peut pas gagner avec seulement un cavalier ou seulement un fou : il ne lui serait pas possible de faire échec et mat. Une fois les derniers pions échangés, on devrait se diriger tranquillement vers une partie nulle.",
+  "en": "A side can't win with just a knight or just a bishop: it would be impossible to checkmate. Once the last pawns are exchanged, the game should calmly head towards a draw.",
+  "annotations": [],
+  "relue": true
+ },
+ "37780f0c": {
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 6 de chaque côté. En tout, les Noirs ont donc un avantage de deux points environ.",
+  "en": "Black has won the exchange: a rook (5 points) for a bishop (3 points). The pawns: 6 each. In total, Black therefore has an advantage of about two points.",
+  "annotations": [
+   [
+    "f4",
+    "suite"
+   ],
+   [
+    "e8",
+    "suite"
+   ]
+  ],
+  "relue": true
+ },
+ "4f207c53": {
+  "fr": "Les Noirs ont un fou de plus (3 points). Les pions : 7 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont donc un léger avantage d'un point environ.",
+  "en": "Black is up a bishop (3 points). The pawns: 7 for White, 5 for Black. In total, Black therefore has a slight advantage of about one point.",
+  "annotations": [
+   [
+    "c6",
+    "suite"
+   ]
+  ],
+  "relue": true
+ },
+ "5013a411": {
+  "fr": "Les Blancs ont gagné un échange : une tour (5 points) contre un fou (3 points). Il reste 6 pions de chaque côté. En tout, les Blancs ont donc un avantage de deux points environ.",
+  "en": "White has won the exchange: a rook (5 points) for a bishop (3 points). There are 6 pawns left on each side. In total, White therefore has an advantage of about two points.",
+  "annotations": [
+   [
+    "d1",
+    "suite"
+   ],
+   [
+    "e6",
+    "suite"
+   ]
+  ],
+  "relue": true
+ },
+ "53499ed0": {
+  "fr": "Les Blancs ont une dame (9 points), les Noirs un fou et un cavalier (3 + 3 = 6 points). Les pions : 6 de chaque côté. En tout, les Blancs ont trois points d'avance (+3). L'ordinateur trouve l'avance des Blancs un peu plus petite : +2,5.",
+  "en": "White has a queen (9 points), Black a bishop and a knight (3 + 3 = 6 points). The pawns: 6 each. In total, White is three points ahead (+3). The computer finds White's lead a little smaller: +2.5.",
+  "annotations": [
+   [
+    "b3",
+    "suite"
+   ],
+   [
+    "b6",
+    "suite"
+   ],
+   [
+    "g4",
+    "suite"
+   ]
+  ],
+  "relue": true
+ },
+ "83e96e33": {
+  "fr": "Les Blancs ont gagné un échange : une tour (5 points) contre un fou (3 points). Il reste 5 pions de chaque côté. En tout, les Blancs ont donc un avantage de deux points environ.",
+  "en": "White has won the exchange: a rook (5 points) for a bishop (3 points). There are 5 pawns left on each side. In total, White therefore has an advantage of about two points.",
+  "annotations": [
+   [
+    "d1",
+    "suite"
+   ],
+   [
+    "f6",
+    "suite"
+   ]
+  ],
+  "relue": true
+ },
+ "99d26683": {
+  "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une tour et deux pions de plus (5 + 2 = 7 points). En tout, les Noirs ont donc un léger avantage d'un point environ.",
+  "en": "White has a bishop and a knight (3 + 3 = 6 points), Black a rook and two extra pawns (5 + 2 = 7 points). In total, Black therefore has a slight advantage of about one point.",
+  "annotations": [
+   [
+    "f6",
+    "suite"
+   ],
+   [
+    "e4",
+    "suite"
+   ],
+   [
+    "a2",
+    "suite"
+   ]
+  ],
+  "relue": true
+ },
+ "bbf4c7d4": {
+  "fr": "Les Blancs ont une dame (9 points), les Noirs une tour et un fou (5 + 3 = 8 points). Il reste 3 pions de chaque côté. En tout, les Blancs ont donc un léger avantage d'un point environ.",
+  "en": "White has a queen (9 points), Black a rook and a bishop (8 points). There are 3 pawns left on each side. In total, White therefore has a slight advantage of about one point.",
+  "annotations": [
+   [
+    "b5",
+    "suite"
+   ],
+   [
+    "a8",
+    "suite"
+   ],
+   [
+    "f6",
+    "suite"
+   ]
+  ],
+  "relue": true
+ },
+ "e9f8dcb9": {
+  "fr": "Les Blancs ont une tour (5 points), les Noirs deux cavaliers (3 + 3 = 6 points). Il reste 3 pions de chaque côté. En tout, les Noirs ont donc un léger avantage d'un point environ.",
+  "en": "White has a rook (5 points), Black two knights (6 points). There are 3 pawns left on each side. In total, Black therefore has a slight advantage of about one point.",
+  "annotations": [
+   [
+    "e1",
+    "suite"
+   ],
+   [
+    "c3",
+    "suite"
+   ],
+   [
+    "e4",
+    "suite"
+   ]
+  ],
+  "relue": true
  }
 }

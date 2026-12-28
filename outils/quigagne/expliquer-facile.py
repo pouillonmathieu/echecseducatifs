@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Qui gagne ? : écrire l'explication des positions faciles qui n'en ont pas encore (outils/quigagne/explications.json).
 
-    python3 outils/quigagne/expliquer-facile.py
+    python3 outils/quigagne/expliquer-facile.py [--reecrire]
+
+Avec --reecrire, les explications déjà écrites par ce script (marquées « auto ») sont réécrites ; celles que le coach a
+corrigées (explications-coach.json) ne sont jamais touchées.
 
 Au niveau facile, l'évaluation suit le matériel : Pom' fait compter. Il dit quelles pièces chaque camp a en plus (un fou
 et un cavalier se valent : ils s'annulent), combien de points cela fait (pion 1, cavalier et fou 3, tour 5, dame 9),
-combien de pions chacun a, puis l'avance qui en résulte et l'appréciation (égalité, léger avantage, avantage, gros
-avantage) d'après l'évaluation de Stockfish. Si Stockfish voit un peu plus ou un peu moins que le matériel, il le dit.
+combien de pions chacun a, puis l'avance qui en résulte, à la façon du coach : « un léger avantage d'un point environ »,
+« un avantage de deux points environ », « trois points d'avance : gros avantage ! ». Une tour contre une pièce mineure,
+c'est « un échange gagné ». Si l'ordinateur voit un peu plus ou un peu moins que le matériel, Pom' le dit.
 En français et en anglais. Le coach relit ensuite dans l'atelier (outils/quigagne/atelier/)."""
-import json, os
+import json, os, sys
 import chess
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -45,18 +49,6 @@ def fmt(x, en):
     return s if s == '0' else ('+' if x > 0 else '−' if x < 0 else '') + s
 
 
-def appreciation(e, en):
-    a = abs(e)
-    if a <= 0.3:
-        return "it's equal" if en else "c'est l'égalité"
-    b = e > 0
-    if en:
-        return ('slight edge for White' if b else 'slight edge for Black') if a <= 1 else \
-               ('White is better' if b else 'Black is better') if a <= 2 else ('White is winning' if b else 'Black is winning')
-    return ('léger avantage blanc' if b else 'léger avantage noir') if a <= 1 else \
-           ('avantage blanc' if b else 'avantage noir') if a <= 2 else ('gros avantage blanc' if b else 'gros avantage noir')
-
-
 def expliquer(p):
     b = chess.Board(p['fen'])
     cw = {t: len(b.pieces(TYPES[t], chess.WHITE)) for t in 'QRBN'}
@@ -73,60 +65,73 @@ def expliquer(p):
     pw, pb = len(b.pieces(chess.PAWN, chess.WHITE)), len(b.pieces(chess.PAWN, chess.BLACK))
     mat, e = p['mat'], p['eval']
     fr, en = [], []
+    tour = {'Q': 0, 'R': 1, 'B': 0, 'N': 0}
+    echange = None
+    for camp, a, b_ in (('Blancs', plus_b, plus_n), ('Noirs', plus_n, plus_b)):
+        if not annule and a == tour and sum(b_.values()) == 1 and b_['B'] + b_['N'] == 1:
+            echange = (camp, 'B' if b_['B'] else 'N')
     if not any(plus_b.values()) and not any(plus_n.values()):
-        if annule:
-            fr.append('Les pièces se valent : un fou vaut autant qu\'un cavalier, 3 points chacun.')
-            en.append('The pieces are equal: a bishop is worth as much as a knight, 3 points each.')
+        if annule == 1:
+            fr.append('Un fou contre un cavalier : 3 points chacun, c\'est pareil.')
+            en.append("A bishop against a knight: 3 points each, it's the same.")
+        elif annule:
+            fr.append(f'{NOMBRES_FR[annule].capitalize()} fous contre {NOMBRES_FR[annule]} cavaliers : 3 points chacun, c\'est pareil.')
+            en.append(f"{NOMBRES_EN[annule].capitalize()} bishops against {NOMBRES_EN[annule]} knights: 3 points each, it's the same.")
         else:
             fr.append('Les pièces sont les mêmes des deux côtés.')
             en.append('The pieces are the same on both sides.')
+    elif echange:
+        # une tour contre un fou ou un cavalier : l'échange
+        camp, m = echange
+        fr.append(f'Les {camp} ont gagné un échange : une tour (5 points) contre {FR[m][0]} (3 points).')
+        en.append(f'{"White" if camp == "Blancs" else "Black"} has won the exchange: a rook (5 points) for {EN[m][0]} (3 points).')
+    elif any(plus_b.values()) and any(plus_n.values()):
+        fr.append(f'Les Blancs ont {lister_fr(plus_b)} ({calcul_fr(plus_b)} points), les Noirs {lister_fr(plus_n)} '
+                  f'({calcul_fr(plus_n)} points).')
+        en.append(f'White has {lister_en(plus_b)} ({points(plus_b)} points), Black {lister_en(plus_n)} ({points(plus_n)} points).')
+    elif any(plus_b.values()):
+        fr.append(f'Les Blancs ont {lister_fr(plus_b)} de plus ({calcul_fr(plus_b)} points).')
+        en.append(f'White is up {lister_en(plus_b)} ({points(plus_b)} points).')
     else:
-        if annule:
-            fr.append('Un fou et un cavalier valent autant (3 points) : on les met de côté.')
-            en.append('A bishop and a knight are worth the same (3 points): put them aside.')
-        if any(plus_b.values()) and any(plus_n.values()):
-            fr.append(f'Les Blancs ont {lister_fr(plus_b)} ({calcul_fr(plus_b)} points), les Noirs {lister_fr(plus_n)} '
-                      f'({calcul_fr(plus_n)} points).')
-            en.append(f'White has {lister_en(plus_b)} ({points(plus_b)} points), Black {lister_en(plus_n)} ({points(plus_n)} points).')
-        elif any(plus_b.values()):
-            fr.append(f'Les Blancs ont {lister_fr(plus_b)} de plus ({calcul_fr(plus_b)} points).')
-            en.append(f'White is up {lister_en(plus_b)} ({points(plus_b)} points).')
-        else:
-            fr.append(f'Les Noirs ont {lister_fr(plus_n)} de plus ({calcul_fr(plus_n)} points).')
-            en.append(f'Black is up {lister_en(plus_n)} ({points(plus_n)} points).')
+        fr.append(f'Les Noirs ont {lister_fr(plus_n)} de plus ({calcul_fr(plus_n)} points).')
+        en.append(f'Black is up {lister_en(plus_n)} ({points(plus_n)} points).')
     # les pions
     if pw == pb:
-        fr.append(f'Les pions : {pw} de chaque côté.' if pw else 'Il n\'y a plus de pions.')
-        en.append(f'The pawns: {pw} each.' if pw else 'There are no pawns left.')
+        fr.append((f'Il reste {pw} pions de chaque côté.' if pw > 1 else 'Il reste un pion de chaque côté.') if pw else 'Il n\'y a plus de pions.')
+        en.append((f'There are {pw} pawns left on each side.' if pw > 1 else 'There is one pawn left on each side.') if pw else 'There are no pawns left.')
     else:
         fr.append(f'Les pions : {pw} pour les Blancs, {pb} pour les Noirs.')
         en.append(f'The pawns: {pw} for White, {pb} for Black.')
-    # le total
-    if mat == 0:
-        fr.append('En tout, le matériel est égal')
-        en.append('In total, material is equal')
-    else:
-        qui_fr, qui_en = ('les Blancs', 'White') if mat > 0 else ('les Noirs', 'Black')
-        n = abs(mat)
-        fr.append(f'En tout, {qui_fr} ont {"un point" if n == 1 else f"{NOMBRES_FR.get(n, n)} points"} d\'avance')
-        en.append(f'In total, {qui_en} is {"one point" if n == 1 else f"{NOMBRES_EN.get(n, n)} points"} ahead')
-    # et Stockfish
+    # le total, sans étiquette (le coach préfère dire l'avance en points)
     ecart = e - mat
-    if abs(ecart) < 0.35:
-        fr[-1] += f' : environ {fmt(mat, False)}, {appreciation(e, False)}.'
-        en[-1] += f': about {fmt(mat, True)}, {appreciation(e, True)}.'
+    n = abs(mat)
+    qui_fr, qui_en = ('les Blancs', 'White') if mat > 0 else ('les Noirs', 'Black')
+    if mat == 0:
+        fr.append('En tout, le matériel est donc égal.')
+        en.append('In total, material is therefore equal.')
+    elif abs(ecart) >= 0.5:
+        fr.append(f'En tout, {qui_fr} ont donc {"un point" if n == 1 else f"{NOMBRES_FR.get(n, n)} points"} d\'avance ({fmt(mat, False)}).')
+        en.append(f'In total, {qui_en} is therefore {"one point" if n == 1 else f"{NOMBRES_EN.get(n, n)} points"} ahead ({fmt(mat, True)}).')
+    elif n == 1:
+        fr.append(f'En tout, {qui_fr} ont donc un léger avantage d\'un point environ.')
+        en.append(f'In total, {qui_en} therefore has a slight advantage of about one point.')
+    elif n == 2:
+        fr.append(f'En tout, {qui_fr} ont donc un avantage de deux points environ.')
+        en.append(f'In total, {qui_en} therefore has an advantage of about two points.')
     else:
+        fr.append(f'En tout, {qui_fr} ont donc {NOMBRES_FR.get(n, n)} points d\'avance : gros avantage !')
+        en.append(f'In total, {qui_en} is therefore {NOMBRES_EN.get(n, n)} points ahead: a big advantage!')
+    # et l'ordinateur, s'il voit un peu plus ou un peu moins que le matériel
+    if abs(ecart) >= 0.5:
         if mat == 0:
-            qui_fr, qui_en = ('aux Blancs', 'White') if e > 0 else ('aux Noirs', 'Black')
-            fr[-1] += f'. Stockfish donne quand même un petit avantage {qui_fr} : {fmt(e, False)}, {appreciation(e, False)}.'
-            en[-1] += f'. Stockfish still gives {qui_en} a small edge: {fmt(e, True)}, {appreciation(e, True)}.'
+            a_fr, a_en = ('aux Blancs', 'White') if e > 0 else ('aux Noirs', 'Black')
+            fr.append(f'L\'ordinateur donne quand même un petit avantage {a_fr} : {fmt(e, False)}.')
+            en.append(f'The computer still gives {a_en} a small edge: {fmt(e, True)}.')
         else:
-            qui_fr, qui_en = ('des Blancs', "White's") if mat > 0 else ('des Noirs', "Black's")
+            a_fr, a_en = ('des Blancs', "White's") if mat > 0 else ('des Noirs', "Black's")
             grand = (ecart > 0) == (mat > 0)
-            fr[-1] += (f' ({fmt(mat, False)}). Stockfish trouve l\'avance {qui_fr} un peu plus {"grande" if grand else "petite"} : '
-                       f'{fmt(e, False)}, {appreciation(e, False)}.')
-            en[-1] += (f' ({fmt(mat, True)}). Stockfish finds {qui_en} lead a little {"bigger" if grand else "smaller"}: '
-                       f'{fmt(e, True)}, {appreciation(e, True)}.')
+            fr.append(f'L\'ordinateur trouve l\'avance {a_fr} un peu plus {"grande" if grand else "petite"} : {fmt(e, False)}.')
+            en.append(f'The computer finds {a_en} lead a little {"bigger" if grand else "smaller"}: {fmt(e, True)}.')
     # sur l'échiquier : les pièces qui ne s'annulent pas, en vert (celles dont parle Pom')
     cases = []
     for col, plus in ((chess.WHITE, plus_b), (chess.BLACK, plus_n)):
@@ -139,11 +144,15 @@ def main():
     pos = json.load(open(os.path.join(ICI, 'positions.json')))
     f = os.path.join(ICI, 'explications.json')
     expl = json.load(open(f))
+    reecrire = '--reecrire' in sys.argv[1:]
+    coach = json.load(open(os.path.join(ICI, 'explications-coach.json'))) if os.path.exists(os.path.join(ICI, 'explications-coach.json')) else {}
     n = 0
     for p in pos:
-        if p['niveau'] == 'facile' and p['id'] not in expl:
+        if p['niveau'] != 'facile' or coach.get(p['id'], {}).get('fr'):
+            continue
+        if p['id'] not in expl or (reecrire and expl[p['id']].get('auto')):
             fr, en, dessins = expliquer(p)
-            expl[p['id']] = {'fr': fr, 'en': en, 'annotations': dessins}
+            expl[p['id']] = {'fr': fr, 'en': en, 'annotations': expl.get(p['id'], {}).get('annotations') or dessins, 'auto': True}
             n += 1
     json.dump(expl, open(f, 'w'), ensure_ascii=False, indent=1)
     print(n, 'explications écrites')

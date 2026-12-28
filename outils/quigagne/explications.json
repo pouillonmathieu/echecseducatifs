@@ -1092,8 +1092,8 @@
   ]
  },
  "343ef46d": {
-  "fr": "Compte les points : les Blancs ont deux tours (5 + 5) contre une tour et un fou pour les Noirs (5 + 3) : deux points de plus. Et ils ont aussi un pion de plus. En tout, trois points d'avance : +3, gros avantage blanc.",
-  "en": "Count the points: White has two rooks (5 + 5) against a rook and a bishop for Black (5 + 3): two points more. And White also has an extra pawn. Three points ahead in all: +3, White is winning.",
+  "fr": "Compte les points : les Blancs ont deux tours (5 + 5) contre une tour et un fou pour les Noirs (5 + 3) : deux points de plus. Et ils ont aussi un pion de plus. En tout, les Blancs ont donc trois points d'avance : gros avantage !",
+  "en": "Count the points: White has two rooks (5 + 5) against a rook and a bishop for Black (5 + 3): two points more. And White also has an extra pawn. In total, White is therefore three points ahead: a big advantage!",
   "annotations": [
    [
     "a1",
@@ -1110,8 +1110,8 @@
   ]
  },
  "5ade780d": {
-  "fr": "Les pièces sont les mêmes des deux côtés. Mais compte les pions : 6 pour les Blancs, 5 pour les Noirs. Un pion de plus, c'est environ +1 : avantage blanc.",
-  "en": "The pieces are the same on both sides. But count the pawns: 6 for White, 5 for Black. One extra pawn is about +1: White is better.",
+  "fr": "Les pièces sont les mêmes des deux côtés. Mais compte les pions : 6 pour les Blancs, 5 pour les Noirs. En tout, les Blancs ont donc un léger avantage d'un point environ.",
+  "en": "The pieces are the same on both sides. But count the pawns: 6 for White, 5 for Black. In total, White therefore has a slight advantage of about one point.",
   "annotations": []
  },
  "01bcdc14": {
@@ -1125,8 +1125,8 @@
   ]
  },
  "2118eb4d": {
-  "fr": "Les pièces sont les mêmes des deux côtés. Compte les pions : 7 pour les Blancs, 6 pour les Noirs. Un pion de plus : environ +1, avantage blanc.",
-  "en": "The pieces are the same on both sides. Count the pawns: 7 for White, 6 for Black. One extra pawn: about +1, White is better.",
+  "fr": "Les pièces sont les mêmes des deux côtés. Compte les pions : 7 pour les Blancs, 6 pour les Noirs. En tout, les Blancs ont donc un léger avantage d'un point environ.",
+  "en": "The pieces are the same on both sides. Count the pawns: 7 for White, 6 for Black. In total, White therefore has a slight advantage of about one point.",
   "annotations": []
  },
  "6d2ec65a": {
@@ -1178,8 +1178,8 @@
   "annotations": []
  },
  "ee1fa017": {
-  "fr": "Deux cavaliers et un fou contre un cavalier et deux fous : c'est pareil, 9 points chacun. Mais les Blancs ont 7 pions, les Noirs 6. Un pion de plus : environ +1, avantage blanc.",
-  "en": "Two knights and a bishop against a knight and two bishops: that's the same, 9 points each. But White has 7 pawns, Black 6. One extra pawn: about +1, White is better.",
+  "fr": "Deux cavaliers et un fou contre un cavalier et deux fous : c'est pareil, 9 points chacun. Mais les Blancs ont 7 pions, les Noirs 6. En tout, les Blancs ont donc un léger avantage d'un point environ.",
+  "en": "Two knights and a bishop against a knight and two bishops: the same, 9 points each. But White has 7 pawns, Black 6. In total, White therefore has a slight advantage of about one point.",
   "annotations": []
  },
  "e69706a9": {
@@ -1198,8 +1198,8 @@
   "annotations": []
  },
  "4c274dd3": {
-  "fr": "Un cavalier contre un fou : 3 points chacun. Mais les Noirs ont 7 pions, les Blancs 6. Un pion de plus pour les Noirs : environ −1.",
-  "en": "A knight against a bishop: 3 points each. But Black has 7 pawns, White 6. One extra pawn for Black: about −1.",
+  "fr": "Un cavalier contre un fou : 3 points chacun. Mais les Noirs ont 7 pions, les Blancs 6. En tout, les Noirs ont donc un léger avantage d'un point environ.",
+  "en": "A knight against a bishop: 3 points each. But Black has 7 pawns, White 6. In total, Black therefore has a slight advantage of about one point.",
   "annotations": []
  },
  "bc6202f6": {
@@ -1223,8 +1223,8 @@
   "annotations": []
  },
  "0b48065d": {
-  "fr": "Deux tours chacun. Les Blancs ont six pions, les Noirs cinq, et le pion blanc c4 est passé. Un pion de plus : environ +1, avantage blanc.",
-  "en": "Two rooks each. White has six pawns, Black five, and White's c4 pawn is passed. One extra pawn: about +1, White is better.",
+  "fr": "Deux tours chacun. Les Blancs ont six pions, les Noirs cinq, et le pion blanc c4 est passé. En tout, les Blancs ont donc un léger avantage d'un point environ.",
+  "en": "Two rooks each. White has six pawns, Black five, and the white c4 pawn is passed. In total, White therefore has a slight advantage of about one point.",
   "annotations": [
    [
     "c4",
@@ -1233,8 +1233,8 @@
   ]
  },
  "b262d2e8": {
-  "fr": "Les pièces sont les mêmes des deux côtés. Compte les pions : 6 pour les Blancs, 5 pour les Noirs. Un pion de plus : environ +1, avantage blanc.",
-  "en": "The pieces are the same on both sides. Count the pawns: 6 for White, 5 for Black. One extra pawn: about +1, White is better.",
+  "fr": "Les pièces sont les mêmes des deux côtés. Compte les pions : 6 pour les Blancs, 5 pour les Noirs. En tout, les Blancs ont donc un léger avantage d'un point environ.",
+  "en": "The pieces are the same on both sides. Count the pawns: 6 for White, 5 for Black. In total, White therefore has a slight advantage of about one point.",
   "annotations": []
  },
  "5a15abbd": {
@@ -1460,18 +1460,19 @@
   ]
  },
  "55bbc94e": {
-  "fr": "Les Noirs ont un cavalier de plus (3 points). Les pions : 7 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont deux points d'avance (−2). Stockfish trouve l'avance des Noirs un peu plus grande : −2,5, gros avantage noir.",
-  "en": "Black is up a knight (3 points). The pawns: 7 for White, 6 for Black. In total, Black is two points ahead (−2). Stockfish finds Black's lead a little bigger: −2.5, Black is winning.",
+  "fr": "Les Noirs ont un cavalier de plus (3 points). Les pions : 7 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc un avantage de deux points environ.",
+  "en": "Black is up a knight (3 points). The pawns: 7 for White, 6 for Black. In total, Black therefore has an advantage of about two points.",
   "annotations": [
    [
     "c6",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "e2a7c429": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs un fou et un cavalier (3 + 3 = 6 points). Les pions : 4 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont deux points d'avance (−2). Stockfish trouve l'avance des Noirs un peu plus grande : −2,5, gros avantage noir.",
-  "en": "White has a rook (5 points), Black a bishop and a knight (6 points). The pawns: 4 for White, 5 for Black. In total, Black is two points ahead (−2). Stockfish finds Black's lead a little bigger: −2.5, Black is winning.",
+  "fr": "Les Blancs ont une tour (5 points), les Noirs un fou et un cavalier (3 + 3 = 6 points). Les pions : 4 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont donc deux points d'avance (−2). L'ordinateur trouve l'avance des Noirs un peu plus grande : −2,5.",
+  "en": "White has a rook (5 points), Black a bishop and a knight (6 points). The pawns: 4 for White, 5 for Black. In total, Black is therefore two points ahead (−2). The computer finds Black's lead a little bigger: −2.5.",
   "annotations": [
    [
     "f1",
@@ -1485,26 +1486,29 @@
     "c3",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "b57a19dc": {
-  "fr": "Les pièces sont les mêmes des deux côtés. Les pions : 4 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont un point d'avance : environ −1, avantage noir.",
-  "en": "The pieces are the same on both sides. The pawns: 4 for White, 5 for Black. In total, Black is one point ahead: about −1, Black is better.",
-  "annotations": []
+  "fr": "Les pièces sont les mêmes des deux côtés. Les pions : 4 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont donc un léger avantage d'un point environ.",
+  "en": "The pieces are the same on both sides. The pawns: 4 for White, 5 for Black. In total, Black therefore has a slight advantage of about one point.",
+  "annotations": [],
+  "auto": true
  },
  "800ba8f3": {
-  "fr": "Les Blancs ont un fou de plus (3 points). Les pions : 1 pour les Blancs, 2 pour les Noirs. En tout, les Blancs ont deux points d'avance : environ +2, avantage blanc.",
-  "en": "White is up a bishop (3 points). The pawns: 1 for White, 2 for Black. In total, White is two points ahead: about +2, White is better.",
+  "fr": "Les Blancs ont un fou de plus (3 points). Les pions : 1 pour les Blancs, 2 pour les Noirs. En tout, les Blancs ont donc un avantage de deux points environ.",
+  "en": "White is up a bishop (3 points). The pawns: 1 for White, 2 for Black. In total, White therefore has an advantage of about two points.",
   "annotations": [
    [
     "f5",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "b30dfcad": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs deux cavaliers (3 + 3 = 6 points). Les pions : 2 pour les Blancs, 3 pour les Noirs. En tout, les Noirs ont deux points d'avance (−2). Stockfish trouve l'avance des Noirs un peu plus grande : −2,4, gros avantage noir.",
-  "en": "White has a rook (5 points), Black two knights (6 points). The pawns: 2 for White, 3 for Black. In total, Black is two points ahead (−2). Stockfish finds Black's lead a little bigger: −2.4, Black is winning.",
+  "fr": "Les Blancs ont une tour (5 points), les Noirs deux cavaliers (3 + 3 = 6 points). Les pions : 2 pour les Blancs, 3 pour les Noirs. En tout, les Noirs ont donc un avantage de deux points environ.",
+  "en": "White has a rook (5 points), Black two knights (6 points). The pawns: 2 for White, 3 for Black. In total, Black therefore has an advantage of about two points.",
   "annotations": [
    [
     "b7",
@@ -1518,11 +1522,12 @@
     "h5",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "09218254": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs deux cavaliers (3 + 3 = 6 points). Les pions : 7 de chaque côté. En tout, les Noirs ont un point d'avance : environ −1, avantage noir.",
-  "en": "White has a rook (5 points), Black two knights (6 points). The pawns: 7 each. In total, Black is one point ahead: about −1, Black is better.",
+  "fr": "Les Blancs ont une tour (5 points), les Noirs deux cavaliers (3 + 3 = 6 points). Il reste 7 pions de chaque côté. En tout, les Noirs ont donc un léger avantage d'un point environ.",
+  "en": "White has a rook (5 points), Black two knights (6 points). There are 7 pawns left on each side. In total, Black therefore has a slight advantage of about one point.",
   "annotations": [
    [
     "c1",
@@ -1536,11 +1541,12 @@
     "h7",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "f8132527": {
-  "fr": "Les Blancs ont deux tours et un fou (5 + 5 + 3 = 13 points), les Noirs une dame (9 points). Les pions : 2 pour les Blancs, 4 pour les Noirs. En tout, les Blancs ont deux points d'avance : environ +2, avantage blanc.",
-  "en": "White has two rooks and a bishop (13 points), Black a queen (9 points). The pawns: 2 for White, 4 for Black. In total, White is two points ahead: about +2, White is better.",
+  "fr": "Les Blancs ont deux tours et un fou (5 + 5 + 3 = 13 points), les Noirs une dame (9 points). Les pions : 2 pour les Blancs, 4 pour les Noirs. En tout, les Blancs ont donc un avantage de deux points environ.",
+  "en": "White has two rooks and a bishop (13 points), Black a queen (9 points). The pawns: 2 for White, 4 for Black. In total, White therefore has an advantage of about two points.",
   "annotations": [
    [
     "d3",
@@ -1558,11 +1564,12 @@
     "a6",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "a1e1127f": {
-  "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une tour (5 points). Les pions : 3 pour les Blancs, 4 pour les Noirs. En tout, le matériel est égal. Stockfish donne quand même un petit avantage aux Noirs : −0,5, léger avantage noir.",
-  "en": "White has a bishop and a knight (6 points), Black a rook (5 points). The pawns: 3 for White, 4 for Black. In total, material is equal. Stockfish still gives Black a small edge: −0.5, slight edge for Black.",
+  "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une tour (5 points). Les pions : 3 pour les Blancs, 4 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "White has a bishop and a knight (6 points), Black a rook (5 points). The pawns: 3 for White, 4 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "c3",
@@ -1576,11 +1583,12 @@
     "f5",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "49d15c36": {
-  "fr": "Les Blancs ont un fou (3 points), les Noirs une tour (5 points). Les pions : 5 pour les Blancs, 3 pour les Noirs. En tout, le matériel est égal : environ 0, c'est l'égalité.",
-  "en": "White has a bishop (3 points), Black a rook (5 points). The pawns: 5 for White, 3 for Black. In total, material is equal: about 0, it's equal.",
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 5 pour les Blancs, 3 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "Black has won the exchange: a rook (5 points) for a bishop (3 points). The pawns: 5 for White, 3 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "b1",
@@ -1590,11 +1598,12 @@
     "c8",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "923c85f0": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs une dame (9 points). Les pions : 4 pour les Blancs, 1 pour les Noirs. En tout, les Noirs ont un point d'avance (−1). Stockfish trouve l'avance des Noirs un peu plus petite : −0,5, léger avantage noir.",
-  "en": "White has a rook (5 points), Black a queen (9 points). The pawns: 4 for White, 1 for Black. In total, Black is one point ahead (−1). Stockfish finds Black's lead a little smaller: −0.5, slight edge for Black.",
+  "fr": "Les Blancs ont une tour (5 points), les Noirs une dame (9 points). Les pions : 4 pour les Blancs, 1 pour les Noirs. En tout, les Noirs ont donc un point d'avance (−1). L'ordinateur trouve l'avance des Noirs un peu plus petite : −0,5.",
+  "en": "White has a rook (5 points), Black a queen (9 points). The pawns: 4 for White, 1 for Black. In total, Black is therefore one point ahead (−1). The computer finds Black's lead a little smaller: −0.5.",
   "annotations": [
    [
     "f3",
@@ -1604,31 +1613,34 @@
     "b1",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "600a5935": {
-  "fr": "Les Blancs ont un fou de plus (3 points). Les pions : 3 pour les Blancs, 6 pour les Noirs. En tout, le matériel est égal : environ 0, c'est l'égalité.",
-  "en": "White is up a bishop (3 points). The pawns: 3 for White, 6 for Black. In total, material is equal: about 0, it's equal.",
+  "fr": "Les Blancs ont un fou de plus (3 points). Les pions : 3 pour les Blancs, 6 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "White is up a bishop (3 points). The pawns: 3 for White, 6 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "c4",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "941221bc": {
-  "fr": "Les Noirs ont un fou de plus (3 points). Les pions : 3 pour les Blancs, 2 pour les Noirs. En tout, les Noirs ont deux points d'avance : environ −2, gros avantage noir.",
-  "en": "Black is up a bishop (3 points). The pawns: 3 for White, 2 for Black. In total, Black is two points ahead: about −2, Black is winning.",
+  "fr": "Les Noirs ont un fou de plus (3 points). Les pions : 3 pour les Blancs, 2 pour les Noirs. En tout, les Noirs ont donc un avantage de deux points environ.",
+  "en": "Black is up a bishop (3 points). The pawns: 3 for White, 2 for Black. In total, Black therefore has an advantage of about two points.",
   "annotations": [
    [
     "d5",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "41ee21e5": {
-  "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une tour (5 points). Les pions : 4 pour les Blancs, 5 pour les Noirs. En tout, le matériel est égal : environ 0, c'est l'égalité.",
-  "en": "White has a bishop and a knight (6 points), Black a rook (5 points). The pawns: 4 for White, 5 for Black. In total, material is equal: about 0, it's equal.",
+  "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une tour (5 points). Les pions : 4 pour les Blancs, 5 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "White has a bishop and a knight (6 points), Black a rook (5 points). The pawns: 4 for White, 5 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "c2",
@@ -1642,21 +1654,23 @@
     "d7",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "2919a425": {
-  "fr": "Un fou et un cavalier valent autant (3 points) : on les met de côté. Les Blancs ont une tour de plus (5 points). Les pions : 3 pour les Blancs, 5 pour les Noirs. En tout, les Blancs ont trois points d'avance (+3). Stockfish trouve l'avance des Blancs un peu plus grande : +3,5, gros avantage blanc.",
-  "en": "A bishop and a knight are worth the same (3 points): put them aside. White is up a rook (5 points). The pawns: 3 for White, 5 for Black. In total, White is three points ahead (+3). Stockfish finds White's lead a little bigger: +3.5, White is winning.",
+  "fr": "Les Blancs ont une tour de plus (5 points). Les pions : 3 pour les Blancs, 5 pour les Noirs. En tout, les Blancs ont donc trois points d'avance (+3). L'ordinateur trouve l'avance des Blancs un peu plus grande : +3,5.",
+  "en": "White is up a rook (5 points). The pawns: 3 for White, 5 for Black. In total, White is therefore three points ahead (+3). The computer finds White's lead a little bigger: +3.5.",
   "annotations": [
    [
     "c1",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "75418405": {
-  "fr": "Les Blancs ont un fou (3 points), les Noirs une tour (5 points). Les pions : 4 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont quatre points d'avance (−4). Stockfish trouve l'avance des Noirs un peu plus grande : −4,5, gros avantage noir.",
-  "en": "White has a bishop (3 points), Black a rook (5 points). The pawns: 4 for White, 6 for Black. In total, Black is four points ahead (−4). Stockfish finds Black's lead a little bigger: −4.5, Black is winning.",
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 4 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc quatre points d'avance (−4). L'ordinateur trouve l'avance des Noirs un peu plus grande : −4,5.",
+  "en": "Black has won the exchange: a rook (5 points) for a bishop (3 points). The pawns: 4 for White, 6 for Black. In total, Black is therefore four points ahead (−4). The computer finds Black's lead a little bigger: −4.5.",
   "annotations": [
    [
     "e4",
@@ -1666,31 +1680,34 @@
     "d8",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "d624b6d8": {
-  "fr": "Les Blancs ont un fou de plus (3 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Blancs ont deux points d'avance : environ +2, gros avantage blanc.",
-  "en": "White is up a bishop (3 points). The pawns: 5 for White, 6 for Black. In total, White is two points ahead: about +2, White is winning.",
+  "fr": "Les Blancs ont un fou de plus (3 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Blancs ont donc un avantage de deux points environ.",
+  "en": "White is up a bishop (3 points). The pawns: 5 for White, 6 for Black. In total, White therefore has an advantage of about two points.",
   "annotations": [
    [
     "b2",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "3f9082ad": {
-  "fr": "Un fou et un cavalier valent autant (3 points) : on les met de côté. Les Noirs ont un cavalier de plus (3 points). Les pions : 6 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont deux points d'avance : environ −2, gros avantage noir.",
-  "en": "A bishop and a knight are worth the same (3 points): put them aside. Black is up a knight (3 points). The pawns: 6 for White, 5 for Black. In total, Black is two points ahead: about −2, Black is winning.",
+  "fr": "Les Noirs ont un cavalier de plus (3 points). Les pions : 6 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont donc un avantage de deux points environ.",
+  "en": "Black is up a knight (3 points). The pawns: 6 for White, 5 for Black. In total, Black therefore has an advantage of about two points.",
   "annotations": [
    [
     "h4",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "4a445b6f": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs un cavalier (3 points). Les pions : 3 pour les Blancs, 5 pour les Noirs. En tout, le matériel est égal : environ 0, c'est l'égalité.",
-  "en": "White has a rook (5 points), Black a knight (3 points). The pawns: 3 for White, 5 for Black. In total, material is equal: about 0, it's equal.",
+  "fr": "Les Blancs ont gagné un échange : une tour (5 points) contre un cavalier (3 points). Les pions : 3 pour les Blancs, 5 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "White has won the exchange: a rook (5 points) for a knight (3 points). The pawns: 3 for White, 5 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "b1",
@@ -1700,11 +1717,12 @@
     "d4",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "e031cb77": {
-  "fr": "Les Blancs ont une dame (9 points), les Noirs un fou et un cavalier (3 + 3 = 6 points). Les pions : 5 pour les Blancs, 7 pour les Noirs. En tout, les Blancs ont un point d'avance (+1). Stockfish trouve l'avance des Blancs un peu plus grande : +1,4, avantage blanc.",
-  "en": "White has a queen (9 points), Black a bishop and a knight (6 points). The pawns: 5 for White, 7 for Black. In total, White is one point ahead (+1). Stockfish finds White's lead a little bigger: +1.4, White is better.",
+  "fr": "Les Blancs ont une dame (9 points), les Noirs un fou et un cavalier (3 + 3 = 6 points). Les pions : 5 pour les Blancs, 7 pour les Noirs. En tout, les Blancs ont donc un léger avantage d'un point environ.",
+  "en": "White has a queen (9 points), Black a bishop and a knight (6 points). The pawns: 5 for White, 7 for Black. In total, White therefore has a slight advantage of about one point.",
   "annotations": [
    [
     "e2",
@@ -1718,11 +1736,12 @@
     "e7",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "64e85156": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs un fou (3 points). Les pions : 5 pour les Blancs, 3 pour les Noirs. En tout, les Blancs ont quatre points d'avance : environ +4, gros avantage blanc.",
-  "en": "White has a rook (5 points), Black a bishop (3 points). The pawns: 5 for White, 3 for Black. In total, White is four points ahead: about +4, White is winning.",
+  "fr": "Les Blancs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 5 pour les Blancs, 3 pour les Noirs. En tout, les Blancs ont donc quatre points d'avance : gros avantage !",
+  "en": "White has won the exchange: a rook (5 points) for a bishop (3 points). The pawns: 5 for White, 3 for Black. In total, White is therefore four points ahead: a big advantage!",
   "annotations": [
    [
     "a1",
@@ -1732,21 +1751,23 @@
     "f6",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "e38e009a": {
-  "fr": "Les Noirs ont un fou de plus (3 points). Les pions : 6 de chaque côté. En tout, les Noirs ont trois points d'avance (−3). Stockfish trouve l'avance des Noirs un peu plus grande : −3,5, gros avantage noir.",
-  "en": "Black is up a bishop (3 points). The pawns: 6 each. In total, Black is three points ahead (−3). Stockfish finds Black's lead a little bigger: −3.5, Black is winning.",
+  "fr": "Les Noirs ont un fou de plus (3 points). Il reste 6 pions de chaque côté. En tout, les Noirs ont donc trois points d'avance : gros avantage !",
+  "en": "Black is up a bishop (3 points). There are 6 pawns left on each side. In total, Black is therefore three points ahead: a big advantage!",
   "annotations": [
    [
     "e8",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "e59f75ce": {
-  "fr": "Les Blancs ont deux tours (5 + 5 = 10 points), les Noirs une dame (9 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, le matériel est égal : environ 0, c'est l'égalité.",
-  "en": "White has two rooks (10 points), Black a queen (9 points). The pawns: 5 for White, 6 for Black. In total, material is equal: about 0, it's equal.",
+  "fr": "Les Blancs ont deux tours (5 + 5 = 10 points), les Noirs une dame (9 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "White has two rooks (10 points), Black a queen (9 points). The pawns: 5 for White, 6 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "d1",
@@ -1760,21 +1781,23 @@
     "c7",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "7f079893": {
-  "fr": "Les Noirs ont un cavalier de plus (3 points). Les pions : 5 pour les Blancs, 2 pour les Noirs. En tout, le matériel est égal : environ 0, c'est l'égalité.",
-  "en": "Black is up a knight (3 points). The pawns: 5 for White, 2 for Black. In total, material is equal: about 0, it's equal.",
+  "fr": "Les Noirs ont un cavalier de plus (3 points). Les pions : 5 pour les Blancs, 2 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "Black is up a knight (3 points). The pawns: 5 for White, 2 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "d4",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "c400af11": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs un fou (3 points). Les pions : 3 pour les Blancs, 5 pour les Noirs. En tout, le matériel est égal : environ 0, léger avantage noir.",
-  "en": "White has a rook (5 points), Black a bishop (3 points). The pawns: 3 for White, 5 for Black. In total, material is equal: about 0, slight edge for Black.",
+  "fr": "Les Blancs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 3 pour les Blancs, 5 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "White has won the exchange: a rook (5 points) for a bishop (3 points). The pawns: 3 for White, 5 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "d1",
@@ -1784,11 +1807,12 @@
     "d4",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "1cdb64d4": {
-  "fr": "Les Blancs ont une dame (9 points), les Noirs deux tours (5 + 5 = 10 points). Les pions : 6 pour les Blancs, 5 pour les Noirs. En tout, le matériel est égal : environ 0, c'est l'égalité.",
-  "en": "White has a queen (9 points), Black two rooks (10 points). The pawns: 6 for White, 5 for Black. In total, material is equal: about 0, it's equal.",
+  "fr": "Les Blancs ont une dame (9 points), les Noirs deux tours (5 + 5 = 10 points). Les pions : 6 pour les Blancs, 5 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "White has a queen (9 points), Black two rooks (10 points). The pawns: 6 for White, 5 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "f4",
@@ -1802,11 +1826,12 @@
     "f7",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "5b9d01f0": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs un fou (3 points). Les pions : 2 pour les Blancs, 4 pour les Noirs. En tout, le matériel est égal : environ 0, c'est l'égalité.",
-  "en": "White has a rook (5 points), Black a bishop (3 points). The pawns: 2 for White, 4 for Black. In total, material is equal: about 0, it's equal.",
+  "fr": "Les Blancs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 2 pour les Blancs, 4 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "White has won the exchange: a rook (5 points) for a bishop (3 points). The pawns: 2 for White, 4 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "c2",
@@ -1816,11 +1841,12 @@
     "e3",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "ff67cc4b": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs un fou et un cavalier (3 + 3 = 6 points). Les pions : 4 pour les Blancs, 3 pour les Noirs. En tout, le matériel est égal : environ 0, c'est l'égalité.",
-  "en": "White has a rook (5 points), Black a bishop and a knight (6 points). The pawns: 4 for White, 3 for Black. In total, material is equal: about 0, it's equal.",
+  "fr": "Les Blancs ont une tour (5 points), les Noirs un fou et un cavalier (3 + 3 = 6 points). Les pions : 4 pour les Blancs, 3 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "White has a rook (5 points), Black a bishop and a knight (6 points). The pawns: 4 for White, 3 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "c6",
@@ -1834,11 +1860,12 @@
     "d7",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "d853a6ab": {
-  "fr": "Un fou et un cavalier valent autant (3 points) : on les met de côté. Les Blancs ont deux tours (5 + 5 = 10 points), les Noirs une dame (9 points). Les pions : 2 pour les Blancs, 3 pour les Noirs. En tout, le matériel est égal : environ 0, c'est l'égalité.",
-  "en": "A bishop and a knight are worth the same (3 points): put them aside. White has two rooks (10 points), Black a queen (9 points). The pawns: 2 for White, 3 for Black. In total, material is equal: about 0, it's equal.",
+  "fr": "Les Blancs ont deux tours (5 + 5 = 10 points), les Noirs une dame (9 points). Les pions : 2 pour les Blancs, 3 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "White has two rooks (10 points), Black a queen (9 points). The pawns: 2 for White, 3 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "d3",
@@ -1852,11 +1879,12 @@
     "b1",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "56ab3215": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs un cavalier (3 points). Les pions : 5 de chaque côté. En tout, les Blancs ont deux points d'avance : environ +2, avantage blanc.",
-  "en": "White has a rook (5 points), Black a knight (3 points). The pawns: 5 each. In total, White is two points ahead: about +2, White is better.",
+  "fr": "Les Blancs ont gagné un échange : une tour (5 points) contre un cavalier (3 points). Il reste 5 pions de chaque côté. En tout, les Blancs ont donc un avantage de deux points environ.",
+  "en": "White has won the exchange: a rook (5 points) for a knight (3 points). There are 5 pawns left on each side. In total, White therefore has an advantage of about two points.",
   "annotations": [
    [
     "e1",
@@ -1866,11 +1894,12 @@
     "e4",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "f31e3c2e": {
-  "fr": "Les Blancs ont un fou (3 points), les Noirs une tour (5 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont trois points d'avance (−3). Stockfish trouve l'avance des Noirs un peu plus petite : −2,5, gros avantage noir.",
-  "en": "White has a bishop (3 points), Black a rook (5 points). The pawns: 5 for White, 6 for Black. In total, Black is three points ahead (−3). Stockfish finds Black's lead a little smaller: −2.5, Black is winning.",
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc trois points d'avance (−3). L'ordinateur trouve l'avance des Noirs un peu plus petite : −2,5.",
+  "en": "Black has won the exchange: a rook (5 points) for a bishop (3 points). The pawns: 5 for White, 6 for Black. In total, Black is therefore three points ahead (−3). The computer finds Black's lead a little smaller: −2.5.",
   "annotations": [
    [
     "b2",
@@ -1880,11 +1909,12 @@
     "a8",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "662a45e1": {
-  "fr": "Les Blancs ont un fou (3 points), les Noirs une tour (5 points). Les pions : 6 pour les Blancs, 4 pour les Noirs. En tout, le matériel est égal : environ 0, c'est l'égalité.",
-  "en": "White has a bishop (3 points), Black a rook (5 points). The pawns: 6 for White, 4 for Black. In total, material is equal: about 0, it's equal.",
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 6 pour les Blancs, 4 pour les Noirs. En tout, le matériel est donc égal.",
+  "en": "Black has won the exchange: a rook (5 points) for a bishop (3 points). The pawns: 6 for White, 4 for Black. In total, material is therefore equal.",
   "annotations": [
    [
     "e5",
@@ -1894,11 +1924,12 @@
     "e6",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "17f33856": {
-  "fr": "Les Blancs ont un cavalier (3 points), les Noirs une tour (5 points). Les pions : 3 pour les Blancs, 4 pour les Noirs. En tout, les Noirs ont trois points d'avance : environ −3, gros avantage noir.",
-  "en": "White has a knight (3 points), Black a rook (5 points). The pawns: 3 for White, 4 for Black. In total, Black is three points ahead: about −3, Black is winning.",
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un cavalier (3 points). Les pions : 3 pour les Blancs, 4 pour les Noirs. En tout, les Noirs ont donc trois points d'avance : gros avantage !",
+  "en": "Black has won the exchange: a rook (5 points) for a knight (3 points). The pawns: 3 for White, 4 for Black. In total, Black is therefore three points ahead: a big advantage!",
   "annotations": [
    [
     "e3",
@@ -1908,11 +1939,12 @@
     "a2",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "3dd2690d": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs deux fous (3 + 3 = 6 points). Les pions : 3 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont trois points d'avance (−3). Stockfish trouve l'avance des Noirs un peu plus grande : −3,5, gros avantage noir.",
-  "en": "White has a rook (5 points), Black two bishops (6 points). The pawns: 3 for White, 5 for Black. In total, Black is three points ahead (−3). Stockfish finds Black's lead a little bigger: −3.5, Black is winning.",
+  "fr": "Les Blancs ont une tour (5 points), les Noirs deux fous (3 + 3 = 6 points). Les pions : 3 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont donc trois points d'avance (−3). L'ordinateur trouve l'avance des Noirs un peu plus grande : −3,5.",
+  "en": "White has a rook (5 points), Black two bishops (6 points). The pawns: 3 for White, 5 for Black. In total, Black is therefore three points ahead (−3). The computer finds Black's lead a little bigger: −3.5.",
   "annotations": [
    [
     "b7",
@@ -1926,41 +1958,45 @@
     "e6",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "5ee034fd": {
-  "fr": "Les Noirs ont un cavalier de plus (3 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont quatre points d'avance : environ −4, gros avantage noir.",
-  "en": "Black is up a knight (3 points). The pawns: 5 for White, 6 for Black. In total, Black is four points ahead: about −4, Black is winning.",
+  "fr": "Les Noirs ont un cavalier de plus (3 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc quatre points d'avance : gros avantage !",
+  "en": "Black is up a knight (3 points). The pawns: 5 for White, 6 for Black. In total, Black is therefore four points ahead: a big advantage!",
   "annotations": [
    [
     "d4",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "87fee6d0": {
-  "fr": "Un fou et un cavalier valent autant (3 points) : on les met de côté. Les Noirs ont un fou de plus (3 points). Les pions : 6 de chaque côté. En tout, les Noirs ont trois points d'avance (−3). Stockfish trouve l'avance des Noirs un peu plus grande : −3,5, gros avantage noir.",
-  "en": "A bishop and a knight are worth the same (3 points): put them aside. Black is up a bishop (3 points). The pawns: 6 each. In total, Black is three points ahead (−3). Stockfish finds Black's lead a little bigger: −3.5, Black is winning.",
+  "fr": "Les Noirs ont un fou de plus (3 points). Il reste 6 pions de chaque côté. En tout, les Noirs ont donc trois points d'avance (−3). L'ordinateur trouve l'avance des Noirs un peu plus grande : −3,5.",
+  "en": "Black is up a bishop (3 points). There are 6 pawns left on each side. In total, Black is therefore three points ahead (−3). The computer finds Black's lead a little bigger: −3.5.",
   "annotations": [
    [
     "h3",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "8aab7349": {
-  "fr": "Un fou et un cavalier valent autant (3 points) : on les met de côté. Les Noirs ont un cavalier de plus (3 points). Les pions : 6 de chaque côté. En tout, les Noirs ont trois points d'avance (−3). Stockfish trouve l'avance des Noirs un peu plus grande : −3,4, gros avantage noir.",
-  "en": "A bishop and a knight are worth the same (3 points): put them aside. Black is up a knight (3 points). The pawns: 6 each. In total, Black is three points ahead (−3). Stockfish finds Black's lead a little bigger: −3.4, Black is winning.",
+  "fr": "Les Noirs ont un cavalier de plus (3 points). Il reste 6 pions de chaque côté. En tout, les Noirs ont donc trois points d'avance : gros avantage !",
+  "en": "Black is up a knight (3 points). There are 6 pawns left on each side. In total, Black is therefore three points ahead: a big advantage!",
   "annotations": [
    [
     "f6",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "27f4ec9d": {
-  "fr": "Les Blancs ont deux cavaliers de plus (3 + 3 = 6 points). Les pions : 3 pour les Blancs, 5 pour les Noirs. En tout, les Blancs ont quatre points d'avance : environ +4, gros avantage blanc.",
-  "en": "White is up two knights (6 points). The pawns: 3 for White, 5 for Black. In total, White is four points ahead: about +4, White is winning.",
+  "fr": "Les Blancs ont deux cavaliers de plus (3 + 3 = 6 points). Les pions : 3 pour les Blancs, 5 pour les Noirs. En tout, les Blancs ont donc quatre points d'avance : gros avantage !",
+  "en": "White is up two knights (6 points). The pawns: 3 for White, 5 for Black. In total, White is therefore four points ahead: a big advantage!",
   "annotations": [
    [
     "f1",
@@ -1970,16 +2006,18 @@
     "f8",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "e659659c": {
-  "fr": "Les pièces sont les mêmes des deux côtés. Les pions : 6 pour les Blancs, 3 pour les Noirs. En tout, les Blancs ont trois points d'avance : environ +3, gros avantage blanc.",
-  "en": "The pieces are the same on both sides. The pawns: 6 for White, 3 for Black. In total, White is three points ahead: about +3, White is winning.",
-  "annotations": []
+  "fr": "Les pièces sont les mêmes des deux côtés. Les pions : 6 pour les Blancs, 3 pour les Noirs. En tout, les Blancs ont donc trois points d'avance : gros avantage !",
+  "en": "The pieces are the same on both sides. The pawns: 6 for White, 3 for Black. In total, White is therefore three points ahead: a big advantage!",
+  "annotations": [],
+  "auto": true
  },
  "01b713f6": {
-  "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une tour (5 points). Les pions : 2 pour les Blancs, 0 pour les Noirs. En tout, les Blancs ont trois points d'avance : environ +3, gros avantage blanc.",
-  "en": "White has a bishop and a knight (6 points), Black a rook (5 points). The pawns: 2 for White, 0 for Black. In total, White is three points ahead: about +3, White is winning.",
+  "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une tour (5 points). Les pions : 2 pour les Blancs, 0 pour les Noirs. En tout, les Blancs ont donc trois points d'avance : gros avantage !",
+  "en": "White has a bishop and a knight (6 points), Black a rook (5 points). The pawns: 2 for White, 0 for Black. In total, White is therefore three points ahead: a big advantage!",
   "annotations": [
    [
     "f1",
@@ -1993,21 +2031,23 @@
     "a1",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "78b93a6d": {
-  "fr": "Un fou et un cavalier valent autant (3 points) : on les met de côté. Les Blancs ont une tour de plus (5 points). Les pions : 4 pour les Blancs, 6 pour les Noirs. En tout, les Blancs ont trois points d'avance (+3). Stockfish trouve l'avance des Blancs un peu plus grande : +3,4, gros avantage blanc.",
-  "en": "A bishop and a knight are worth the same (3 points): put them aside. White is up a rook (5 points). The pawns: 4 for White, 6 for Black. In total, White is three points ahead (+3). Stockfish finds White's lead a little bigger: +3.4, White is winning.",
+  "fr": "Les Blancs ont une tour de plus (5 points). Les pions : 4 pour les Blancs, 6 pour les Noirs. En tout, les Blancs ont donc trois points d'avance : gros avantage !",
+  "en": "White is up a rook (5 points). The pawns: 4 for White, 6 for Black. In total, White is therefore three points ahead: a big advantage!",
   "annotations": [
    [
     "b1",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "6c970049": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs un fou (3 points). Les pions : 8 pour les Blancs, 7 pour les Noirs. En tout, les Blancs ont trois points d'avance : environ +3, gros avantage blanc.",
-  "en": "White has a rook (5 points), Black a bishop (3 points). The pawns: 8 for White, 7 for Black. In total, White is three points ahead: about +3, White is winning.",
+  "fr": "Les Blancs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 8 pour les Blancs, 7 pour les Noirs. En tout, les Blancs ont donc trois points d'avance : gros avantage !",
+  "en": "White has won the exchange: a rook (5 points) for a bishop (3 points). The pawns: 8 for White, 7 for Black. In total, White is therefore three points ahead: a big advantage!",
   "annotations": [
    [
     "d1",
@@ -2017,11 +2057,12 @@
     "h6",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "73d07817": {
-  "fr": "Les Blancs ont un cavalier (3 points), les Noirs une tour (5 points). Les pions : 1 pour les Blancs, 2 pour les Noirs. En tout, les Noirs ont trois points d'avance : environ −3, gros avantage noir.",
-  "en": "White has a knight (3 points), Black a rook (5 points). The pawns: 1 for White, 2 for Black. In total, Black is three points ahead: about −3, Black is winning.",
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un cavalier (3 points). Les pions : 1 pour les Blancs, 2 pour les Noirs. En tout, les Noirs ont donc trois points d'avance : gros avantage !",
+  "en": "Black has won the exchange: a rook (5 points) for a knight (3 points). The pawns: 1 for White, 2 for Black. In total, Black is therefore three points ahead: a big advantage!",
   "annotations": [
    [
     "f5",
@@ -2031,11 +2072,12 @@
     "a6",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "781cad65": {
-  "fr": "Les Blancs ont une tour (5 points), les Noirs un fou (3 points). Les pions : 6 pour les Blancs, 4 pour les Noirs. En tout, les Blancs ont quatre points d'avance (+4). Stockfish trouve l'avance des Blancs un peu plus grande : +4,5, gros avantage blanc.",
-  "en": "White has a rook (5 points), Black a bishop (3 points). The pawns: 6 for White, 4 for Black. In total, White is four points ahead (+4). Stockfish finds White's lead a little bigger: +4.5, White is winning.",
+  "fr": "Les Blancs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 6 pour les Blancs, 4 pour les Noirs. En tout, les Blancs ont donc quatre points d'avance (+4). L'ordinateur trouve l'avance des Blancs un peu plus grande : +4,5.",
+  "en": "White has won the exchange: a rook (5 points) for a bishop (3 points). The pawns: 6 for White, 4 for Black. In total, White is therefore four points ahead (+4). The computer finds White's lead a little bigger: +4.5.",
   "annotations": [
    [
     "d1",
@@ -2045,31 +2087,34 @@
     "d7",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "c0c78de8": {
-  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 3 pour les Blancs, 2 pour les Noirs. En tout, les Blancs ont quatre points d'avance : environ +4, gros avantage blanc.",
-  "en": "White is up a knight (3 points). The pawns: 3 for White, 2 for Black. In total, White is four points ahead: about +4, White is winning.",
+  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 3 pour les Blancs, 2 pour les Noirs. En tout, les Blancs ont donc quatre points d'avance : gros avantage !",
+  "en": "White is up a knight (3 points). The pawns: 3 for White, 2 for Black. In total, White is therefore four points ahead: a big advantage!",
   "annotations": [
    [
     "e4",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "b26f19d2": {
-  "fr": "Un fou et un cavalier valent autant (3 points) : on les met de côté. Les Blancs ont une tour de plus (5 points). Les pions : 3 pour les Blancs, 4 pour les Noirs. En tout, les Blancs ont quatre points d'avance (+4). Stockfish trouve l'avance des Blancs un peu plus grande : +4,8, gros avantage blanc.",
-  "en": "A bishop and a knight are worth the same (3 points): put them aside. White is up a rook (5 points). The pawns: 3 for White, 4 for Black. In total, White is four points ahead (+4). Stockfish finds White's lead a little bigger: +4.8, White is winning.",
+  "fr": "Les Blancs ont une tour de plus (5 points). Les pions : 3 pour les Blancs, 4 pour les Noirs. En tout, les Blancs ont donc quatre points d'avance (+4). L'ordinateur trouve l'avance des Blancs un peu plus grande : +4,8.",
+  "en": "White is up a rook (5 points). The pawns: 3 for White, 4 for Black. In total, White is therefore four points ahead (+4). The computer finds White's lead a little bigger: +4.8.",
   "annotations": [
    [
     "d1",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "a998c79c": {
-  "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une dame (9 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont quatre points d'avance (−4). Stockfish trouve l'avance des Noirs un peu plus grande : −4,9, gros avantage noir.",
-  "en": "White has a bishop and a knight (6 points), Black a queen (9 points). The pawns: 5 for White, 6 for Black. In total, Black is four points ahead (−4). Stockfish finds Black's lead a little bigger: −4.9, Black is winning.",
+  "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une dame (9 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc quatre points d'avance (−4). L'ordinateur trouve l'avance des Noirs un peu plus grande : −4,9.",
+  "en": "White has a bishop and a knight (6 points), Black a queen (9 points). The pawns: 5 for White, 6 for Black. In total, Black is therefore four points ahead (−4). The computer finds Black's lead a little bigger: −4.9.",
   "annotations": [
    [
     "f1",
@@ -2083,41 +2128,45 @@
     "c6",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "8786f008": {
-  "fr": "Un fou et un cavalier valent autant (3 points) : on les met de côté. Les Noirs ont un fou de plus (3 points). Les pions : 6 de chaque côté. En tout, les Noirs ont trois points d'avance (−3). Stockfish trouve l'avance des Noirs un peu plus grande : −3,8, gros avantage noir.",
-  "en": "A bishop and a knight are worth the same (3 points): put them aside. Black is up a bishop (3 points). The pawns: 6 each. In total, Black is three points ahead (−3). Stockfish finds Black's lead a little bigger: −3.8, Black is winning.",
+  "fr": "Les Noirs ont un fou de plus (3 points). Il reste 6 pions de chaque côté. En tout, les Noirs ont donc trois points d'avance (−3). L'ordinateur trouve l'avance des Noirs un peu plus grande : −3,8.",
+  "en": "Black is up a bishop (3 points). There are 6 pawns left on each side. In total, Black is therefore three points ahead (−3). The computer finds Black's lead a little bigger: −3.8.",
   "annotations": [
    [
     "h7",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "a855f0f4": {
-  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 4 pour les Blancs, 3 pour les Noirs. En tout, les Blancs ont quatre points d'avance (+4). Stockfish trouve l'avance des Blancs un peu plus grande : +4,6, gros avantage blanc.",
-  "en": "White is up a knight (3 points). The pawns: 4 for White, 3 for Black. In total, White is four points ahead (+4). Stockfish finds White's lead a little bigger: +4.6, White is winning.",
+  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 4 pour les Blancs, 3 pour les Noirs. En tout, les Blancs ont donc quatre points d'avance (+4). L'ordinateur trouve l'avance des Blancs un peu plus grande : +4,6.",
+  "en": "White is up a knight (3 points). The pawns: 4 for White, 3 for Black. In total, White is therefore four points ahead (+4). The computer finds White's lead a little bigger: +4.6.",
   "annotations": [
    [
     "c2",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "605d6e66": {
-  "fr": "Les Noirs ont un cavalier de plus (3 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont quatre points d'avance (−4). Stockfish trouve l'avance des Noirs un peu plus grande : −4,8, gros avantage noir.",
-  "en": "Black is up a knight (3 points). The pawns: 5 for White, 6 for Black. In total, Black is four points ahead (−4). Stockfish finds Black's lead a little bigger: −4.8, Black is winning.",
+  "fr": "Les Noirs ont un cavalier de plus (3 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc quatre points d'avance (−4). L'ordinateur trouve l'avance des Noirs un peu plus grande : −4,8.",
+  "en": "Black is up a knight (3 points). The pawns: 5 for White, 6 for Black. In total, Black is therefore four points ahead (−4). The computer finds Black's lead a little bigger: −4.8.",
   "annotations": [
    [
     "g7",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "a7f74f41": {
-  "fr": "Un fou et un cavalier valent autant (3 points) : on les met de côté. Les Blancs ont une dame (9 points), les Noirs une tour (5 points). Les pions : 3 pour les Blancs, 4 pour les Noirs. En tout, les Blancs ont trois points d'avance (+3). Stockfish trouve l'avance des Blancs un peu plus grande : +3,8, gros avantage blanc.",
-  "en": "A bishop and a knight are worth the same (3 points): put them aside. White has a queen (9 points), Black a rook (5 points). The pawns: 3 for White, 4 for Black. In total, White is three points ahead (+3). Stockfish finds White's lead a little bigger: +3.8, White is winning.",
+  "fr": "Les Blancs ont une dame (9 points), les Noirs une tour (5 points). Les pions : 3 pour les Blancs, 4 pour les Noirs. En tout, les Blancs ont donc trois points d'avance (+3). L'ordinateur trouve l'avance des Blancs un peu plus grande : +3,8.",
+  "en": "White has a queen (9 points), Black a rook (5 points). The pawns: 3 for White, 4 for Black. In total, White is therefore three points ahead (+3). The computer finds White's lead a little bigger: +3.8.",
   "annotations": [
    [
     "b2",
@@ -2127,11 +2176,12 @@
     "g7",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "b71d7d79": {
-  "fr": "Les Blancs ont un fou (3 points), les Noirs une tour (5 points). Les pions : 4 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont trois points d'avance (−3). Stockfish trouve l'avance des Noirs un peu plus grande : −3,8, gros avantage noir.",
-  "en": "White has a bishop (3 points), Black a rook (5 points). The pawns: 4 for White, 5 for Black. In total, Black is three points ahead (−3). Stockfish finds Black's lead a little bigger: −3.8, Black is winning.",
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 4 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont donc trois points d'avance (−3). L'ordinateur trouve l'avance des Noirs un peu plus grande : −3,8.",
+  "en": "Black has won the exchange: a rook (5 points) for a bishop (3 points). The pawns: 4 for White, 5 for Black. In total, Black is therefore three points ahead (−3). The computer finds Black's lead a little bigger: −3.8.",
   "annotations": [
    [
     "d6",
@@ -2141,36 +2191,40 @@
     "f7",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "4ef96c77": {
-  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 6 pour les Blancs, 5 pour les Noirs. En tout, les Blancs ont quatre points d'avance (+4). Stockfish trouve l'avance des Blancs un peu plus grande : +4,7, gros avantage blanc.",
-  "en": "White is up a knight (3 points). The pawns: 6 for White, 5 for Black. In total, White is four points ahead (+4). Stockfish finds White's lead a little bigger: +4.7, White is winning.",
+  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 6 pour les Blancs, 5 pour les Noirs. En tout, les Blancs ont donc quatre points d'avance (+4). L'ordinateur trouve l'avance des Blancs un peu plus grande : +4,7.",
+  "en": "White is up a knight (3 points). The pawns: 6 for White, 5 for Black. In total, White is therefore four points ahead (+4). The computer finds White's lead a little bigger: +4.7.",
   "annotations": [
    [
     "d2",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "9062c868": {
-  "fr": "Les pièces se valent : un fou vaut autant qu'un cavalier, 3 points chacun. Les pions : 2 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont trois points d'avance (−3). Stockfish trouve l'avance des Noirs un peu plus grande : −3,4, gros avantage noir.",
-  "en": "The pieces are equal: a bishop is worth as much as a knight, 3 points each. The pawns: 2 for White, 5 for Black. In total, Black is three points ahead (−3). Stockfish finds Black's lead a little bigger: −3.4, Black is winning.",
-  "annotations": []
+  "fr": "Un fou contre un cavalier : 3 points chacun, c'est pareil. Les pions : 2 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont donc trois points d'avance : gros avantage !",
+  "en": "A bishop against a knight: 3 points each, it's the same. The pawns: 2 for White, 5 for Black. In total, Black is therefore three points ahead: a big advantage!",
+  "annotations": [],
+  "auto": true
  },
  "852c06be": {
-  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Blancs ont deux points d'avance (+2). Stockfish trouve l'avance des Blancs un peu plus grande : +2,8, gros avantage blanc.",
-  "en": "White is up a knight (3 points). The pawns: 5 for White, 6 for Black. In total, White is two points ahead (+2). Stockfish finds White's lead a little bigger: +2.8, White is winning.",
+  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Blancs ont donc deux points d'avance (+2). L'ordinateur trouve l'avance des Blancs un peu plus grande : +2,8.",
+  "en": "White is up a knight (3 points). The pawns: 5 for White, 6 for Black. In total, White is therefore two points ahead (+2). The computer finds White's lead a little bigger: +2.8.",
   "annotations": [
    [
     "f3",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "95dc0403": {
-  "fr": "Les Blancs ont un fou (3 points), les Noirs une tour (5 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont trois points d'avance (−3). Stockfish trouve l'avance des Noirs un peu plus grande : −3,6, gros avantage noir.",
-  "en": "White has a bishop (3 points), Black a rook (5 points). The pawns: 5 for White, 6 for Black. In total, Black is three points ahead (−3). Stockfish finds Black's lead a little bigger: −3.6, Black is winning.",
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc trois points d'avance (−3). L'ordinateur trouve l'avance des Noirs un peu plus grande : −3,6.",
+  "en": "Black has won the exchange: a rook (5 points) for a bishop (3 points). The pawns: 5 for White, 6 for Black. In total, Black is therefore three points ahead (−3). The computer finds Black's lead a little bigger: −3.6.",
   "annotations": [
    [
     "d2",
@@ -2180,11 +2234,12 @@
     "b5",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "bd759177": {
-  "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une tour (5 points). Les pions : 3 pour les Blancs, 1 pour les Noirs. En tout, les Blancs ont trois points d'avance (+3). Stockfish trouve l'avance des Blancs un peu plus grande : +3,6, gros avantage blanc.",
-  "en": "White has a bishop and a knight (6 points), Black a rook (5 points). The pawns: 3 for White, 1 for Black. In total, White is three points ahead (+3). Stockfish finds White's lead a little bigger: +3.6, White is winning.",
+  "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une tour (5 points). Les pions : 3 pour les Blancs, 1 pour les Noirs. En tout, les Blancs ont donc trois points d'avance (+3). L'ordinateur trouve l'avance des Blancs un peu plus grande : +3,6.",
+  "en": "White has a bishop and a knight (6 points), Black a rook (5 points). The pawns: 3 for White, 1 for Black. In total, White is therefore three points ahead (+3). The computer finds White's lead a little bigger: +3.6.",
   "annotations": [
    [
     "c2",
@@ -2198,46 +2253,52 @@
     "b6",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "fb08527b": {
-  "fr": "Les pièces se valent : un fou vaut autant qu'un cavalier, 3 points chacun. Les pions : 3 pour les Blancs, 4 pour les Noirs. En tout, les Noirs ont un point d'avance (−1). Stockfish trouve l'avance des Noirs un peu plus grande : −1,5, avantage noir.",
-  "en": "The pieces are equal: a bishop is worth as much as a knight, 3 points each. The pawns: 3 for White, 4 for Black. In total, Black is one point ahead (−1). Stockfish finds Black's lead a little bigger: −1.5, Black is better.",
-  "annotations": []
+  "fr": "Un fou contre un cavalier : 3 points chacun, c'est pareil. Les pions : 3 pour les Blancs, 4 pour les Noirs. En tout, les Noirs ont donc un point d'avance (−1). L'ordinateur trouve l'avance des Noirs un peu plus grande : −1,5.",
+  "en": "A bishop against a knight: 3 points each, it's the same. The pawns: 3 for White, 4 for Black. In total, Black is therefore one point ahead (−1). The computer finds Black's lead a little bigger: −1.5.",
+  "annotations": [],
+  "auto": true
  },
  "da97aa74": {
-  "fr": "Les pièces sont les mêmes des deux côtés. Les pions : 4 pour les Blancs, 7 pour les Noirs. En tout, les Noirs ont trois points d'avance : environ −3, gros avantage noir.",
-  "en": "The pieces are the same on both sides. The pawns: 4 for White, 7 for Black. In total, Black is three points ahead: about −3, Black is winning.",
-  "annotations": []
+  "fr": "Les pièces sont les mêmes des deux côtés. Les pions : 4 pour les Blancs, 7 pour les Noirs. En tout, les Noirs ont donc trois points d'avance : gros avantage !",
+  "en": "The pieces are the same on both sides. The pawns: 4 for White, 7 for Black. In total, Black is therefore three points ahead: a big advantage!",
+  "annotations": [],
+  "auto": true
  },
  "a31d896c": {
-  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 5 de chaque côté. En tout, les Blancs ont trois points d'avance : environ +3, gros avantage blanc.",
-  "en": "White is up a knight (3 points). The pawns: 5 each. In total, White is three points ahead: about +3, White is winning.",
+  "fr": "Les Blancs ont un cavalier de plus (3 points). Il reste 5 pions de chaque côté. En tout, les Blancs ont donc trois points d'avance : gros avantage !",
+  "en": "White is up a knight (3 points). There are 5 pawns left on each side. In total, White is therefore three points ahead: a big advantage!",
   "annotations": [
    [
     "c3",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "853e02f6": {
-  "fr": "Les pièces sont les mêmes des deux côtés. Les pions : 5 pour les Blancs, 8 pour les Noirs. En tout, les Noirs ont trois points d'avance (−3). Stockfish trouve l'avance des Noirs un peu plus grande : −3,6, gros avantage noir.",
-  "en": "The pieces are the same on both sides. The pawns: 5 for White, 8 for Black. In total, Black is three points ahead (−3). Stockfish finds Black's lead a little bigger: −3.6, Black is winning.",
-  "annotations": []
+  "fr": "Les pièces sont les mêmes des deux côtés. Les pions : 5 pour les Blancs, 8 pour les Noirs. En tout, les Noirs ont donc trois points d'avance (−3). L'ordinateur trouve l'avance des Noirs un peu plus grande : −3,6.",
+  "en": "The pieces are the same on both sides. The pawns: 5 for White, 8 for Black. In total, Black is therefore three points ahead (−3). The computer finds Black's lead a little bigger: −3.6.",
+  "annotations": [],
+  "auto": true
  },
  "2c697f02": {
-  "fr": "Les Blancs ont un fou de plus (3 points). Les pions : 7 de chaque côté. En tout, les Blancs ont trois points d'avance (+3). Stockfish trouve l'avance des Blancs un peu plus grande : +3,7, gros avantage blanc.",
-  "en": "White is up a bishop (3 points). The pawns: 7 each. In total, White is three points ahead (+3). Stockfish finds White's lead a little bigger: +3.7, White is winning.",
+  "fr": "Les Blancs ont un fou de plus (3 points). Il reste 7 pions de chaque côté. En tout, les Blancs ont donc trois points d'avance (+3). L'ordinateur trouve l'avance des Blancs un peu plus grande : +3,7.",
+  "en": "White is up a bishop (3 points). There are 7 pawns left on each side. In total, White is therefore three points ahead (+3). The computer finds White's lead a little bigger: +3.7.",
   "annotations": [
    [
     "e2",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "2e4c3a04": {
-  "fr": "Les Blancs ont un fou (3 points), les Noirs une tour (5 points). Les pions : 7 de chaque côté. En tout, les Noirs ont deux points d'avance (−2). Stockfish trouve l'avance des Noirs un peu plus petite : −1,5, avantage noir.",
-  "en": "White has a bishop (3 points), Black a rook (5 points). The pawns: 7 each. In total, Black is two points ahead (−2). Stockfish finds Black's lead a little smaller: −1.5, Black is better.",
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Il reste 7 pions de chaque côté. En tout, les Noirs ont donc un avantage de deux points environ.",
+  "en": "Black has won the exchange: a rook (5 points) for a bishop (3 points). There are 7 pawns left on each side. In total, Black therefore has an advantage of about two points.",
   "annotations": [
    [
     "d2",
@@ -2247,21 +2308,23 @@
     "b8",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "c7902602": {
-  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 6 de chaque côté. En tout, les Blancs ont trois points d'avance (+3). Stockfish trouve l'avance des Blancs un peu plus grande : +3,4, gros avantage blanc.",
-  "en": "White is up a knight (3 points). The pawns: 6 each. In total, White is three points ahead (+3). Stockfish finds White's lead a little bigger: +3.4, White is winning.",
+  "fr": "Les Blancs ont un cavalier de plus (3 points). Il reste 6 pions de chaque côté. En tout, les Blancs ont donc trois points d'avance : gros avantage !",
+  "en": "White is up a knight (3 points). There are 6 pawns left on each side. In total, White is therefore three points ahead: a big advantage!",
   "annotations": [
    [
     "c3",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "37ba75d4": {
-  "fr": "Les Blancs ont un fou (3 points), les Noirs une tour (5 points). Les pions : 5 de chaque côté. En tout, les Noirs ont deux points d'avance (−2). Stockfish trouve l'avance des Noirs un peu plus grande : −2,6, gros avantage noir.",
-  "en": "White has a bishop (3 points), Black a rook (5 points). The pawns: 5 each. In total, Black is two points ahead (−2). Stockfish finds Black's lead a little bigger: −2.6, Black is winning.",
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Il reste 5 pions de chaque côté. En tout, les Noirs ont donc deux points d'avance (−2). L'ordinateur trouve l'avance des Noirs un peu plus grande : −2,6.",
+  "en": "Black has won the exchange: a rook (5 points) for a bishop (3 points). There are 5 pawns left on each side. In total, Black is therefore two points ahead (−2). The computer finds Black's lead a little bigger: −2.6.",
   "annotations": [
    [
     "b6",
@@ -2271,36 +2334,40 @@
     "e8",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "3565b041": {
-  "fr": "Les Blancs ont un fou de plus (3 points). Les pions : 4 de chaque côté. En tout, les Blancs ont trois points d'avance (+3). Stockfish trouve l'avance des Blancs un peu plus grande : +3,8, gros avantage blanc.",
-  "en": "White is up a bishop (3 points). The pawns: 4 each. In total, White is three points ahead (+3). Stockfish finds White's lead a little bigger: +3.8, White is winning.",
+  "fr": "Les Blancs ont un fou de plus (3 points). Il reste 4 pions de chaque côté. En tout, les Blancs ont donc trois points d'avance (+3). L'ordinateur trouve l'avance des Blancs un peu plus grande : +3,8.",
+  "en": "White is up a bishop (3 points). There are 4 pawns left on each side. In total, White is therefore three points ahead (+3). The computer finds White's lead a little bigger: +3.8.",
   "annotations": [
    [
     "e2",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "2d0075c9": {
-  "fr": "Les pièces se valent : un fou vaut autant qu'un cavalier, 3 points chacun. Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont un point d'avance (−1). Stockfish trouve l'avance des Noirs un peu plus grande : −1,6, avantage noir.",
-  "en": "The pieces are equal: a bishop is worth as much as a knight, 3 points each. The pawns: 5 for White, 6 for Black. In total, Black is one point ahead (−1). Stockfish finds Black's lead a little bigger: −1.6, Black is better.",
-  "annotations": []
+  "fr": "Un fou contre un cavalier : 3 points chacun, c'est pareil. Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc un point d'avance (−1). L'ordinateur trouve l'avance des Noirs un peu plus grande : −1,6.",
+  "en": "A bishop against a knight: 3 points each, it's the same. The pawns: 5 for White, 6 for Black. In total, Black is therefore one point ahead (−1). The computer finds Black's lead a little bigger: −1.6.",
+  "annotations": [],
+  "auto": true
  },
  "bc632f60": {
-  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 7 pour les Blancs, 8 pour les Noirs. En tout, les Blancs ont deux points d'avance : environ +2, gros avantage blanc.",
-  "en": "White is up a knight (3 points). The pawns: 7 for White, 8 for Black. In total, White is two points ahead: about +2, White is winning.",
+  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 7 pour les Blancs, 8 pour les Noirs. En tout, les Blancs ont donc un avantage de deux points environ.",
+  "en": "White is up a knight (3 points). The pawns: 7 for White, 8 for Black. In total, White therefore has an advantage of about two points.",
   "annotations": [
    [
     "e1",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "e14e7ba1": {
-  "fr": "Les Blancs ont un cavalier (3 points), les Noirs une tour (5 points). Les pions : 5 de chaque côté. En tout, les Noirs ont deux points d'avance (−2). Stockfish trouve l'avance des Noirs un peu plus grande : −2,7, gros avantage noir.",
-  "en": "White has a knight (3 points), Black a rook (5 points). The pawns: 5 each. In total, Black is two points ahead (−2). Stockfish finds Black's lead a little bigger: −2.7, Black is winning.",
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un cavalier (3 points). Il reste 5 pions de chaque côté. En tout, les Noirs ont donc deux points d'avance (−2). L'ordinateur trouve l'avance des Noirs un peu plus grande : −2,7.",
+  "en": "Black has won the exchange: a rook (5 points) for a knight (3 points). There are 5 pawns left on each side. In total, Black is therefore two points ahead (−2). The computer finds Black's lead a little bigger: −2.7.",
   "annotations": [
    [
     "h5",
@@ -2310,26 +2377,29 @@
     "d1",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "8a7879d5": {
-  "fr": "Les pièces sont les mêmes des deux côtés. Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont un point d'avance : environ −1, léger avantage noir.",
-  "en": "The pieces are the same on both sides. The pawns: 5 for White, 6 for Black. In total, Black is one point ahead: about −1, slight edge for Black.",
-  "annotations": []
+  "fr": "Les pièces sont les mêmes des deux côtés. Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc un léger avantage d'un point environ.",
+  "en": "The pieces are the same on both sides. The pawns: 5 for White, 6 for Black. In total, Black therefore has a slight advantage of about one point.",
+  "annotations": [],
+  "auto": true
  },
  "6fbfe23d": {
-  "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 1 de chaque côté. En tout, les Blancs ont trois points d'avance : environ +3, gros avantage blanc.",
-  "en": "White is up a knight (3 points). The pawns: 1 each. In total, White is three points ahead: about +3, White is winning.",
+  "fr": "Les Blancs ont un cavalier de plus (3 points). Il reste un pion de chaque côté. En tout, les Blancs ont donc trois points d'avance : gros avantage !",
+  "en": "White is up a knight (3 points). There is one pawn left on each side. In total, White is therefore three points ahead: a big advantage!",
   "annotations": [
    [
     "d7",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "e646280f": {
-  "fr": "Les Blancs ont un cavalier (3 points), les Noirs une tour (5 points). Les pions : 4 de chaque côté. En tout, les Noirs ont deux points d'avance : environ −2, gros avantage noir.",
-  "en": "White has a knight (3 points), Black a rook (5 points). The pawns: 4 each. In total, Black is two points ahead: about −2, Black is winning.",
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un cavalier (3 points). Il reste 4 pions de chaque côté. En tout, les Noirs ont donc un avantage de deux points environ.",
+  "en": "Black has won the exchange: a rook (5 points) for a knight (3 points). There are 4 pawns left on each side. In total, Black therefore has an advantage of about two points.",
   "annotations": [
    [
     "c5",
@@ -2339,11 +2409,13 @@
     "d6",
     "suite"
    ]
-  ]
+  ],
+  "auto": true
  },
  "f8627494": {
-  "fr": "Les pièces se valent : un fou vaut autant qu'un cavalier, 3 points chacun. Les pions : 2 pour les Blancs, 4 pour les Noirs. En tout, les Noirs ont deux points d'avance (−2). Stockfish trouve l'avance des Noirs un peu plus grande : −2,7, gros avantage noir.",
-  "en": "The pieces are equal: a bishop is worth as much as a knight, 3 points each. The pawns: 2 for White, 4 for Black. In total, Black is two points ahead (−2). Stockfish finds Black's lead a little bigger: −2.7, Black is winning.",
-  "annotations": []
+  "fr": "Un fou contre un cavalier : 3 points chacun, c'est pareil. Les pions : 2 pour les Blancs, 4 pour les Noirs. En tout, les Noirs ont donc deux points d'avance (−2). L'ordinateur trouve l'avance des Noirs un peu plus grande : −2,7.",
+  "en": "A bishop against a knight: 3 points each, it's the same. The pawns: 2 for White, 4 for Black. In total, Black is therefore two points ahead (−2). The computer finds Black's lead a little bigger: −2.7.",
+  "annotations": [],
+  "auto": true
  }
 }
