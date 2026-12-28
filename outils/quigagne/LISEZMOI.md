@@ -1,5 +1,7 @@
 # Qui gagne ? : les positions, leurs explications et l'atelier du coach
 
+Le jeu compte 400 positions : 100 par niveau.
+
 Le jeu (`jeux/quigagne/`) montre une position tirée d'une vraie partie de tournoi : l'enfant estime l'évaluation de
 Stockfish sur une échelle de −5 (les Noirs gagnent) à +5 (les Blancs gagnent). À 0,3 près : 3 étoiles ; à 1 près : 2 ;
 à 2 près : 1. Pom' explique ensuite l'évaluation, avec des flèches et des cases sur l'échiquier.
@@ -26,7 +28,10 @@ Stockfish sur une échelle de −5 (les Noirs gagnent) à +5 (les Blancs gagnent
   (profondeur 10) ne garde pour l'analyse profonde que celles dont l'évaluation est proche du matériel ;
   `--composition` : les positions où les pièces des deux camps ne sont pas les mêmes (tour contre mineure, tour contre
   deux mineures, dame contre deux tours, dame contre trois mineures…) ou avec un gros écart ; `--gros` : seulement les
-  écarts de 3 à 5 points (les plus rares). `FILS=2` : deux fils pour Stockfish (pour lancer deux recherches à la fois).
+  écarts de 3 à 5 points (les plus rares) ; `--moyen` : le niveau moyen hors de l'égalité (le tri rapide garde les
+  évaluations non nulles qui s'écartent de 0,5 à 1,2 du matériel), avec `--noirs` pour ne garder, à matériel égal, que
+  les positions où les Noirs sont mieux. `FILS=2` : deux fils pour Stockfish (pour lancer deux recherches à la fois) ;
+  `GRAINE=21` : une autre graine du hasard (pour regarder d'autres coups des mêmes parties).
 
 Les positions candidates trouvées (toutes recherches confondues, sans doublon) sont gardées dans `candidats.jsonl`
 (une position par ligne, avec la partie jusque-là et l'analyse), pour pouvoir en choisir d'autres plus tard.
@@ -35,7 +40,9 @@ Les positions candidates trouvées (toutes recherches confondues, sans doublon) 
 
     python3 outils/quigagne/reevaluer.py <stockfish> [profondeur]
 
-Réanalyse toutes les candidates (les positions du jeu d'abord) à la profondeur demandée (22 par défaut), met à jour
+Réanalyse toutes les candidates (les positions du jeu d'abord, puis le niveau moyen) à la profondeur demandée (22 par
+défaut ; 3 minutes au plus par position, la profondeur atteinte est notée), en sautant celles déjà analysées à cette
+profondeur, met à jour
 l'évaluation, les écarts, les lignes et le niveau, garde l'ancienne évaluation (`eval_avant`). Le travail se reprend
 là où il s'est arrêté (`candidats-22.jsonl`), qui remplace `candidats.jsonl` à la fin. Ensuite, `choisir.py` sur
 `candidats.jsonl` met à jour les évaluations des positions du jeu.
