@@ -216,7 +216,8 @@ def main():
     for c in cands:
         i = ident(c['fen'])
         c['niveau'] = deja[i]['niveau'] if i in deja else calculer(c)
-    cands = [c for c in cands if c['niveau']]
+    # (la barre va de −5 à +5 : au-delà, la position ne sert pas)
+    cands = [c for c in cands if c['niveau'] and c['eval'] is not None and abs(c['eval']) <= 5]
     exclues = json.load(open(EXCLUES)) if os.path.exists(EXCLUES) else {}
     # --facile N : un autre nombre de positions pour le niveau facile (quotas par tranche d'évaluation)
     nf = int(sys.argv[sys.argv.index('--facile') + 1]) if '--facile' in sys.argv else n

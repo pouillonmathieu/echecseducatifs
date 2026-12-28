@@ -34,7 +34,7 @@ import io, json, os, random, sys
 import chess, chess.engine, chess.pgn, zstandard
 
 VALEUR = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9, chess.KING: 0}
-random.seed(7)
+random.seed(int(os.environ.get('GRAINE', 7)))
 
 
 def materiel(b):
@@ -134,7 +134,11 @@ def main():
     # --facile : en plus, l'évaluation rapide doit être proche du matériel (à 0,6 près) : seules ces positions passent à
     # l'analyse profonde (le niveau facile, sans y passer des heures)
     facile = '--facile' in sys.argv
-    args = [a for a in sys.argv[1:] if a not in ('--desequilibre', '--facile', '--composition', '--gros')]
+    # --moyen : l'évaluation rapide s'écarte un peu du matériel (de 0,5 à 1,2) et n'est pas nulle : le niveau moyen hors de
+    # l'égalité, le plus rare (8 positions par partie regardées, 2 au plus gardées)
+    moyen = '--moyen' in sys.argv
+    deseq = deseq or moyen
+    args = [a for a in sys.argv[1:] if a not in ('--desequilibre', '--facile', '--composition', '--gros', '--moyen', '--noirs')]
     facile = facile or compo
     moteur, sortie, fichiers = args[0], args[1], args[2:]
     sf = chess.engine.SimpleEngine.popen_uci(moteur)
@@ -163,7 +167,7 @@ def main():
                     b.push(c)
                 if b.is_check() or b.is_game_over():
                     continue
-                if deseq and not compo and not (1 <= abs(materiel(b)) <= 5):
+                if deseq and not compo and not moyen and not (1 <= abs(materiel(b)) <= 5):
                     continue
                 gardees += 1
                 vus += 1
@@ -172,6 +176,11 @@ def main():
                 if e is None or abs(e) > 5:
                     continue
                 if facile and abs(e - materiel(b)) > 0.7:
+                    continue
+                if moyen and not (abs(e) > 0.4 and 0.5 <= abs(e - materiel(b)) <= 1.2):
+                    continue
+                # (--moyen --noirs : seulement les positions où les Noirs sont mieux, ou avec un écart de matériel, les plus rares)
+                if moyen and '--noirs' in sys.argv and materiel(b) == 0 and e > 0:
                     continue
                 infos = sf.analyse(b, chess.engine.Limit(depth=18), multipv=5)
                 trait = b.turn

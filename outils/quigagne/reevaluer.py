@@ -6,7 +6,7 @@
 Pour chaque position : Stockfish, les 5 meilleurs coups (MultiPV 5) à la profondeur demandée ; on met à jour
 l'évaluation, les écarts entre les coups (ecart4, ecart5, seul), les lignes et la meilleure suite, puis le niveau
 (mêmes règles que chercher.py). Une position qui sort des bornes (mat, ou évaluation au-delà de ±5) n'a plus de niveau.
-L'ancienne évaluation est gardée (« eval_avant »). Chaque analyse est plafonnée à 3 minutes : la profondeur
+Une position déjà analysée à cette profondeur est recopiée telle quelle. L'ancienne évaluation est gardée (« eval_avant »). Chaque analyse est plafonnée à 3 minutes : la profondeur
 vraiment atteinte est notée (« profondeur »). Les positions du jeu (positions.json) passent en premier.
 Le travail se reprend là où il s'est arrêté : les résultats s'ajoutent au fur et à mesure dans
 outils/quigagne/candidats-<profondeur>.jsonl ; quand tout est fait, ce fichier remplace candidats.jsonl."""
@@ -25,7 +25,7 @@ def main():
     cands = [json.loads(l) for l in open(source)]
     jeu = {p['fen'] for p in json.load(open(os.path.join(ICI, 'positions.json')))}
     # d'abord les positions du jeu, puis les candidates faciles à gros écart de matériel (les plus rares), puis le reste
-    cands.sort(key=lambda c: (c['fen'] not in jeu, not (c.get('niveau') == 'facile' and abs(c['mat']) >= 2)))
+    cands.sort(key=lambda c: (c['fen'] not in jeu, c.get('niveau') != 'moyen', not (c.get('niveau') == 'facile' and abs(c['mat']) >= 2)))
     faites = set()
     if os.path.exists(sortie):
         faites = {json.loads(l)['fen'] for l in open(sortie)}
@@ -34,6 +34,11 @@ def main():
     with open(sortie, 'a') as out:
         for k, c in enumerate(cands):
             if c['fen'] in faites:
+                continue
+            if c.get('profondeur', 0) >= prof:
+                # (déjà analysée à cette profondeur : recopiée telle quelle)
+                out.write(json.dumps(c, ensure_ascii=False, separators=(',', ':')) + '\n')
+                faites.add(c['fen'])
                 continue
             b = chess.Board(c['fen'])
             # plafond de 3 minutes : certaines finales bloquées n'atteignent jamais la profondeur demandée

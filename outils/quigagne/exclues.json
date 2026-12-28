@@ -19,5 +19,15 @@
  "06d8c9aa": "à la profondeur 22, plus une position facile (éval 2.6, matériel +2)",
  "74a8203a": "à la profondeur 22, plus une position facile (éval -4.33, matériel -3)",
  "f5b8ed21": "à la profondeur 22, plus une position facile (éval -4.19, matériel -3)",
- "a4146baf": "à la profondeur 22, plus une position facile (éval -8.72, matériel -3)"
+ "a4146baf": "à la profondeur 22, plus une position facile (éval -8.72, matériel -3)",
+ "5d22e0e7": "en plein échange (deux pièces en prise des deux côtés), trop confus pour le niveau difficile",
+ "e8c26896": "en plein échange (trois pièces en prise), trop confus",
+ "d5f081ca": "en plein échange (le cavalier a5 vient de prendre et peut être repris)",
+ "a6f4ad5f": "quatre pièces en prise, trop confus",
+ "3eb8f331": "en plein échange, trois pièces en prise",
+ "5de1dcd6": "cinq pièces en prise, trop confus",
+ "8ecd3ed3": "quatre pièces en prise, trop confus",
+ "ebe01777": "en plein échange, trois pièces en prise",
+ "d22c7cc9": "en plein échange (la tour vient de se sacrifier en g3), trop confus",
+ "5bd8d4eb": "en plein échange, deux pièces en prise"
 }
