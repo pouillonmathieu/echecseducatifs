@@ -1,3 +1,4 @@
 
 # Qui gagne ? : fichier de travail de outils/quigagne/reevaluer.py (remplace candidats.jsonl quand il est fini)
 outils/quigagne/candidats-*.jsonl
+__pycache__/
