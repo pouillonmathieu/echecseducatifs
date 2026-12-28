@@ -6,7 +6,8 @@
 Pour chaque position : Stockfish, les 5 meilleurs coups (MultiPV 5) à la profondeur demandée ; on met à jour
 l'évaluation, les écarts entre les coups (ecart4, ecart5, seul), les lignes et la meilleure suite, puis le niveau
 (mêmes règles que chercher.py). Une position qui sort des bornes (mat, ou évaluation au-delà de ±5) n'a plus de niveau.
-L'ancienne évaluation est gardée (« eval_avant »). Les positions du jeu (positions.json) passent en premier.
+L'ancienne évaluation est gardée (« eval_avant »). Chaque analyse est plafonnée à 3 minutes : la profondeur
+vraiment atteinte est notée (« profondeur »). Les positions du jeu (positions.json) passent en premier.
 Le travail se reprend là où il s'est arrêté : les résultats s'ajoutent au fur et à mesure dans
 outils/quigagne/candidats-<profondeur>.jsonl ; quand tout est fait, ce fichier remplace candidats.jsonl."""
 import json, os, sys
@@ -35,11 +36,12 @@ def main():
             if c['fen'] in faites:
                 continue
             b = chess.Board(c['fen'])
-            infos = sf.analyse(b, chess.engine.Limit(depth=prof), multipv=5)
+            # plafond de 3 minutes : certaines finales bloquées n'atteignent jamais la profondeur demandée
+            infos = sf.analyse(b, chess.engine.Limit(depth=prof, time=180), multipv=5)
             s = [score(i, b.turn) for i in infos]
             ev = score(infos[0], chess.WHITE)
             c['eval_avant'] = c.get('eval_avant', c['eval'])
-            c['profondeur'] = prof
+            c['profondeur'] = min(prof, infos[0].get('depth', prof))
             if ev is None or abs(ev) > 5:
                 c['eval'] = ev
                 c['niveau'] = None
