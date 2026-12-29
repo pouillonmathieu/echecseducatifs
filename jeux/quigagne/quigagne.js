@@ -29,7 +29,8 @@
   const defi = { chrono: false, liste: [], numero: 0, resultats: [], debut: 0, fin: 0, raf: 0, dernierTic: 0 };
 
   // ---------- Nombres et mots ----------
-  const nombre = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1).replace('.', EN ? '.' : ',');
+  // (arrondi d'abord au dixième : −0,04 s'écrit 0,0, sans signe)
+  const nombre = (x) => { const r = Math.round(x * 10) / 10; return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(1).replace('.', EN ? '.' : ','); };
   // l'appréciation, à côté du chiffre : sensiblement égal, léger avantage, avantage, gros avantage
   function appreciation(x) {
     const a = Math.abs(x), b = x > 0;
