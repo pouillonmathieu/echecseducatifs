@@ -9,7 +9,7 @@ textes et ses dessins l'emportent, et une position marquée « retirée » par l
     python3 outils/quigagne/exporter.py
 
 Une position sans explication est exportée quand même (Pom' ne dit alors rien)."""
-import json, os
+import json, os, urllib.parse
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(os.path.dirname(ICI))
@@ -18,6 +18,15 @@ RACINE = os.path.dirname(os.path.dirname(ICI))
 def lire(nom, defaut):
     f = os.path.join(ICI, nom)
     return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else defaut
+
+
+def lichess(p):
+    """le lien vers la partie sur Lichess : la page de la retransmission, sinon la partie dans l'analyse de Lichess"""
+    if (p.get('site') or '').startswith('https://lichess.org/'):
+        return p['site']
+    coups = p['san'].split(' ')
+    pgn = ' '.join((f'{i // 2 + 1}. ' if i % 2 == 0 else '') + c for i, c in enumerate(coups))
+    return 'https://lichess.org/analysis/pgn/' + urllib.parse.quote(pgn)
 
 
 def main():
@@ -35,6 +44,7 @@ def main():
             'dernier': p['coups'].split(' ')[-1][:4], 'dernierSan': p['dernierSan'], 'meilleur': p['meilleur'],
             'explication': e.get('fr', ''), 'explication_en': e.get('en', ''), 'annotations': e.get('annotations', []),
             'blancs': p['blancs'], 'noirs': p['noirs'], 'tournoi': p['tournoi'], 'annee': p['annee'],
+            'lichess': lichess(p),
         })
     js = ('/* Positions du jeu « Qui gagne ? » : fichier fabriqué par outils/quigagne/exporter.py, ne pas modifier à la main. */\n'
           'window.POSITIONS_QG = ' + json.dumps(sortie, ensure_ascii=False, separators=(',', ':')) + ';\n')

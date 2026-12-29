@@ -243,11 +243,12 @@
     $('etoiles-position').innerHTML = [0, 1, 2].map((i) => ETOILE.replace('<svg', `<svg class="${i < n ? 'allumee' : ''}"`)).join('');
     $('verdict').textContent = tempsEcoule ? t('Temps écoulé !', 'Time\'s up!')
       : [t('Raté !', 'Missed!'), t('Pas loin !', 'Not far!'), t('Bien vu !', 'Well spotted!'), t('Parfait !', 'Perfect!')][n];
-    $('detail-eval').innerHTML = t(`Stockfish dit <b>${nombre(p.eval)}</b> (${appreciation(p.eval).toLowerCase()})`, `Stockfish says <b>${nombre(p.eval)}</b> (${appreciation(p.eval)})`) +
-      (tempsEcoule ? '.' : t(` ; toi, <b>${nombre(jeu.estimation)}</b>.`, `; you said <b>${nombre(jeu.estimation)}</b>.`));
+    $('detail-eval').innerHTML = t(`Stockfish dit <b>${nombre(p.eval)}</b> (${appreciation(p.eval).toLowerCase()}).`, `Stockfish says <b>${nombre(p.eval)}</b> (${appreciation(p.eval)}).`);
     $('explication').textContent = (EN ? p.explication_en : p.explication) || '';
     $('meilleur').innerHTML = p.meilleur ? t('Le meilleur coup : ', 'The best move: ') + `<b>${traduireSan(p.meilleur)}</b>` : '';
     $('source-partie').textContent = `${p.blancs} – ${p.noirs}, ${p.tournoi}${p.annee ? ` (${p.annee})` : ''}`;
+    $('lien-lichess').hidden = !p.lichess;
+    if (p.lichess) $('lien-lichess').href = p.lichess;
     r.hidden = false;
     // sur l'échiquier : la position, avec les flèches et les cases de l'explication
     montrerPosition();
