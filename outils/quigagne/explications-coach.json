@@ -663,5 +663,175 @@
  },
  "b57a19dc": {
   "relue": true
+ },
+ "8786f008": {
+  "fr": "Les Noirs ont un fou de plus (3 points). Il reste 6 pions de chaque côté. En tout, les Noirs ont donc trois points d'avance (−3). Les tours noires peuvent contrôler les colonnes ouvertes, ça accentue leur avance.",
+  "en": "Black is up a bishop (3 points). There are 6 pawns left on each side. In total, Black is therefore three points ahead (−3). The black rooks can take the open files, which makes Black's lead even bigger.",
+  "annotations": [
+   [
+    "h7",
+    "suite"
+   ],
+   [
+    "h8g8",
+    "menace"
+   ],
+   [
+    "g8g1",
+    "menace"
+   ],
+   [
+    "c8c1",
+    "menace"
+   ]
+  ],
+  "relue": true
+ },
+ "37ba75d4": {
+  "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Il reste 5 pions de chaque côté. En tout, les Noirs ont donc deux points d'avance (−2). En plus, les Blancs ont un pion faible en d5.",
+  "en": "Black has won the exchange: a rook (5 points) for a bishop (3 points). There are 5 pawns left on each side. In total, Black is therefore two points ahead (−2). On top of that, White has a weak pawn on d5.",
+  "annotations": [
+   [
+    "b6",
+    "suite"
+   ],
+   [
+    "e8",
+    "suite"
+   ],
+   [
+    "d5",
+    "adversaire"
+   ]
+  ],
+  "relue": true
+ },
+ "a7f74f41": {
+  "fr": "Les Blancs ont une dame (9 points), les Noirs une tour et un pion de plus (5 + 1 = 6 points). En tout, les Blancs ont donc trois points d'avance (+3). L'ordinateur trouve l'avance des Blancs un peu plus grande car la sécurité du roi noir n'est pas terrible…",
+  "en": "White has a queen (9 points), Black a rook and an extra pawn (5 + 1 = 6 points). In total, White is therefore three points ahead (+3). The computer finds White's lead a little bigger, because the black king isn't very safe…",
+  "annotations": [
+   [
+    "b2",
+    "suite"
+   ],
+   [
+    "g7",
+    "suite"
+   ],
+   [
+    "a7",
+    "menace"
+   ]
+  ],
+  "relue": true
+ },
+ "a855f0f4": {
+  "fr": "Les Blancs ont un cavalier et un pion de plus. En tout, les Blancs ont donc quatre points d'avance (+4). L'ordinateur trouve l'avance des Blancs un peu plus grande car la tour sur la septième rangée est très puissante.",
+  "en": "White is up a knight and a pawn. In total, White is therefore four points ahead (+4). The computer finds White's lead a little bigger, because the rook on the seventh rank is very powerful.",
+  "annotations": [
+   [
+    "c2",
+    "suite"
+   ],
+   [
+    "g7",
+    "menace"
+   ],
+   [
+    "e4",
+    "suite"
+   ]
+  ],
+  "relue": true
+ },
+ "b26f19d2": {
+  "fr": "Les Blancs ont une tour de plus (5 points), contre un pion. En tout, les Blancs ont donc quatre points d'avance (+4). L'ordinateur trouve l'avance des Blancs un peu plus grande car la tour contrôle l'importante colonne d, empêchant le roi noir de passer de l'autre côté.",
+  "en": "White is up a rook (5 points), against a pawn. In total, White is therefore four points ahead (+4). The computer finds White's lead a little bigger, because the rook controls the important d-file, stopping the black king from crossing to the other side.",
+  "annotations": [
+   [
+    "d1",
+    "suite"
+   ],
+   [
+    "d2",
+    "menace"
+   ],
+   [
+    "d3",
+    "menace"
+   ],
+   [
+    "d4",
+    "menace"
+   ],
+   [
+    "d5",
+    "menace"
+   ],
+   [
+    "d6",
+    "menace"
+   ],
+   [
+    "d7",
+    "menace"
+   ],
+   [
+    "d8",
+    "menace"
+   ]
+  ],
+  "relue": true
+ },
+ "a998c79c": {
+  "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une dame (9 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc quatre points d'avance (−4). L'ordinateur trouve l'avance des Noirs un peu plus grande car ils ont plusieurs menaces dans la position.",
+  "en": "White has a bishop and a knight (3 + 3 = 6 points), Black a queen (9 points). The pawns: 5 for White, 6 for Black. In total, Black is therefore four points ahead (−4). The computer finds Black's lead a little bigger, because Black has several threats in the position.",
+  "annotations": [
+   [
+    "f1",
+    "suite"
+   ],
+   [
+    "c4",
+    "suite"
+   ],
+   [
+    "c6",
+    "suite"
+   ],
+   [
+    "e8e6",
+    "suite"
+   ],
+   [
+    "f8e8",
+    "suite"
+   ],
+   [
+    "c6a4",
+    "menace"
+   ],
+   [
+    "a4b4",
+    "menace"
+   ],
+   [
+    "d6d5",
+    "suite"
+   ]
+  ],
+  "relue": true
+ },
+ "852c06be": {
+  "fr": "Les Noirs viennent de sacrifier leur cavalier contre un pion. Mais le sacrifice ne fonctionne pas : il n'y a aucune bonne continuation car la position des Blancs est très solide.",
+  "en": "Black has just sacrificed a knight for a pawn. But the sacrifice doesn't work: there's no good follow-up, because White's position is very solid.",
+  "annotations": [
+   [
+    "f3",
+    "suite"
+   ]
+  ],
+  "relue": true,
+  "niveau": "moyen"
  }
 }

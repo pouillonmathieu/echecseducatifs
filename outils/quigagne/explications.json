@@ -2100,8 +2100,7 @@
     "d1",
     "suite"
    ]
-  ],
-  "auto": true
+  ]
  },
  "a998c79c": {
   "fr": "Les Blancs ont un fou et un cavalier (3 + 3 = 6 points), les Noirs une dame (9 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc quatre points d'avance (−4). L'ordinateur trouve l'avance des Noirs un peu plus grande : −4,9.",
@@ -2119,8 +2118,7 @@
     "c6",
     "suite"
    ]
-  ],
-  "auto": true
+  ]
  },
  "8786f008": {
   "fr": "Les Noirs ont un fou de plus (3 points). Il reste 6 pions de chaque côté. En tout, les Noirs ont donc trois points d'avance (−3). L'ordinateur trouve l'avance des Noirs un peu plus grande : −3,8.",
@@ -2130,8 +2128,7 @@
     "h7",
     "suite"
    ]
-  ],
-  "auto": true
+  ]
  },
  "a855f0f4": {
   "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 4 pour les Blancs, 3 pour les Noirs. En tout, les Blancs ont donc quatre points d'avance (+4). L'ordinateur trouve l'avance des Blancs un peu plus grande : +4,6.",
@@ -2141,8 +2138,7 @@
     "c2",
     "suite"
    ]
-  ],
-  "auto": true
+  ]
  },
  "605d6e66": {
   "fr": "Les Noirs ont un cavalier de plus (3 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc quatre points d'avance (−4). L'ordinateur trouve l'avance des Noirs un peu plus grande : −4,8.",
@@ -2167,8 +2163,7 @@
     "g7",
     "suite"
    ]
-  ],
-  "auto": true
+  ]
  },
  "b71d7d79": {
   "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 4 pour les Blancs, 5 pour les Noirs. En tout, les Noirs ont donc trois points d'avance (−3). L'ordinateur trouve l'avance des Noirs un peu plus grande : −3,8.",
@@ -2210,8 +2205,7 @@
     "f3",
     "suite"
    ]
-  ],
-  "auto": true
+  ]
  },
  "95dc0403": {
   "fr": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points). Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc trois points d'avance (−3). L'ordinateur trouve l'avance des Noirs un peu plus grande : −3,6.",
@@ -2325,8 +2319,7 @@
     "e8",
     "suite"
    ]
-  ],
-  "auto": true
+  ]
  },
  "3565b041": {
   "fr": "Les Blancs ont un fou de plus (3 points). Il reste 4 pions de chaque côté. En tout, les Blancs ont donc trois points d'avance (+3). L'ordinateur trouve l'avance des Blancs un peu plus grande : +3,8.",
