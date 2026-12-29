@@ -2419,8 +2419,8 @@
   "auto": true
  },
  "1bd9de8b": {
-  "fr": "Les Noirs ont une tour et un pion contre un fou : 3 points d'avance. Attention au piège : le pion h6 a l'air gratuit, mais si le roi blanc le prend, Txg6+ gagne le fou ! Avec la tour, le roi et le pion qui avance, l'ordinateur voit même un peu plus que 3 points.",
-  "en": "Black has a rook and a pawn against a bishop: 3 points ahead. Watch out for the trap: the h6 pawn looks free, but if the white king takes it, Rxg6+ wins the bishop! With the rook, the king and the pawn marching, the computer sees even a bit more than 3 points.",
+  "fr": "Les Noirs ont une tour et un pion contre un fou : 3 points d'avance. Attention au piège : le pion h6 a l'air gratuit, mais si le roi blanc le prend, Txg6+ gagne le fou ! Avec la tour, le roi et le pion qui avance : gros avantage noir, même un peu plus que 3 points.",
+  "en": "Black has a rook and a pawn against a bishop: 3 points ahead. Watch out for the trap: the h6 pawn looks free, but if the white king takes it, Rxg6+ wins the bishop! With the rook, the king and the pawn marching: Black is winning, by even a bit more than 3 points.",
   "annotations": [
    [
     "c6g6",
@@ -2433,8 +2433,8 @@
   ]
  },
  "312722b2": {
-  "fr": "Les Noirs ont deux pions de plus, dont le pion a7, passé et loin des autres. Les pions blancs f2 et h3 sont isolés, et le fou noir vise déjà h3 : c'est pour ça que l'avance vaut plus que deux pions. Le meilleur coup blanc, h4, met ce pion à l'abri.",
-  "en": "Black has two extra pawns, including the a7 pawn, passed and far from the others. White's f2 and h3 pawns are isolated, and the black bishop is already eyeing h3: that's why the lead is worth more than two pawns. White's best move, h4, puts that pawn out of reach.",
+  "fr": "Les Noirs ont deux pions de plus, dont le pion a7, passé et loin des autres. Les pions blancs f2 et h3 sont isolés, et le fou noir vise déjà h3. Gros avantage noir, plus que deux pions. Le meilleur coup blanc, h4, met ce pion à l'abri.",
+  "en": "Black has two extra pawns, including the a7 pawn, passed and far from the others. White's f2 and h3 pawns are isolated, and the black bishop is already eyeing h3. Black is winning, by more than two pawns. White's best move, h4, puts that pawn out of reach.",
   "annotations": [
    [
     "a7",
@@ -2451,8 +2451,8 @@
   ]
  },
  "0ab448bc": {
-  "fr": "Les Blancs ont un fou de plus (3 points). Et leurs pièces attaquent : la tour g3, la dame f4 et le fou b1 visent le roi noir, et le cavalier b5 peut sauter en d6. L'avance vaut plus qu'une pièce.",
-  "en": "White is up a bishop (3 points). And White's pieces are attacking: the g3 rook, the f4 queen and the b1 bishop are aiming at the black king, and the b5 knight can jump to d6. The lead is worth more than a piece.",
+  "fr": "Les Blancs ont un fou de plus (3 points). Et leurs pièces attaquent : la tour g3, la dame f4 et le fou b1 visent le roi noir, et le cavalier b5 peut sauter en d6. Gros avantage blanc, plus qu'une pièce.",
+  "en": "White is up a bishop (3 points). And White's pieces are attacking: the g3 rook, the f4 queen and the b1 bishop are aiming at the black king, and the b5 knight can jump to d6. White is winning, by more than a piece.",
   "annotations": [
    [
     "b1h7",
@@ -2469,8 +2469,8 @@
   ]
  },
  "9f80663a": {
-  "fr": "Les Blancs ont une tour contre un cavalier et un pion de plus : 3 points d'avance. Le pion qui vient d'arriver en e6 attaque f7, avec la dame f2 derrière : la position noire craque. L'ordinateur voit un peu plus que 3 points.",
-  "en": "White has a rook against a knight and an extra pawn: 3 points ahead. The pawn that has just reached e6 attacks f7, with the f2 queen behind it: Black's position is cracking. The computer sees a bit more than 3 points.",
+  "fr": "Les Blancs ont une tour contre un cavalier et un pion de plus : 3 points d'avance. Le pion qui vient d'arriver en e6 attaque f7, avec la dame f2 derrière : la position noire craque. Gros avantage blanc, un peu plus que 3 points.",
+  "en": "White has a rook against a knight and an extra pawn: 3 points ahead. The pawn that has just reached e6 attacks f7, with the f2 queen behind it: Black's position is cracking. White is winning, by a bit more than 3 points.",
   "annotations": [
    [
     "e6f7",
@@ -2483,8 +2483,8 @@
   ]
  },
  "f876b31e": {
-  "fr": "Les Noirs ont une tour contre un cavalier : 2 points d'avance. En plus, ils ont un pion passé en d5 et des tours très actives : la tour f5 vise déjà f2. L'avance vaut un peu plus que l'échange.",
-  "en": "Black has a rook against a knight: 2 points ahead. On top of that, Black has a passed pawn on d5 and very active rooks: the f5 rook is already eyeing f2. The lead is worth a bit more than the exchange.",
+  "fr": "Les Noirs ont une tour contre un cavalier : 2 points d'avance. En plus, ils ont un pion passé en d5 et des tours très actives : la tour f5 vise déjà f2. Gros avantage noir, un peu plus que l'échange.",
+  "en": "Black has a rook against a knight: 2 points ahead. On top of that, Black has a passed pawn on d5 and very active rooks: the f5 rook is already eyeing f2. Black is winning, by a bit more than the exchange.",
   "annotations": [
    [
     "d5",
@@ -2529,8 +2529,8 @@
   ]
  },
  "1520dc6b": {
-  "fr": "Les Blancs ont une tour contre un fou : 2 points d'avance. Le fou blanc d5 est superbe au centre, le roi noir est resté en e7, et la tour g4 entre déjà dans le camp noir. L'avance vaut plus que l'échange.",
-  "en": "White has a rook against a bishop: 2 points ahead. The white bishop on d5 is superb in the centre, the black king is still on e7, and the g4 rook is already getting into Black's camp. The lead is worth more than the exchange.",
+  "fr": "Les Blancs ont une tour contre un fou : 2 points d'avance. Le fou blanc d5 est superbe au centre, le roi noir est resté en e7, et la tour g4 entre déjà dans le camp noir. Gros avantage blanc, plus que l'échange.",
+  "en": "White has a rook against a bishop: 2 points ahead. The white bishop on d5 is superb in the centre, the black king is still on e7, and the g4 rook is already getting into Black's camp. White is winning, by more than the exchange.",
   "annotations": [
    [
     "d5",
@@ -2561,8 +2561,8 @@
   ]
  },
  "462efb71": {
-  "fr": "Les Noirs ont une tour contre un cavalier, et un pion de plus : 3 points d'avance. Leur tour b2 est déjà sur la 2e rangée, où elle attaque le pion c2, et tous les pions blancs sont isolés. L'avance vaut même un peu plus que 3 points.",
-  "en": "Black has a rook against a knight, and an extra pawn: 3 points ahead. Black's b2 rook is already on the 2nd rank, attacking the c2 pawn, and all of White's pawns are isolated. The lead is worth even a bit more than 3 points.",
+  "fr": "Les Noirs ont une tour contre un cavalier, et un pion de plus : 3 points d'avance. Leur tour b2 est déjà sur la 2e rangée, où elle attaque le pion c2, et tous les pions blancs sont isolés. Gros avantage noir, même un peu plus que 3 points.",
+  "en": "Black has a rook against a knight, and an extra pawn: 3 points ahead. Black's b2 rook is already on the 2nd rank, attacking the c2 pawn, and all of White's pawns are isolated. Black is winning, by even a bit more than 3 points.",
   "annotations": [
    [
     "b2c2",
@@ -2593,8 +2593,8 @@
   ]
  },
  "a077807f": {
-  "fr": "Les Noirs ont un pion de plus. Et les pièces blanches sont mal placées : le fou f1 vient de reculer, et le fou b2 est bloqué par ses propres pions. Les Noirs vont chasser le beau cavalier e5 avec Fd6. L'avance vaut un peu plus qu'un pion.",
-  "en": "Black has an extra pawn. And White's pieces are badly placed: the f1 bishop has just retreated, and the b2 bishop is blocked by its own pawns. Black will drive away the fine e5 knight with Bd6. The lead is worth a bit more than a pawn.",
+  "fr": "Les Noirs ont un pion de plus. Et les pièces blanches sont mal placées : le fou f1 vient de reculer, et le fou b2 est bloqué par ses propres pions. Les Noirs vont chasser le beau cavalier e5 avec Fd6. Avantage noir, un peu plus qu'un pion.",
+  "en": "Black has an extra pawn. And White's pieces are badly placed: the f1 bishop has just retreated, and the b2 bishop is blocked by its own pawns. Black will drive away the fine e5 knight with Bd6. Black is better, by a bit more than a pawn.",
   "annotations": [
    [
     "e7d6",
@@ -2607,8 +2607,8 @@
   ]
  },
  "5e5e1b7a": {
-  "fr": "Les Noirs ont une tour contre un fou : 2 points d'avance. Leur dame e5 et leur tour h4 sont très actives, alors que le roi blanc b1 manque de protection. L'avance vaut plus que l'échange.",
-  "en": "Black has a rook against a bishop: 2 points ahead. Black's e5 queen and h4 rook are very active, while the white king on b1 lacks protection. The lead is worth more than the exchange.",
+  "fr": "Les Noirs ont une tour contre un fou : 2 points d'avance. Leur dame e5 et leur tour h4 sont très actives, alors que le roi blanc b1 manque de protection. Gros avantage noir, plus que l'échange.",
+  "en": "Black has a rook against a bishop: 2 points ahead. Black's e5 queen and h4 rook are very active, while the white king on b1 lacks protection. Black is winning, by more than the exchange.",
   "annotations": [
    [
     "e5",
@@ -2639,8 +2639,8 @@
   ]
  },
  "49bcc145": {
-  "fr": "Les Blancs ont un pion de plus, le pion b4, qui est passé. Et le pion h6 enferme le roi noir : si la dame blanche arrive un jour en g7, c'est mat. L'avance vaut plus qu'un pion.",
-  "en": "White has an extra pawn, the b4 pawn, which is passed. And the h6 pawn locks in the black king: if the white queen ever reaches g7, it's mate. The lead is worth more than a pawn.",
+  "fr": "Les Blancs ont un pion de plus, le pion b4, qui est passé. Et le pion h6 enferme le roi noir : si la dame blanche arrive un jour en g7, c'est mat. Gros avantage blanc, plus qu'un pion.",
+  "en": "White has an extra pawn, the b4 pawn, which is passed. And the h6 pawn locks in the black king: if the white queen ever reaches g7, it's mate. White is winning, by more than a pawn.",
   "annotations": [
    [
     "b4",
@@ -2657,8 +2657,8 @@
   ]
  },
  "23257cce": {
-  "fr": "Les Noirs ont un pion de plus, même si leurs pions a sont doublés. Surtout, leurs pièces sont plus actives : le cavalier c4 et la tour d8, sur la colonne ouverte, sont prêts à entrer, alors que le fou blanc h2 ne fait rien. L'avance vaut plus qu'un pion.",
-  "en": "Black has an extra pawn, even though the a-pawns are doubled. Above all, Black's pieces are more active: the c4 knight and the d8 rook, on the open file, are ready to come in, while the white h2 bishop does nothing. The lead is worth more than a pawn.",
+  "fr": "Les Noirs ont un pion de plus, même si leurs pions a sont doublés. Surtout, leurs pièces sont plus actives : le cavalier c4 et la tour d8, sur la colonne ouverte, sont prêts à entrer, alors que le fou blanc h2 ne fait rien. Avantage noir, plus qu'un pion.",
+  "en": "Black has an extra pawn, even though the a-pawns are doubled. Above all, Black's pieces are more active: the c4 knight and the d8 rook, on the open file, are ready to come in, while the white h2 bishop does nothing. Black is better, by more than a pawn.",
   "annotations": [
    [
     "c4",
@@ -2689,8 +2689,8 @@
   ]
  },
  "ba230a7a": {
-  "fr": "Les Noirs ont trois pions de plus, et ce sont trois pions passés (a5, c4 et d4). En plus, le roi blanc est sorti jusqu'en h4, où il est très exposé. L'avance vaut bien plus que 3 points : presque −5.",
-  "en": "Black has three extra pawns, and they're three passed pawns (a5, c4 and d4). On top of that, the white king has wandered out to h4, where it's very exposed. The lead is worth much more than 3 points: almost −5.",
+  "fr": "Les Noirs ont trois pions de plus, et ce sont trois pions passés (a5, c4 et d4). En plus, le roi blanc est sorti jusqu'en h4, où il est très exposé. Gros avantage noir, bien plus que 3 points.",
+  "en": "Black has three extra pawns, and they're three passed pawns (a5, c4 and d4). On top of that, the white king has wandered out to h4, where it's very exposed. Black is winning, by much more than 3 points.",
   "annotations": [
    [
     "a5",
@@ -2725,8 +2725,8 @@
   ]
  },
  "e5fd9294": {
-  "fr": "Les Blancs ont une tour contre un fou, et un pion de plus : 3 points d'avance. Le cavalier va sauter en d5, une case superbe, d'où il menace Ce7+. L'avance vaut même un peu plus que 3 points.",
-  "en": "White has a rook against a bishop, and an extra pawn: 3 points ahead. The knight will jump to d5, a superb square, from where it threatens Ne7+. The lead is worth even a bit more than 3 points.",
+  "fr": "Les Blancs ont une tour contre un fou, et un pion de plus : 3 points d'avance. Le cavalier va sauter en d5, une case superbe, d'où il menace Ce7+. Gros avantage blanc, même un peu plus que 3 points.",
+  "en": "White has a rook against a bishop, and an extra pawn: 3 points ahead. The knight will jump to d5, a superb square, from where it threatens Ne7+. White is winning, by even a bit more than 3 points.",
   "annotations": [
    [
     "c3d5",
@@ -2761,8 +2761,8 @@
   ]
  },
  "d7b6154b": {
-  "fr": "Les Noirs ont un pion de plus : le pion b4, passé et bien soutenu. Leurs cavaliers sont très actifs à l'aile dame : le cavalier a5, attaqué, va s'installer en c4. L'avance vaut plus qu'un pion.",
-  "en": "Black has an extra pawn: the b4 pawn, passed and well supported. Black's knights are very active on the queenside: the a5 knight, which is attacked, will settle on c4. The lead is worth more than a pawn.",
+  "fr": "Les Noirs ont un pion de plus : le pion b4, passé et bien soutenu. Leurs cavaliers sont très actifs à l'aile dame : le cavalier a5, attaqué, va s'installer en c4. Avantage noir, plus qu'un pion.",
+  "en": "Black has an extra pawn: the b4 pawn, passed and well supported. Black's knights are very active on the queenside: the a5 knight, which is attacked, will settle on c4. Black is better, by more than a pawn.",
   "annotations": [
    [
     "b4",
@@ -2789,8 +2789,8 @@
   ]
  },
  "8b607abc": {
-  "fr": "Les Blancs ont une dame contre une tour et un fou (9 contre 8), et deux pions de plus : 3 points d'avance. Le pion e5, passé, va avancer avec échec (e6+), et les trois pions blancs de l'aile roi n'ont personne en face. L'avance vaut plus que 3 points.",
-  "en": "White has a queen against a rook and a bishop (9 against 8), and two extra pawns: 3 points ahead. The passed e5 pawn will advance with check (e6+), and White's three kingside pawns have nobody in front of them. The lead is worth more than 3 points.",
+  "fr": "Les Blancs ont une dame contre une tour et un fou (9 contre 8), et deux pions de plus : 3 points d'avance. Le pion e5, passé, va avancer avec échec (e6+), et les trois pions blancs de l'aile roi n'ont personne en face. Gros avantage blanc, plus que 3 points.",
+  "en": "White has a queen against a rook and a bishop (9 against 8), and two extra pawns: 3 points ahead. The passed e5 pawn will advance with check (e6+), and White's three kingside pawns have nobody in front of them. White is winning, by more than 3 points.",
   "annotations": [
    [
     "e5e6",
@@ -2829,8 +2829,8 @@
   ]
  },
  "fb442ab2": {
-  "fr": "Les Blancs ont un pion de plus, et surtout, le roi noir est en danger : il est resté en f8, sans abri, avec le fou h7 et la tour h5 tout près. Les Noirs peuvent prendre le pion c4, mais l'attaque blanche reste forte. L'avance vaut presque deux pions.",
-  "en": "White has an extra pawn, and above all, the black king is in danger: it's stuck on f8 with no shelter, with the h7 bishop and the h5 rook close by. Black can take the c4 pawn, but White's attack stays strong. The lead is worth almost two pawns.",
+  "fr": "Les Blancs ont un pion de plus, et surtout, le roi noir est en danger : il est resté en f8, sans abri, avec le fou h7 et la tour h5 tout près. Les Noirs peuvent prendre le pion c4, mais l'attaque blanche reste forte. Avantage blanc, presque deux pions.",
+  "en": "White has an extra pawn, and above all, the black king is in danger: it's stuck on f8 with no shelter, with the h7 bishop and the h5 rook close by. Black can take the c4 pawn, but White's attack stays strong. White is better, by almost two pawns.",
   "annotations": [
    [
     "f8",
@@ -2847,8 +2847,8 @@
   ]
  },
  "87d04af8": {
-  "fr": "Les Noirs ont une tour contre un fou, et les Blancs un pion pour compenser : en points, un point d'avance pour les Noirs. Attention, la tour b6 est attaquée par le fou c5 ! Elle va en a6, puis en a1, et avec la dame b2 très active, l'avance noire vaut presque deux points.",
-  "en": "Black has a rook against a bishop, and White a pawn in return: in points, Black is one point ahead. Careful, the b6 rook is attacked by the c5 bishop! It goes to a6, then a1, and with the very active b2 queen, Black's lead is worth almost two points.",
+  "fr": "Les Noirs ont une tour contre un fou, et les Blancs un pion pour compenser : en points, un point d'avance pour les Noirs. Attention, la tour b6 est attaquée par le fou c5 ! Elle va en a6, puis en a1, et avec la dame b2 très active, les Noirs sont mieux : avantage noir, presque deux points.",
+  "en": "Black has a rook against a bishop, and White a pawn in return: in points, Black is one point ahead. Careful, the b6 rook is attacked by the c5 bishop! It goes to a6, then a1, and with the very active b2 queen, Black is better, by almost two points.",
   "annotations": [
    [
     "c5b6",
@@ -2887,8 +2887,8 @@
   ]
  },
  "e2819bd3": {
-  "fr": "Les Blancs ont deux pions de plus. Les Noirs vont reprendre le pion b2, mais il restera aux Blancs la paire de fous et le pion b3, passé et loin du roi noir. Les pions noirs g5 et h6 sont des cibles. L'avance vaut bien plus qu'un pion.",
-  "en": "White has two extra pawns. Black will win back the b2 pawn, but White will keep the bishop pair and the b3 pawn, passed and far from the black king. Black's g5 and h6 pawns are targets. The lead is worth much more than a pawn.",
+  "fr": "Les Blancs ont deux pions de plus. Les Noirs vont reprendre le pion b2, mais il restera aux Blancs la paire de fous et le pion b3, passé et loin du roi noir. Les pions noirs g5 et h6 sont des cibles. Gros avantage blanc, bien plus qu'un pion.",
+  "en": "White has two extra pawns. Black will win back the b2 pawn, but White will keep the bishop pair and the b3 pawn, passed and far from the black king. Black's g5 and h6 pawns are targets. White is winning, by much more than a pawn.",
   "annotations": [
    [
     "c1b2",
@@ -2909,8 +2909,8 @@
   ]
  },
  "d63fa990": {
-  "fr": "Les Noirs ont trois pions de plus, et ce sont trois pions passés, au centre : d5, d4 et e6. Le roi blanc n'a plus de pions pour l'abriter. L'avance vaut même plus que 3 points.",
-  "en": "Black has three extra pawns, and they're three passed pawns in the centre: d5, d4 and e6. The white king has no pawns left to shelter it. The lead is worth even more than 3 points.",
+  "fr": "Les Noirs ont trois pions de plus, et ce sont trois pions passés, au centre : d5, d4 et e6. Le roi blanc n'a plus de pions pour l'abriter. Gros avantage noir, même plus que 3 points.",
+  "en": "Black has three extra pawns, and they're three passed pawns in the centre: d5, d4 and e6. The white king has no pawns left to shelter it. Black is winning, by even more than 3 points.",
   "annotations": [
    [
     "d5",
@@ -2931,8 +2931,8 @@
   ]
  },
  "e1120e39": {
-  "fr": "Les Blancs ont un pion de plus, et leur dame d6 est très forte, au cœur du camp noir : elle attaque le fou d7, que les Noirs doivent défendre. Les pions noirs sont faibles aussi : doublés en f, isolés en a, c et h. L'avance vaut presque deux pions.",
-  "en": "White has an extra pawn, and the d6 queen is very strong, right in Black's camp: it attacks the d7 bishop, which Black has to defend. Black's pawns are weak too: doubled on the f-file, isolated on a, c and h. The lead is worth almost two pawns.",
+  "fr": "Les Blancs ont un pion de plus, et leur dame d6 est très forte, au cœur du camp noir : elle attaque le fou d7, que les Noirs doivent défendre. Les pions noirs sont faibles aussi : doublés en f, isolés en a, c et h. Avantage blanc, presque deux pions.",
+  "en": "White has an extra pawn, and the d6 queen is very strong, right in Black's camp: it attacks the d7 bishop, which Black has to defend. Black's pawns are weak too: doubled on the f-file, isolated on a, c and h. White is better, by almost two pawns.",
   "annotations": [
    [
     "d6d7",
@@ -2971,8 +2971,8 @@
   ]
  },
  "c4f3ab27": {
-  "fr": "Les Noirs ont un pion de plus : le pion a6, passé, loin du roi blanc. Leur tour a2 est active, et les pions g blancs sont doublés. Attention, le fou g3 est attaqué par le roi : il se met à l'abri en h4. L'avance vaut presque deux pions.",
-  "en": "Black has an extra pawn: the passed a6 pawn, far from the white king. Black's a2 rook is active, and White's g-pawns are doubled. Careful, the g3 bishop is attacked by the king: it moves to safety on h4. The lead is worth almost two pawns.",
+  "fr": "Les Noirs ont un pion de plus : le pion a6, passé, loin du roi blanc. Leur tour a2 est active, et les pions g blancs sont doublés. Attention, le fou g3 est attaqué par le roi : il se met à l'abri en h4. Avantage noir, presque deux pions.",
+  "en": "Black has an extra pawn: the passed a6 pawn, far from the white king. Black's a2 rook is active, and White's g-pawns are doubled. Careful, the g3 bishop is attacked by the king: it moves to safety on h4. Black is better, by almost two pawns.",
   "annotations": [
    [
     "a6",
@@ -3003,8 +3003,8 @@
   ]
  },
  "3bf4fd28": {
-  "fr": "Les Blancs ont un fou de plus (3 points). Les Noirs ont un dangereux pion passé en d3, et ils peuvent prendre le pion b5, mais la pièce de plus finira par l'emporter. L'avance vaut même un peu plus que 3 points.",
-  "en": "White is up a bishop (3 points). Black has a dangerous passed pawn on d3 and can take the b5 pawn, but the extra piece will win in the end. The lead is worth even a bit more than 3 points.",
+  "fr": "Les Blancs ont un fou de plus (3 points). Les Noirs ont un dangereux pion passé en d3, et ils peuvent prendre le pion b5, mais la pièce de plus finira par l'emporter. Gros avantage blanc, même un peu plus que 3 points.",
+  "en": "White is up a bishop (3 points). Black has a dangerous passed pawn on d3 and can take the b5 pawn, but the extra piece will win in the end. White is winning, by even a bit more than 3 points.",
   "annotations": [
    [
     "d3",
@@ -3039,8 +3039,8 @@
   ]
  },
  "a29ba173": {
-  "fr": "Les Noirs ont une tour contre un fou, et un pion de plus : 3 points d'avance. Leurs pions b4 et d4 sont passés, et le roi blanc, resté au centre sans pions devant lui, est exposé à la dame et au fou noirs. L'avance vaut plus que 3 points.",
-  "en": "Black has a rook against a bishop, and an extra pawn: 3 points ahead. Black's b4 and d4 pawns are passed, and the white king, stuck in the centre with no pawns in front of it, is exposed to the black queen and bishop. The lead is worth more than 3 points.",
+  "fr": "Les Noirs ont une tour contre un fou, et un pion de plus : 3 points d'avance. Leurs pions b4 et d4 sont passés, et le roi blanc, resté au centre sans pions devant lui, est exposé à la dame et au fou noirs. Gros avantage noir, plus que 3 points.",
+  "en": "Black has a rook against a bishop, and an extra pawn: 3 points ahead. Black's b4 and d4 pawns are passed, and the white king, stuck in the centre with no pawns in front of it, is exposed to the black queen and bishop. Black is winning, by more than 3 points.",
   "annotations": [
    [
     "b4",
@@ -3071,8 +3071,8 @@
   ]
  },
  "4beb86a6": {
-  "fr": "Les Noirs ont un cavalier contre deux pions : un point d'avance. Et attention, la dame blanche a8 est attaquée par la tour e8 ! Après sa retraite, les pions g3 et h5 restent fragiles, et le roi blanc est moins bien abrité. L'avance noire vaut presque deux points.",
-  "en": "Black has a knight against two pawns: one point ahead. And careful, the white queen on a8 is attacked by the e8 rook! After it retreats, the g3 and h5 pawns stay fragile, and the white king is less well sheltered. Black's lead is worth almost two points.",
+  "fr": "Les Noirs ont un cavalier contre deux pions : un point d'avance. Et attention, la dame blanche a8 est attaquée par la tour e8 ! Après sa retraite, les pions g3 et h5 restent fragiles, et le roi blanc est moins bien abrité. Avantage noir, presque deux points.",
+  "en": "Black has a knight against two pawns: one point ahead. And careful, the white queen on a8 is attacked by the e8 rook! After it retreats, the g3 and h5 pawns stay fragile, and the white king is less well sheltered. Black is better, by almost two points.",
   "annotations": [
    [
     "e8a8",
@@ -3111,8 +3111,8 @@
   ]
  },
  "92e2adab": {
-  "fr": "Les Blancs ont une tour contre un fou : 2 points. Dans une finale avec des pions des deux côtés, la tour est bien plus forte que le fou : elle va attaquer les pions noirs un par un. L'avance vaut presque 4 points.",
-  "en": "White has a rook against a bishop: 2 points. In an endgame with pawns on both sides, the rook is much stronger than the bishop: it will attack the black pawns one by one. The lead is worth almost 4 points.",
+  "fr": "Les Blancs ont une tour contre un fou : 2 points. Dans une finale avec des pions des deux côtés, la tour est bien plus forte que le fou : elle va attaquer les pions noirs un par un. Gros avantage blanc, presque 4 points.",
+  "en": "White has a rook against a bishop: 2 points. In an endgame with pawns on both sides, the rook is much stronger than the bishop: it will attack the black pawns one by one. White is winning, by almost 4 points.",
   "annotations": [
    [
     "d4",
@@ -3129,8 +3129,8 @@
   ]
  },
  "02ce5302": {
-  "fr": "Les Noirs ont trois pions de plus, dont le pion a5, passé. Les Blancs ont un peu de jeu avec la tour d7 et le cavalier, qui peut sauter en f6, mais cela ne suffit pas. L'avance vaut plus que 3 points.",
-  "en": "Black has three extra pawns, including the passed a5 pawn. White has a bit of play with the d7 rook and the knight, which can jump to f6, but it's not enough. The lead is worth more than 3 points.",
+  "fr": "Les Noirs ont trois pions de plus, dont le pion a5, passé. Les Blancs ont un peu de jeu avec la tour d7 et le cavalier, qui peut sauter en f6, mais cela ne suffit pas. Gros avantage noir, plus que 3 points.",
+  "en": "Black has three extra pawns, including the passed a5 pawn. White has a bit of play with the d7 rook and the knight, which can jump to f6, but it's not enough. Black is winning, by more than 3 points.",
   "annotations": [
    [
     "a5",
@@ -3147,8 +3147,8 @@
   ]
  },
  "f5444cee": {
-  "fr": "Les Noirs ont un pion de plus. Mais dans cette finale de tours, avec tous les pions du même côté, les Blancs peuvent tenir : leur roi reste devant les pions noirs, et leur tour est active. L'ordinateur dit 0 : c'est nul.",
-  "en": "Black has an extra pawn. But in this rook endgame, with all the pawns on the same side, White can hold: the king stays in front of the black pawns, and the rook is active. The computer says 0: it's a draw.",
+  "fr": "Les Noirs ont un pion de plus. Mais dans cette finale de tours, avec tous les pions du même côté, les Blancs peuvent tenir : leur roi reste devant les pions noirs, et leur tour est active. C'est nul : égalité.",
+  "en": "Black has an extra pawn. But in this rook endgame, with all the pawns on the same side, White can hold: the king stays in front of the black pawns, and the rook is active. It's a draw: the game is equal.",
   "annotations": [
    [
     "e3",
@@ -3161,8 +3161,8 @@
   ]
  },
  "79c4195a": {
-  "fr": "Les Blancs ont un pion de plus. Leurs pions h sont doublés, mais le pion h5 est passé, et les cavaliers ont du mal à arrêter un pion sur le bord de l'échiquier. Avec Ff4+, le roi noir est repoussé, et le pion h avance. L'avance vaut presque deux pions.",
-  "en": "White has an extra pawn. The h-pawns are doubled, but the h5 pawn is passed, and knights struggle to stop a pawn on the edge of the board. With Bf4+, the black king is pushed back, and the h-pawn advances. The lead is worth almost two pawns.",
+  "fr": "Les Blancs ont un pion de plus. Leurs pions h sont doublés, mais le pion h5 est passé, et les cavaliers ont du mal à arrêter un pion sur le bord de l'échiquier. Avec Ff4+, le roi noir est repoussé, et le pion h avance. Avantage blanc, presque deux pions.",
+  "en": "White has an extra pawn. The h-pawns are doubled, but the h5 pawn is passed, and knights struggle to stop a pawn on the edge of the board. With Bf4+, the black king is pushed back, and the h-pawn advances. White is better, by almost two pawns.",
   "annotations": [
    [
     "e3f4",
@@ -3175,8 +3175,8 @@
   ]
  },
  "b3e747fd": {
-  "fr": "Les Blancs ont une tour contre un fou, mais les Noirs ont trois pions de plus : en points, un point d'avance pour les Noirs. Et ces pions sont dangereux : c4, d6 et g6 sont passés, alors que les Blancs n'ont plus qu'un pion. L'avance vaut presque deux points.",
-  "en": "White has a rook against a bishop, but Black has three extra pawns: in points, Black is one point ahead. And those pawns are dangerous: c4, d6 and g6 are passed, while White has only one pawn left. The lead is worth almost two points.",
+  "fr": "Les Blancs ont une tour contre un fou, mais les Noirs ont trois pions de plus : en points, un point d'avance pour les Noirs. Et ces pions sont dangereux : c4, d6 et g6 sont passés, alors que les Blancs n'ont plus qu'un pion. Avantage noir, presque deux points.",
+  "en": "White has a rook against a bishop, but Black has three extra pawns: in points, Black is one point ahead. And those pawns are dangerous: c4, d6 and g6 are passed, while White has only one pawn left. Black is better, by almost two points.",
   "annotations": [
    [
     "c4",
@@ -3193,8 +3193,8 @@
   ]
  },
  "65072c66": {
-  "fr": "Les Blancs ont un fou de plus (3 points). Et la dame noire e6 est attaquée par le fou d5 : elle doit se sauver, en choisissant bien sa case. L'avance vaut plus que 3 points.",
-  "en": "White is up a bishop (3 points). And the black queen on e6 is attacked by the d5 bishop: it must escape, choosing its square carefully. The lead is worth more than 3 points.",
+  "fr": "Les Blancs ont un fou de plus (3 points). Et la dame noire e6 est attaquée par le fou d5 : elle doit se sauver, en choisissant bien sa case. Gros avantage blanc, plus que 3 points.",
+  "en": "White is up a bishop (3 points). And the black queen on e6 is attacked by the d5 bishop: it must escape, choosing its square carefully. White is winning, by more than 3 points.",
   "annotations": [
    [
     "d5e6",
@@ -3207,8 +3207,8 @@
   ]
  },
  "3dd9fdc1": {
-  "fr": "Les Blancs ont un cavalier contre deux pions : un point d'avance. Leur pion a5 est passé, et la tour a7 attaque déjà le pion e7. Les Noirs ont quatre pions à l'aile roi contre un seul, mais l'avance blanche vaut presque deux points.",
-  "en": "White has a knight against two pawns: one point ahead. The a5 pawn is passed, and the a7 rook is already attacking the e7 pawn. Black has four kingside pawns against one, but White's lead is worth almost two points.",
+  "fr": "Les Blancs ont un cavalier contre deux pions : un point d'avance. Leur pion a5 est passé, et la tour a7 attaque déjà le pion e7. Les Noirs ont quatre pions à l'aile roi contre un seul. Avantage blanc quand même, presque deux points.",
+  "en": "White has a knight against two pawns: one point ahead. The a5 pawn is passed, and the a7 rook is already attacking the e7 pawn. Black has four kingside pawns against one. White is better all the same, by almost two points.",
   "annotations": [
    [
     "a5",
@@ -3239,8 +3239,8 @@
   ]
  },
  "29a1a179": {
-  "fr": "Les Blancs ont trois pions de plus. Le cavalier noir g7 est attaqué par la dame, et le roi noir g5 est très exposé, avec le fou g4 tout près. L'avance vaut plus que 3 points.",
-  "en": "White has three extra pawns. The black knight on g7 is attacked by the queen, and the black king on g5 is very exposed, with the g4 bishop right next to it. The lead is worth more than 3 points.",
+  "fr": "Les Blancs ont trois pions de plus. Le cavalier noir g7 est attaqué par la dame, et le roi noir g5 est très exposé, avec le fou g4 tout près. Gros avantage blanc, plus que 3 points.",
+  "en": "White has three extra pawns. The black knight on g7 is attacked by the queen, and the black king on g5 is very exposed, with the g4 bishop right next to it. White is winning, by more than 3 points.",
   "annotations": [
    [
     "b7g7",
@@ -3257,8 +3257,8 @@
   ]
  },
  "fed12409": {
-  "fr": "Les Noirs ont deux pions de plus, dont le pion a5, passé. Leur cavalier e4 est superbe, et les Blancs ont des pions faibles en c3 et d4. L'avance vaut plus que deux pions.",
-  "en": "Black has two extra pawns, including the passed a5 pawn. The black e4 knight is superb, and White has weak pawns on c3 and d4. The lead is worth more than two pawns.",
+  "fr": "Les Noirs ont deux pions de plus, dont le pion a5, passé. Leur cavalier e4 est superbe, et les Blancs ont des pions faibles en c3 et d4. Gros avantage noir, plus que deux pions.",
+  "en": "Black has two extra pawns, including the passed a5 pawn. The black e4 knight is superb, and White has weak pawns on c3 and d4. Black is winning, by more than two pawns.",
   "annotations": [
    [
     "a5",
@@ -3307,8 +3307,8 @@
   ]
  },
  "246ef62f": {
-  "fr": "Les Blancs ont une tour contre un cavalier : 2 points. Ils ont aussi un pion passé en a4, et le pion noir c5 est faible. Le cavalier noir f3 gêne le roi blanc, mais l'avance vaut plus de 3 points.",
-  "en": "White has a rook against a knight: 2 points. White also has a passed pawn on a4, and the black c5 pawn is weak. The black f3 knight bothers the white king, but the lead is worth more than 3 points.",
+  "fr": "Les Blancs ont une tour contre un cavalier : 2 points. Ils ont aussi un pion passé en a4, et le pion noir c5 est faible. Le cavalier noir f3 gêne le roi blanc. Gros avantage blanc quand même, plus de 3 points.",
+  "en": "White has a rook against a knight: 2 points. White also has a passed pawn on a4, and the black c5 pawn is weak. The black f3 knight bothers the white king. White is winning all the same, by more than 3 points.",
   "annotations": [
    [
     "a4",
@@ -3325,8 +3325,8 @@
   ]
  },
  "85d387a5": {
-  "fr": "Les Noirs ont quatre pions pour une pièce : en points, un point d'avance. Et deux de ces pions, b3 et b2, sont tout près de la promotion. Le fou blanc g5, attaqué par le pion f6, doit d'abord reculer. L'avance noire vaut deux points.",
-  "en": "Black has four pawns for a piece: in points, one point ahead. And two of those pawns, b3 and b2, are very close to promotion. The white g5 bishop, attacked by the f6 pawn, must retreat first. Black's lead is worth two points.",
+  "fr": "Les Noirs ont quatre pions pour une pièce : en points, un point d'avance. Et deux de ces pions, b3 et b2, sont tout près de la promotion. Le fou blanc g5, attaqué par le pion f6, doit d'abord reculer. Gros avantage noir, deux points.",
+  "en": "Black has four pawns for a piece: in points, one point ahead. And two of those pawns, b3 and b2, are very close to promotion. The white g5 bishop, attacked by the f6 pawn, must retreat first. Black is winning, by two points.",
   "annotations": [
    [
     "b2",
@@ -3343,8 +3343,8 @@
   ]
  },
  "4785354e": {
-  "fr": "Les Blancs ont une tour contre un fou, et les Noirs un pion de plus : en points, un point d'avance pour les Blancs. Le cavalier blanc d5 est superbe, alors que le cavalier noir a5 est perdu sur le bord. Les Blancs attaquent les pions c4 et c7 : l'avance vaut presque deux points.",
-  "en": "White has a rook against a bishop, and Black an extra pawn: in points, White is one point ahead. The white d5 knight is superb, while the black a5 knight is lost on the edge. White is attacking the c4 and c7 pawns: the lead is worth almost two points.",
+  "fr": "Les Blancs ont une tour contre un fou, et les Noirs un pion de plus : en points, un point d'avance pour les Blancs. Le cavalier blanc d5 est superbe, alors que le cavalier noir a5 est perdu sur le bord. Les Blancs attaquent les pions c4 et c7 : avantage blanc, presque deux points.",
+  "en": "White has a rook against a bishop, and Black an extra pawn: in points, White is one point ahead. The white d5 knight is superb, while the black a5 knight is lost on the edge. White is attacking the c4 and c7 pawns: White is better, by almost two points.",
   "annotations": [
    [
     "d5",
@@ -3383,8 +3383,8 @@
   ]
  },
  "ff0844c8": {
-  "fr": "Les Blancs ont un fou contre un pion : 2 points d'avance. Le pion noir d3 est très avancé, mais il est bloqué, et la dame blanche va en d2 pour proposer l'échange des dames. Sans les dames, la pièce de plus pèsera encore plus. L'avance vaut plus que 3 points.",
-  "en": "White has a bishop against a pawn: 2 points ahead. The black d3 pawn is far advanced, but it's blocked, and the white queen goes to d2 to offer a queen trade. Without queens, the extra piece will count even more. The lead is worth more than 3 points.",
+  "fr": "Les Blancs ont un fou contre un pion : 2 points d'avance. Le pion noir d3 est très avancé, mais il est bloqué, et la dame blanche va en d2 pour proposer l'échange des dames. Sans les dames, la pièce de plus pèsera encore plus. Gros avantage blanc, plus que 3 points.",
+  "en": "White has a bishop against a pawn: 2 points ahead. The black d3 pawn is far advanced, but it's blocked, and the white queen goes to d2 to offer a queen trade. Without queens, the extra piece will count even more. White is winning, by more than 3 points.",
   "annotations": [
    [
     "d1d2",
@@ -3397,8 +3397,8 @@
   ]
  },
  "fea98ca0": {
-  "fr": "Les Blancs ont un fou de plus (3 points). Mais le pion noir e3 est tout près de la promotion, et le pion blanc d4 va tomber. Or un fou et un cavalier contre un cavalier, sans pions, c'est nul : l'avance vaut moins de 2 points.",
-  "en": "White is up a bishop (3 points). But the black e3 pawn is very close to promotion, and the white d4 pawn is going to fall. And a bishop and a knight against a knight, with no pawns, is a draw: the lead is worth less than 2 points.",
+  "fr": "Les Blancs ont un fou de plus (3 points). Mais le pion noir e3 est tout près de la promotion, et le pion blanc d4 va tomber. Or un fou et un cavalier contre un cavalier, sans pions, c'est nul : avantage blanc, moins de 2 points.",
+  "en": "White is up a bishop (3 points). But the black e3 pawn is very close to promotion, and the white d4 pawn is going to fall. And a bishop and a knight against a knight, with no pawns, is a draw: White is better, by less than 2 points.",
   "annotations": [
    [
     "e3",
@@ -3429,8 +3429,8 @@
   ]
  },
  "1a5c9768": {
-  "fr": "Les Noirs ont un fou de plus (3 points). Leur roi est resté au centre, et la tour blanche d6 est active, mais cela ne compense pas la pièce. La dame noire menace aussi le pion a2. L'avance vaut plus que 3 points.",
-  "en": "Black is up a bishop (3 points). The black king is still in the centre, and the white d6 rook is active, but that doesn't make up for the piece. The black queen also threatens the a2 pawn. The lead is worth more than 3 points.",
+  "fr": "Les Noirs ont un fou de plus (3 points). Leur roi est resté au centre, et la tour blanche d6 est active, mais cela ne compense pas la pièce. La dame noire menace aussi le pion a2. Gros avantage noir, plus que 3 points.",
+  "en": "Black is up a bishop (3 points). The black king is still in the centre, and the white d6 rook is active, but that doesn't make up for the piece. The black queen also threatens the a2 pawn. Black is winning, by more than 3 points.",
   "annotations": [
    [
     "e6",
@@ -3465,8 +3465,8 @@
   ]
  },
  "bae32f30": {
-  "fr": "Les Blancs ont un cavalier contre un pion : 2 points d'avance. Les Noirs vont essayer d'échanger les derniers pions (h4), car sans pions, gagner devient bien plus difficile. Mais les pièces blanches sont très actives : l'avance vaut plus de 3 points.",
-  "en": "White has a knight against a pawn: 2 points ahead. Black will try to trade off the last pawns (h4), because with no pawns, winning gets much harder. But White's pieces are very active: the lead is worth more than 3 points.",
+  "fr": "Les Blancs ont un cavalier contre un pion : 2 points d'avance. Les Noirs vont essayer d'échanger les derniers pions (h4), car sans pions, gagner devient bien plus difficile. Mais les pièces blanches sont très actives : gros avantage blanc, plus de 3 points.",
+  "en": "White has a knight against a pawn: 2 points ahead. Black will try to trade off the last pawns (h4), because with no pawns, winning gets much harder. But White's pieces are very active: White is winning, by more than 3 points.",
   "annotations": [
    [
     "h5h4",
@@ -3519,8 +3519,8 @@
   ]
  },
  "23ba9e1d": {
-  "fr": "Les Blancs ont une tour contre un cavalier, et un pion de plus : 3 points d'avance. Leur tour a7 attaque déjà le pion c7, et le roi noir est resté au centre. L'avance vaut plus que 3 points.",
-  "en": "White has a rook against a knight, and an extra pawn: 3 points ahead. The a7 rook is already attacking the c7 pawn, and the black king is still in the centre. The lead is worth more than 3 points.",
+  "fr": "Les Blancs ont une tour contre un cavalier, et un pion de plus : 3 points d'avance. Leur tour a7 attaque déjà le pion c7, et le roi noir est resté au centre. Gros avantage blanc, plus que 3 points.",
+  "en": "White has a rook against a knight, and an extra pawn: 3 points ahead. The a7 rook is already attacking the c7 pawn, and the black king is still in the centre. White is winning, by more than 3 points.",
   "annotations": [
    [
     "a7c7",
@@ -3569,8 +3569,8 @@
   ]
  },
  "3338fc20": {
-  "fr": "Les Blancs ont un fou contre deux pions : un point d'avance. Les pions noirs de l'aile dame sont bloqués et ne peuvent pas avancer, alors que le fou blanc peut aller où il veut. L'avance vaut presque deux points.",
-  "en": "White has a bishop against two pawns: one point ahead. Black's queenside pawns are blocked and can't advance, while the white bishop can go wherever it likes. The lead is worth almost two points.",
+  "fr": "Les Blancs ont un fou contre deux pions : un point d'avance. Les pions noirs de l'aile dame sont bloqués et ne peuvent pas avancer, alors que le fou blanc peut aller où il veut. Avantage blanc, presque deux points.",
+  "en": "White has a bishop against two pawns: one point ahead. Black's queenside pawns are blocked and can't advance, while the white bishop can go wherever it likes. White is better, by almost two points.",
   "annotations": [
    [
     "d2",
@@ -3587,8 +3587,8 @@
   ]
  },
  "d3cf4a34": {
-  "fr": "Les Noirs ont une tour contre un fou : 2 points. Les Blancs ont la paire de fous et un pion passé en d5, mais la tour noire va entrer par la colonne e. L'avance vaut plus que l'échange.",
-  "en": "Black has a rook against a bishop: 2 points. White has the bishop pair and a passed pawn on d5, but the black rook will come in along the e-file. The lead is worth more than the exchange.",
+  "fr": "Les Noirs ont une tour contre un fou : 2 points. Les Blancs ont la paire de fous et un pion passé en d5, mais la tour noire va entrer par la colonne e. Gros avantage noir, plus que l'échange.",
+  "en": "Black has a rook against a bishop: 2 points. White has the bishop pair and a passed pawn on d5, but the black rook will come in along the e-file. Black is winning, by more than the exchange.",
   "annotations": [
    [
     "d5",
@@ -3601,8 +3601,8 @@
   ]
  },
  "dd48ff29": {
-  "fr": "Les Blancs ont un pion de plus, et le pion noir d4 est attaqué par la dame. Les Noirs vont chercher du contre-jeu avec leur cavalier (Cc3), qui vise a2 et e2, mais l'avance blanche vaut presque deux pions.",
-  "en": "White has an extra pawn, and the black d4 pawn is attacked by the queen. Black will look for counterplay with the knight (Nc3), which eyes a2 and e2, but White's lead is worth almost two pawns.",
+  "fr": "Les Blancs ont un pion de plus, et le pion noir d4 est attaqué par la dame. Les Noirs vont chercher du contre-jeu avec leur cavalier (Cc3), qui vise a2 et e2. Avantage blanc quand même, presque deux pions.",
+  "en": "White has an extra pawn, and the black d4 pawn is attacked by the queen. Black will look for counterplay with the knight (Nc3), which eyes a2 and e2. White is better all the same, by almost two pawns.",
   "annotations": [
    [
     "d3d4",
@@ -3615,8 +3615,8 @@
   ]
  },
  "0e762ac4": {
-  "fr": "Les Blancs ont une tour contre un cavalier : 2 points. Les Noirs attaquent, avec le cavalier f4 et la dame g5 qui visent g2, mais le roi blanc se défend bien. L'avance vaut presque 3 points.",
-  "en": "White has a rook against a knight: 2 points. Black is attacking, with the f4 knight and the g5 queen aiming at g2, but the white king defends well. The lead is worth almost 3 points.",
+  "fr": "Les Blancs ont une tour contre un cavalier : 2 points. Les Noirs attaquent, avec le cavalier f4 et la dame g5 qui visent g2, mais le roi blanc se défend bien. Gros avantage blanc, presque 3 points.",
+  "en": "White has a rook against a knight: 2 points. Black is attacking, with the f4 knight and the g5 queen aiming at g2, but the white king defends well. White is winning, by almost 3 points.",
   "annotations": [
    [
     "f4g2",
@@ -3647,8 +3647,8 @@
   ]
  },
  "62bb1ba6": {
-  "fr": "Les Blancs ont un pion de plus, et leur dame h5 attaque les pions f7 et h7. Avec le pion f5, ils mettent aussi la pression sur e6. Les pions f blancs sont doublés, mais l'avance vaut presque deux pions.",
-  "en": "White has an extra pawn, and the h5 queen is attacking the f7 and h7 pawns. With the f5 pawn, White is also putting pressure on e6. White's f-pawns are doubled, but the lead is worth almost two pawns.",
+  "fr": "Les Blancs ont un pion de plus, et leur dame h5 attaque les pions f7 et h7. Avec le pion f5, ils mettent aussi la pression sur e6. Les pions f blancs sont doublés. Avantage blanc quand même, presque deux pions.",
+  "en": "White has an extra pawn, and the h5 queen is attacking the f7 and h7 pawns. With the f5 pawn, White is also putting pressure on e6. White's f-pawns are doubled. White is better all the same, by almost two pawns.",
   "annotations": [
    [
     "h5f7",
@@ -3665,8 +3665,8 @@
   ]
  },
  "283d38e1": {
-  "fr": "Les Noirs ont trois pions de plus, dont deux pions passés (a6 et d6). Les Blancs peuvent échanger des tours sur la colonne a, mais la finale reste très difficile pour eux. L'avance vaut plus que 3 points.",
-  "en": "Black has three extra pawns, including two passed pawns (a6 and d6). White can trade rooks on the a-file, but the endgame stays very hard for White. The lead is worth more than 3 points.",
+  "fr": "Les Noirs ont trois pions de plus, dont deux pions passés (a6 et d6). Les Blancs peuvent échanger des tours sur la colonne a, mais la finale reste très difficile pour eux. Gros avantage noir, plus que 3 points.",
+  "en": "Black has three extra pawns, including two passed pawns (a6 and d6). White can trade rooks on the a-file, but the endgame stays very hard for White. Black is winning, by more than 3 points.",
   "annotations": [
    [
     "a6",
@@ -4347,8 +4347,8 @@
   ]
  },
  "fd197a30": {
-  "fr": "Les Blancs ont une tour contre un fou, et les Noirs un pion de plus : en points, un point d'avance pour les Blancs. Mais dans une finale, une tour contre un fou, c'est énorme : la tour va attaquer les pions noirs, isolés, et le roi blanc est tout près. L'ordinateur voit plus de 4 points.",
-  "en": "White has a rook against a bishop, and Black an extra pawn: in points, White is one point ahead. But in an endgame, a rook against a bishop is huge: the rook will attack Black's isolated pawns, and the white king is close by. The computer sees more than 4 points.",
+  "fr": "Les Blancs ont une tour contre un fou, et les Noirs un pion de plus : en points, un point d'avance pour les Blancs. Mais dans une finale, une tour contre un fou, c'est énorme : la tour va attaquer les pions noirs, isolés, et le roi blanc est tout près. Gros avantage blanc, plus de 4 points.",
+  "en": "White has a rook against a bishop, and Black an extra pawn: in points, White is one point ahead. But in an endgame, a rook against a bishop is huge: the rook will attack Black's isolated pawns, and the white king is close by. White is winning, by more than 4 points.",
   "annotations": [
    [
     "e6",
@@ -4465,8 +4465,8 @@
   ]
  },
  "8d016506": {
-  "fr": "Les Noirs ont deux pions de plus. Leur dame a2 attaque le pion b2, et leur tour c5 va entrer sur la colonne c. Les pièces blanches, la dame b8 et le fou b7, sont loin de leur roi. L'avance vaut le double : environ 4 points.",
-  "en": "Black has two extra pawns. The a2 queen is attacking the b2 pawn, and the c5 rook is going to come in on the c-file. White's pieces, the b8 queen and the b7 bishop, are far from their king. The lead is worth double: about 4 points.",
+  "fr": "Les Noirs ont deux pions de plus. Leur dame a2 attaque le pion b2, et leur tour c5 va entrer sur la colonne c. Les pièces blanches, la dame b8 et le fou b7, sont loin de leur roi. Gros avantage noir, environ 4 points.",
+  "en": "Black has two extra pawns. The a2 queen is attacking the b2 pawn, and the c5 rook is going to come in on the c-file. White's pieces, the b8 queen and the b7 bishop, are far from their king. Black is winning, by about 4 points.",
   "annotations": [
    [
     "a2b2",
@@ -4583,8 +4583,8 @@
   ]
  },
  "ee35b2a4": {
-  "fr": "Les Noirs ont un cavalier contre deux pions : un point d'avance. Mais leur tour a4 attaque déjà le pion e4, et les pions blancs vont tomber un par un. Dans cette finale, la pièce de plus pèse beaucoup : l'ordinateur voit plus de 4 points.",
-  "en": "Black has a knight against two pawns: one point ahead. But the a4 rook is already attacking the e4 pawn, and White's pawns will fall one by one. In this endgame, the extra piece counts for a lot: the computer sees more than 4 points.",
+  "fr": "Les Noirs ont un cavalier contre deux pions : un point d'avance. Mais leur tour a4 attaque déjà le pion e4, et les pions blancs vont tomber un par un. Dans cette finale, la pièce de plus pèse beaucoup : gros avantage noir, plus de 4 points.",
+  "en": "Black has a knight against two pawns: one point ahead. But the a4 rook is already attacking the e4 pawn, and White's pawns will fall one by one. In this endgame, the extra piece counts for a lot: Black is winning, by more than 4 points.",
   "annotations": [
    [
     "a4e4",
@@ -4683,8 +4683,8 @@
   ]
  },
  "32c66cc2": {
-  "fr": "Les Blancs ont deux pions de plus, et ce sont trois pions passés (c2, c4 et e5), contre un seul pion noir. Le meilleur plan est d'échanger les tours (Tg6) : sans tours, le fou noir ne pourra pas arrêter tous ces pions. L'ordinateur voit 5 points.",
-  "en": "White has two extra pawns, and there are three passed pawns (c2, c4 and e5) against a single black pawn. The best plan is to trade rooks (Rg6): without rooks, the black bishop won't be able to stop all those pawns. The computer sees 5 points.",
+  "fr": "Les Blancs ont deux pions de plus, et ce sont trois pions passés (c2, c4 et e5), contre un seul pion noir. Le meilleur plan est d'échanger les tours (Tg6) : sans tours, le fou noir ne pourra pas arrêter tous ces pions. Gros avantage blanc, 5 points.",
+  "en": "White has two extra pawns, and there are three passed pawns (c2, c4 and e5) against a single black pawn. The best plan is to trade rooks (Rg6): without rooks, the black bishop won't be able to stop all those pawns. White is winning, by 5 points.",
   "annotations": [
    [
     "g5g6",
@@ -4791,8 +4791,8 @@
   ]
  },
  "05c049d7": {
-  "fr": "Les Noirs ont un pion de plus. Mais surtout, leurs pions a et c sont passés, loin l'un de l'autre, et le roi blanc ne pourra pas les arrêter tous les deux. Dans une finale de tours, cela vaut beaucoup : l'ordinateur voit −3,5.",
-  "en": "Black has an extra pawn. But above all, Black's a- and c-pawns are passed, far apart from each other, and the white king won't be able to stop both. In a rook endgame, that's worth a lot: the computer sees −3.5.",
+  "fr": "Les Noirs ont un pion de plus. Mais surtout, leurs pions a et c sont passés, loin l'un de l'autre, et le roi blanc ne pourra pas les arrêter tous les deux. Dans une finale de tours, cela vaut beaucoup : gros avantage noir, environ 3,5 points.",
+  "en": "Black has an extra pawn. But above all, Black's a- and c-pawns are passed, far apart from each other, and the white king won't be able to stop both. In a rook endgame, that's worth a lot: Black is winning, by about 3.5 points.",
   "annotations": [
    [
     "a6",
@@ -4899,8 +4899,8 @@
   ]
  },
  "b494a636": {
-  "fr": "Les Noirs ont un cavalier de plus (3 points). Les Blancs ont la paire de fous et une tour active sur la colonne g, mais cela ne compense pas la pièce, et le pion h3 est faible. L'avance vaut plus que 3 points.",
-  "en": "Black is up a knight (3 points). White has the bishop pair and an active rook on the g-file, but that doesn't make up for the piece, and the h3 pawn is weak. The lead is worth more than 3 points.",
+  "fr": "Les Noirs ont un cavalier de plus (3 points). Les Blancs ont la paire de fous et une tour active sur la colonne g, mais cela ne compense pas la pièce, et le pion h3 est faible. Gros avantage noir, plus que 3 points.",
+  "en": "Black is up a knight (3 points). White has the bishop pair and an active rook on the g-file, but that doesn't make up for the piece, and the h3 pawn is weak. Black is winning, by more than 3 points.",
   "annotations": [
    [
     "f7",
@@ -4977,8 +4977,8 @@
   ]
  },
  "2695597d": {
-  "fr": "Les Noirs ont un pion de plus : le pion b4, passé, qui va filer vers la promotion avec l'aide du fou c4. L'attaque blanche sur g7 est bien défendue par la tour f7. L'avance vaut bien plus qu'un pion : plus de 3 points.",
-  "en": "Black has an extra pawn: the passed b4 pawn, which will race towards promotion with the help of the c4 bishop. White's attack on g7 is well covered by the f7 rook. The lead is worth much more than a pawn: more than 3 points.",
+  "fr": "Les Noirs ont un pion de plus : le pion b4, passé, qui va filer vers la promotion avec l'aide du fou c4. L'attaque blanche sur g7 est bien défendue par la tour f7. Gros avantage noir, plus de 3 points.",
+  "en": "Black has an extra pawn: the passed b4 pawn, which will race towards promotion with the help of the c4 bishop. White's attack on g7 is well covered by the f7 rook. Black is winning, by more than 3 points.",
   "annotations": [
    [
     "b4b1",
@@ -5045,8 +5045,8 @@
   ]
  },
  "c7ecf9ec": {
-  "fr": "Les Noirs ont une tour contre un cavalier, et les Blancs un pion de plus : en points, un point d'avance pour les Noirs. Mais la dame noire e3 et les tours sur la colonne f menacent le roi blanc, et le fou f1 n'est pas encore sorti. L'avance noire vaut plus de 3 points.",
-  "en": "Black has a rook against a knight, and White an extra pawn: in points, Black is one point ahead. But the black e3 queen and the rooks on the f-file are threatening the white king, and the f1 bishop hasn't come out yet. Black's lead is worth more than 3 points.",
+  "fr": "Les Noirs ont une tour contre un cavalier, et les Blancs un pion de plus : en points, un point d'avance pour les Noirs. Mais la dame noire e3 et les tours sur la colonne f menacent le roi blanc, et le fou f1 n'est pas encore sorti. Gros avantage noir, plus de 3 points.",
+  "en": "Black has a rook against a knight, and White an extra pawn: in points, Black is one point ahead. But the black e3 queen and the rooks on the f-file are threatening the white king, and the f1 bishop hasn't come out yet. Black is winning, by more than 3 points.",
   "annotations": [
    [
     "e3",
@@ -5063,8 +5063,8 @@
   ]
  },
  "298996f5": {
-  "fr": "Les Blancs ont un pion de plus. Et leur position est plus agréable : le pion e5 gêne les Noirs, et le cavalier b8 n'a pas encore de bonne case. L'avance vaut un peu plus qu'un pion.",
-  "en": "White has an extra pawn. And White's position is more pleasant: the e5 pawn cramps Black, and the b8 knight still has no good square. The lead is worth a bit more than a pawn.",
+  "fr": "Les Blancs ont un pion de plus. Et leur position est plus agréable : le pion e5 gêne les Noirs, et le cavalier b8 n'a pas encore de bonne case. Avantage blanc, un peu plus qu'un pion.",
+  "en": "White has an extra pawn. And White's position is more pleasant: the e5 pawn cramps Black, and the b8 knight still has no good square. White is better, by a bit more than a pawn.",
   "annotations": [
    [
     "e5",
@@ -5077,8 +5077,8 @@
   ]
  },
  "672b6d62": {
-  "fr": "Les Noirs ont un pion de plus. Et le roi blanc, resté en f1, est exposé à la tour g4 et à la dame g5. L'avance vaut un peu plus qu'un pion.",
-  "en": "Black has an extra pawn. And the white king, still on f1, is exposed to the g4 rook and the g5 queen. The lead is worth a bit more than a pawn.",
+  "fr": "Les Noirs ont un pion de plus. Et le roi blanc, resté en f1, est exposé à la tour g4 et à la dame g5. Avantage noir, un peu plus qu'un pion.",
+  "en": "Black has an extra pawn. And the white king, still on f1, is exposed to the g4 rook and the g5 queen. Black is better, by a bit more than a pawn.",
   "annotations": [
    [
     "f1",
@@ -5095,8 +5095,8 @@
   ]
  },
  "16a48fc1": {
-  "fr": "Les Noirs ont une tour contre un cavalier, et un pion de plus : 3 points d'avance. Le cavalier blanc a2 est mal placé, au bord de l'échiquier, et les tours noires sont actives sur la colonne b. L'avance vaut un peu plus que 3 points.",
-  "en": "Black has a rook against a knight, and an extra pawn: 3 points ahead. The white knight on a2 is badly placed, on the edge of the board, and the black rooks are active on the b-file. The lead is worth a bit more than 3 points.",
+  "fr": "Les Noirs ont une tour contre un cavalier, et un pion de plus : 3 points d'avance. Le cavalier blanc a2 est mal placé, au bord de l'échiquier, et les tours noires sont actives sur la colonne b. Gros avantage noir, un peu plus que 3 points.",
+  "en": "Black has a rook against a knight, and an extra pawn: 3 points ahead. The white knight on a2 is badly placed, on the edge of the board, and the black rooks are active on the b-file. Black is winning, by a bit more than 3 points.",
   "annotations": [
    [
     "a2",
@@ -5113,8 +5113,8 @@
   ]
  },
  "a466d059": {
-  "fr": "Les Blancs ont un pion de plus. Leur dame h6 est tout près du roi noir, et les pions noirs a5 et c6 sont isolés. L'avance vaut presque deux pions.",
-  "en": "White has an extra pawn. The h6 queen is right next to the black king, and Black's a5 and c6 pawns are isolated. The lead is worth almost two pawns.",
+  "fr": "Les Blancs ont un pion de plus. Leur dame h6 est tout près du roi noir, et les pions noirs a5 et c6 sont isolés. Avantage blanc, presque deux pions.",
+  "en": "White has an extra pawn. The h6 queen is right next to the black king, and Black's a5 and c6 pawns are isolated. White is better, by almost two pawns.",
   "annotations": [
    [
     "h6",
@@ -5131,8 +5131,8 @@
   ]
  },
  "1a7e3174": {
-  "fr": "Les Blancs ont un fou de plus (3 points). Avec la paire de fous et des pions des deux côtés de l'échiquier, cette pièce de plus pèse lourd. L'avance vaut presque 4 points.",
-  "en": "White is up a bishop (3 points). With the bishop pair and pawns on both sides of the board, that extra piece counts for a lot. The lead is worth almost 4 points.",
+  "fr": "Les Blancs ont un fou de plus (3 points). Avec la paire de fous et des pions des deux côtés de l'échiquier, cette pièce de plus pèse lourd. Gros avantage blanc, presque 4 points.",
+  "en": "White is up a bishop (3 points). With the bishop pair and pawns on both sides of the board, that extra piece counts for a lot. White is winning, by almost 4 points.",
   "annotations": [
    [
     "b5",
@@ -5145,8 +5145,8 @@
   ]
  },
  "8b460bdd": {
-  "fr": "Les Blancs ont une tour contre un cavalier, et un pion de plus : 3 points. Les pions noirs sont faibles (doublés en b, isolés en d, f et h), et les tours blanches vont les attaquer. L'avance vaut environ 4 points.",
-  "en": "White has a rook against a knight, and an extra pawn: 3 points. Black's pawns are weak (doubled on b, isolated on d, f and h), and the white rooks are going to attack them. The lead is worth about 4 points.",
+  "fr": "Les Blancs ont une tour contre un cavalier, et un pion de plus : 3 points. Les pions noirs sont faibles (doublés en b, isolés en d, f et h), et les tours blanches vont les attaquer. Gros avantage blanc, environ 4 points.",
+  "en": "White has a rook against a knight, and an extra pawn: 3 points. Black's pawns are weak (doubled on b, isolated on d, f and h), and the white rooks are going to attack them. White is winning, by about 4 points.",
   "annotations": [
    [
     "d6",
@@ -5163,8 +5163,8 @@
   ]
  },
  "eb1af81a": {
-  "fr": "Les Blancs ont un pion de plus, et leurs tours contrôlent la colonne d ouverte. Les pions c5 et e5 prennent aussi beaucoup d'espace aux Noirs. L'avance vaut presque deux pions.",
-  "en": "White has an extra pawn, and the white rooks control the open d-file. The c5 and e5 pawns also take a lot of space away from Black. The lead is worth almost two pawns.",
+  "fr": "Les Blancs ont un pion de plus, et leurs tours contrôlent la colonne d ouverte. Les pions c5 et e5 prennent aussi beaucoup d'espace aux Noirs. Avantage blanc, presque deux pions.",
+  "en": "White has an extra pawn, and the white rooks control the open d-file. The c5 and e5 pawns also take a lot of space away from Black. White is better, by almost two pawns.",
   "annotations": [
    [
     "d1d8",
@@ -5181,8 +5181,8 @@
   ]
  },
  "b2c31384": {
-  "fr": "Les Blancs ont deux pions de plus, dont le pion e5, passé. Les Noirs ont la paire de fous, et les pions c blancs sont doublés, mais l'avance blanche vaut presque 3 points.",
-  "en": "White has two extra pawns, including the passed e5 pawn. Black has the bishop pair, and White's c-pawns are doubled, but White's lead is worth almost 3 points.",
+  "fr": "Les Blancs ont deux pions de plus, dont le pion e5, passé. Les Noirs ont la paire de fous, et les pions c blancs sont doublés. Gros avantage blanc quand même, presque 3 points.",
+  "en": "White has two extra pawns, including the passed e5 pawn. Black has the bishop pair, and White's c-pawns are doubled. White is winning all the same, by almost 3 points.",
   "annotations": [
    [
     "e5",
@@ -5199,8 +5199,8 @@
   ]
  },
  "d3daca42": {
-  "fr": "Les Blancs ont un cavalier contre deux pions : un point d'avance. Avec encore beaucoup de pièces sur l'échiquier, la pièce de plus est plus utile que les deux pions. L'avance vaut presque deux points.",
-  "en": "White has a knight against two pawns: one point ahead. With lots of pieces still on the board, the extra piece is more useful than the two pawns. The lead is worth almost two points.",
+  "fr": "Les Blancs ont un cavalier contre deux pions : un point d'avance. Avec encore beaucoup de pièces sur l'échiquier, la pièce de plus est plus utile que les deux pions. Avantage blanc, presque deux points.",
+  "en": "White has a knight against two pawns: one point ahead. With lots of pieces still on the board, the extra piece is more useful than the two pawns. White is better, by almost two points.",
   "annotations": [
    [
     "c3",
@@ -5245,8 +5245,8 @@
   ]
  },
  "d7e1d276": {
-  "fr": "Les Blancs ont un pion de plus, et leur tour d6 est très active, alors que le roi noir est resté au centre. Le fou noir menace le pion a2, mais l'avance blanche vaut presque deux pions.",
-  "en": "White has an extra pawn, and the d6 rook is very active, while the black king is still in the centre. The black bishop threatens the a2 pawn, but White's lead is worth almost two pawns.",
+  "fr": "Les Blancs ont un pion de plus, et leur tour d6 est très active, alors que le roi noir est resté au centre. Le fou noir menace le pion a2. Avantage blanc quand même, presque deux pions.",
+  "en": "White has an extra pawn, and the d6 rook is very active, while the black king is still in the centre. The black bishop threatens the a2 pawn. White is better all the same, by almost two pawns.",
   "annotations": [
    [
     "d6",
@@ -5263,8 +5263,8 @@
   ]
  },
  "9e6d740f": {
-  "fr": "Les Blancs ont une tour contre un cavalier : 2 points. Leur cavalier d6, planté en plein camp noir, est superbe. L'avance vaut presque 3 points.",
-  "en": "White has a rook against a knight: 2 points. The d6 knight, planted right in Black's camp, is superb. The lead is worth almost 3 points.",
+  "fr": "Les Blancs ont une tour contre un cavalier : 2 points. Leur cavalier d6, planté en plein camp noir, est superbe. Gros avantage blanc, presque 3 points.",
+  "en": "White has a rook against a knight: 2 points. The d6 knight, planted right in Black's camp, is superb. White is winning, by almost 3 points.",
   "annotations": [
    [
     "d6",
@@ -5305,8 +5305,8 @@
   ]
  },
  "017bf224": {
-  "fr": "Les Blancs ont un pion de plus, et les pions noirs sont faibles : les pions c sont doublés et isolés, comme le pion a7. Les Noirs ont la paire de fous, mais l'avance vaut presque deux pions.",
-  "en": "White has an extra pawn, and Black's pawns are weak: the c-pawns are doubled and isolated, like the a7 pawn. Black has the bishop pair, but the lead is worth almost two pawns.",
+  "fr": "Les Blancs ont un pion de plus, et les pions noirs sont faibles : les pions c sont doublés et isolés, comme le pion a7. Les Noirs ont la paire de fous. Avantage blanc quand même, presque deux pions.",
+  "en": "White has an extra pawn, and Black's pawns are weak: the c-pawns are doubled and isolated, like the a7 pawn. Black has the bishop pair. White is better all the same, by almost two pawns.",
   "annotations": [
    [
     "c5",
@@ -5323,8 +5323,8 @@
   ]
  },
  "4e40c820": {
-  "fr": "Les Blancs ont une tour contre un cavalier : 2 points. Leurs pièces sont actives, et ils vont ouvrir l'aile dame avec b4 pour attaquer les pions noirs. L'avance vaut environ 3 points.",
-  "en": "White has a rook against a knight: 2 points. White's pieces are active, and White will open the queenside with b4 to attack Black's pawns. The lead is worth about 3 points.",
+  "fr": "Les Blancs ont une tour contre un cavalier : 2 points. Leurs pièces sont actives, et ils vont ouvrir l'aile dame avec b4 pour attaquer les pions noirs. Gros avantage blanc, environ 3 points.",
+  "en": "White has a rook against a knight: 2 points. White's pieces are active, and White will open the queenside with b4 to attack Black's pawns. White is winning, by about 3 points.",
   "annotations": [
    [
     "b3b4",
@@ -5369,8 +5369,8 @@
   ]
  },
  "dd77108b": {
-  "fr": "Les Blancs ont un pion de plus, et le pion noir d6 est faible, sur une colonne à moitié ouverte. Le cavalier e8 est aussi passif. L'avance vaut presque deux pions.",
-  "en": "White has an extra pawn, and the black d6 pawn is weak, on a half-open file. The e8 knight is passive too. The lead is worth almost two pawns.",
+  "fr": "Les Blancs ont un pion de plus, et le pion noir d6 est faible, sur une colonne à moitié ouverte. Le cavalier e8 est aussi passif. Avantage blanc, presque deux pions.",
+  "en": "White has an extra pawn, and the black d6 pawn is weak, on a half-open file. The e8 knight is passive too. White is better, by almost two pawns.",
   "annotations": [
    [
     "d6",
@@ -5409,8 +5409,8 @@
   ]
  },
  "109f0605": {
-  "fr": "Les Blancs ont une tour contre un cavalier : 2 points. Leurs deux tours sont entrées sur la 8e rangée, et le roi noir g6 est mal abrité. L'avance vaut environ 3 points.",
-  "en": "White has a rook against a knight: 2 points. Both white rooks have got onto the 8th rank, and the black king on g6 is poorly sheltered. The lead is worth about 3 points.",
+  "fr": "Les Blancs ont une tour contre un cavalier : 2 points. Leurs deux tours sont entrées sur la 8e rangée, et le roi noir g6 est mal abrité. Gros avantage blanc, environ 3 points.",
+  "en": "White has a rook against a knight: 2 points. Both white rooks have got onto the 8th rank, and the black king on g6 is poorly sheltered. White is winning, by about 3 points.",
   "annotations": [
    [
     "b8",
@@ -5481,8 +5481,8 @@
   ]
  },
  "03a60da6": {
-  "fr": "Les Blancs ont une dame contre une tour et un fou : 9 contre 8. Et leurs pions de l'aile roi avancent vers le roi noir, alors que le pion e6 est faible. L'avance vaut presque deux points.",
-  "en": "White has a queen against a rook and a bishop: 9 against 8. And White's kingside pawns are advancing towards the black king, while the e6 pawn is weak. The lead is worth almost two points.",
+  "fr": "Les Blancs ont une dame contre une tour et un fou : 9 contre 8. Et leurs pions de l'aile roi avancent vers le roi noir, alors que le pion e6 est faible. Avantage blanc, presque deux points.",
+  "en": "White has a queen against a rook and a bishop: 9 against 8. And White's kingside pawns are advancing towards the black king, while the e6 pawn is weak. White is better, by almost two points.",
   "annotations": [
    [
     "d2",
@@ -5503,8 +5503,8 @@
   ]
  },
  "c6d8ed7d": {
-  "fr": "Les Blancs ont un fou de plus (3 points), et leur pion c4 est passé. Les tours noires sont actives, mais l'avance vaut environ 4 points.",
-  "en": "White is up a bishop (3 points), and the c4 pawn is passed. The black rooks are active, but the lead is worth about 4 points.",
+  "fr": "Les Blancs ont un fou de plus (3 points), et leur pion c4 est passé. Les tours noires sont actives. Gros avantage blanc quand même, environ 4 points.",
+  "en": "White is up a bishop (3 points), and the c4 pawn is passed. The black rooks are active. White is winning all the same, by about 4 points.",
   "annotations": [
    [
     "c4",
@@ -5575,8 +5575,8 @@
   ]
  },
  "d3a78892": {
-  "fr": "Les Blancs ont une tour contre un fou, les Noirs un pion de plus : en points, un point d'avance pour les Blancs. Et les deux tours blanches attaquent le pion f7 sur la colonne f. L'avance vaut presque deux points.",
-  "en": "White has a rook against a bishop, Black an extra pawn: in points, White is one point ahead. And the two white rooks are attacking the f7 pawn on the f-file. The lead is worth almost two points.",
+  "fr": "Les Blancs ont une tour contre un fou, les Noirs un pion de plus : en points, un point d'avance pour les Blancs. Et les deux tours blanches attaquent le pion f7 sur la colonne f. Avantage blanc, presque deux points.",
+  "en": "White has a rook against a bishop, Black an extra pawn: in points, White is one point ahead. And the two white rooks are attacking the f7 pawn on the f-file. White is better, by almost two points.",
   "annotations": [
    [
     "f4f7",
@@ -5651,8 +5651,8 @@
   ]
  },
  "bea59e46": {
-  "fr": "Les Blancs ont un pion de plus, et leur dame g6 est tout près du roi noir, qui n'a plus beaucoup de pions pour l'abriter. Le cavalier va venir aider (Cf5). L'avance vaut deux pions environ.",
-  "en": "White has an extra pawn, and the g6 queen is right next to the black king, which has few pawns left to shelter it. The knight will come and help (Nf5). The lead is worth about two pawns.",
+  "fr": "Les Blancs ont un pion de plus, et leur dame g6 est tout près du roi noir, qui n'a plus beaucoup de pions pour l'abriter. Le cavalier va venir aider (Cf5). Avantage blanc, deux pions environ.",
+  "en": "White has an extra pawn, and the g6 queen is right next to the black king, which has few pawns left to shelter it. The knight will come and help (Nf5). White is better, by about two pawns.",
   "annotations": [
    [
     "g6",
@@ -5715,8 +5715,8 @@
   ]
  },
  "b1a42749": {
-  "fr": "Les Blancs ont un pion de plus, et leurs cavaliers sont bien placés au centre. Les Noirs ont la paire de fous, mais l'avance blanche vaut presque deux pions.",
-  "en": "White has an extra pawn, and the white knights are well placed in the centre. Black has the bishop pair, but White's lead is worth almost two pawns.",
+  "fr": "Les Blancs ont un pion de plus, et leurs cavaliers sont bien placés au centre. Les Noirs ont la paire de fous. Avantage blanc quand même, presque deux pions.",
+  "en": "White has an extra pawn, and the white knights are well placed in the centre. Black has the bishop pair. White is better all the same, by almost two pawns.",
   "annotations": [
    [
     "d4",
@@ -5761,8 +5761,8 @@
   ]
  },
  "d7957169": {
-  "fr": "Les Noirs ont un pion de plus, mais leurs pions f sont doublés et isolés. Le roi blanc va venir les attaquer, et la tour b7 surveille le pion b3. L'ordinateur dit 0 : c'est nul.",
-  "en": "Black has an extra pawn, but the f-pawns are doubled and isolated. The white king will come and attack them, and the b7 rook watches the b3 pawn. The computer says 0: it's a draw.",
+  "fr": "Les Noirs ont un pion de plus, mais leurs pions f sont doublés et isolés. Le roi blanc va venir les attaquer, et la tour b7 surveille le pion b3. C'est nul : égalité.",
+  "en": "Black has an extra pawn, but the f-pawns are doubled and isolated. The white king will come and attack them, and the b7 rook watches the b3 pawn. It's a draw: the game is equal.",
   "annotations": [
    [
     "f5",
@@ -5779,8 +5779,8 @@
   ]
  },
  "3f48b927": {
-  "fr": "Les Blancs ont un pion de plus. Leur cavalier d5 et leur tour d6 dominent le centre, alors que le fou noir d8 est passif. L'avance vaut presque deux pions.",
-  "en": "White has an extra pawn. The d5 knight and the d6 rook dominate the centre, while the black d8 bishop is passive. The lead is worth almost two pawns.",
+  "fr": "Les Blancs ont un pion de plus. Leur cavalier d5 et leur tour d6 dominent le centre, alors que le fou noir d8 est passif. Avantage blanc, presque deux pions.",
+  "en": "White has an extra pawn. The d5 knight and the d6 rook dominate the centre, while the black d8 bishop is passive. White is better, by almost two pawns.",
   "annotations": [
    [
     "d5",
@@ -5985,8 +5985,8 @@
   ]
  },
  "b2d8c67d": {
-  "fr": "Les Blancs ont un pion de plus, le pion h5. Mais le roi noir est installé juste devant lui, dans le coin, et le cavalier noir surveille le pion a. L'ordinateur dit 0 : c'est nul.",
-  "en": "White has an extra pawn, the h5 pawn. But the black king is sitting right in front of it, in the corner, and the black knight watches the a-pawn. The computer says 0: it's a draw.",
+  "fr": "Les Blancs ont un pion de plus, le pion h5. Mais le roi noir est installé juste devant lui, dans le coin, et le cavalier noir surveille le pion a. C'est nul : égalité.",
+  "en": "White has an extra pawn, the h5 pawn. But the black king is sitting right in front of it, in the corner, and the black knight watches the a-pawn. It's a draw: the game is equal.",
   "annotations": [
    [
     "h8",
