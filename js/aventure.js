@@ -619,6 +619,22 @@
     // pendant le tutoriel, le jeu ne se joue pas : le voile prend les touchers (css/commun.css), seule la bulle
     // répond. (Avant, on pouvait jouer « pour du beurre » : une partie finie pendant le tutoriel l'arrêtait.)
     suivant.addEventListener('click', avancer);
+    // sur téléphone et tablette : glisser le doigt vers la gauche = « Suivant », vers la droite = « Précédent »
+    // (seulement quand le bouton correspondant est là et actif : pas pendant une démonstration ni sur un choix)
+    let glisse = null;
+    v.addEventListener('touchstart', (ev) => {
+      const tt = ev.touches[0];
+      glisse = ev.touches.length === 1 ? { x: tt.clientX, y: tt.clientY, t: Date.now() } : null;
+    }, { passive: true });
+    v.addEventListener('touchend', (ev) => {
+      if (!glisse || finie) return;
+      const tt = ev.changedTouches[0], dx = tt.clientX - glisse.x, dy = tt.clientY - glisse.y;
+      const ok = Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && Date.now() - glisse.t < 900;
+      glisse = null;
+      if (!ok) return;
+      if (dx < 0 && !suivant.hidden && !suivant.disabled) avancer();
+      else if (dx > 0 && !precedent.hidden && !precedent.disabled) aller(n - 1);
+    }, { passive: true });
     v.querySelector('.visite-passer').addEventListener('click', () => finir());
     precedent.addEventListener('click', () => aller(n - 1));
     points.forEach((b, i) => b.addEventListener('click', () => aller(i)));
