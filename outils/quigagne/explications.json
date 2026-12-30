@@ -2244,8 +2244,7 @@
  "fb08527b": {
   "fr": "Un fou contre un cavalier : 3 points chacun, c'est pareil. Les pions : 3 pour les Blancs, 4 pour les Noirs. En tout, les Noirs ont donc un point d'avance (−1). L'ordinateur trouve l'avance des Noirs un peu plus grande : −1,5.",
   "en": "A bishop against a knight: 3 points each, it's the same. The pawns: 3 for White, 4 for Black. In total, Black is therefore one point ahead (−1). The computer finds Black's lead a little bigger: −1.5.",
-  "annotations": [],
-  "auto": true
+  "annotations": []
  },
  "da97aa74": {
   "fr": "Les pièces sont les mêmes des deux côtés. Les pions : 4 pour les Blancs, 7 pour les Noirs. En tout, les Noirs ont donc trois points d'avance : gros avantage !",
@@ -2335,8 +2334,7 @@
  "2d0075c9": {
   "fr": "Un fou contre un cavalier : 3 points chacun, c'est pareil. Les pions : 5 pour les Blancs, 6 pour les Noirs. En tout, les Noirs ont donc un point d'avance (−1). L'ordinateur trouve l'avance des Noirs un peu plus grande : −1,6.",
   "en": "A bishop against a knight: 3 points each, it's the same. The pawns: 5 for White, 6 for Black. In total, Black is therefore one point ahead (−1). The computer finds Black's lead a little bigger: −1.6.",
-  "annotations": [],
-  "auto": true
+  "annotations": []
  },
  "bc632f60": {
   "fr": "Les Blancs ont un cavalier de plus (3 points). Les pions : 7 pour les Blancs, 8 pour les Noirs. En tout, les Blancs ont donc un avantage de deux points environ.",
@@ -2399,8 +2397,7 @@
  "f8627494": {
   "fr": "Un fou contre un cavalier : 3 points chacun, c'est pareil. Les pions : 2 pour les Blancs, 4 pour les Noirs. En tout, les Noirs ont donc deux points d'avance (−2). L'ordinateur trouve l'avance des Noirs un peu plus grande : −2,7.",
   "en": "A bishop against a knight: 3 points each, it's the same. The pawns: 2 for White, 4 for Black. In total, Black is therefore two points ahead (−2). The computer finds Black's lead a little bigger: −2.7.",
-  "annotations": [],
-  "auto": true
+  "annotations": []
  },
  "1bd9de8b": {
   "fr": "Les Noirs ont une tour et un pion contre un fou : 3 points d'avance. Attention au piège : le pion h6 a l'air gratuit, mais si le roi blanc le prend, Txg6+ gagne le fou !",
