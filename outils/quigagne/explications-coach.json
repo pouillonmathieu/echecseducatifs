@@ -1077,5 +1077,247 @@
   "relue": true,
   "fr": "Les Blancs ont un pion de plus. Mais les fous sont de couleurs différentes, et tous les pions sont du même côté de l'échiquier. Le pion de plus est très difficile à faire avancer.",
   "en": "White has an extra pawn. But the bishops are on different colours, and all the pawns are on the same side of the board. The extra pawn is very hard to push forward."
+ },
+ "0b0ca7ad": {
+  "relue": true,
+  "annotations": [
+   [
+    "a2",
+    "suite"
+   ],
+   [
+    "b2",
+    "suite"
+   ],
+   [
+    "c5",
+    "suite"
+   ],
+   [
+    "c5c6",
+    "menace"
+   ],
+   [
+    "b2b4",
+    "menace"
+   ],
+   [
+    "a2a4",
+    "menace"
+   ],
+   [
+    "e5e4",
+    "danger"
+   ]
+  ],
+  "fr": "Les forces se valent : un fou et deux pions contre une tour. Mais les Blancs ont trois pions passés à l'aile dame (a, b et c) : plus aucun pion noir ne peut les arrêter. La menace des Noirs de pousser e4 peut être contenue par De4.",
+  "en": "The forces are balanced: a bishop and two pawns against a rook. But White has three passed pawns on the queenside (a, b and c): no black pawn can stop them any more. Black's threat of pushing e4 can be held with Qe4."
+ },
+ "2003b44e": {
+  "relue": true,
+  "annotations": [
+   [
+    "d3",
+    "suite"
+   ],
+   [
+    "h4",
+    "suite"
+   ],
+   [
+    "f3d2",
+    "suite"
+   ],
+   [
+    "d2e4",
+    "suite"
+   ]
+  ],
+  "fr": "Le matériel est égal et les rois sont en sécurité. Les Blancs ont les deux fous, contre un fou et un cavalier : les fous deviennent très forts quand le centre est ouvert, ce qui est le cas ici.",
+  "en": "Material is equal and the kings are safe. White has the two bishops, against a bishop and a knight: bishops become very strong when the centre is open, which is the case here."
+ },
+ "a7da878a": {
+  "annotations": [
+   [
+    "f8",
+    "danger"
+   ],
+   [
+    "f7",
+    "danger"
+   ],
+   [
+    "e5",
+    "suite"
+   ],
+   [
+    "c3e2",
+    "menace"
+   ],
+   [
+    "d2d4",
+    "menace"
+   ]
+  ],
+  "fr": "Le matériel est égal. Mais le fou noir f8 n'est pas sorti, et le roi noir, en f7, est mal abrité. Le pion blanc e5 gêne les Noirs, et les Blancs vont ouvrir le centre avec d4 au bon moment.",
+  "en": "Material is equal. But the black f8 bishop hasn't come out, and the black king, on f7, is poorly sheltered. The white e5 pawn cramps Black, and White will open the centre with d4 at the right moment."
+ },
+ "a85dd1b4": {
+  "relue": true,
+  "annotations": [
+   [
+    "b1",
+    "danger"
+   ],
+   [
+    "c1",
+    "danger"
+   ],
+   [
+    "b1c3",
+    "suite"
+   ],
+   [
+    "a1",
+    "danger"
+   ]
+  ],
+  "fr": "Les Blancs ont un pion de plus. Mais le cavalier b1 et le fou c1 ne sont pas encore sortis, alors que toutes les pièces noires jouent déjà. Cette avance de développement compense complètement le pion.",
+  "en": "White has an extra pawn. But the b1 knight and the c1 bishop haven't come out yet, while all of Black's pieces are already in play. This lead in development fully makes up for the pawn."
+ },
+ "b61cf155": {
+  "relue": true,
+  "fr": "Le matériel est égal et les rois sont en sécurité. Mais les Noirs peuvent prendre le cavalier c3 avec leur fou : après bxc3, les Blancs auront deux pions sur la colonne c, faibles et faciles à attaquer. Échanger le fou en fianchetto n'est pas souvent recommandé, mais lorsque les dames ont quitté l'échiquier, c'est parfois intéressant pour casser la structure de pions de l'adversaire.",
+  "en": "Material is equal and the kings are safe. But Black can take the c3 knight with the bishop: after bxc3, White will have two pawns on the c-file, weak and easy to attack. Giving up the fianchettoed bishop isn't often recommended, but once the queens are off the board, it can be a good way to break up the opponent's pawn structure."
+ },
+ "c63897fb": {
+  "relue": true,
+  "annotations": [
+   [
+    "c1",
+    "danger"
+   ],
+   [
+    "g4",
+    "menace"
+   ],
+   [
+    "h3",
+    "menace"
+   ],
+   [
+    "h8f8",
+    "danger"
+   ],
+   [
+    "c4d3",
+    "danger"
+   ],
+   [
+    "d7d3",
+    "danger"
+   ],
+   [
+    "h1d1",
+    "suite"
+   ]
+  ],
+  "fr": "Le matériel est égal. Mais le fou blanc c1 n'est toujours pas sorti, et les pions g4 et h3 ont affaibli l'abri du roi blanc. La pression sur le pion d est importante et les tours noires seront bientôt sur des colonnes ouvertes. Le seul coup valable pour les Blancs est Td1 pour défendre d3.",
+  "en": "Material is equal. But the white c1 bishop still hasn't come out, and the g4 and h3 pawns have weakened the white king's shelter. The pressure on the d-pawn is strong, and the black rooks will soon be on open files. White's only good move is Rd1, to defend d3."
+ },
+ "c718a0b6": {
+  "relue": true
+ },
+ "d171b563": {
+  "relue": true,
+  "annotations": [
+   [
+    "e5",
+    "suite"
+   ],
+   [
+    "f5",
+    "suite"
+   ],
+   [
+    "b7h1",
+    "menace"
+   ],
+   [
+    "g8g1",
+    "menace"
+   ]
+  ],
+  "fr": "Le matériel est égal. Les deux dames sont assez mal placées. Les Blancs ont plus d'espace avec leurs pions e5 et f5, ainsi qu'un bon contrôle des cases noires. Le pion f5, qui vient d'être joué, va permettre d'ouvrir des lignes vers le camp noir. Mais c'est à double tranchant, car le fou b7 et la tour g8 sont pointés vers le roi blanc, ce qui donne des possibilités de tactiques à base de Cxe5.",
+  "en": "Material is equal. Both queens are rather badly placed. White has more space with the e5 and f5 pawns, and good control of the dark squares. The f5 pawn, just played, will help open lines towards Black's camp. But it cuts both ways, because the b7 bishop and the g8 rook are pointing at the white king, which gives tactical chances based on Nxe5."
+ },
+ "efe1023d": {
+  "relue": true,
+  "fr": "Le matériel est égal et les rois sont en sécurité. Mais le cavalier blanc b1 n'est pas encore sorti, et les deux fous noirs visent le camp blanc. Le pion noir d4 gêne aussi les Blancs.",
+  "en": "Material is equal and the kings are safe. But the white b1 knight hasn't come out yet, and the two black bishops are aiming at White's camp. The black d4 pawn also cramps White."
+ },
+ "f1a907b5": {
+  "relue": true,
+  "fr": "Le matériel est égal. Aucun des rois n'est roqué. Les Blancs sont plus rapides pour passer à l'attaque avec a5 et b5. Le cavalier blanc en d5 est superbe : il est difficile à chasser et il touche beaucoup de cases du camp noir.",
+  "en": "Material is equal. Neither king has castled. White is quicker to attack, with a5 and b5. The white knight on d5 is superb: it's hard to chase away and it reaches many squares in Black's camp."
+ },
+ "ffeaaa86": {
+  "relue": true,
+  "annotations": [
+   [
+    "d6",
+    "suite"
+   ],
+   [
+    "d5",
+    "suite"
+   ],
+   [
+    "f8",
+    "danger"
+   ],
+   [
+    "d7a4",
+    "adversaire"
+   ],
+   [
+    "d7h3",
+    "adversaire"
+   ],
+   [
+    "d6f7",
+    "menace"
+   ],
+   [
+    "g4",
+    "menace"
+   ],
+   [
+    "f5",
+    "menace"
+   ],
+   [
+    "e6",
+    "menace"
+   ],
+   [
+    "c6",
+    "menace"
+   ],
+   [
+    "b5",
+    "menace"
+   ],
+   [
+    "e8",
+    "menace"
+   ],
+   [
+    "c8",
+    "menace"
+   ]
+  ],
+  "fr": "Les Blancs ont un pion de plus. Et surtout, leur cavalier s'est enfoncé en d6, en plein camp noir. Le roi noir, en f8, a perdu le droit de roquer. Les découvertes pour gagner le cavalier ne fonctionnent pas grâce à la domination totale des blancs sur les cases blanches, et à la possibilité de prendre le pion en f7.",
+  "en": "White has an extra pawn. And above all, the white knight has gone deep into d6, right in Black's camp. The black king, on f8, has lost the right to castle. Discovered attacks to win the knight don't work, thanks to White's total control of the light squares and the chance to take the f7 pawn."
  }
 }
