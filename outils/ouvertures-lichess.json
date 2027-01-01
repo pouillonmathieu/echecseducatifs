@@ -104,6 +104,11 @@
   "nom": "Italian Game: Classical Variation, Center Attack",
   "plis": 9
  },
+ "giuoco-pianissimo": {
+  "eco": "C54",
+  "nom": "Italian Game: Classical Variation, Giuoco Pianissimo",
+  "plis": 10
+ },
  "deux-cavaliers": {
   "eco": "C58",
   "nom": "Italian Game: Two Knights Defense, Polerio Defense",

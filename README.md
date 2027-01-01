@@ -135,7 +135,7 @@ Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
 - **Quiz des ouvertures** (`jeux/ouvertures/`) : les premiers coups d'une ouverture connue se jouent tout seuls sur
   l'échiquier, vu côté Blancs ou côté Noirs au hasard (bouton « Tourner l'échiquier ») ; il faut la reconnaître parmi
   quatre noms (aux niveaux moyen et expert : les variantes dont la position ressemble le plus, de préférence de la même
-  famille, jamais une ligne qui contient l'autre). Trois niveaux : facile (20 ouvertures de base, 1 à 3 coups), moyen (23 variantes principales, 4 à 6 coups),
+  famille, jamais une ligne qui contient l'autre). Trois niveaux : facile (20 ouvertures de base, 1 à 3 coups), moyen (24 variantes principales, 4 à 6 coups),
   expert (16 variantes avancées, 6 coups ou plus). Sous l'échiquier, les flèches (et la liste des coups, cliquable)
   font revoir les coups à son rythme, et un bouton rejoue l'ouverture depuis le début. Mode libre, défi (10 ouvertures)
   et défi chrono (20 s, le chrono part quand les coups ont fini de se jouer). Après la réponse : le nom, l'idée de

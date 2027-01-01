@@ -214,6 +214,18 @@ ouv({ id: 'giuoco-piano', niveau: 'moyen', parent: 'italienne', nom: 'Italienne 
     { nom: 'Attaque Moeller', nom_en: 'Moeller Attack', coups: 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O',
       texte: 'Les Blancs donnent le pion e4 pour attaquer au plus vite.', texte_en: 'White gives up the e4 pawn to attack as fast as possible.' }] });
 
+ouv({ id: 'giuoco-pianissimo', niveau: 'moyen', parent: 'italienne', nom: 'Italienne : Giuoco pianissimo', nom_en: 'Italian: Giuoco Pianissimo',
+  coups: 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6',
+  resume: 'Comme dans le Giuoco piano, les Blancs jouent c3… mais ensuite d3 au lieu de d4 : ils ne cherchent pas à ouvrir le centre tout de suite. Les deux camps roquent et manœuvrent lentement. Pianissimo veut dire « très doucement » en italien : c\'est la façon la plus jouée aujourd\'hui par les champions.',
+  resume_en: 'As in the Giuoco Piano, White plays c3… but then d3 instead of d4: no rush to open the centre. Both sides castle and manoeuvre slowly. Pianissimo means "very softly" in Italian: this is how top players most often play the Italian today.',
+  idees: ['d3 protège le pion e4 : les Blancs gardent d4 pour plus tard.', 'Les deux camps roquent, puis déplacent leurs pièces sans se presser.', 'Le fou c4 recule souvent en b3, et le fou noir en a7, pour ne pas être chassés.'],
+  idees_en: ['d3 protects the e4 pawn: White keeps d4 for later.', 'Both sides castle, then move their pieces around without hurrying.', 'The c4 bishop often retreats to b3, and the black bishop to a7, so they cannot be chased.'],
+  suites: [
+    { nom: 'Avec b4', nom_en: 'With b4', coups: 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 b4',
+      texte: 'Les Blancs avancent b4 pour chasser le fou c5 et gagner de la place à l\'aile dame.', texte_en: 'White pushes b4 to chase the c5 bishop and gain space on the queenside.' },
+    { nom: 'Ligne principale', nom_en: 'Main line', coups: 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3',
+      texte: 'Les fous se mettent à l\'abri en b3 et a7, et h3 empêche Fg4.', texte_en: 'The bishops tuck themselves away on b3 and a7, and h3 stops Bg4.' }] });
+
 ouv({ id: 'deux-cavaliers', niveau: 'moyen', parent: 'italienne', nom: 'Défense des deux cavaliers', nom_en: 'Two Knights Defence',
   coups: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5',
   resume: 'Les Noirs sortent leur second cavalier et attaquent e4. Les Blancs répondent Cg5 pour attaquer f7 ; les Noirs bloquent avec d5 et, après exd5, chassent le fou blanc avec Ca5 : ils donnent un pion pour sortir vite leurs pièces.',
