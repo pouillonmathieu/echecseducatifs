@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500..900&family=Mali:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../../css/commun.css?v=202701011918">
-<link rel="stylesheet" href="../../css/jeux.css?v=202701011918">
-<link rel="stylesheet" href="../../css/echiquier.css?v=202701011918">
-<link rel="stylesheet" href="quigagne.css?v=202701011918">
-<script src="../../js/commun.js?v=202701011918"></script>
-<script src="../../js/compte.js?v=202701011918"></script>
+<link rel="stylesheet" href="../../css/commun.css?v=202701011948">
+<link rel="stylesheet" href="../../css/jeux.css?v=202701011948">
+<link rel="stylesheet" href="../../css/echiquier.css?v=202701011948">
+<link rel="stylesheet" href="quigagne.css?v=202701011948">
+<script src="../../js/commun.js?v=202701011948"></script>
+<script src="../../js/compte.js?v=202701011948"></script>
 </head>
 <body data-mode="libre" data-chrono="non">
 <!-- illustrations : la barre d'évaluation sur un petit échiquier -->
@@ -202,6 +202,26 @@
   </div>
 </div>
 
+<!-- toutes les positions de Pom' sont faites (textes mis par quigagne.js) -->
+<div id="fin-pom" class="voile" hidden>
+  <div class="carte-choix" role="dialog" aria-modal="true" aria-labelledby="fin-pom-titre">
+    <div class="carte-choix-tete"><h2 id="fin-pom-titre"></h2></div>
+    <p class="carte-choix-intro" id="fin-pom-intro"></p>
+    <div class="tuiles">
+      <button id="fin-pom-ia" class="tuile" type="button">
+        <svg class="illus" viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-libre"/></svg>
+        <span class="tuile-titre" id="fin-pom-ia-titre"></span>
+        <span class="tuile-sous" id="fin-pom-ia-sous"></span>
+      </button>
+      <button id="fin-pom-refaire" class="tuile" type="button">
+        <img class="illus-pom" src="../mer/pom.png?v=bac159c3" alt="" width="104" height="104">
+        <span class="tuile-titre" id="fin-pom-refaire-titre"></span>
+        <span class="tuile-sous" id="fin-pom-refaire-sous"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- résultats des défis -->
 <div id="resultats" class="voile" hidden>
   <div class="pluie" id="pluie" aria-hidden="true"></div>
@@ -228,16 +248,16 @@
   </div>
 </div>
 
-<script src="../../js/pieces.js?v=202701011918"></script>
-<script src="../../js/sons.js?v=202701011918"></script>
-<script src="../../js/ui.js?v=202701011918"></script>
-<script src="../../js/echiquier.js?v=202701011918"></script>
-<script src="../../js/aide.js?v=202701011918"></script>
-<script src="../../js/pom.js?v=202701011918"></script>
-<script src="../../js/parole.js?v=202701011918"></script>
-<script src="../../js/aventure.js?v=202701011918"></script>
-<script src="../../js/tutos.js?v=202701011918"></script>
-<script src="positions.js?v=202701011918"></script>
-<script src="quigagne.js?v=202701011918"></script>
+<script src="../../js/pieces.js?v=202701011948"></script>
+<script src="../../js/sons.js?v=202701011948"></script>
+<script src="../../js/ui.js?v=202701011948"></script>
+<script src="../../js/echiquier.js?v=202701011948"></script>
+<script src="../../js/aide.js?v=202701011948"></script>
+<script src="../../js/pom.js?v=202701011948"></script>
+<script src="../../js/parole.js?v=202701011948"></script>
+<script src="../../js/aventure.js?v=202701011948"></script>
+<script src="../../js/tutos.js?v=202701011948"></script>
+<script src="positions.js?v=202701011948"></script>
+<script src="quigagne.js?v=202701011948"></script>
 </body>
 </html>

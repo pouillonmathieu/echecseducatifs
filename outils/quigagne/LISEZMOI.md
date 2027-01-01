@@ -87,3 +87,11 @@ l'endroit du curseur ; le coach en ajoute, les modifie, les retire. Tout est enr
 
 Fabrique `jeux/quigagne/positions.js` (les explications du coach l'emportent sur les brouillons ; une position
 retirée n'est pas exportée) et `atelier/positions.js`.
+
+## Seulement les positions de Pom'
+
+`exporter.py` marque `pom: 1` les positions de `outils/voix/positions-quigagne.json` (vérifiées par le coach et lues
+par la voix de Pom', voir `outils/voix/LISEZMOI.md`). Le jeu, en libre comme en défi, ne propose qu'elles. Quand
+l'enfant a fait toutes celles d'un niveau (retenu dans `echecs.quigagne.vues-pom`), une fenêtre lui propose de
+continuer avec les autres positions, expliquées par l'IA (choix retenu par niveau dans `echecs.quigagne.suite-ia`), ou
+de recommencer celles de Pom'. Après un nouvel enregistrement : `python3 outils/voix/quigagne.py …` puis `exporter.py`.

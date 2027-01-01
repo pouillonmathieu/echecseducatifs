@@ -92,6 +92,8 @@ def morceaux_aveugle():
 
 # ce qu'on fait dire pour quelques phrases où des lettres ou des coups seraient mal lus (« Cf3 », « e4 », « a à h »)
 DITS = {
+    'Pour mieux comprendre, « Comment on est arrivé là ? » rejoue les 10 derniers coups.':
+        'Pour mieux comprendre, « Comment on est arrivé là ? » rejoue les dix derniers coups.',
     'La lettre donne la colonne, de a à h, et le chiffre la rangée, de 1 à 8.':
         'La lettre donne la colonne, de ah à hache, et le chiffre la rangée, de un à huit.',
     'Une case s\'affiche, par exemple e4 : touche-la sur l\'échiquier.':

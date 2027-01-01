@@ -157,3 +157,7 @@ body.presse #minuteur-barre { background: var(--alerte); }
   .estimation, .retour { padding: 10px 12px 12px; }
   .choix-niveau .texte-choix { display: none; }
 }
+
+/* toutes les positions de Pom' sont faites */
+.tuile .illus-pom { width: 104px; height: 104px; margin-bottom: 4px; object-fit: contain; }
+@media (max-width: 420px) { .tuile .illus-pom { width: 80px; height: 80px; } }

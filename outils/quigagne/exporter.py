@@ -33,6 +33,10 @@ def main():
     positions = lire('positions.json', [])
     expl = lire('explications.json', {})
     coach = lire('explications-coach.json', {})
+    # les positions vérifiées par le coach et lues par la voix de Pom' (outils/voix/quigagne.py) : le jeu ne propose
+    # qu'elles, tant que l'enfant ne choisit pas de continuer avec les explications écrites par l'IA
+    f = os.path.join(RACINE, 'outils', 'voix', 'positions-quigagne.json')
+    pom = set(json.load(open(f, encoding='utf-8'))) if os.path.exists(f) else set()
     sortie = []
     for p in positions:
         e = {**expl.get(p['id'], {}), **{k: v for k, v in coach.get(p['id'], {}).items() if v not in (None, '')}}
@@ -45,6 +49,7 @@ def main():
             'explication': e.get('fr', ''), 'explication_en': e.get('en', ''), 'annotations': e.get('annotations', []),
             'blancs': p['blancs'], 'noirs': p['noirs'], 'tournoi': p['tournoi'], 'annee': p['annee'],
             'lichess': lichess(p),
+            **({'pom': 1} if p['id'] in pom else {}),
         })
     js = ('/* Positions du jeu « Qui gagne ? » : fichier fabriqué par outils/quigagne/exporter.py, ne pas modifier à la main. */\n'
           'window.POSITIONS_QG = ' + json.dumps(sortie, ensure_ascii=False, separators=(',', ':')) + ';\n')

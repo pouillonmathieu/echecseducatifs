@@ -8,6 +8,9 @@
    du matériel, position calme), difficile (plus fin), expert (sacrifices, un seul bon coup…).
    Le dernier coup est rejoué au début ; l'échiquier est tourné du côté du camp au trait (bouton pour le tourner).
    « Comment on est arrivé là ? » rejoue les 10 derniers coups (|< : le début de la partie) ; toucher la barre ramène à la position.
+   On ne propose d'abord que les positions vérifiées par le coach et lues par la voix de Pom' (pom: 1) ; quand
+   l'enfant les a toutes faites (retenu par niveau), on lui demande s'il veut continuer avec les explications écrites
+   par l'IA ou recommencer les positions de Pom'.
    Modes : libre (positions à la suite), défi (10 positions, 30 étoiles), défi chrono (45 s par position).
    Les positions viennent de positions.js (fabriqué par outils/quigagne/exporter.py). */
 (function () {
@@ -74,13 +77,72 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
-  const duNiveau = () => TOUTES.filter((p) => p.niveau === reglages.niveau);
+  // les positions de Pom' déjà faites, et le choix de continuer avec l'IA, par niveau
+  const lireJson = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+  const ecrireJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* rien */ } };
+  const vues = lireJson('echecs.quigagne.vues-pom');
+  const suiteIA = lireJson('echecs.quigagne.suite-ia');
+  const duNiveauTout = () => TOUTES.filter((p) => p.niveau === reglages.niveau);
+  const dePom = () => duNiveauTout().filter((p) => p.pom);
+  const avecIA = () => !!suiteIA[reglages.niveau] || !dePom().length;
+  const duNiveau = () => (avecIA() ? duNiveauTout() : dePom());
+  function marquerVue(p) {
+    if (!p.pom) return;
+    const l = vues[p.niveau] || (vues[p.niveau] = []);
+    if (!l.includes(p.id)) { l.push(p.id); ecrireJson('echecs.quigagne.vues-pom', vues); }
+  }
+  // null : toutes les positions de Pom' du niveau sont faites (on demande alors la suite)
   function piocher() {
-    const liste = duNiveau();
-    if (!jeu.pioche.length) jeu.pioche = melanger(liste.map((p) => p.id)).filter((id) => id !== jeu.dernier || liste.length < 2);
+    if (!avecIA()) {
+      const faites = vues[reglages.niveau] || [];
+      const reste = dePom().filter((p) => !faites.includes(p.id) && p !== jeu.position);
+      if (!reste.length) return null;
+      jeu.dernier = melanger(reste)[0].id;
+      return reste.find((p) => p.id === jeu.dernier);
+    }
+    // avec l'IA : d'abord les positions pas encore vues, puis toutes, mélangées
+    if (!jeu.pioche.length) {
+      const nouvelles = duNiveauTout().filter((p) => !p.pom);
+      const liste = jeu.nouvellesFaites || !nouvelles.length ? duNiveauTout() : nouvelles;
+      jeu.nouvellesFaites = true;
+      jeu.pioche = melanger(liste.map((p) => p.id)).filter((id) => id !== jeu.dernier || liste.length < 2);
+    }
     jeu.dernier = jeu.pioche.pop();
     return TOUTES.find((p) => p.id === jeu.dernier);
   }
+  function montrerSuivante() {
+    const p = piocher();
+    if (p) { afficher(p); return; }
+    if (!jeu.position) afficher(melanger(dePom())[0]);
+    ouvrirFinPom();
+  }
+  // toutes les positions de Pom' sont faites : continuer avec l'IA, ou recommencer
+  function ouvrirFinPom() {
+    const n = dePom().length;
+    const niveau = { facile: t('facile', 'easy'), moyen: t('moyen', 'medium'), difficile: t('difficile', 'hard'), expert: t('expert', 'expert') }[reglages.niveau];
+    $('fin-pom-titre').textContent = t('Bravo, tu as tout vu !', 'Well done, you\'ve seen them all!');
+    $('fin-pom-intro').textContent = t(`Tu as fait les ${n} positions expliquées par Pom' au niveau ${niveau}.`, `You've done the ${n} positions explained by Pom' at the ${niveau} level.`);
+    $('fin-pom-ia-titre').textContent = t('Continuer', 'Carry on');
+    $('fin-pom-ia-sous').textContent = t('De nouvelles positions, expliquées par une IA (pas encore vérifiées)', 'New positions, explained by an AI (not checked yet)');
+    $('fin-pom-refaire-titre').textContent = t('Recommencer', 'Start again');
+    $('fin-pom-refaire-sous').textContent = t(`Refaire les ${n} positions de Pom'`, `Redo Pom's ${n} positions`);
+    $('fin-pom').hidden = false;
+    $('fin-pom-ia').focus({ preventScroll: true });
+  }
+  $('fin-pom-ia').addEventListener('click', () => {
+    suiteIA[reglages.niveau] = true;
+    ecrireJson('echecs.quigagne.suite-ia', suiteIA);
+    $('fin-pom').hidden = true;
+    jeu.pioche = [];
+    jeu.nouvellesFaites = false;
+    afficher(piocher());
+  });
+  $('fin-pom-refaire').addEventListener('click', () => {
+    vues[reglages.niveau] = [];
+    ecrireJson('echecs.quigagne.vues-pom', vues);
+    $('fin-pom').hidden = true;
+    afficher(piocher());
+  });
   // défi : 10 positions du niveau, avec des avantages des deux côtés
   function tirerDefi() {
     const liste = melanger(duNiveau());
@@ -218,6 +280,7 @@
     arreterPartie(true);
     jeu.repondu = true;
     const p = jeu.position;
+    marquerVue(p);
     const ecart = Math.abs(jeu.estimation - p.eval);
     const n = tempsEcoule ? 0 : etoilesPour(ecart);
     montrerVraie();
@@ -274,7 +337,7 @@
   function suivant() {
     if (!jeu.repondu) return;
     if (window.Parole && window.Parole.arreter) window.Parole.arreter();
-    if (jeu.mode === 'libre') { afficher(piocher()); return; }
+    if (jeu.mode === 'libre') { montrerSuivante(); return; }
     defi.numero++;
     if (defi.numero >= NB_DEFIS) { montrerResultats(); return; }
     lancerPosition();
@@ -429,8 +492,9 @@
     $('titre').textContent = t('Qui gagne ?', 'Who\'s winning?');
     jeu.etoiles = 0;
     jeu.pioche = [];
+    jeu.nouvellesFaites = false;
     $('score-libre').textContent = '0';
-    afficher(piocher());
+    montrerSuivante();
   }
   function lancerDefi(chrono) {
     fermerChoix();
@@ -450,7 +514,7 @@
   $('btn-suivant').addEventListener('click', suivant);
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('input:not([type=range]), textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (!$('choix-defi').hidden || !$('resultats').hidden) {
+    if (!$('choix-defi').hidden || !$('resultats').hidden || !$('fin-pom').hidden) {
       if (e.key === 'Escape' && !$('choix-defi').hidden) fermerChoix();
       return;
     }

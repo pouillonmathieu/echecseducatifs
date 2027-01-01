@@ -790,29 +790,24 @@
   "dit": "Qui gagne ? Voici une position d'une vraie partie de tournoi. Qui a l'avantage, les Blancs ou les Noirs ? Et de combien ?"
  },
  {
-  "cle": "0a15ed7a",
-  "texte": "Le dernier coup joué est marqué en jaune. L'échiquier est tourné du côté du camp qui doit jouer.",
-  "dit": "Le dernier coup joué est marqué en jaune. L'échiquier est tourné du côté du camp qui doit jouer."
- },
- {
   "cle": "9a78ce3e",
   "texte": "Fais glisser la barre à côté de l'échiquier : plus il y a de blanc, plus les Blancs gagnent ; plus il y a de noir, plus les Noirs gagnent. Un point, c'est comme un pion de plus.",
   "dit": "Fais glisser la barre à côté de l'échiquier : plus il y a de blanc, plus les Blancs gagnent ; plus il y a de noir, plus les Noirs gagnent. Un point, c'est comme un pion de plus."
  },
  {
-  "cle": "c2a5c342",
-  "texte": "Ici, tu vois ton estimation en chiffres : +1, c'est un pion d'avance pour les Blancs, −1 pour les Noirs.",
-  "dit": "Ici, tu vois ton estimation en chiffres : +un, c'est un pion d'avance pour les Blancs, −un pour les Noirs."
+  "cle": "37da2349",
+  "texte": "Ici, tu vois ton estimation en chiffres. En positif, c'est un avantage blanc. En négatif, c'est un avantage noir.",
+  "dit": "Ici, tu vois ton estimation en chiffres. En positif, c'est un avantage blanc. En négatif, c'est un avantage noir."
  },
  {
-  "cle": "70f538b7",
-  "texte": "Puis valide. Plus tu es près de l'évaluation de l'ordinateur, plus tu gagnes d'étoiles : à 0,3 près, trois étoiles !",
-  "dit": "Puis valide. Plus tu es près de l'évaluation de l'ordinateur, plus tu gagnes d'étoiles : à zéro,trois près, trois étoiles !"
+  "cle": "2ac9e717",
+  "texte": "Valide ton estimation. Plus tu es près de l'évaluation de l'ordinateur, plus tu gagnes d'étoiles.",
+  "dit": "Valide ton estimation. Plus tu es près de l'évaluation de l'ordinateur, plus tu gagnes d'étoiles."
  },
  {
-  "cle": "e2d52ccd",
-  "texte": "Pour mieux comprendre, « Comment on est arrivé là ? » rejoue toute la partie.",
-  "dit": "Pour mieux comprendre, « Comment on est arrivé là ? » rejoue toute la partie."
+  "cle": "7565e8cd",
+  "texte": "Pour mieux comprendre, « Comment on est arrivé là ? » rejoue les 10 derniers coups.",
+  "dit": "Pour mieux comprendre, « Comment on est arrivé là ? » rejoue les dix derniers coups."
  },
  {
   "cle": "965e50a3",
