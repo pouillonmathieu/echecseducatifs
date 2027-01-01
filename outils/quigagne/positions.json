@@ -10500,44 +10500,44 @@
   "faits": "ffeaaa86  niveau difficile  éval +1.84  matériel +1  trait aux Noirs  dernier coup Rc1  écarts : 2e 0.0 / 4e 0.58 / 5e 0.61  sacrifice False\n  Pranesh M (2674) – Samyak Dharewa (2301), Round 3: Pranesh M - Samyak Dharewa 2026.11.01, résultat 1-0\n  r2q1k1r/3b1pp1/p2N1bn1/2pP4/Pp2Pp1p/1P1B3P/2PB1PP1/2RQ1RK1 b - - 2 21\n  Blancs : 8 pions, 1 cavalier, 2 fous, 2 tours, 1 dame ; mineurs encore à la maison 0 ; roi roqué, 3 pions devant ; pions doublés -, isolés -, passés ['d5'] ; mobilité 33\n  Noirs : 7 pions, 1 cavalier, 2 fous, 2 tours, 1 dame ; mineurs encore à la maison 0 ; roi au centre, 2 pions devant ; pions doublés ['f'], isolés -, passés - ; mobilité 37\n  meilleure suite : Bxa4 Nxf7 Kxf7 bxa4 Bb2 Be2 Qf6 Bg4\n  autres coups : Bxa4 +1.84, Bxh3 +1.84, Bd4 +2.26, Bb2 +2.42, Bc3 +2.45"
  },
  {
-  "id": "d3ae44a5",
+  "id": "472a8431",
   "niveau": "difficile",
-  "fen": "r3k2r/pp1qppb1/2p1bn2/3pB3/3P1N1p/2NBPP2/PPP3PQ/R3K3 b Qkq - 3 14",
-  "trait": "noir",
-  "eval": -1.22,
+  "fen": "r3k2r/pp1qppb1/2p2n2/3pBb2/3P1N1p/2NBPP2/PPP3PQ/R3K3 w Qkq - 4 15",
+  "trait": "blanc",
+  "eval": -1.29,
   "mat": -2,
-  "ply": 27,
-  "coups": "d2d4 g8f6 c1f4 g7g6 b1c3 d7d5 e2e3 f8g7 h2h4 c7c6 h4h5 f6h5 h1h5 g6h5 d1h5 b8d7 f1d3 d7f6 h5h2 h7h5 f2f3 c8e6 g1e2 h5h4 f4e5 d8d7 e2f4",
-  "san": "d4 Nf6 Bf4 g6 Nc3 d5 e3 Bg7 h4 c6 h5 Nxh5 Rxh5 gxh5 Qxh5 Nd7 Bd3 Nf6 Qh2 h5 f3 Be6 Nge2 h4 Be5 Qd7 Nf4",
-  "dernierSan": "Nf4",
-  "meilleur": "Bf5",
-  "pv": "Bf5 O-O-O Bxd3 Nxd3 Qf5 Kb1 Qg5 a3",
+  "ply": 28,
+  "coups": "d2d4 g8f6 c1f4 g7g6 b1c3 d7d5 e2e3 f8g7 h2h4 c7c6 h4h5 f6h5 h1h5 g6h5 d1h5 b8d7 f1d3 d7f6 h5h2 h7h5 f2f3 c8e6 g1e2 h5h4 f4e5 d8d7 e2f4 e6f5",
+  "san": "d4 Nf6 Bf4 g6 Nc3 d5 e3 Bg7 h4 c6 h5 Nxh5 Rxh5 gxh5 Qxh5 Nd7 Bd3 Nf6 Qh2 h5 f3 Be6 Nge2 h4 Be5 Qd7 Nf4 Bf5",
+  "dernierSan": "Bf5",
+  "meilleur": "O-O-O",
+  "pv": "O-O-O Bxd3 Nxd3 Qf5 Kb1 Qg5 Re1 Nd7",
   "lignes": [
    {
-    "coup": "Bf5",
-    "eval": -1.22
-   },
-   {
-    "coup": "Kf8",
-    "eval": -0.69
-   },
-   {
-    "coup": "h3",
-    "eval": -0.6
-   },
-   {
-    "coup": "Kd8",
-    "eval": -0.51
-   },
-   {
     "coup": "O-O-O",
-    "eval": -0.28
+    "eval": -1.29
+   },
+   {
+    "coup": "a4",
+    "eval": -1.31
+   },
+   {
+    "coup": "Na4",
+    "eval": -1.53
+   },
+   {
+    "coup": "b4",
+    "eval": -1.71
+   },
+   {
+    "coup": "Rd1",
+    "eval": -1.72
    }
   ],
   "mesures": {
-   "ecart4": 0.71,
-   "ecart5": 0.94,
-   "seul": 0.53,
+   "ecart4": 0.42,
+   "ecart5": 0.43,
+   "seul": 0.02,
    "sacrifice": false
   },
   "blancs": "Raahul V S",
@@ -10547,7 +10547,7 @@
   "tournoi": "1st Chola Chess Open International Grandmasters Chess Tournament 2026",
   "annee": "2026",
   "site": "https://lichess.org/broadcast/1st-chola-chess-open-international-grandmasters-chess-tournament-2026/round-3/idCvtDgR/nzRJQsnZ",
-  "faits": "d3ae44a5  niveau difficile  éval -1.22  matériel -2  trait aux Noirs  dernier coup Nf4  écarts : 2e 0.53 / 4e 0.71 / 5e 0.94  sacrifice False\n  Raahul V S (2393) – Aswath, S (2540), Round 3: Raahul V S - Aswath, S 2026.11.01, résultat 0-1\n  r3k2r/pp1qppb1/2p1bn2/3pB3/3P1N1p/2NBPP2/PPP3PQ/R3K3 b Qkq - 3 14\n  Blancs : 7 pions, 2 cavaliers, 2 fous, 1 tour, 1 dame ; mineurs encore à la maison 0 ; roi au centre, 2 pions devant ; pions doublés -, isolés -, passés - ; mobilité 47\n  Noirs : 7 pions, 1 cavalier, 2 fous, 2 tours, 1 dame ; mineurs encore à la maison 0 ; roi au centre, 2 pions devant ; pions doublés -, isolés ['h'], passés - ; mobilité 32\n  meilleure suite : Bf5 O-O-O Bxd3 Nxd3 Qf5 Kb1 Qg5 a3\n  autres coups : Bf5 -1.22, Kf8 -0.69, h3 -0.60, Kd8 -0.51, O-O-O -0.28"
+  "faits": "472a8431  niveau facile  éval -1.29  matériel -2  trait aux Blancs  dernier coup Bf5  écarts : 2e 0.02 / 4e 0.42 / 5e 0.43  sacrifice False\n  Raahul V S (2393) – Aswath, S (2540), Round 3: Raahul V S - Aswath, S 2026.11.01, résultat 0-1\n  r3k2r/pp1qppb1/2p2n2/3pBb2/3P1N1p/2NBPP2/PPP3PQ/R3K3 w Qkq - 4 15\n  Blancs : 7 pions, 2 cavaliers, 2 fous, 1 tour, 1 dame ; mineurs encore à la maison 0 ; roi au centre, 2 pions devant ; pions doublés -, isolés -, passés - ; mobilité 45\n  Noirs : 7 pions, 1 cavalier, 2 fous, 2 tours, 1 dame ; mineurs encore à la maison 0 ; roi au centre, 2 pions devant ; pions doublés -, isolés ['h'], passés - ; mobilité 38\n  meilleure suite : O-O-O Bxd3 Nxd3 Qf5 Kb1 Qg5 Re1 Nd7\n  autres coups : O-O-O -1.29, a4 -1.31, Na4 -1.53, b4 -1.71, Rd1 -1.72"
  },
  {
   "id": "267c70e2",

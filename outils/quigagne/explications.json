@@ -515,20 +515,6 @@
    ]
   ]
  },
- "d3ae44a5": {
-  "fr": "Les Noirs ont gagné la qualité : une tour contre un cavalier, deux points de plus. Mais les deux rois sont restés au centre, et les pièces blanches sont actives.",
-  "en": "Black has won the exchange: a rook for a knight, two points more. But both kings have stayed in the centre, and White's pieces are active.",
-  "annotations": [
-   [
-    "e1",
-    "danger"
-   ],
-   [
-    "e8",
-    "danger"
-   ]
-  ]
- },
  "267c70e2": {
   "fr": "Les Blancs ont deux pions de plus, mais ce n'est pas si simple : leur pion d4 est isolé, les pions noirs a4 et f4 bloquent les pions blancs, et la tour noire va s'activer.",
   "en": "White has two extra pawns, but it's not so simple: the d4 pawn is isolated, Black's a4 and f4 pawns block White's pawns, and the black rook is about to get active.",
@@ -6388,6 +6374,20 @@
    [
     "d4",
     "adversaire"
+   ]
+  ]
+ },
+ "472a8431": {
+  "fr": "Les Noirs ont gagné la qualité : une tour contre un cavalier, deux points de plus. Mais les deux rois sont restés au centre, et les pièces blanches sont actives.",
+  "en": "Black has won the exchange: a rook for a knight, two points more. But both kings have stayed in the centre, and White's pieces are active.",
+  "annotations": [
+   [
+    "e1",
+    "danger"
+   ],
+   [
+    "e8",
+    "danger"
    ]
   ]
  }
