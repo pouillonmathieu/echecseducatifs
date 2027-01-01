@@ -1442,9 +1442,592 @@
    [
     "e5",
     "suite"
+   ],
+   [
+    "e1c1",
+    "adversaire"
+   ],
+   [
+    "f5d3",
+    "adversaire"
    ]
   ],
-  "fr": "Les Noirs ont gagné la qualité : une tour contre un cavalier, deux points de plus. Mais les deux rois sont restés au centre, et les pièces blanches sont actives, notamment le fou e5 et le cavalier f4.",
-  "en": "Black has won the exchange: a rook for a knight, two points more. But both kings have stayed in the centre, and White's pieces are active, especially the e5 bishop and the f4 knight."
+  "fr": "Les Noirs ont gagné la qualité : une tour contre un cavalier, deux points de plus. Mais les deux rois sont restés au centre, et les pièces blanches sont actives, notamment le fou e5 et le cavalier f4. Les Noirs proposent l'échange de fous, qu'on ne pourra pas refuser. C'était leur meilleur coup dans la position. À retenir : le plus souvent, le joueur qui a un avantage matériel a tout intérêt à échanger ses pièces.",
+  "en": "Black has won the exchange: a rook for a knight, two points more. But both kings have stayed in the centre, and White's pieces are active, especially the e5 bishop and the f4 knight. Black offers a trade of bishops, which White can't refuse. That was Black's best move in the position. Remember: most of the time, the player with extra material should trade pieces.",
+  "relue": true
+ },
+ "07688780": {
+  "relue": true,
+  "annotations": [
+   [
+    "c6",
+    "suite"
+   ],
+   [
+    "c6d7",
+    "menace"
+   ],
+   [
+    "c6c8",
+    "menace"
+   ],
+   [
+    "f3d4",
+    "menace"
+   ]
+  ],
+  "fr": "Les Noirs ont un pion de plus. Mais le pion blanc c6, passé et très avancé, attaque le cavalier d7 et rêve d'aller à dame, bien soutenu par les pièces blanches. À retenir : la qualité des pions est souvent plus importante que leur quantité. Ici, le pion c6 est bien plus fort que les pions noirs.",
+  "en": "Black has an extra pawn. But the white c6 pawn, passed and far advanced, attacks the d7 knight and dreams of queening, well supported by White's pieces. Remember: the quality of pawns often matters more than their number. Here, the c6 pawn is much stronger than Black's pawns."
+ },
+ "0ab95966": {
+  "relue": true,
+  "annotations": [
+   [
+    "c1c6",
+    "menace"
+   ],
+   [
+    "c6",
+    "danger"
+   ],
+   [
+    "e8",
+    "danger"
+   ],
+   [
+    "a6",
+    "danger"
+   ]
+  ],
+  "fr": "Le matériel est égal. Mais les Blancs sont mieux organisés : leur tour tient la colonne c, le pion noir c6 est une cible, et le roi noir n'a pas roqué. Même après l'échange des dames, les Blancs restent mieux. À retenir : pour orienter ta stratégie, regarde où sont les pions faibles de ton adversaire. Les pions faibles sont ceux qui sont isolés (a6), arriérés (c6) ou doublés.",
+  "en": "Material is equal. But White is better organised: the rook holds the c-file, Black's c6 pawn is a target, and the black king hasn't castled. Even after the queens are traded, White stays better. Remember: to plan your strategy, look for your opponent's weak pawns. Weak pawns are isolated (a6), backward (c6) or doubled."
+ },
+ "1df7bdca": {
+  "relue": true,
+  "fr": "Les Blancs ont un pion de plus : le pion a4, passé, que la tour et le fou blancs vont accompagner jusqu'à la promotion. La tour blanche sur la 7e rangée gêne aussi beaucoup les Noirs. À retenir : « Tours sur la septième, c'est ça qu'on aime ! ». En fin de partie, une tour sur la septième rangée est ultra puissante !",
+  "en": "White has an extra pawn: the passed a4 pawn, which the white rook and bishop will escort all the way to promotion. The white rook on the 7th rank also bothers Black a lot. Remember: “A rook on the seventh is a rook in heaven!” In the endgame, a rook on the seventh rank is super powerful!"
+ },
+ "223f867b": {
+  "relue": true,
+  "annotations": [
+   [
+    "b3c2",
+    "suite"
+   ],
+   [
+    "f7",
+    "suite"
+   ],
+   [
+    "c2",
+    "danger"
+   ],
+   [
+    "d2c2",
+    "menace"
+   ],
+   [
+    "d2c1",
+    "menace"
+   ]
+  ],
+  "fr": "Les deux camps ont un pion prêt à aller à dame : le pion blanc f7 et le pion noir c2. Attention, si les Blancs font dame tout de suite, ce sont les Noirs qui gagnent ! Le seul coup qui ne perd pas tout de suite pour les Blancs est Fxc2, qui élimine le pion noir. Le fou n'est pas vraiment sacrifié car après, il y a Txb4. Le pion a5 est cloué. Ensuite, les Noirs restent un peu mieux. À retenir : lorsque tu as un pion proche de la promotion, tes pièces peuvent l'escorter jusqu'à la dernière rangée.",
+  "en": "Both sides have a pawn about to queen: the white f7 pawn and the black c2 pawn. Careful: if White queens right away, it's Black who wins! The only move for White that doesn't lose at once is Bxc2, which removes the black pawn. The bishop isn't really sacrificed, because afterwards there's Rxb4: the a5 pawn is pinned. Then Black stays a little better. Remember: when you have a pawn close to promotion, your pieces can escort it all the way to the last rank."
+ },
+ "2a6c8c4c": {
+  "relue": true,
+  "annotations": [
+   [
+    "a2",
+    "suite"
+   ],
+   [
+    "b4",
+    "suite"
+   ],
+   [
+    "c4",
+    "suite"
+   ],
+   [
+    "c4c5",
+    "menace"
+   ],
+   [
+    "c5d6",
+    "menace"
+   ]
+  ],
+  "fr": "Les Blancs ont un pion de plus, et surtout trois pions contre un à l'aile dame : les pions b et c vont avancer et devenir très dangereux. Les pièces blanches sont aussi plus actives. À retenir : « Les pions passés doivent être poussés ! ». Quand tu as réussi à créer un pion passé, essaye de lui créer un chemin vers la promotion.",
+  "en": "White has an extra pawn, and above all three pawns against one on the queenside: the b- and c-pawns will advance and become very dangerous. White's pieces are also more active. Remember: “Passed pawns must be pushed!” Once you've created a passed pawn, try to clear its way to promotion."
+ },
+ "3b296f4e": {
+  "relue": true,
+  "annotations": [
+   [
+    "e1",
+    "danger"
+   ],
+   [
+    "b5d5",
+    "suite"
+   ],
+   [
+    "d3",
+    "danger"
+   ],
+   [
+    "g7",
+    "menace"
+   ],
+   [
+    "e4h1",
+    "menace"
+   ]
+  ],
+  "fr": "Les Noirs ont un pion de plus, mais surtout le roi blanc est coincé au centre, en e1, et la tour en h1 est en prise. La dame, le fou et les tours noires vont attaquer le pion d3 et les cases autour de lui. À retenir : termine ton développement avant d'attaquer. Ici, les Blancs ont perdu beaucoup de temps en déplaçant 6 fois leur cavalier qui se retrouve maintenant en g7, loin du combat.",
+  "en": "Black has an extra pawn, but above all the white king is stuck in the centre, on e1, and the rook on h1 is hanging. The black queen, bishop and rooks will attack the d3 pawn and the squares around it. Remember: finish your development before attacking. Here, White wasted a lot of time moving the knight six times, and it's now on g7, far from the action."
+ },
+ "4a2db8b8": {
+  "relue": true,
+  "annotations": [
+   [
+    "d6d4",
+    "suite"
+   ],
+   [
+    "d4",
+    "danger"
+   ],
+   [
+    "c7",
+    "menace"
+   ],
+   [
+    "d4e4",
+    "menace"
+   ],
+   [
+    "c7a7",
+    "menace"
+   ]
+  ],
+  "fr": "Les Blancs ont un pion de plus, mais leur pion d4 est isolé : la tour noire peut le prendre, Txd4 !, et c'est alors presque l'égalité. Attention, c'est le seul bon coup : sinon, la tour blanche sur la 7e rangée et le pion d passé donneraient un gros avantage aux Blancs. Note qu'après Txd4, le pion a2 ne peut pas être pris à cause de la fourchette Te4 !",
+  "en": "White has an extra pawn, but the d4 pawn is isolated: the black rook can take it, Rxd4!, and then it's nearly equal. Careful, it's the only good move: otherwise, the white rook on the 7th rank and the passed d-pawn would give White a big advantage. Note that after Rxd4, the a2 pawn can't be taken because of the fork Re4!"
+ },
+ "4bab724d": {
+  "relue": true,
+  "annotations": [
+   [
+    "e1e4",
+    "suite"
+   ],
+   [
+    "e5",
+    "menace"
+   ],
+   [
+    "h8",
+    "danger"
+   ],
+   [
+    "f5",
+    "menace"
+   ],
+   [
+    "c3c2",
+    "danger"
+   ]
+  ],
+  "fr": "Les Noirs ont un pion de plus, mais regarde leur roi : les pions blancs e5 et f5 avancent vers lui, et le fou h4 et la dame blanche sont prêts. Mais d'abord, il y a la menace du pion c2 à contenir. f6 tout de suite serait une erreur ! Le bon coup ? Te4 ! Ce coup oblige la dame à se déplacer, et maintenant les Blancs sont prêts à pousser f6 ou e6. À retenir : avant d'attaquer tête baissée, assure-toi de bloquer le contre-jeu de ton adversaire.",
+  "en": "Black has an extra pawn, but look at the black king: White's e5 and f5 pawns are advancing towards it, and the h4 bishop and the white queen are ready. But first, the threat of the c2 pawn has to be held. f6 right away would be a mistake! The right move? Re4! It forces the queen to move, and now White is ready to push f6 or e6. Remember: before charging into an attack, make sure you've stopped your opponent's counterplay."
+ },
+ "5dc8bffd": {
+  "relue": true,
+  "fr": "Les Noirs ont un fou de plus, mais il ne reste plus aucun pion. Une tour et un fou contre une tour, c'est presque toujours nul : celui qui a la tour seule doit bien se défendre, mais on ne peut pas le mater de force. À retenir : dans une finale avec tour et fou contre tour, essaye de garder au moins un pion sur l'échiquier.",
+  "en": "Black is up a bishop, but there are no pawns left at all. A rook and a bishop against a rook is almost always a draw: the side with just the rook has to defend well, but can't be mated by force. Remember: in an endgame with rook and bishop against rook, try to keep at least one pawn on the board."
+ },
+ "5f294326": {
+  "relue": true,
+  "annotations": [
+   [
+    "d5c5",
+    "menace"
+   ],
+   [
+    "c8",
+    "danger"
+   ],
+   [
+    "c6",
+    "suite"
+   ],
+   [
+    "a6",
+    "danger"
+   ],
+   [
+    "c5c7",
+    "menace"
+   ]
+  ],
+  "fr": "Matériel égal, mais les Noirs sont en danger : la tour blanche d5 attaque le pion c5 qui ne peut pas être défendu. Le pion c7 est en danger ensuite. La seule façon pour les Noirs de survivre est de jouer c6 et Fb7, mais après cela, ils sont complètement paralysés. À retenir : dans les positions fermées, identifie les points d'entrée possibles pour ton adversaire. Ici, le dernier coup des Noirs, Fc8, a donné la case d5 à la tour blanche.",
+  "en": "Material is equal, but Black is in danger: the white d5 rook attacks the c5 pawn, which can't be defended. The c7 pawn is in danger next. Black's only way to survive is to play c6 and Bb7, but after that, Black is completely paralysed. Remember: in closed positions, look for the squares where your opponent could get in. Here, Black's last move, Bc8, gave the d5 square to the white rook."
+ },
+ "63f92663": {
+  "relue": true,
+  "annotations": [
+   [
+    "a4",
+    "danger"
+   ],
+   [
+    "e1",
+    "danger"
+   ],
+   [
+    "d6",
+    "adversaire"
+   ],
+   [
+    "g4",
+    "adversaire"
+   ],
+   [
+    "a4c5",
+    "danger"
+   ],
+   [
+    "c1c5",
+    "danger"
+   ],
+   [
+    "f6d7",
+    "adversaire"
+   ]
+  ],
+  "fr": "Le matériel est égal. Les Noirs ont les deux fous, le roi blanc n'a pas encore roqué. Le cavalier blanc tente une attaque sur le pion c5, mais qui peut être facilement défendue par Cd7. Au final, le cavalier sur le bord en a4 n'est pas très utile. À retenir : « Cavalier sur le bord, cavalier pas très fort ! ». Évite de placer tes cavaliers contre un bord de l'échiquier. De là, ils contrôlent moins de cases qu'au centre.",
+  "en": "Material is equal. Black has the two bishops, and the white king hasn't castled yet. The white knight is trying to attack the c5 pawn, but Nd7 defends it easily. In the end, the knight on the edge at a4 isn't very useful. Remember: “A knight on the rim is dim!” Avoid putting your knights on the edge of the board. From there, they control fewer squares than in the centre."
+ },
+ "7163d613": {
+  "relue": true,
+  "fr": "Le matériel est égal et les rois sont en sécurité. Les Blancs ont la majorité à l'aile dame : les pions b4 et c4 vont avancer pour attaquer les pions noirs faibles a6 et d6. Et les pions g noirs sont doublés. À retenir : dans le milieu de jeu, pousse tes pions du côté de l'échiquier où ils sont majoritaires, pour tenter de créer un pion passé.",
+  "en": "Material is equal and the kings are safe. White has the queenside majority: the b4 and c4 pawns will advance to attack Black's weak a6 and d6 pawns. And Black's g-pawns are doubled. Remember: in the middlegame, push your pawns on the side of the board where you have more of them, to try to create a passed pawn."
+ },
+ "7443a021": {
+  "relue": true,
+  "annotations": [
+   [
+    "d5",
+    "suite"
+   ],
+   [
+    "e4",
+    "suite"
+   ],
+   [
+    "c8",
+    "danger"
+   ],
+   [
+    "e1d2",
+    "suite"
+   ],
+   [
+    "h1d1",
+    "suite"
+   ],
+   [
+    "a1c1",
+    "suite"
+   ],
+   [
+    "d4",
+    "adversaire"
+   ]
+  ],
+  "fr": "Le matériel est égal, et pourtant les Blancs ont plus qu'un pion d'avance ! Leurs pions d5 et e4 prennent beaucoup de place au centre, et le fou noir c8 n'est pas encore sorti. Les Blancs vont mettre leurs tours au centre pour tenter de récupérer le pion d4 qui s'est aventuré un peu trop loin.",
+  "en": "Material is equal, and yet White is more than a pawn ahead! The d5 and e4 pawns take a lot of space in the centre, and the black c8 bishop hasn't come out yet. White will bring the rooks to the centre to try to win back the d4 pawn, which has gone a little too far."
+ },
+ "74eb1e36": {
+  "relue": true,
+  "annotations": [
+   [
+    "b4",
+    "suite"
+   ],
+   [
+    "a5",
+    "danger"
+   ],
+   [
+    "e8",
+    "danger"
+   ],
+   [
+    "f4d2",
+    "adversaire"
+   ],
+   [
+    "b2a3",
+    "adversaire"
+   ],
+   [
+    "h1e4",
+    "adversaire"
+   ],
+   [
+    "b3b4",
+    "menace"
+   ]
+  ],
+  "fr": "Les Noirs ont un pion de plus et des pièces plus actives, mais leur roi est resté au centre. Les pièces blanches sont presque toutes occupées par des tâches défensives. Le fou b2 défend le pion a3, la dame défend la case d2, le fou h1 défend le pion e4. Le coup b4 ! chasse la dame noire et libère la dame blanche de son rôle défensif. Ensuite, les pièces blanches attaquent. C'est le seul bon coup ; avec un autre, la partie serait égale.",
+  "en": "Black has an extra pawn and more active pieces, but the black king has stayed in the centre. White's pieces are almost all busy defending: the b2 bishop defends the a3 pawn, the queen defends the d2 square, the h1 bishop defends the e4 pawn. The move b4! chases the black queen away and frees the white queen from its defensive job. Then White's pieces attack. It's the only good move; with any other, the game would be equal."
+ },
+ "9dd3d354": {
+  "relue": true,
+  "fr": "Le matériel est égal, mais le cavalier f4 est attaqué par le pion e5, et il est cloué : derrière lui, la dame d2 est sur la diagonale du fou h6 ! Le meilleur coup, Dd5+, sort la dame avec échec, et le cavalier pourra fuir. Mais le centre et les deux fous noirs dominent. À retenir : pour sortir d'un clouage, regarde les coups qui donnent échec.",
+  "en": "Material is equal, but the f4 knight is attacked by the e5 pawn, and it's pinned: behind it, the d2 queen is on the h6 bishop's diagonal! The best move, Qd5+, gets the queen out with check, and the knight can then escape. But Black's centre and two bishops dominate. Remember: to get out of a pin, look at the moves that give check."
+ },
+ "ad05981c": {
+  "relue": true,
+  "annotations": [
+   [
+    "c7",
+    "danger"
+   ],
+   [
+    "c6",
+    "danger"
+   ],
+   [
+    "a7",
+    "danger"
+   ],
+   [
+    "a6",
+    "adversaire"
+   ]
+  ],
+  "fr": "Les Blancs ont une tour contre un fou et un pion. Mais le fou en a6 est très mal placé ! Et les pions noirs sont faibles : deux pions c l'un derrière l'autre et un pion a isolé. Les tours blanches vont les attaquer.",
+  "en": "White has a rook against a bishop and a pawn. But the bishop on a6 is very badly placed! And Black's pawns are weak: two c-pawns, one behind the other, and an isolated a-pawn. The white rooks will attack them."
+ },
+ "b885df34": {
+  "relue": true,
+  "fr": "Le roi noir, en f6, n'est pas à l'abri, et les deux tours blanches sont alignées sur la colonne g. Le dernier coup des Noirs, Tg6, est une erreur ! Le bon coup pour les Blancs : Fxf4 !! Si le pion g recapture, la colonne g s'ouvre et les Blancs peuvent échanger une paire de tours et ramener leur dame en g2, avec une position complètement gagnante. À retenir : lorsque la position est fermée, mais que tes pièces sont bien mises pour attaquer, un sacrifice peut te permettre de déclencher une attaque puissante.",
+  "en": "The black king, on f6, isn't safe, and the two white rooks are lined up on the g-file. Black's last move, Rg6, is a mistake! White's right move: Bxf4!! If the g-pawn takes back, the g-file opens, and White can trade a pair of rooks and bring the queen to g2, with a completely winning position. Remember: when the position is closed but your pieces are well placed to attack, a sacrifice can let you launch a powerful attack."
+ },
+ "b9c03abd": {
+  "relue": true,
+  "fr": "Les Noirs ont deux pièces contre une tour. Le fou d5 vise g2, juste devant le roi blanc, et la dame et le cavalier noirs vont venir l'aider. Les Blancs doivent se défendre. À retenir : le nombre « magique » est 3. Pour qu'une attaque fonctionne, attaque avec 3 pièces ! Ici, les Blancs n'ont que deux pièces qui attaquent le roi adverse (la dame et la tour h3) alors que les Noirs ont 3 pièces qui attaquent (la dame, le cavalier et le fou).",
+  "en": "Black has two pieces against a rook. The d5 bishop is aiming at g2, right in front of the white king, and the black queen and knight will come and help. White has to defend. Remember: the “magic” number is 3. For an attack to work, attack with 3 pieces! Here, White has only two pieces attacking the enemy king (the queen and the h3 rook), while Black has 3 attacking pieces (the queen, the knight and the bishop)."
+ },
+ "c06d00c2": {
+  "relue": true,
+  "annotations": [
+   [
+    "c4e6",
+    "suite"
+   ],
+   [
+    "a7",
+    "danger"
+   ],
+   [
+    "c6",
+    "danger"
+   ],
+   [
+    "e5",
+    "danger"
+   ],
+   [
+    "h1c1",
+    "adversaire"
+   ]
+  ],
+  "fr": "Le matériel est égal. Mais après Fxe6 fxe6, les pions noirs sont tous faibles (a7, c6, e6), et les tours blanches vont les attaquer par la colonne c, en donnant échec au roi noir trop avancé. À retenir : pour orienter ta stratégie, regarde où sont les pions faibles de ton adversaire. Les pions faibles sont ceux qui sont isolés (a7), arriérés (c6, e6) ou doublés.",
+  "en": "Material is equal. But after Bxe6 fxe6, all of Black's pawns are weak (a7, c6, e6), and the white rooks will attack them along the c-file, checking the black king, which has gone too far forward. Remember: to plan your strategy, look for your opponent's weak pawns. Weak pawns are isolated (a7), backward (c6, e6) or doubled."
+ },
+ "d1626b6d": {
+  "relue": true,
+  "annotations": [
+   [
+    "d2b4",
+    "menace"
+   ],
+   [
+    "d5",
+    "danger"
+   ],
+   [
+    "f5",
+    "suite"
+   ],
+   [
+    "h8",
+    "danger"
+   ],
+   [
+    "c1c5",
+    "adversaire"
+   ],
+   [
+    "b6",
+    "suite"
+   ],
+   [
+    "g2d5",
+    "adversaire"
+   ],
+   [
+    "c5d5",
+    "adversaire"
+   ]
+  ],
+  "fr": "Le matériel est égal. Mais le cavalier noir b4 est en l'air (la dame blanche l'attaque), le pion d5 est faible, et le cavalier blanc f5 rôde près du roi noir. Le fou blanc en fianchetto est pointé sur le pion d5. Les tours blanches tiennent les colonnes c et e. À retenir : lorsque tu joues contre un fou en fianchetto, essaye de conserver ton fou de la même couleur. Ici, les Noirs ont commis l'erreur de l'échanger contre un cavalier, ce qui rend le fianchetto encore plus fort.",
+  "en": "Material is equal. But the black b4 knight is loose (the white queen attacks it), the d5 pawn is weak, and the white f5 knight is lurking near the black king. The fianchettoed white bishop is aiming at the d5 pawn. The white rooks hold the c- and e-files. Remember: when you play against a fianchettoed bishop, try to keep your bishop of the same colour. Here, Black made the mistake of trading it for a knight, which makes the fianchetto even stronger."
+ },
+ "dc2a5a26": {
+  "relue": true,
+  "annotations": [
+   [
+    "b4c6",
+    "suite"
+   ],
+   [
+    "a3b4",
+    "danger"
+   ],
+   [
+    "h7",
+    "danger"
+   ],
+   [
+    "g5",
+    "danger"
+   ],
+   [
+    "d2a5",
+    "menace"
+   ]
+  ],
+  "fr": "Les pièces blanches menacent le roi noir (le fou h7, le cavalier g5), et le pion a3 vient d'attaquer le cavalier b4. Un seul coup fonctionne : Cbc6 !, qui s'échappe en protégeant la dame. Ensuite, ce sont les Noirs qui sont mieux ; tous les autres coups perdent. À retenir : lorsqu'une pièce clouée est attaquée, regarde si tu peux la déplacer en défendant la pièce qui est derrière elle.",
+  "en": "White's pieces are threatening the black king (the h7 bishop, the g5 knight), and the a3 pawn has just attacked the b4 knight. Only one move works: Nbc6!, escaping while protecting the queen. Then it's Black who is better; every other move loses. Remember: when a pinned piece is attacked, see whether you can move it while defending the piece behind it."
+ },
+ "e800713b": {
+  "relue": true,
+  "annotations": [
+   [
+    "f8h6",
+    "danger"
+   ],
+   [
+    "e6f7",
+    "suite"
+   ],
+   [
+    "f7e8",
+    "menace"
+   ],
+   [
+    "e8e6",
+    "danger"
+   ]
+  ],
+  "fr": "Danger : le fou f8 vient d'attaquer la dame blanche, en découvrant une attaque sur le fou e6 ! Un seul coup sauve les Blancs : Fxf7 !, qui prend une tour et attaque la dame noire en même temps. Ensuite, les Noirs restent mieux. Avec n'importe quel autre coup, les Blancs perdraient beaucoup plus. À retenir : lorsque tu attaques, essaye toujours d'imaginer le meilleur coup de défense de ton adversaire !",
+  "en": "Danger: the f8 bishop has just attacked the white queen, uncovering an attack on the e6 bishop! Only one move saves White: Bxf7!, which takes a rook and attacks the black queen at the same time. Then Black stays better. With any other move, White would lose much more. Remember: when you attack, always try to imagine your opponent's best defence!"
+ },
+ "ecb749e0": {
+  "relue": true,
+  "fr": "Le matériel est égal, mais les Blancs ont un coup très fort : Cg5 ! Il chasse le fou e6, et le pion passé blanc e5 peut alors foncer vers la promotion. C'est le seul coup qui garde un gros avantage. À retenir : « Les pions passés doivent être poussés ! ». Quand tu as réussi à créer un pion passé, essaye de lui créer un chemin vers la promotion.",
+  "en": "Material is equal, but White has a very strong move: Ng5! It chases the e6 bishop away, and White's passed e5 pawn can then race to promotion. It's the only move that keeps a big advantage. Remember: “Passed pawns must be pushed!” Once you've created a passed pawn, try to clear its way to promotion."
+ },
+ "edb61148": {
+  "relue": true,
+  "annotations": [
+   [
+    "d3",
+    "danger"
+   ],
+   [
+    "d4f4",
+    "suite"
+   ],
+   [
+    "e8e3",
+    "menace"
+   ],
+   [
+    "e1",
+    "menace"
+   ],
+   [
+    "e2",
+    "menace"
+   ],
+   [
+    "e3",
+    "menace"
+   ],
+   [
+    "e4",
+    "menace"
+   ],
+   [
+    "e5",
+    "menace"
+   ],
+   [
+    "e6",
+    "menace"
+   ],
+   [
+    "e7",
+    "menace"
+   ],
+   [
+    "e8",
+    "menace"
+   ]
+  ],
+  "fr": "Le matériel est égal. Mais les tours noires sont très actives et visent le pion d3, faible et isolé, alors que les tours blanches doivent rester en défense. La seule colonne ouverte est contrôlée par les Noirs. Le roi blanc va aussi recevoir des échecs. À retenir : dans les finales de tours, lorsqu'il reste beaucoup de pions, le contrôle des colonnes ouvertes est déterminant !",
+  "en": "Material is equal. But the black rooks are very active and aiming at the d3 pawn, weak and isolated, while the white rooks have to stay on defence. The only open file is controlled by Black. The white king will also be checked. Remember: in rook endgames with lots of pawns left, controlling the open files is decisive!"
+ },
+ "f4c17303": {
+  "relue": true,
+  "fr": "Le fou e7 vient d'attaquer la dame blanche, mais elle s'échappe en prenant un pion : Dxh6. Les Blancs auront alors deux pions de plus. À retenir : réfléchis bien avant de pousser tes pions h et g, car ce sont souvent eux qui devront défendre ton roi. Dans la partie que tu vois ici, les Noirs ont joué g5 avant de roquer. Ils ont perdu le pion g et les Blancs obtiennent une meilleure position.",
+  "en": "The e7 bishop has just attacked the white queen, but it escapes by taking a pawn: Qxh6. White will then have two extra pawns. Remember: think hard before pushing your h- and g-pawns, because they're often the ones that will have to defend your king. In the game you see here, Black played g5 before castling. Black lost the g-pawn, and White gets a better position."
+ },
+ "f70fdabb": {
+  "relue": true,
+  "annotations": [
+   [
+    "b8d7",
+    "suite"
+   ],
+   [
+    "d6",
+    "danger"
+   ],
+   [
+    "b8",
+    "danger"
+   ],
+   [
+    "d8",
+    "danger"
+   ],
+   [
+    "h8",
+    "danger"
+   ],
+   [
+    "a8",
+    "danger"
+   ]
+  ],
+  "fr": "Les Noirs ont un pion de plus, mais trois de leurs pièces dorment encore et le pion blanc d6 les étouffe. Un seul coup sauve les Noirs : Cd7 !, qui re-sort le cavalier et bloque le pion d6. Après, c'est l'égalité ; avec un autre coup, les Blancs gagneraient. À retenir : la qualité des pions est souvent plus importante que leur quantité. Ici, le pion d6 est bien plus fort que les pions noirs.",
+  "en": "Black has an extra pawn, but three black pieces are still asleep and the white d6 pawn smothers them. Only one move saves Black: Nd7!, bringing the knight back out and blocking the d6 pawn. After that, it's equal; with any other move, White would win. Remember: the quality of pawns often matters more than their number. Here, the d6 pawn is much stronger than Black's pawns."
  }
 }
