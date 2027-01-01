@@ -14,7 +14,9 @@ done
 python3 - "$SORTIE" "$LANGUE" <<'PY'
 import json, sys, pathlib
 sortie, langue = pathlib.Path(sys.argv[1]), sys.argv[2]
-phrases = {p['cle'] for p in json.load(open(f'outils/voix/phrases-{langue}.json'))}
+phrases = set()
+for f in [f'outils/voix/phrases-{langue}.json'] + (['outils/voix/phrases-quigagne.json'] if langue == 'fr' else []):
+    phrases |= {p['cle'] for p in json.load(open(f))}
 cles = sorted(f.stem for f in sortie.glob('*.mp3'))
 (sortie / 'voix.json').write_text(json.dumps(cles) + '\n')
 print(f'{len(cles)} enregistrements ; sans enregistrement : {sorted(phrases - set(cles)) or "aucune"} ; en trop : {sorted(set(cles) - phrases) or "aucun"}')

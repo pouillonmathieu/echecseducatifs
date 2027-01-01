@@ -6,9 +6,10 @@
    par la voix du téléphone.
    Réglage « Lire les textes à voix haute » : clé echecs.lecture (oui par défaut).
      Parole.dire(texte ou html)   lit le texte (coupe ce qui était en cours)
-     Parole.enchainer([morceaux], { langue, surDebut, surFin, sinon })
+     Parole.enchainer([morceaux], { langue, pause, surDebut, surFin, sinon })
                                   joue des morceaux enregistrés à la suite (« Comment ça s'appelle ? », « À
-                                  l'aveugle ») ; rend false si l'un manque (sans tenir compte du réglage)
+                                  l'aveugle ») ; rend false si l'un manque (sans tenir compte du réglage) ;
+                                  pause : un silence entre les morceaux, en secondes (des phrases, dans Qui gagne ?)
      Parole.precharger([morceaux], langue)
      Parole.pret                   promesse : la liste des enregistrements de la page est chargée
      Parole.sonPermis              le navigateur laisse jouer les morceaux (Web Audio débloqué)
@@ -109,7 +110,7 @@
   };
   // rend false (sans rien jouer) si un morceau n'est pas enregistré, ou si la liste n'est pas encore chargée :
   // l'appelant le dit alors autrement. sinon() est appelé si les fichiers ne se chargent pas.
-  function enchainer(morceaux, { langue = ICI, surDebut, surFin, sinon } = {}) {
+  function enchainer(morceaux, { langue = ICI, pause = 0, surDebut, surFin, sinon } = {}) {
     const a = adresses(morceaux, langue);
     if (!a || !contexteAudio()) return false;
     couper();
@@ -124,7 +125,7 @@
         s.connect(ctxA.destination);
         s.start(t);
         sources.push(s);
-        t += son.duration - (i < sons.length - 1 ? CHEVAUCHEMENT : 0);
+        t += son.duration + (i < sons.length - 1 ? (pause || -CHEVAUCHEMENT) : 0);
         if (i === sons.length - 1) s.onended = () => { if (moi === tour) { fin(); if (surFin) surFin(); } };
       });
       debut();

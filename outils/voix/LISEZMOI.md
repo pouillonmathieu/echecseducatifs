@@ -85,3 +85,32 @@ début d'une visite guidée (`Parole.eveiller`, appelé par `Aventure.visiter`).
 Dans un texte de tutoriel, `<span class="sans-voix">…</span>` est affiché (en petit, sur une ligne à part) mais pas lu :
 `phrases.py` l'enlève de la phrase à enregistrer, et `js/aventure.js` (visiter) de la phrase lue.
 
+
+## Qui gagne ? : les explications des positions
+
+Les explications sont longues (plus de 100 000 caractères pour les 400 positions) : seules celles de quelques positions
+vérifiées par le coach sont enregistrées, **phrase par phrase** (une phrase qui revient, comme « Le matériel est égal. »,
+n'est enregistrée qu'une fois). `jeux/quigagne/quigagne.js` (`lireExplication`) découpe l'explication de la même façon et
+enchaîne les phrases enregistrées (`Parole.enchainer`, avec une pause de 0,3 s) ; s'il en manque une (texte corrigé
+depuis, position pas enregistrée, explication anglaise), la synthèse vocale lit tout le texte.
+
+    python3 outils/voix/quigagne.py 14            # 14 positions vérifiées par niveau (ou 4 nombres : facile moyen difficile expert)
+
+choisit les positions (les textes les plus courts parmi les vérifiées), écrit `phrases-quigagne.json` (`cle`, `texte`
+affiché, `dit` : ce qu'on fait lire à la voix) et `positions-quigagne.json`. Dans `dit`, les coups et les cases sont
+écrits en toutes lettres, comme dans « À l'aveugle » : `Dxh5` → « Dame prend hache cinq », `Cbc6` → « Cavalier bé, cé
+six », `fxe6` → « ef prend eux six », `Dd5+` → « Dame dé cinq, échec », `e1` → « eux, un » (sans liaison), deux coups
+à la suite séparés par une virgule, « la colonne a » → « la colonne ah ». Le découpage en phrases : après `.`, `!`, `?`
+ou `…` (le guillemet fermant reste avec sa phrase), quand la suite commence par une majuscule ou « ; il doit rester le
+même dans les deux fichiers.
+
+Enregistrement (janvier 2027, 160 phrases, 56 positions, environ 13 300 crédits) : des prises d'environ 1 000
+caractères (les `dit` séparés par une ligne vide), voix Benjamin, `eleven_v4`, une seule génération par prise. Chaque
+prise est coupée en phrases grâce à une transcription locale (faster-whisper, modèle `small`, mots horodatés) alignée
+sur le texte attendu : la coupe tombe au plus calme entre le dernier mot d'une phrase et le premier de la suivante (les
+silences seuls ne suffisent pas, Benjamin fait parfois des pauses plus longues au milieu d'une phrase qu'entre deux
+phrases). La même transcription sert à vérifier chaque morceau, surtout les coups et les cases. Puis
+`preparer.sh <dossier des morceaux> fr`, comme pour les autres phrases.
+
+Si le coach corrige le texte d'une position enregistrée, ses phrases changées ne sont plus trouvées : la position est lue
+par la synthèse vocale jusqu'à ce qu'on les réenregistre.

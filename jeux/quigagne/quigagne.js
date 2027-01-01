@@ -7,7 +7,7 @@
    Quatre niveaux, selon la position (outils/quigagne/chercher.py) : facile (l'évaluation suit le matériel), moyen (proche
    du matériel, position calme), difficile (plus fin), expert (sacrifices, un seul bon coup…).
    Le dernier coup est rejoué au début ; l'échiquier est tourné du côté du camp au trait (bouton pour le tourner).
-   « Comment on est arrivé là ? » rejoue la partie depuis le début ; toucher la barre ramène à la position.
+   « Comment on est arrivé là ? » rejoue les 10 derniers coups (|< : le début de la partie) ; toucher la barre ramène à la position.
    Modes : libre (positions à la suite), défi (10 positions, 30 étoiles), défi chrono (45 s par position).
    Les positions viennent de positions.js (fabriqué par outils/quigagne/exporter.py). */
 (function () {
@@ -256,12 +256,20 @@
     montrerDessins();
     $('btn-suivant').firstChild.textContent = t('Suivant ', 'Next ');
     $('btn-suivant').focus({ preventScroll: true });
-    if (window.Parole && window.Parole.dire) window.Parole.dire((EN ? p.explication_en : p.explication) || '');
+    lireExplication(p, false);
   }
-  $('btn-ecouter').addEventListener('click', () => {
-    const p = jeu.position;
-    if (p && window.Parole) window.Parole.dire((EN ? p.explication_en : p.explication) || '', { force: true });
-  });
+  $('btn-ecouter').addEventListener('click', () => { if (jeu.position) lireExplication(jeu.position, true); });
+
+  // La voix de Pom' a lu les explications phrase par phrase (outils/voix/quigagne.py, même découpage) : on enchaîne
+  // les phrases enregistrées ; s'il en manque une, la synthèse vocale du navigateur lit tout le texte.
+  const phrases = (t) => t.split(/(?<=[.!?…](?:\s»\.?)?)\s+(?=[A-ZÀ-ÖØ-Þ«])/u).map((x) => x.trim()).filter(Boolean);
+  function lireExplication(p, force) {
+    const P = window.Parole;
+    const texte = (EN ? p.explication_en : p.explication) || '';
+    if (!P || !texte || (!force && !P.actif)) return;
+    if (P.enchainer && P.enchainer(phrases(texte), { pause: 0.3, sinon: () => P.dire(texte, { force: true }) })) return;
+    P.dire(texte, { force });
+  }
 
   function suivant() {
     if (!jeu.repondu) return;

@@ -1,0 +1,802 @@
+[
+ {
+  "cle": "a878d98a",
+  "texte": "Les Blancs ont un fou de plus (3 points), contre 3 pions noirs.",
+  "dit": "Les Blancs ont un fou de plus (trois points), contre trois pions noirs."
+ },
+ {
+  "cle": "ef67d67d",
+  "texte": "En tout, le matériel est donc égal.",
+  "dit": "En tout, le matériel est donc égal."
+ },
+ {
+  "cle": "f4951a45",
+  "texte": "Les Noirs ont la paire de fous et un pion de plus, qui est passé.",
+  "dit": "Les Noirs ont la paire de fous et un pion de plus, qui est passé."
+ },
+ {
+  "cle": "b0b2fa9d",
+  "texte": "Un pion de plus et une meilleure position : avantage noir !",
+  "dit": "Un pion de plus et une meilleure position : avantage noir !"
+ },
+ {
+  "cle": "4dee0308",
+  "texte": "Les Noirs ont un fou de plus (3 points), contre un pion blanc.",
+  "dit": "Les Noirs ont un fou de plus (trois points), contre un pion blanc."
+ },
+ {
+  "cle": "e1943483",
+  "texte": "En tout, les Noirs ont donc un avantage de deux points environ.",
+  "dit": "En tout, les Noirs ont donc un avantage de deux points environ."
+ },
+ {
+  "cle": "b80ad98e",
+  "texte": "Les Blancs ont un fou de plus (3 points), contre un pion (1 point).",
+  "dit": "Les Blancs ont un fou de plus (trois points), contre un pion (un point)."
+ },
+ {
+  "cle": "114944b9",
+  "texte": "En tout, les Blancs ont donc un avantage de deux points environ.",
+  "dit": "En tout, les Blancs ont donc un avantage de deux points environ."
+ },
+ {
+  "cle": "895a958d",
+  "texte": "Les Noirs ont un cavalier de plus (3 points), contre un pion (1 point).",
+  "dit": "Les Noirs ont un cavalier de plus (trois points), contre un pion (un point)."
+ },
+ {
+  "cle": "a3cc8ea3",
+  "texte": "Un cavalier contre un fou : 3 points chacun.",
+  "dit": "Un cavalier contre un fou : trois points chacun."
+ },
+ {
+  "cle": "7dc7533c",
+  "texte": "Mais les Noirs ont 7 pions, les Blancs 6.",
+  "dit": "Mais les Noirs ont sept pions, les Blancs six."
+ },
+ {
+  "cle": "2928c4b8",
+  "texte": "En tout, les Noirs ont donc un léger avantage d'un point environ.",
+  "dit": "En tout, les Noirs ont donc un léger avantage d'un point environ."
+ },
+ {
+  "cle": "9bf08c09",
+  "texte": "Les Noirs ont donc deux pions d'avance, et le roi blanc est « tout nu » sans ses pions.",
+  "dit": "Les Noirs ont donc deux pions d'avance, et le roi blanc est « tout nu » sans ses pions."
+ },
+ {
+  "cle": "ad9fb265",
+  "texte": "L'avantage des Noirs est donc un peu plus grand que deux points.",
+  "dit": "L'avantage des Noirs est donc un peu plus grand que deux points."
+ },
+ {
+  "cle": "1d12cce8",
+  "texte": "Les Noirs ont un fou de plus (3 points).",
+  "dit": "Les Noirs ont un fou de plus (trois points)."
+ },
+ {
+  "cle": "50bf0eaa",
+  "texte": "Les pions : 7 pour les Blancs, 5 pour les Noirs.",
+  "dit": "Les pions : sept pour les Blancs, cinq pour les Noirs."
+ },
+ {
+  "cle": "17c0b1f4",
+  "texte": "Les pièces sont les mêmes des deux côtés.",
+  "dit": "Les pièces sont les mêmes des deux côtés."
+ },
+ {
+  "cle": "92edcdc1",
+  "texte": "Les pions : 4 pour les Blancs, 5 pour les Noirs.",
+  "dit": "Les pions : quatre pour les Blancs, cinq pour les Noirs."
+ },
+ {
+  "cle": "ff39445d",
+  "texte": "Les pions : 5 pour les Blancs, 6 pour les Noirs.",
+  "dit": "Les pions : cinq pour les Blancs, six pour les Noirs."
+ },
+ {
+  "cle": "3debebda",
+  "texte": "Deux tours chacun.",
+  "dit": "Deux tours chacun."
+ },
+ {
+  "cle": "a31d47f3",
+  "texte": "Les Blancs ont six pions, les Noirs cinq, et le pion blanc c4 est passé.",
+  "dit": "Les Blancs ont six pions, les Noirs cinq, et le pion blanc cé quatre est passé."
+ },
+ {
+  "cle": "621313ba",
+  "texte": "En tout, les Blancs ont donc un léger avantage d'un point environ.",
+  "dit": "En tout, les Blancs ont donc un léger avantage d'un point environ."
+ },
+ {
+  "cle": "6910a44c",
+  "texte": "Les Blancs ont une tour (5 points), les Noirs deux cavaliers et un pion (3 + 3 + 1 = 7 points).",
+  "dit": "Les Blancs ont une tour (cinq points), les Noirs deux cavaliers et un pion (trois plus trois plus un égale sept points)."
+ },
+ {
+  "cle": "19ad3643",
+  "texte": "Compte les pions : 5 pour les Blancs, 6 pour les Noirs.",
+  "dit": "Compte les pions : cinq pour les Blancs, six pour les Noirs."
+ },
+ {
+  "cle": "66fe3541",
+  "texte": "Les Noirs ont gagné un échange : une tour (5 points) contre un fou (3 points).",
+  "dit": "Les Noirs ont gagné un échange : une tour (cinq points) contre un fou (trois points)."
+ },
+ {
+  "cle": "7440ee0a",
+  "texte": "Les pions : 5 pour les Blancs, 3 pour les Noirs.",
+  "dit": "Les pions : cinq pour les Blancs, trois pour les Noirs."
+ },
+ {
+  "cle": "f0974952",
+  "texte": "Le matériel est égal.",
+  "dit": "Le matériel est égal."
+ },
+ {
+  "cle": "ce481ea1",
+  "texte": "Mais les Noirs ont une idée forte : b4 !",
+  "dit": "Mais les Noirs ont une idée forte : bé quatre !"
+ },
+ {
+  "cle": "df7ebfd8",
+  "texte": "Ce coup ouvre la colonne a, où la tour noire viendra viser le fou blanc en a2.",
+  "dit": "Ce coup ouvre la colonne ah, où la tour noire viendra viser le fou blanc en ah deux."
+ },
+ {
+  "cle": "515c0748",
+  "texte": "Mais le cavalier noir s'est glissé en b2, au cœur du camp blanc, et les tours noires tiennent les colonnes c et d.",
+  "dit": "Mais le cavalier noir s'est glissé en bé deux, au cœur du camp blanc, et les tours noires tiennent les colonnes cé et dé."
+ },
+ {
+  "cle": "503f90bc",
+  "texte": "Les Noirs sont plus actifs.",
+  "dit": "Les Noirs sont plus actifs."
+ },
+ {
+  "cle": "0f15d934",
+  "texte": "Le cavalier blanc en e5 est très bien placé, au centre, et les Blancs vont avancer leurs pions d'un côté ou de l'autre pour gagner de la place.",
+  "dit": "Le cavalier blanc en eux cinq est très bien placé, au centre, et les Blancs vont avancer leurs pions d'un côté ou de l'autre pour gagner de la place."
+ },
+ {
+  "cle": "f9fff20c",
+  "texte": "Mais le roi blanc est resté au centre, en e1 : il n'a pas roqué et ne peut plus se mettre à l'abri facilement.",
+  "dit": "Mais le roi blanc est resté au centre, en eux, un : il n'a pas roqué et ne peut plus se mettre à l'abri facilement."
+ },
+ {
+  "cle": "f6dea15a",
+  "texte": "Les pièces noires vont l'attaquer.",
+  "dit": "Les pièces noires vont l'attaquer."
+ },
+ {
+  "cle": "387d636b",
+  "texte": "Les Noirs ont deux pions de plus.",
+  "dit": "Les Noirs ont deux pions de plus."
+ },
+ {
+  "cle": "116fc7d0",
+  "texte": "Mais le pion g3, trop avancé, va être pris par le cavalier blanc.",
+  "dit": "Mais le pion gé trois, trop avancé, va être pris par le cavalier blanc."
+ },
+ {
+  "cle": "c9b85b95",
+  "texte": "Il restera un pion de plus aux Noirs, avec leur roi encore au centre.",
+  "dit": "Il restera un pion de plus aux Noirs, avec leur roi encore au centre."
+ },
+ {
+  "cle": "fd352e77",
+  "texte": "Les Noirs ont un pion de plus, mais un roi exposé à plusieurs menaces, avec des cases noires un peu faibles (le pion g7 est cloué, et il n'y a plus de fou de cases noires).",
+  "dit": "Les Noirs ont un pion de plus, mais un roi exposé à plusieurs menaces, avec des cases noires un peu faibles (le pion gé sept est cloué, et il n'y a plus de fou de cases noires)."
+ },
+ {
+  "cle": "190a861d",
+  "texte": "Les Noirs viennent de sacrifier leur cavalier contre un pion.",
+  "dit": "Les Noirs viennent de sacrifier leur cavalier contre un pion."
+ },
+ {
+  "cle": "bdc6109d",
+  "texte": "Mais le sacrifice ne fonctionne pas : il n'y a aucune bonne continuation car la position des Blancs est très solide.",
+  "dit": "Mais le sacrifice ne fonctionne pas : il n'y a aucune bonne continuation car la position des Blancs est très solide."
+ },
+ {
+  "cle": "01f99ccb",
+  "texte": "Les Noirs ont un pion de plus.",
+  "dit": "Les Noirs ont un pion de plus."
+ },
+ {
+  "cle": "9561dbde",
+  "texte": "Mais les fous sont de couleurs différentes, et tous les pions sont du même côté de l'échiquier.",
+  "dit": "Mais les fous sont de couleurs différentes, et tous les pions sont du même côté de l'échiquier."
+ },
+ {
+  "cle": "2b1397c0",
+  "texte": "Le pion de plus est très difficile à faire avancer.",
+  "dit": "Le pion de plus est très difficile à faire avancer."
+ },
+ {
+  "cle": "0b8b73b3",
+  "texte": "Mais le roi blanc bloque le pion b4, et les Blancs ont un pion passé en a4.",
+  "dit": "Mais le roi blanc bloque le pion bé quatre, et les Blancs ont un pion passé en ah quatre."
+ },
+ {
+  "cle": "43d95030",
+  "texte": "Avec si peu de pions, gagner une finale de cavaliers est très difficile.",
+  "dit": "Avec si peu de pions, gagner une finale de cavaliers est très difficile."
+ },
+ {
+  "cle": "b19e5c7b",
+  "texte": "Les Blancs ont un pion de plus.",
+  "dit": "Les Blancs ont un pion de plus."
+ },
+ {
+  "cle": "bb005e13",
+  "texte": "Le matériel est égal et les rois sont en sécurité.",
+  "dit": "Le matériel est égal et les rois sont en sécurité."
+ },
+ {
+  "cle": "63a5f666",
+  "texte": "Mais le cavalier blanc b1 n'est pas encore sorti, et les deux fous noirs visent le camp blanc.",
+  "dit": "Mais le cavalier blanc bé un n'est pas encore sorti, et les deux fous noirs visent le camp blanc."
+ },
+ {
+  "cle": "614c8d18",
+  "texte": "Le pion noir d4 gêne aussi les Blancs.",
+  "dit": "Le pion noir dé quatre gêne aussi les Blancs."
+ },
+ {
+  "cle": "eb4639e8",
+  "texte": "Mais les deux fous ne vivent pas sur les mêmes cases : le blanc sur les cases noires, le noir sur les cases blanches.",
+  "dit": "Mais les deux fous ne vivent pas sur les mêmes cases : le blanc sur les cases noires, le noir sur les cases blanches."
+ },
+ {
+  "cle": "6d812e3e",
+  "texte": "Ces finales sont très souvent nulles.",
+  "dit": "Ces finales sont très souvent nulles."
+ },
+ {
+  "cle": "cd99adee",
+  "texte": "Les Blancs ont un pion de plus, mais regarde ce pion c5 : la dame noire l'attaque et rien ne le protège.",
+  "dit": "Les Blancs ont un pion de plus, mais regarde ce pion cé cinq : la dame noire l'attaque et rien ne le protège."
+ },
+ {
+  "cle": "02a2be61",
+  "texte": "En plus, les pions blancs de la colonne c sont doublés.",
+  "dit": "En plus, les pions blancs de la colonne cé sont doublés."
+ },
+ {
+  "cle": "ac0a76ec",
+  "texte": "Ce pion en plus ne vaut presque rien.",
+  "dit": "Ce pion en plus ne vaut presque rien."
+ },
+ {
+  "cle": "c42e66e1",
+  "texte": "Les Blancs ont un cavalier de plus, pour un pion.",
+  "dit": "Les Blancs ont un cavalier de plus, pour un pion."
+ },
+ {
+  "cle": "e4cba665",
+  "texte": "Les rois sont en sécurité.",
+  "dit": "Les rois sont en sécurité."
+ },
+ {
+  "cle": "910dccce",
+  "texte": "Le cavalier blanc, en e4, est très bien placé au centre.",
+  "dit": "Le cavalier blanc, en eux quatre, est très bien placé au centre."
+ },
+ {
+  "cle": "670dbd5c",
+  "texte": "Le pion noir en c7 est un peu faible et pourrait se faire attaquer bientôt.",
+  "dit": "Le pion noir en cé sept est un peu faible et pourrait se faire attaquer bientôt."
+ },
+ {
+  "cle": "6eeb25c1",
+  "texte": "Les Blancs ont une tour contre un fou et un pion.",
+  "dit": "Les Blancs ont une tour contre un fou et un pion."
+ },
+ {
+  "cle": "e6af5eb3",
+  "texte": "Mais le fou en a6 est très mal placé !",
+  "dit": "Mais le fou en ah six est très mal placé !"
+ },
+ {
+  "cle": "a1982264",
+  "texte": "Et les pions noirs sont faibles : deux pions c l'un derrière l'autre et un pion a isolé.",
+  "dit": "Et les pions noirs sont faibles : deux pions cé l'un derrière l'autre et un pion ah isolé."
+ },
+ {
+  "cle": "f30963c8",
+  "texte": "Les tours blanches vont les attaquer.",
+  "dit": "Les tours blanches vont les attaquer."
+ },
+ {
+  "cle": "a7657dc2",
+  "texte": "Mais le fou blanc s'est aventuré en h7, où il risque d'être enfermé, et le roi blanc n'a pas roqué.",
+  "dit": "Mais le fou blanc s'est aventuré en hache sept, où il risque d'être enfermé, et le roi blanc n'a pas roqué."
+ },
+ {
+  "cle": "f6f03128",
+  "texte": "Les tours noires vont s'attaquer à ces deux faiblesses.",
+  "dit": "Les tours noires vont s'attaquer à ces deux faiblesses."
+ },
+ {
+  "cle": "8f5b7d86",
+  "texte": "Le cavalier b2 n'a aucun coup possible, il est bloqué par ses propres pions.",
+  "dit": "Le cavalier bé deux n'a aucun coup possible, il est bloqué par ses propres pions."
+ },
+ {
+  "cle": "eed3557d",
+  "texte": "Un pion de plus pour les Blancs, et bientôt un second après l'inévitable Dxh5.",
+  "dit": "Un pion de plus pour les Blancs, et bientôt un second après l'inévitable Dame prend hache cinq."
+ },
+ {
+  "cle": "3089c805",
+  "texte": "Les Blancs doivent jouer précisément.",
+  "dit": "Les Blancs doivent jouer précisément."
+ },
+ {
+  "cle": "1dc876fd",
+  "texte": "Le pion b n'est pas prenable dans cette position, car la dame doit garder le pion d5, et le cavalier et le fou doivent garder la case e7.",
+  "dit": "Le pion bé n'est pas prenable dans cette position, car la dame doit garder le pion dé cinq, et le cavalier et le fou doivent garder la case eux sept."
+ },
+ {
+  "cle": "65ef5a58",
+  "texte": "Le matériel est égal, et pourtant les Blancs ont plus qu'un pion d'avance !",
+  "dit": "Le matériel est égal, et pourtant les Blancs ont plus qu'un pion d'avance !"
+ },
+ {
+  "cle": "ab060bf4",
+  "texte": "Leurs pions d5 et e4 prennent beaucoup de place au centre, et le fou noir c8 n'est pas encore sorti.",
+  "dit": "Leurs pions dé cinq et eux quatre prennent beaucoup de place au centre, et le fou noir cé huit n'est pas encore sorti."
+ },
+ {
+  "cle": "1b405d25",
+  "texte": "Les Blancs vont mettre leurs tours au centre pour tenter de récupérer le pion d4 qui s'est aventuré un peu trop loin.",
+  "dit": "Les Blancs vont mettre leurs tours au centre pour tenter de récupérer le pion dé quatre qui s'est aventuré un peu trop loin."
+ },
+ {
+  "cle": "bc9146cb",
+  "texte": "Les Blancs ont un pion de plus, mais leur roi est mal abrité : la dame noire peut lui donner échec encore et encore (Db2+, Dd4+…).",
+  "dit": "Les Blancs ont un pion de plus, mais leur roi est mal abrité : la dame noire peut lui donner échec encore et encore (Dame bé deux, échec, Dame dé quatre, échec)."
+ },
+ {
+  "cle": "ad9b79c8",
+  "texte": "Les Blancs n'arrivent pas à profiter de leur pion.",
+  "dit": "Les Blancs n'arrivent pas à profiter de leur pion."
+ },
+ {
+  "cle": "69a71771",
+  "texte": "À retenir : dans les finales de dames, essaie de prévoir une case où ton roi est à l'abri des échecs de la dame adverse.",
+  "dit": "À retenir : dans les finales de dames, essaie de prévoir une case où ton roi est à l'abri des échecs de la dame adverse."
+ },
+ {
+  "cle": "bdcaadae",
+  "texte": "Les Blancs ont une tour contre un cavalier et un pion : un point de plus.",
+  "dit": "Les Blancs ont une tour contre un cavalier et un pion : un point de plus."
+ },
+ {
+  "cle": "148e3c08",
+  "texte": "Mais la chaîne de pions des Noirs est avancée et solide sur les cases blanches, et complémente bien le fou de cases noires.",
+  "dit": "Mais la chaîne de pions des Noirs est avancée et solide sur les cases blanches, et complémente bien le fou de cases noires."
+ },
+ {
+  "cle": "c57da210",
+  "texte": "À retenir : quand tu n'as plus qu'un fou, c'est souvent une bonne idée de placer tes pions sur la couleur opposée.",
+  "dit": "À retenir : quand tu n'as plus qu'un fou, c'est souvent une bonne idée de placer tes pions sur la couleur opposée."
+ },
+ {
+  "cle": "94cdba1a",
+  "texte": "Les Blancs ont deux pions de plus, mais ce n'est pas si simple : leur pion d4 est isolé, les pions noirs a4 et f4 bloquent les pions blancs, et la tour noire va s'activer.",
+  "dit": "Les Blancs ont deux pions de plus, mais ce n'est pas si simple : leur pion dé quatre est isolé, les pions noirs ah quatre et ef quatre bloquent les pions blancs, et la tour noire va s'activer."
+ },
+ {
+  "cle": "38e4dee9",
+  "texte": "Les Blancs n'ont aucun moyen de défendre le pion b2.",
+  "dit": "Les Blancs n'ont aucun moyen de défendre le pion bé deux."
+ },
+ {
+  "cle": "468a5c67",
+  "texte": "À retenir : dans les finales, l'activité de la tour est aussi importante que le matériel.",
+  "dit": "À retenir : dans les finales, l'activité de la tour est aussi importante que le matériel."
+ },
+ {
+  "cle": "87e3c832",
+  "texte": "Et surtout, leur cavalier s'est enfoncé en d6, en plein camp noir.",
+  "dit": "Et surtout, leur cavalier s'est enfoncé en dé six, en plein camp noir."
+ },
+ {
+  "cle": "b3fe4e8a",
+  "texte": "Le roi noir, en f8, a perdu le droit de roquer.",
+  "dit": "Le roi noir, en ef huit, a perdu le droit de roquer."
+ },
+ {
+  "cle": "9864eb56",
+  "texte": "Les découvertes pour gagner le cavalier ne fonctionnent pas grâce à la domination totale des blancs sur les cases blanches, et à la possibilité de prendre le pion en f7.",
+  "dit": "Les découvertes pour gagner le cavalier ne fonctionnent pas grâce à la domination totale des blancs sur les cases blanches, et à la possibilité de prendre le pion en ef sept."
+ },
+ {
+  "cle": "d0504087",
+  "texte": "Mais le fou noir f8 n'est pas sorti, et le roi noir, en f7, est mal abrité.",
+  "dit": "Mais le fou noir ef huit n'est pas sorti, et le roi noir, en ef sept, est mal abrité."
+ },
+ {
+  "cle": "4a246343",
+  "texte": "Le pion blanc e5 gêne les Noirs, et les Blancs vont ouvrir le centre avec d4 au bon moment.",
+  "dit": "Le pion blanc eux cinq gêne les Noirs, et les Blancs vont ouvrir le centre avec dé quatre au bon moment."
+ },
+ {
+  "cle": "6efd6296",
+  "texte": "À retenir : un roi qui n'a pas roqué peut être attaqué facilement.",
+  "dit": "À retenir : un roi qui n'a pas roqué peut être attaqué facilement."
+ },
+ {
+  "cle": "0068f4dc",
+  "texte": "En règle générale, on essaie de le mettre à l'abri le plus tôt possible.",
+  "dit": "En règle générale, on essaie de le mettre à l'abri le plus tôt possible."
+ },
+ {
+  "cle": "d16c2eaf",
+  "texte": "Les Blancs ont un pion de plus, et surtout trois pions contre un à l'aile dame : les pions b et c vont avancer et devenir très dangereux.",
+  "dit": "Les Blancs ont un pion de plus, et surtout trois pions contre un à l'aile dame : les pions bé et cé vont avancer et devenir très dangereux."
+ },
+ {
+  "cle": "ea9b90e1",
+  "texte": "Les pièces blanches sont aussi plus actives.",
+  "dit": "Les pièces blanches sont aussi plus actives."
+ },
+ {
+  "cle": "1baa2c8d",
+  "texte": "À retenir : « Les pions passés doivent être poussés ! ».",
+  "dit": "À retenir : « Les pions passés doivent être poussés ! »."
+ },
+ {
+  "cle": "3c92226d",
+  "texte": "Quand tu as réussi à créer un pion passé, essaye de lui créer un chemin vers la promotion.",
+  "dit": "Quand tu as réussi à créer un pion passé, essaye de lui créer un chemin vers la promotion."
+ },
+ {
+  "cle": "bf83842f",
+  "texte": "Aucun des rois n'est roqué.",
+  "dit": "Aucun des rois n'est roqué."
+ },
+ {
+  "cle": "f77797fd",
+  "texte": "Les Blancs sont plus rapides pour passer à l'attaque avec a5 et b5.",
+  "dit": "Les Blancs sont plus rapides pour passer à l'attaque avec ah cinq et bé cinq."
+ },
+ {
+  "cle": "e83cc7ae",
+  "texte": "Le cavalier blanc en d5 est superbe : il est difficile à chasser et il touche beaucoup de cases du camp noir.",
+  "dit": "Le cavalier blanc en dé cinq est superbe : il est difficile à chasser et il touche beaucoup de cases du camp noir."
+ },
+ {
+  "cle": "5d1eeb7e",
+  "texte": "À retenir : lorsque les rois ne sont pas roqués, celui qui attaque le premier prend souvent un avantage.",
+  "dit": "À retenir : lorsque les rois ne sont pas roqués, celui qui attaque le premier prend souvent un avantage."
+ },
+ {
+  "cle": "aec2febd",
+  "texte": "Les forces se valent : un fou et deux pions contre une tour.",
+  "dit": "Les forces se valent : un fou et deux pions contre une tour."
+ },
+ {
+  "cle": "0c034408",
+  "texte": "Mais les Blancs ont trois pions passés à l'aile dame (a, b et c) : plus aucun pion noir ne peut les arrêter.",
+  "dit": "Mais les Blancs ont trois pions passés à l'aile dame (ah, bé et cé) : plus aucun pion noir ne peut les arrêter."
+ },
+ {
+  "cle": "2cac0d45",
+  "texte": "La menace des Noirs de pousser e4 peut être contenue par De4.",
+  "dit": "La menace des Noirs de pousser eux quatre peut être contenue par Dame eux quatre."
+ },
+ {
+  "cle": "326c9ea9",
+  "texte": "À retenir : des pions passés connectés sont parfois plus intéressants que le comptage simple du matériel.",
+  "dit": "À retenir : des pions passés connectés sont parfois plus intéressants que le comptage simple du matériel."
+ },
+ {
+  "cle": "f510de63",
+  "texte": "Les Blancs ont la majorité à l'aile dame : les pions b4 et c4 vont avancer pour attaquer les pions noirs faibles a6 et d6.",
+  "dit": "Les Blancs ont la majorité à l'aile dame : les pions bé quatre et cé quatre vont avancer pour attaquer les pions noirs faibles ah six et dé six."
+ },
+ {
+  "cle": "55ffb66f",
+  "texte": "Et les pions g noirs sont doublés.",
+  "dit": "Et les pions gé noirs sont doublés."
+ },
+ {
+  "cle": "3d2d9dd2",
+  "texte": "À retenir : dans le milieu de jeu, pousse tes pions du côté de l'échiquier où ils sont majoritaires, pour tenter de créer un pion passé.",
+  "dit": "À retenir : dans le milieu de jeu, pousse tes pions du côté de l'échiquier où ils sont majoritaires, pour tenter de créer un pion passé."
+ },
+ {
+  "cle": "69bed704",
+  "texte": "Mais les Blancs sont mieux organisés : leur tour tient la colonne c, le pion noir c6 est une cible, et le roi noir n'a pas roqué.",
+  "dit": "Mais les Blancs sont mieux organisés : leur tour tient la colonne cé, le pion noir cé six est une cible, et le roi noir n'a pas roqué."
+ },
+ {
+  "cle": "f75e590c",
+  "texte": "Même après l'échange des dames, les Blancs restent mieux.",
+  "dit": "Même après l'échange des dames, les Blancs restent mieux."
+ },
+ {
+  "cle": "29f2a840",
+  "texte": "À retenir : pour orienter ta stratégie, regarde où sont les pions faibles de ton adversaire.",
+  "dit": "À retenir : pour orienter ta stratégie, regarde où sont les pions faibles de ton adversaire."
+ },
+ {
+  "cle": "8646c858",
+  "texte": "Les pions faibles sont ceux qui sont isolés (a6), arriérés (c6) ou doublés.",
+  "dit": "Les pions faibles sont ceux qui sont isolés (ah six), arriérés (cé six) ou doublés."
+ },
+ {
+  "cle": "a72d6011",
+  "texte": "Mais le pion blanc c6, passé et très avancé, attaque le cavalier d7 et rêve d'aller à dame, bien soutenu par les pièces blanches.",
+  "dit": "Mais le pion blanc cé six, passé et très avancé, attaque le cavalier dé sept et rêve d'aller à dame, bien soutenu par les pièces blanches."
+ },
+ {
+  "cle": "24e8e05a",
+  "texte": "À retenir : la qualité des pions est souvent plus importante que leur quantité.",
+  "dit": "À retenir : la qualité des pions est souvent plus importante que leur quantité."
+ },
+ {
+  "cle": "6554d68a",
+  "texte": "Ici, le pion c6 est bien plus fort que les pions noirs.",
+  "dit": "Ici, le pion cé six est bien plus fort que les pions noirs."
+ },
+ {
+  "cle": "a18e8ea8",
+  "texte": "Les Blancs ont un pion de plus : le pion a4, passé, que la tour et le fou blancs vont accompagner jusqu'à la promotion.",
+  "dit": "Les Blancs ont un pion de plus : le pion ah quatre, passé, que la tour et le fou blancs vont accompagner jusqu'à la promotion."
+ },
+ {
+  "cle": "67fa5e98",
+  "texte": "La tour blanche sur la 7e rangée gêne aussi beaucoup les Noirs.",
+  "dit": "La tour blanche sur la septième rangée gêne aussi beaucoup les Noirs."
+ },
+ {
+  "cle": "f12b29c4",
+  "texte": "À retenir : « Tours sur la septième, c'est ça qu'on aime ! ».",
+  "dit": "À retenir : « Tours sur la septième, c'est ça qu'on aime ! »."
+ },
+ {
+  "cle": "e6381db6",
+  "texte": "En fin de partie, une tour sur la septième rangée est ultra puissante !",
+  "dit": "En fin de partie, une tour sur la septième rangée est ultra puissante !"
+ },
+ {
+  "cle": "7c5e0e2a",
+  "texte": "Les Noirs ont un fou de plus, mais il ne reste plus aucun pion.",
+  "dit": "Les Noirs ont un fou de plus, mais il ne reste plus aucun pion."
+ },
+ {
+  "cle": "ff14d069",
+  "texte": "Une tour et un fou contre une tour, c'est presque toujours nul : celui qui a la tour seule doit bien se défendre, mais on ne peut pas le mater de force.",
+  "dit": "Une tour et un fou contre une tour, c'est presque toujours nul : celui qui a la tour seule doit bien se défendre, mais on ne peut pas le mater de force."
+ },
+ {
+  "cle": "96a81e1f",
+  "texte": "À retenir : dans une finale avec tour et fou contre tour, essaye de garder au moins un pion sur l'échiquier.",
+  "dit": "À retenir : dans une finale avec tour et fou contre tour, essaye de garder au moins un pion sur l'échiquier."
+ },
+ {
+  "cle": "9498d227",
+  "texte": "Le matériel est égal, mais le cavalier f4 est attaqué par le pion e5, et il est cloué : derrière lui, la dame d2 est sur la diagonale du fou h6 !",
+  "dit": "Le matériel est égal, mais le cavalier ef quatre est attaqué par le pion eux cinq, et il est cloué : derrière lui, la dame dé deux est sur la diagonale du fou hache six !"
+ },
+ {
+  "cle": "95da7e6d",
+  "texte": "Le meilleur coup, Dd5+, sort la dame avec échec, et le cavalier pourra fuir.",
+  "dit": "Le meilleur coup, Dame dé cinq, échec, sort la dame avec échec, et le cavalier pourra fuir."
+ },
+ {
+  "cle": "e73d1fec",
+  "texte": "Mais le centre et les deux fous noirs dominent.",
+  "dit": "Mais le centre et les deux fous noirs dominent."
+ },
+ {
+  "cle": "071e4cd0",
+  "texte": "À retenir : pour sortir d'un clouage, regarde les coups qui donnent échec.",
+  "dit": "À retenir : pour sortir d'un clouage, regarde les coups qui donnent échec."
+ },
+ {
+  "cle": "a0e8ab24",
+  "texte": "Le matériel est égal, mais les Blancs ont un coup très fort : Cg5 !",
+  "dit": "Le matériel est égal, mais les Blancs ont un coup très fort : Cavalier gé cinq !"
+ },
+ {
+  "cle": "a81f59a9",
+  "texte": "Il chasse le fou e6, et le pion passé blanc e5 peut alors foncer vers la promotion.",
+  "dit": "Il chasse le fou eux six, et le pion passé blanc eux cinq peut alors foncer vers la promotion."
+ },
+ {
+  "cle": "a1a8a251",
+  "texte": "C'est le seul coup qui garde un gros avantage.",
+  "dit": "C'est le seul coup qui garde un gros avantage."
+ },
+ {
+  "cle": "7867f6f6",
+  "texte": "Les Blancs ont un pion de plus, mais leur pion d4 est isolé : la tour noire peut le prendre, Txd4 !, et c'est alors presque l'égalité.",
+  "dit": "Les Blancs ont un pion de plus, mais leur pion dé quatre est isolé : la tour noire peut le prendre, Tour prend dé quatre, et c'est alors presque l'égalité."
+ },
+ {
+  "cle": "8f3ce842",
+  "texte": "Attention, c'est le seul bon coup : sinon, la tour blanche sur la 7e rangée et le pion d passé donneraient un gros avantage aux Blancs.",
+  "dit": "Attention, c'est le seul bon coup : sinon, la tour blanche sur la septième rangée et le pion dé passé donneraient un gros avantage aux Blancs."
+ },
+ {
+  "cle": "4ed3b5be",
+  "texte": "Note qu'après Txd4, le pion a2 ne peut pas être pris à cause de la fourchette Te4 !",
+  "dit": "Note qu'après Tour prend dé quatre, le pion ah deux ne peut pas être pris à cause de la fourchette Tour eux quatre !"
+ },
+ {
+  "cle": "e58daaaa",
+  "texte": "Mais après Fxe6 fxe6, les pions noirs sont tous faibles (a7, c6, e6), et les tours blanches vont les attaquer par la colonne c, en donnant échec au roi noir trop avancé.",
+  "dit": "Mais après Fou prend eux six, ef prend eux six, les pions noirs sont tous faibles (ah sept, cé six, eux six), et les tours blanches vont les attaquer par la colonne cé, en donnant échec au roi noir trop avancé."
+ },
+ {
+  "cle": "8519375a",
+  "texte": "Les pions faibles sont ceux qui sont isolés (a7), arriérés (c6, e6) ou doublés.",
+  "dit": "Les pions faibles sont ceux qui sont isolés (ah sept), arriérés (cé six, eux six) ou doublés."
+ },
+ {
+  "cle": "3871c64a",
+  "texte": "Mais les tours noires sont très actives et visent le pion d3, faible et isolé, alors que les tours blanches doivent rester en défense.",
+  "dit": "Mais les tours noires sont très actives et visent le pion dé trois, faible et isolé, alors que les tours blanches doivent rester en défense."
+ },
+ {
+  "cle": "1fb31762",
+  "texte": "La seule colonne ouverte est contrôlée par les Noirs.",
+  "dit": "La seule colonne ouverte est contrôlée par les Noirs."
+ },
+ {
+  "cle": "cfcce35c",
+  "texte": "Le roi blanc va aussi recevoir des échecs.",
+  "dit": "Le roi blanc va aussi recevoir des échecs."
+ },
+ {
+  "cle": "37781f13",
+  "texte": "À retenir : dans les finales de tours, lorsqu'il reste beaucoup de pions, le contrôle des colonnes ouvertes est déterminant !",
+  "dit": "À retenir : dans les finales de tours, lorsqu'il reste beaucoup de pions, le contrôle des colonnes ouvertes est déterminant !"
+ },
+ {
+  "cle": "f0abd1bc",
+  "texte": "Les pièces blanches menacent le roi noir (le fou h7, le cavalier g5), et le pion a3 vient d'attaquer le cavalier b4.",
+  "dit": "Les pièces blanches menacent le roi noir (le fou hache sept, le cavalier gé cinq), et le pion ah trois vient d'attaquer le cavalier bé quatre."
+ },
+ {
+  "cle": "c72f0a27",
+  "texte": "Un seul coup fonctionne : Cbc6 !, qui s'échappe en protégeant la dame.",
+  "dit": "Un seul coup fonctionne : Cavalier bé, cé six, qui s'échappe en protégeant la dame."
+ },
+ {
+  "cle": "acf59b3c",
+  "texte": "Ensuite, ce sont les Noirs qui sont mieux ; tous les autres coups perdent.",
+  "dit": "Ensuite, ce sont les Noirs qui sont mieux ; tous les autres coups perdent."
+ },
+ {
+  "cle": "4b0b8535",
+  "texte": "À retenir : lorsqu'une pièce clouée est attaquée, regarde si tu peux la déplacer en défendant la pièce qui est derrière elle.",
+  "dit": "À retenir : lorsqu'une pièce clouée est attaquée, regarde si tu peux la déplacer en défendant la pièce qui est derrière elle."
+ },
+ {
+  "cle": "8b7958f9",
+  "texte": "Les Noirs ont un pion de plus, mais surtout le roi blanc est coincé au centre, en e1, et la tour en h1 est en prise.",
+  "dit": "Les Noirs ont un pion de plus, mais surtout le roi blanc est coincé au centre, en eux, un, et la tour en hache un est en prise."
+ },
+ {
+  "cle": "11f3faed",
+  "texte": "La dame, le fou et les tours noires vont attaquer le pion d3 et les cases autour de lui.",
+  "dit": "La dame, le fou et les tours noires vont attaquer le pion dé trois et les cases autour de lui."
+ },
+ {
+  "cle": "9847a3bd",
+  "texte": "À retenir : termine ton développement avant d'attaquer.",
+  "dit": "À retenir : termine ton développement avant d'attaquer."
+ },
+ {
+  "cle": "550e0383",
+  "texte": "Ici, les Blancs ont perdu beaucoup de temps en déplaçant 6 fois leur cavalier qui se retrouve maintenant en g7, loin du combat.",
+  "dit": "Ici, les Blancs ont perdu beaucoup de temps en déplaçant six fois leur cavalier qui se retrouve maintenant en gé sept, loin du combat."
+ },
+ {
+  "cle": "8f513569",
+  "texte": "Le fou e7 vient d'attaquer la dame blanche, mais elle s'échappe en prenant un pion : Dxh6.",
+  "dit": "Le fou eux sept vient d'attaquer la dame blanche, mais elle s'échappe en prenant un pion : Dame prend hache six."
+ },
+ {
+  "cle": "217c1ee2",
+  "texte": "Les Blancs auront alors deux pions de plus.",
+  "dit": "Les Blancs auront alors deux pions de plus."
+ },
+ {
+  "cle": "c6593b19",
+  "texte": "À retenir : réfléchis bien avant de pousser tes pions h et g, car ce sont souvent eux qui devront défendre ton roi.",
+  "dit": "À retenir : réfléchis bien avant de pousser tes pions hache et gé, car ce sont souvent eux qui devront défendre ton roi."
+ },
+ {
+  "cle": "7640aba3",
+  "texte": "Dans la partie que tu vois ici, les Noirs ont joué g5 avant de roquer.",
+  "dit": "Dans la partie que tu vois ici, les Noirs ont joué gé cinq avant de roquer."
+ },
+ {
+  "cle": "d93d11b9",
+  "texte": "Ils ont perdu le pion g et les Blancs obtiennent une meilleure position.",
+  "dit": "Ils ont perdu le pion gé et les Blancs obtiennent une meilleure position."
+ },
+ {
+  "cle": "fad3cb9f",
+  "texte": "Les Noirs ont un pion de plus, mais trois de leurs pièces dorment encore et le pion blanc d6 les étouffe.",
+  "dit": "Les Noirs ont un pion de plus, mais trois de leurs pièces dorment encore et le pion blanc dé six les étouffe."
+ },
+ {
+  "cle": "73fa7419",
+  "texte": "Un seul coup sauve les Noirs : Cd7 !, qui re-sort le cavalier et bloque le pion d6.",
+  "dit": "Un seul coup sauve les Noirs : Cavalier dé sept, qui re-sort le cavalier et bloque le pion dé six."
+ },
+ {
+  "cle": "5e557f2a",
+  "texte": "Après, c'est l'égalité ; avec un autre coup, les Blancs gagneraient.",
+  "dit": "Après, c'est l'égalité ; avec un autre coup, les Blancs gagneraient."
+ },
+ {
+  "cle": "7843c5d9",
+  "texte": "Ici, le pion d6 est bien plus fort que les pions noirs.",
+  "dit": "Ici, le pion dé six est bien plus fort que les pions noirs."
+ },
+ {
+  "cle": "16a88626",
+  "texte": "Danger : le fou f8 vient d'attaquer la dame blanche, en découvrant une attaque sur le fou e6 !",
+  "dit": "Danger : le fou ef huit vient d'attaquer la dame blanche, en découvrant une attaque sur le fou eux six !"
+ },
+ {
+  "cle": "f45c187b",
+  "texte": "Un seul coup sauve les Blancs : Fxf7 !, qui prend une tour et attaque la dame noire en même temps.",
+  "dit": "Un seul coup sauve les Blancs : Fou prend ef sept, qui prend une tour et attaque la dame noire en même temps."
+ },
+ {
+  "cle": "c87fe1b2",
+  "texte": "Ensuite, les Noirs restent mieux.",
+  "dit": "Ensuite, les Noirs restent mieux."
+ },
+ {
+  "cle": "7025c9a5",
+  "texte": "Avec n'importe quel autre coup, les Blancs perdraient beaucoup plus.",
+  "dit": "Avec n'importe quel autre coup, les Blancs perdraient beaucoup plus."
+ },
+ {
+  "cle": "7c248353",
+  "texte": "À retenir : lorsque tu attaques, essaye toujours d'imaginer le meilleur coup de défense de ton adversaire !",
+  "dit": "À retenir : lorsque tu attaques, essaye toujours d'imaginer le meilleur coup de défense de ton adversaire !"
+ },
+ {
+  "cle": "456c2bdb",
+  "texte": "Les Noirs ont un pion de plus et des pièces plus actives, mais leur roi est resté au centre.",
+  "dit": "Les Noirs ont un pion de plus et des pièces plus actives, mais leur roi est resté au centre."
+ },
+ {
+  "cle": "9b2a546d",
+  "texte": "Les pièces blanches sont presque toutes occupées par des tâches défensives.",
+  "dit": "Les pièces blanches sont presque toutes occupées par des tâches défensives."
+ },
+ {
+  "cle": "02ce2cb8",
+  "texte": "Le fou b2 défend le pion a3, la dame défend la case d2, le fou h1 défend le pion e4.",
+  "dit": "Le fou bé deux défend le pion ah trois, la dame défend la case dé deux, le fou hache un défend le pion eux quatre."
+ },
+ {
+  "cle": "24c336fc",
+  "texte": "Le coup b4 ! chasse la dame noire et libère la dame blanche de son rôle défensif.",
+  "dit": "Le coup bé quatre ! chasse la dame noire et libère la dame blanche de son rôle défensif."
+ },
+ {
+  "cle": "ec58aa03",
+  "texte": "Ensuite, les pièces blanches attaquent.",
+  "dit": "Ensuite, les pièces blanches attaquent."
+ },
+ {
+  "cle": "b7a75a97",
+  "texte": "C'est le seul bon coup ; avec un autre, la partie serait égale.",
+  "dit": "C'est le seul bon coup ; avec un autre, la partie serait égale."
+ }
+]
