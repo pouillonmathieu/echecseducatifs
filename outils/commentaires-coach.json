@@ -8,20 +8,346 @@
    "noirs": "Magnus Carlsen"
   },
   "moments": {
-   "74": {
-    "brut": "la tour était menacé, il fallait la bouger",
-    "texte": "La tour était menacée : il fallait la mettre à l'abri.",
+   "4": {
+    "brut": "C'est l'ouverture espagnole. Une des ouvertures les plus jouées dans les parties de haut niveau.",
+    "texte": "C'est la partie espagnole, une des ouvertures les plus jouées à haut niveau.",
+    "texte_en": "This is the Ruy Lopez, one of the most popular openings at top level."
+   },
+   "5": {
+    "fleches": [
+     [
+      "f6e4",
+      "danger"
+     ]
+    ]
+   },
+   "8": {
+    "brut": "L'idée de c3 est double. Donner une opportunité de repli au fou si les noirs jouent a6, et préparer la poussée d4.",
+    "texte": "L'idée de c3 est double : offrir une case de repli au fou si les Noirs jouent a6, et préparer la poussée d4.",
+    "texte_en": "The idea of c3 is twofold: give the bishop a retreat square if Black plays a6, and prepare the d4 push.",
+    "fleches": [
+     [
+      "b5a4",
+      "suite"
+     ],
+     [
+      "a4c2",
+      "suite"
+     ],
+     [
+      "d3d4",
+      "menace"
+     ]
+    ]
+   },
+   "12": {
+    "fleches": [
+     [
+      "c8g4",
+      "danger"
+     ]
+    ]
+   },
+   "13": {
+    "fleches": [
+     [
+      "a6b5",
+      "danger"
+     ]
+    ]
+   },
+   "20": {
+    "brut": "Sur les ouvertures e4-e5, une idée qui revient régulièrement, c'est de déplacer le cavalier b1 jusque g3.",
+    "texte": "Dans les ouvertures e4-e5, une idée revient souvent : amener le cavalier b1 jusqu'en g3.",
+    "texte_en": "In e4-e5 openings, one idea comes up again and again: bringing the b1 knight all the way to g3.",
+    "fleches": [
+     [
+      "d2f1",
+      "suite"
+     ],
+     [
+      "f1g3",
+      "suite"
+     ]
+    ]
+   },
+   "32": {
+    "brut": "C'est déjà la quatrième fois que je déplace ce fou. C'est le petit désavantage de la partie espagnole.",
+    "texte": "C'est déjà la quatrième fois que Gukesh déplace ce fou : c'est le petit inconvénient de la partie espagnole.",
+    "texte_en": "That's already the fourth time Gukesh has moved this bishop: the small drawback of the Ruy Lopez.",
+    "fleches": [
+     [
+      "f1b5",
+      "suite"
+     ],
+     [
+      "b5a4",
+      "suite"
+     ],
+     [
+      "a4c2",
+      "suite"
+     ],
+     [
+      "c2a4",
+      "suite"
+     ]
+    ]
+   },
+   "34": {
+    "brut": "Ce coup m'assure un contrôle total des cases blanches...",
+    "texte": "Ce coup donne à Gukesh le contrôle total des cases blanches…",
+    "texte_en": "This move gives Gukesh total control of the light squares…",
+    "fleches": [
+     [
+      "g4",
+      "menace"
+     ],
+     [
+      "f5",
+      "menace"
+     ],
+     [
+      "e6",
+      "menace"
+     ],
+     [
+      "c6",
+      "menace"
+     ],
+     [
+      "d5",
+      "menace"
+     ],
+     [
+      "e4",
+      "menace"
+     ]
+    ]
+   },
+   "35": {
+    "brut": "Mais maintenant que j'ai poussé mon pion d, le fou de cases noires de mon adversaire devient très fort.",
+    "texte": "Mais maintenant que le pion d a avancé, le fou des cases noires de Magnus devient très fort.",
+    "texte_en": "But now that the d-pawn has advanced, Magnus's dark-squared bishop becomes very strong.",
+    "fleches": [
+     [
+      "b6",
+      "danger"
+     ],
+     [
+      "c5",
+      "danger"
+     ],
+     [
+      "d4",
+      "danger"
+     ],
+     [
+      "e3",
+      "danger"
+     ],
+     [
+      "a7",
+      "danger"
+     ],
+     [
+      "f2",
+      "danger"
+     ],
+     [
+      "g1",
+      "danger"
+     ]
+    ]
+   },
+   "40": {
+    "brut": "Une menace en moins !",
+    "texte": "Une menace en moins !",
+    "texte_en": "One threat fewer!"
+   },
+   "49": {
+    "brut": "Aïe, je n'avais pas anticipé ce coup... mon pion e se fait attaquer de toutes parts !",
+    "texte": "Aïe, Gukesh n'avait pas prévu ce coup… Le pion e est attaqué de toutes parts !",
+    "texte_en": "Ouch, Gukesh hadn't seen this move coming… The e-pawn is attacked from all sides!",
+    "fleches": [
+     [
+      "d3e4",
+      "danger"
+     ],
+     [
+      "b4e4",
+      "danger"
+     ],
+     [
+      "f6e4",
+      "danger"
+     ]
+    ]
+   },
+   "50": {
+    "brut": "3 attaquants, 3 défenseurs sur le pion e",
+    "texte": "Trois attaquants, trois défenseurs sur le pion e.",
+    "texte_en": "Three attackers, three defenders on the e-pawn.",
+    "fleches": [
+     [
+      "d2e4",
+      "suite"
+     ],
+     [
+      "g3e4",
+      "suite"
+     ],
+     [
+      "e3e4",
+      "suite"
+     ]
+    ]
+   },
+   "51": {
+    "brut": "Mon adversaire ne défend pas son pion a... est-ce que je peux le prendre ? Mmmmmhh...",
+    "texte": "Magnus ne défend pas son pion a… Gukesh peut-il le prendre ? Hmm…",
+    "texte_en": "Magnus doesn't defend his a-pawn… Can Gukesh take it? Hmm…",
+    "fleches": [
+     [
+      "a2a5",
+      "suite"
+     ]
+    ]
+   },
+   "55": {
+    "brut": "Mon cavalier est attaqué...",
+    "texte": "Le cavalier g3 est attaqué…",
+    "texte_en": "The g3 knight is under attack…",
+    "fleches": [
+     [
+      "h4g3",
+      "danger"
+     ]
+    ]
+   },
+   "56": {
+    "brut": "Mon adversaire ne peut pas encore capturer mon cavalier : je peux reprendre du pion f en repoussant son cavalier, puis capturer le fou en d3.",
+    "texte": "Magnus ne peut pas encore prendre le cavalier : Gukesh pourrait reprendre avec le pion f en repoussant le cavalier noir, puis prendre le fou en d3.",
+    "texte_en": "Magnus can't take the knight yet: Gukesh could recapture with the f-pawn, pushing back the black knight, then take the bishop on d3."
+   },
+   "57": {
+    "fleches": [
+     [
+      "b4e4",
+      "suite"
+     ]
+    ]
+   },
+   "61": {
+    "brut": "Bien joué Magnus ! Il défend le fou, pour que ma tactique ne fonctionne plus. Maintenant il est prêt à acpturer mon cavalier.",
+    "texte": "Bien joué, Magnus ! Il défend le fou pour que la tactique ne marche plus. Maintenant, il est prêt à prendre le cavalier.",
+    "texte_en": "Well played, Magnus! He defends the bishop so the tactic no longer works. Now he's ready to take the knight.",
+    "fleches": [
+     [
+      "d4d3",
+      "adversaire"
+     ],
+     [
+      "h4g3",
+      "danger"
+     ]
+    ]
+   },
+   "62": {
+    "brut": "Je contre-attaque la tour.",
+    "texte": "Gukesh contre-attaque la tour.",
+    "texte_en": "Gukesh counter-attacks the rook.",
+    "fleches": [
+     [
+      "f3d4",
+      "menace"
+     ]
+    ]
+   },
+   "67": {
+    "brut": "Après ces échanges, les noirs ont regagné un pion. Le matériel est égal, mais les pièces de Magnus sont beaucoup plus actives que les miennes. Et mon pion d est attaqué 3 fois.",
+    "texte": "Après ces échanges, les Noirs ont regagné un pion. Le matériel est égal, mais les pièces de Magnus sont beaucoup plus actives. Et le pion d est attaqué trois fois.",
+    "texte_en": "After these trades, Black has won a pawn back. Material is equal, but Magnus's pieces are much more active. And the d-pawn is attacked three times.",
+    "fleches": [
+     [
+      "e4h1",
+      "suite"
+     ],
+     [
+      "d4d1",
+      "suite"
+     ],
+     [
+      "b8b3",
+      "suite"
+     ],
+     [
+      "f6d5",
+      "danger"
+     ],
+     [
+      "e4d5",
+      "danger"
+     ],
+     [
+      "d4d5",
+      "danger"
+     ]
+    ]
+   },
+   "68": {
+    "brut": "Je sors mon cavalier du clouage.",
+    "texte": "Gukesh sort son cavalier du clouage.",
+    "texte_en": "Gukesh gets his knight out of the pin."
+   },
+   "69": {
+    "brut": "Mais mon adversaire re-cloue aussitôt : si je bouge mon cavalier, Tour en h1 et c'est échec et mat.",
+    "texte": "Mais Magnus recloue aussitôt : si le cavalier bouge, Th1 et c'est échec et mat.",
+    "texte_en": "But Magnus pins it again straight away: if the knight moves, Rh1 is checkmate.",
+    "fleches": [
+     [
+      "f3g5",
+      "suite"
+     ],
+     [
+      "d1h1",
+      "danger"
+     ]
+    ]
+   },
+   "71": {
+    "brut": "Voilà, je perds un pion. La fin de partie va être difficile pour moi...",
+    "texte": "Voilà, Gukesh perd un pion. La finale va être difficile pour lui…",
+    "texte_en": "There it is: Gukesh loses a pawn. The endgame is going to be hard for him…"
+   },
+   "73": {
     "fleches": [
      [
       "d5e3",
       "danger"
      ]
-    ],
+    ]
+   },
+   "74": {
+    "brut": "la tour était menacé, il fallait la bouger",
+    "texte": "La tour était menacée : il fallait la mettre à l'abri.",
     "texte_en": "The rook was under attack: it had to be moved to safety."
+   },
+   "75": {
+    "brut": "Ce cavalier jour avec ma tour...",
+    "texte": "Ce cavalier harcèle la tour…",
+    "texte_en": "This knight keeps harassing the rook…",
+    "fleches": [
+     [
+      "f4e2",
+      "danger"
+     ]
+    ]
    },
    "80": {
     "brut": "double attaque sur le roi et le pion f7",
     "texte": "Double attaque : le roi et le pion f7 sont attaqués en même temps.",
+    "texte_en": "Double attack: the king and the f7 pawn are attacked at the same time.",
     "fleches": [
      [
       "g5e6",
@@ -35,8 +361,7 @@
       "a7f7",
       "menace"
      ]
-    ],
-    "texte_en": "Double attack: the king and the f7 pawn are attacked at the same time."
+    ]
    },
    "82": {
     "joue": true,
@@ -44,21 +369,70 @@
     "texte": "Gukesh aurait pu prendre le pion f7, mais le roi est une cible bien plus intéressante : on continue l'attaque !",
     "texte_en": "Gukesh could have taken the f7 pawn, but the king is a much more interesting target: let's keep attacking!"
    },
-   "86": {
-    "joue": true,
-    "brut": "le roi attaquait la tour, il faut la bouger",
-    "texte": "Le roi noir attaquait la tour : il faut la déplacer.",
+   "85": {
+    "brut": "Attention ! Le roi attaque le tour...",
+    "texte": "Attention ! Le roi attaque la tour…",
+    "texte_en": "Careful! The king is attacking the rook…",
     "fleches": [
      [
       "d3c2",
       "danger"
      ]
-    ],
-    "texte_en": "The black king was attacking the rook: it has to move."
+    ]
+   },
+   "86": {
+    "joue": false
+   },
+   "87": {
+    "brut": "Le cavalier est attaqué... Est-ce que je dois le bouger tout de suite ?",
+    "texte": "Le cavalier est attaqué… Faut-il le déplacer tout de suite ?",
+    "texte_en": "The knight is under attack… Does it have to move straight away?",
+    "fleches": [
+     [
+      "f6g5",
+      "danger"
+     ]
+    ]
+   },
+   "88": {
+    "brut": "Pas forcément. Quand une de tes pièces est attaquée, avant de défendre, demande-toi si tu ne peux pas d'abord attaquer une autre pièce plus forte, comme ici son roi.",
+    "texte": "Pas forcément. Quand une de tes pièces est attaquée, avant de la défendre, demande-toi si tu ne peux pas d'abord attaquer une pièce plus forte, comme ici le roi.",
+    "texte_en": "Not necessarily. When one of your pieces is attacked, before defending it, ask yourself whether you can first attack a stronger piece, like the king here."
+   },
+   "89": {
+    "brut": "Ma tour est défendue par mon cavalier. Je peux continuer à attaquer.",
+    "texte": "La tour est défendue par le cavalier : Gukesh peut continuer d'attaquer.",
+    "texte_en": "The rook is defended by the knight: Gukesh can keep attacking.",
+    "fleches": [
+     [
+      "g5f3",
+      "suite"
+     ]
+    ]
+   },
+   "91": {
+    "brut": "Toutes mes pièces sont menacées... Mais pourtant j'ai vu la solution pour me sortir de là. Tu l'as, toi aussi ?",
+    "texte": "Toutes les pièces blanches sont menacées… Pourtant, Gukesh a vu la solution pour s'en sortir. Tu l'as, toi aussi ?",
+    "texte_en": "All the white pieces are under threat… Yet Gukesh has found the way out. Have you found it too?",
+    "fleches": [
+     [
+      "f6g5",
+      "danger"
+     ],
+     [
+      "e2f3",
+      "danger"
+     ],
+     [
+      "d2a2",
+      "danger"
+     ]
+    ]
    },
    "92": {
-    "brut": "la tour f3 et le cavalier sont attaqués, la seule façon de ne pas les perdre est d'échanger cette tour pour éloigner le roi noir de la tour f3 et permettre au cavalier de s'échapper au prochain coup",
-    "texte": "La tour f3 et le cavalier sont attaqués tous les deux. Pour ne rien perdre, la seule solution est d'échanger cette tour : le roi noir s'éloigne ainsi de la tour f3, et le cavalier pourra s'échapper au coup suivant.",
+    "brut": "La seule façon de ne pas perdre de matériel est d'échanger cette tour pour éloigner le roi noir de la tour f3 et permettre au cavalier de s'échapper au prochain coup",
+    "texte": "La seule façon de ne pas perdre de matériel : échanger cette tour pour éloigner le roi noir de la tour f3, et permettre au cavalier de s'échapper au coup suivant.",
+    "texte_en": "The only way not to lose material: trade this rook to pull the black king away from the f3 rook, and let the knight escape on the next move.",
     "fleches": [
      [
       "e2f3",
@@ -72,12 +446,12 @@
       "e2d2",
       "suite"
      ]
-    ],
-    "texte_en": "The f3 rook and the knight are both attacked. To lose nothing, the only solution is to trade this rook: that way, the black king is pulled away from the f3 rook, and the knight can escape on the next move."
+    ]
    },
    "94": {
     "brut": "Le cavalier s'échappe de la menace du pion f6, et attaque 3 choses à la fois : le roi, le pion d6 et le pion f6",
     "texte": "Le cavalier échappe au pion f6 et attaque trois cibles à la fois : le roi, le pion d6 et le pion f6.",
+    "texte_en": "The knight escapes from the f6 pawn and attacks three targets at once: the king, the d6 pawn and the f6 pawn.",
     "fleches": [
      [
       "f6g5",
@@ -95,12 +469,23 @@
       "e4f6",
       "menace"
      ]
-    ],
-    "texte_en": "The knight escapes from the f6 pawn and attacks three targets at once: the king, the d6 pawn and the f6 pawn."
+    ]
+   },
+   "95": {
+    "brut": "Attention, ma tour n'est plus défendue...",
+    "texte": "Attention, la tour n'est plus défendue…",
+    "texte_en": "Careful, the rook is no longer defended…",
+    "fleches": [
+     [
+      "e2f3",
+      "danger"
+     ]
+    ]
    },
    "96": {
     "brut": "le cavalier pourra capturer un pion, mais on doit d'abord protéger la tour qui est attaquée par le roi noir",
     "texte": "Le cavalier pourra bientôt prendre un pion, mais il faut d'abord protéger la tour, attaquée par le roi noir.",
+    "texte_en": "The knight will soon be able to take a pawn, but first the rook, attacked by the black king, needs protecting.",
     "fleches": [
      [
       "e2f3",
@@ -114,12 +499,31 @@
       "e4f6",
       "menace"
      ]
-    ],
-    "texte_en": "The knight will soon be able to take a pawn, but first the rook, attacked by the black king, needs protecting."
+    ]
+   },
+   "97": {
+    "fleches": [
+     [
+      "d5e4",
+      "danger"
+     ]
+    ]
+   },
+   "99": {
+    "brut": "Le cavalier est attaqué... Est-ce que je dois le bouger tout de suite ?",
+    "texte": "Le cavalier est attaqué… Faut-il le déplacer tout de suite ?",
+    "texte_en": "The knight is under attack… Does it have to move straight away?",
+    "fleches": [
+     [
+      "f8f6",
+      "danger"
+     ]
+    ]
    },
    "100": {
-    "brut": "On appelle ça un coup intermédiaire. Le cavalier est attaqué, mais avant de le bouger, on donne un échec au roi adverse",
-    "texte": "C'est un coup intermédiaire : le cavalier est attaqué, mais avant de le déplacer, on donne d'abord échec au roi adverse.",
+    "brut": "Tu as compris ! On appelle ça un coup intermédiaire. Le cavalier est attaqué, mais avant de le bouger, on donne un échec au roi adverse",
+    "texte": "Tu as compris ! C'est ce qu'on appelle un coup intermédiaire : le cavalier est attaqué, mais avant de le déplacer, Gukesh donne échec au roi adverse.",
+    "texte_en": "You've got it! This is called an in-between move: the knight is attacked, but before moving it, Gukesh checks the enemy king.",
     "fleches": [
      [
       "f8f6",
@@ -129,13 +533,13 @@
       "f2e2",
       "menace"
      ]
-    ],
-    "texte_en": "This is an in-between move: the knight is attacked, but before moving it, we first give check to the enemy king."
+    ]
    },
    "102": {
     "joue": true,
     "brut": "C'est une fourchette ! Le cavalier attaque la tour et le pion e5",
     "texte": "C'est une fourchette ! Le cavalier attaque la tour et le pion e5.",
+    "texte_en": "It's a fork! The knight attacks the rook and the e5 pawn.",
     "fleches": [
      [
       "d7f8",
@@ -145,23 +549,54 @@
       "d7e5",
       "menace"
      ]
-    ],
-    "texte_en": "It's a fork! The knight attacks the rook and the e5 pawn."
+    ]
+   },
+   "103": {
+    "brut": "Mon adversaire semble sacrifier son cavalier pour pouvoir pousser ses pions. Est-ce que je peux le prendre ?",
+    "texte": "Magnus semble sacrifier son cavalier pour pouvoir pousser ses pions. Gukesh peut-il le prendre ?",
+    "texte_en": "Magnus seems to be sacrificing his knight so he can push his pawns. Can Gukesh take it?",
+    "fleches": [
+     [
+      "e2g3",
+      "danger"
+     ],
+     [
+      "d5d4",
+      "adversaire"
+     ],
+     [
+      "d4d3",
+      "adversaire"
+     ],
+     [
+      "d3d2",
+      "adversaire"
+     ],
+     [
+      "d2d1",
+      "adversaire"
+     ],
+     [
+      "f2e2",
+      "suite"
+     ]
+    ]
    },
    "104": {
-    "brut": "On est en échec, mais on ne doit pas bouger le roi. On peut capturer le cavalier car la tour en f8 est toujours en prise",
-    "texte": "On est en échec, mais pas besoin de bouger le roi : on peut prendre le cavalier, car la tour en f8 est toujours en prise.",
+    "brut": "On peut capturer le cavalier car la tour en f8 est toujours en prise.",
+    "texte": "Oui, il peut prendre le cavalier, car la tour f8 est toujours en prise.",
+    "texte_en": "Yes, he can take the knight, because the f8 rook is still hanging.",
     "fleches": [
      [
       "d7f8",
       "menace"
      ]
-    ],
-    "texte_en": "We're in check, but there's no need to move the king: we can take the knight, because the rook on f8 is still hanging."
+    ]
    },
    "106": {
     "brut": "On se retrouve avec un cavalier en plus pour jouer cette finale. Maintenant, il faut arrêter les pions du centre d'avancer. Le cavalier sera-t-il assez rapide pour les rattraper ?",
     "texte": "Voilà un cavalier de plus pour jouer cette finale. Maintenant, il faut empêcher les pions du centre d'avancer. Le cavalier sera-t-il assez rapide pour les rattraper ?",
+    "texte_en": "That's an extra knight to play this endgame. Now we have to stop the central pawns from advancing. Will the knight be fast enough to catch them?",
     "fleches": [
      [
       "d5d4",
@@ -179,12 +614,58 @@
       "d2d1",
       "danger"
      ]
-    ],
-    "texte_en": "That's an extra knight to play this endgame. Now we have to stop the central pawns from advancing. Will the knight be fast enough to catch them?"
+    ]
+   },
+   "110": {
+    "brut": "Si mon adversaire continue de pousser le pion jusqu'à la promotion, je pourrai sacrifier mon cavalier sur la nouvelle dame, puis gagner la partie avec mon pion supplémentaire.",
+    "texte": "Si Magnus pousse son pion jusqu'à la promotion, Gukesh pourra sacrifier son cavalier contre la nouvelle dame, puis gagner la partie grâce à son pion de plus.",
+    "texte_en": "If Magnus pushes his pawn all the way to promotion, Gukesh can give up his knight for the new queen, then win the game with his extra pawn.",
+    "fleches": [
+     [
+      "d3d2",
+      "menace"
+     ],
+     [
+      "c5e4",
+      "suite"
+     ],
+     [
+      "e4c3",
+      "suite"
+     ],
+     [
+      "c3d1",
+      "suite"
+     ],
+     [
+      "d2d1",
+      "menace"
+     ]
+    ]
+   },
+   "111": {
+    "brut": "Le roi m'empêche de revenir par la case e4. Y a-t-il un autre chemin ?",
+    "texte": "Le roi empêche le cavalier de revenir par e4. Y a-t-il un autre chemin ?",
+    "texte_en": "The king stops the knight from coming back via e4. Is there another way?",
+    "fleches": [
+     [
+      "e4",
+      "danger"
+     ],
+     [
+      "b3",
+      "danger"
+     ],
+     [
+      "d3",
+      "danger"
+     ]
+    ]
    },
    "112": {
-    "brut": "Le pion d des noirs n'est plus qu'à deux cases de la promotion. Le cavalier doit revenir pour l'empêcher de faire une dame.",
-    "texte": "Le pion d noir n'est plus qu'à deux cases de la promotion : le cavalier doit revenir pour l'empêcher de devenir une dame.",
+    "brut": "Ouf ! Heureusement, mon cavalier peut passer par les cases a4 et b2 pour stopper le pion à temps !",
+    "texte": "Ouf ! Heureusement, le cavalier peut passer par a4 et b2 pour arrêter le pion à temps !",
+    "texte_en": "Phew! Luckily, the knight can go via a4 and b2 to stop the pawn in time!",
     "fleches": [
      [
       "d3d2",
@@ -202,12 +683,82 @@
       "b2d1",
       "suite"
      ]
-    ],
-    "texte_en": "Black's d-pawn is only two squares from promotion: the knight has to come back to stop it from becoming a queen."
+    ]
+   },
+   "114": {
+    "brut": "Cb2 était possible aussi. Mais je peux le jouer plus tard.",
+    "texte": "Cb2 était possible aussi, mais Gukesh peut le jouer plus tard.",
+    "texte_en": "Nb2 was possible too, but Gukesh can play it later.",
+    "fleches": [
+     [
+      "a4b2",
+      "suite"
+     ],
+     [
+      "b2d1",
+      "suite"
+     ],
+     [
+      "h5h6",
+      "menace"
+     ],
+     [
+      "h6h7",
+      "menace"
+     ],
+     [
+      "h7h8",
+      "menace"
+     ]
+    ]
+   },
+   "116": {
+    "brut": "Maintenant, mon pion aussi menace d'aller faire une promotion !",
+    "texte": "Maintenant, le pion blanc menace lui aussi d'aller à la promotion !",
+    "texte_en": "Now the white pawn is threatening to promote too!",
+    "fleches": [
+     [
+      "h5h6",
+      "menace"
+     ],
+     [
+      "h6h7",
+      "menace"
+     ],
+     [
+      "h7h8",
+      "menace"
+     ]
+    ]
+   },
+   "118": {
+    "brut": "Mon adversaire change de tactique.",
+    "texte": "Magnus change de tactique…",
+    "texte_en": "Magnus changes his plan…",
+    "fleches": [
+     [
+      "e4e3",
+      "danger"
+     ],
+     [
+      "e3e2",
+      "danger"
+     ],
+     [
+      "e2e1",
+      "danger"
+     ]
+    ]
+   },
+   "119": {
+    "brut": "Maintenant c'est le pion e qui est le plus menaçant. Il n'est plus qu'à deux coups de devenir une dame et de faire échec à mon roi.",
+    "texte": "C'est maintenant le pion e qui est le plus dangereux : il n'est plus qu'à deux coups de devenir une dame, avec échec au roi blanc.",
+    "texte_en": "Now the e-pawn is the most dangerous: it's only two moves from becoming a queen, with check to the white king."
    },
    "120": {
-    "brut": "Maintenant c'est le pion e qui est le plus menaçant. Mais grâce à cette fourchette, on oblige le roi noir à aller en e2 (sinon le pion est perdu). Et ça laisse le temps à notre roi de venir aider à défendre.",
-    "texte": "Maintenant, c'est le pion e le plus dangereux. Grâce à cette fourchette, le roi noir est obligé d'aller en e2, sinon le pion est perdu. Et pendant ce temps, notre roi a le temps de venir aider.",
+    "brut": "Mais grâce à cette fourchette, on oblige le roi noir à aller en e2 (sinon le pion est perdu). Et ça laisse le temps à notre roi de venir aider à défendre.",
+    "texte": "Mais grâce à cette fourchette, le roi noir est obligé d'aller en e2 (sinon le pion est perdu). Et ça laisse au roi blanc le temps de venir aider à défendre.",
+    "texte_en": "But thanks to this fork, the black king has to go to e2 (otherwise the pawn is lost). And that gives the white king time to come and help defend.",
     "fleches": [
      [
       "c4d2",
@@ -241,8 +792,7 @@
       "b7b8",
       "suite"
      ]
-    ],
-    "texte_en": "Now the e-pawn is the most dangerous one. Thanks to this fork, the black king has to go to e2, or the pawn is lost. And meanwhile, our king has time to come and help."
+    ]
    },
    "122": {
     "fleches": [
@@ -437,9 +987,165 @@
    "noirs": "Divya Deshmukh"
   },
   "moments": {
+   "2": {
+    "brut": "C'est l'ouverture du gambit dame. Je peux prendre le pion c, qui n'est pas défendu, mais mon adversaire pourra me le reprendre plus tard avec son fou. Je peux aussi défendre mon pion d.",
+    "texte": "C'est l'ouverture du gambit dame. Divya peut prendre le pion c, qui n'est pas défendu, mais les Blancs pourront le reprendre plus tard avec leur fou. Elle peut aussi défendre son pion d.",
+    "texte_en": "This is the Queen's Gambit. Divya can take the c-pawn, which isn't defended, but White will be able to win it back later with the bishop. She can also defend her d-pawn.",
+    "fleches": [
+     [
+      "d5c4",
+      "suite"
+     ],
+     [
+      "e7e6",
+      "suite"
+     ],
+     [
+      "f1c4",
+      "adversaire"
+     ]
+    ]
+   },
+   "3": {
+    "brut": "Je choisis de défendre le pion. C'est le gambit dame refusé.",
+    "texte": "Divya choisit de défendre le pion : c'est le gambit dame refusé.",
+    "texte_en": "Divya chooses to defend the pawn: this is the Queen's Gambit Declined."
+   },
+   "6": {
+    "brut": "Plusieurs continuations sont possibles : Fe7 (variante des 3 cavaliers), Fb4 (défense Ragozin), c3 (défense semi-slave) ou c4 (défense semi-Tarrasch).",
+    "texte": "Plusieurs suites sont possibles : Fe7 (la suite classique), Fb4 (défense Ragozin), c6 (défense semi-slave) ou c5 (défense semi-Tarrasch).",
+    "texte_en": "Several moves are possible: Be7 (the classical move), Bb4 (Ragozin Defence), c6 (Semi-Slav Defence) or c5 (Semi-Tarrasch Defence).",
+    "fleches": [
+     [
+      "f8e7",
+      "suite"
+     ],
+     [
+      "f8b4",
+      "suite"
+     ],
+     [
+      "c7c6",
+      "suite"
+     ],
+     [
+      "c7c5",
+      "suite"
+     ]
+    ]
+   },
+   "7": {
+    "brut": "Je choisis de jouer la défense semi-slave.",
+    "texte": "Divya choisit la défense semi-slave.",
+    "texte_en": "Divya chooses the Semi-Slav Defence."
+   },
+   "8": {
+    "brut": "Mon adversaire cloue mon cavalier. S'il bouge, je perds ma dame.",
+    "texte": "Bibisara cloue le cavalier f6 : s'il bouge, Divya perd sa dame.",
+    "texte_en": "Bibisara pins the f6 knight: if it moves, Divya loses her queen.",
+    "fleches": [
+     [
+      "g5d8",
+      "menace"
+     ]
+    ]
+   },
+   "9": {
+    "brut": "Je défends mon cavalier pour pouvoir bouger ma dame de la diagonale du fou.",
+    "texte": "Divya défend son cavalier, pour pouvoir ensuite sortir sa dame de la diagonale du fou.",
+    "texte_en": "Divya defends her knight, so she can then take her queen off the bishop's diagonal.",
+    "fleches": [
+     [
+      "d7f6",
+      "suite"
+     ]
+    ]
+   },
+   "11": {
+    "brut": "Je sors ma dame de la diagonale dangereuse, et la place sur une case plus active.",
+    "texte": "Divya sort sa dame de la diagonale dangereuse et la place sur une case plus active.",
+    "texte_en": "Divya takes her queen off the dangerous diagonal and puts it on a more active square.",
+    "fleches": [
+     [
+      "g5d8",
+      "menace"
+     ]
+    ]
+   },
+   "13": {
+    "brut": "J'attaque une deuxième fois le cavalier c3, qui n'est défendu qu'une fois. Je menace de gagner un pion.",
+    "texte": "Divya attaque une deuxième fois le cavalier c3, qui n'est défendu qu'une fois : elle menace de gagner un pion.",
+    "texte_en": "Divya attacks the c3 knight a second time, and it is defended only once: she threatens to win a pawn.",
+    "fleches": [
+     [
+      "d5c3",
+      "menace"
+     ],
+     [
+      "a5c3",
+      "menace"
+     ],
+     [
+      "b2c3",
+      "adversaire"
+     ]
+    ]
+   },
+   "16": {
+    "brut": "Le pion a2 est gratuit, mais donnerait à mon adversaire un avantage de développement.",
+    "texte": "Le pion a2 est gratuit, mais le prendre donnerait aux Blancs une avance de développement.",
+    "texte_en": "The a2 pawn is free, but taking it would give White a lead in development.",
+    "fleches": [
+     [
+      "a5a2",
+      "suite"
+     ],
+     [
+      "c1",
+      "danger"
+     ],
+     [
+      "f3",
+      "danger"
+     ],
+     [
+      "g5",
+      "danger"
+     ],
+     [
+      "f1d3",
+      "danger"
+     ],
+     [
+      "e1g1",
+      "danger"
+     ]
+    ]
+   },
+   "17": {
+    "brut": "Je préfère développer mes pièces en gagnant un tempo. Ici, j'attaque sa tour qu'elle est obligée de déplacer. Et je suis prête à roquer dès que mon roi sera menacé.",
+    "texte": "Divya préfère développer ses pièces en gagnant un tempo : elle attaque la tour, qui est obligée de bouger. Et elle est prête à roquer dès que son roi sera menacé.",
+    "texte_en": "Divya prefers to develop her pieces while gaining a tempo: she attacks the rook, which has to move. And she's ready to castle as soon as her king is threatened.",
+    "fleches": [
+     [
+      "a3c1",
+      "danger"
+     ],
+     [
+      "e8g8",
+      "menace"
+     ]
+    ]
+   },
+   "19": {
+    "brut": "J'ai une idée derrière la tête...",
+    "texte": "Divya a une idée derrière la tête…",
+    "texte_en": "Divya has an idea in mind…"
+   },
    "21": {
     "brut": "la prise libère la 5eme rangée pour la dame. Les blancs ne peuvent recapturer ni du cavalier (sinon on prend le fou), ni du pion c (qui est cloué).",
     "texte": "La prise libère la 5e rangée pour la dame. Les Blancs ne peuvent reprendre ni avec le cavalier (sinon la dame prend le fou en g5), ni avec le pion c, qui est cloué.",
+    "texte_en": "The capture frees the 5th rank for the queen. White can't recapture with the knight (or the queen takes the bishop on g5), nor with the c-pawn, which is pinned.",
     "fleches": [
      [
       "a5g5",
@@ -447,40 +1153,103 @@
      ],
      [
       "f3d4",
+      "adversaire"
+     ],
+     [
+      "c3",
       "menace"
      ]
-    ],
-    "texte_en": "The capture frees the 5th rank for the queen. White can't recapture with the knight (or the queen takes the bishop on g5), nor with the c-pawn, which is pinned."
+    ]
+   },
+   "22": {
+    "brut": "Maintenant, Bibisara a 3 groupes de pions (on parle d'îlots), contre 2 pour moi. Ma structure de pions est un peu meilleure que la sienne. À long terme, je vais pouvoir attaquer ses pions faibles (a2 et c3). Mais d'abord, je dois terminer mon développement.",
+    "texte": "Maintenant, Bibisara a trois groupes de pions (on parle d'îlots), contre deux pour Divya : la structure de pions noire est un peu meilleure. À long terme, Divya pourra attaquer les pions faibles a2 et c3. Mais d'abord, elle doit finir son développement.",
+    "texte_en": "Now Bibisara has three groups of pawns (we call them islands), against two for Divya: Black's pawn structure is a little better. In the long run, Divya can attack the weak a2 and c3 pawns. But first she has to finish her development.",
+    "fleches": [
+     [
+      "h2",
+      "menace"
+     ],
+     [
+      "g2",
+      "menace"
+     ],
+     [
+      "f2",
+      "menace"
+     ],
+     [
+      "d4",
+      "menace"
+     ],
+     [
+      "c3",
+      "menace"
+     ],
+     [
+      "a2",
+      "menace"
+     ],
+     [
+      "h7",
+      "suite"
+     ],
+     [
+      "g7",
+      "suite"
+     ],
+     [
+      "f7",
+      "suite"
+     ],
+     [
+      "e6",
+      "suite"
+     ],
+     [
+      "b7",
+      "suite"
+     ],
+     [
+      "a7",
+      "suite"
+     ]
+    ]
    },
    "23": {
-    "brut": "Notre fou de cases blanches est bloqué, pour le sortir il faut bouger le pion b.",
-    "texte": "Le fou des cases blanches est bloqué : pour le sortir, il faut avancer le pion b.",
+    "brut": "Notre fou de cases blanches était bloqué, pour le sortir il faut bouger le pion b.",
+    "texte": "Le fou des cases blanches était bloqué : pour le sortir, il faut avancer le pion b.",
+    "texte_en": "The light-squared bishop was stuck: to get it out, the b-pawn has to move.",
     "fleches": [
      [
       "c8b7",
       "suite"
      ]
-    ],
-    "texte_en": "The light-squared bishop is stuck: to get it out, the b-pawn has to move."
+    ]
+   },
+   "24": {
+    "brut": "La menace est claire et ne laisse qu'un seul coup possible. Tu le vois ?",
+    "texte": "La menace est claire, et il n'y a qu'un seul coup possible. Tu le vois ?",
+    "texte_en": "The threat is clear, and there's only one possible move. Can you see it?"
    },
    "25": {
     "brut": "la tour était dans le viseur du fou, on a bien fait de la bouger !",
     "texte": "La tour était dans le viseur du fou : Divya a bien fait de la déplacer !",
-    "fleches": [
-     [
-      "e4a8",
-      "danger"
-     ]
-    ],
     "texte_en": "The rook was in the bishop's sights: Divya was right to move it!"
    },
+   "26": {
+    "brut": "On pourrait croire que ma tour s'est fait enfermer. Mais j'avais prévu ce coup... Et la manière de m'en sortir ! Tu le vois ?",
+    "texte": "On pourrait croire que la tour noire s'est fait enfermer. Mais Divya avait prévu ce coup… et la manière de s'en sortir ! Tu le vois ?",
+    "texte_en": "You might think the black rook is trapped. But Divya had seen this move coming… and the way out! Can you see it?"
+   },
    "27": {
-    "brut": "Oh non, notre tour n'a plus de cases ! Heureusement, on trouve une parade pour s'en sortir. Si jamais le fou prend la tour, on prend le fou en e4 avec une attaque sur la tour blanche en c2.",
-    "texte": "Oh non, la tour n'a plus de cases ! Heureusement, il y a une parade : si le fou prend la tour, on prend le fou en e4, avec une attaque sur la tour blanche en c2.",
+    "brut": "Yes ! Maintenant, si le fou prend la tour, je prends le fou en e4 avec une attaque sur la tour blanche en c2.",
+    "texte": "Oui ! Maintenant, si le fou prend la tour, Divya prend le fou en e4, en attaquant la tour blanche en c2.",
+    "texte_en": "Yes! Now, if the bishop takes the rook, Divya takes the bishop on e4, attacking the white rook on c2.",
     "fleches": [
      [
       "f4b8",
-      "suite"
+      "adversaire"
      ],
      [
       "b7e4",
@@ -494,51 +1263,247 @@
       "d7b8",
       "menace"
      ]
-    ],
-    "texte_en": "Oh no, the rook has no squares left! Luckily, there's a defence: if the bishop takes the rook, we take the bishop on e4, attacking the white rook on c2."
+    ]
+   },
+   "33": {
+    "brut": "Je renforce la pression sur son pion faible en c3. Et en même temps, je libère une case pour manœuvrer mon cavalier.",
+    "texte": "Divya augmente la pression sur le pion faible c3. Et en même temps, elle libère une case pour manœuvrer son cavalier.",
+    "texte_en": "Divya increases the pressure on the weak c3 pawn. At the same time, she frees a square to manoeuvre her knight.",
+    "fleches": [
+     [
+      "c8c3",
+      "danger"
+     ],
+     [
+      "a5c3",
+      "danger"
+     ],
+     [
+      "d7f8",
+      "suite"
+     ],
+     [
+      "f8g6",
+      "suite"
+     ]
+    ]
+   },
+   "36": {
+    "brut": "Ma tour est attaquée !",
+    "texte": "La tour noire est attaquée !",
+    "texte_en": "The black rook is under attack!",
+    "fleches": [
+     [
+      "e4b7",
+      "menace"
+     ]
+    ]
+   },
+   "37": {
+    "brut": "Ce coup défend la tour et attaque le pion.",
+    "texte": "Ce coup défend la tour et attaque le pion c4.",
+    "texte_en": "This move defends the rook and attacks the c4 pawn.",
+    "fleches": [
+     [
+      "c8c4",
+      "danger"
+     ],
+     [
+      "a6c4",
+      "danger"
+     ],
+     [
+      "a6b7",
+      "suite"
+     ]
+    ]
+   },
+   "38": {
+    "brut": "Mon adversaire n'a pas défendu son pion. Est-ce que je peux le capturer ?",
+    "texte": "Bibisara n'a pas défendu son pion. Divya peut-elle le prendre ?",
+    "texte_en": "Bibisara didn't defend her pawn. Can Divya take it?",
+    "fleches": [
+     [
+      "c4",
+      "adversaire"
+     ]
+    ]
+   },
+   "39": {
+    "joue": true,
+    "brut": "Non ! Je ne peux pas le capturer. Ma dame devait rester en défense de ma tour en b7. Mais maintenant, j'ai une vraie menace.",
+    "texte": "Non ! Impossible de le prendre : la dame devait rester là pour défendre la tour b7. Mais maintenant, Divya a une vraie menace.",
+    "texte_en": "No! She can't take it: the queen had to stay there to defend the rook on b7. But now Divya has a real threat."
+   },
+   "41": {
+    "brut": "Maintenant, ses deux pions sont cloués.",
+    "texte": "Maintenant, les deux pions blancs sont cloués.",
+    "texte_en": "Now both white pawns are pinned.",
+    "fleches": [
+     [
+      "d7d3",
+      "suite"
+     ],
+     [
+      "a6d3",
+      "suite"
+     ]
+    ]
+   },
+   "43": {
+    "brut": "Le fou n'avait plus beaucoup d'utilité sur la diagonale a3-c1. Je décide de l'échanger.",
+    "texte": "Le fou n'était plus très utile sur la diagonale a3-c1 : Divya décide de l'échanger.",
+    "texte_en": "The bishop wasn't very useful on the a3-c1 diagonal any more: Divya decides to trade it.",
+    "fleches": [
+     [
+      "a3",
+      "suite"
+     ],
+     [
+      "b2",
+      "suite"
+     ],
+     [
+      "c1",
+      "suite"
+     ]
+    ]
+   },
+   "46": {
+    "brut": "Bibisara sacrifie un pion pour ouvrir la colonne g. Est-ce que je peux le prendre ?",
+    "texte": "Bibisara sacrifie un pion pour ouvrir la colonne g. Divya peut-elle le prendre ?",
+    "texte_en": "Bibisara sacrifices a pawn to open the g-file. Can Divya take it?"
    },
    "47": {
-    "joue": true,
+    "joue": false,
     "brut": "L'adversaire nous donne un pion pour affiablir notre roi... mais je ne crois pas que son attaque va fonctionner.",
     "texte": "L'adversaire donne un pion pour affaiblir le roi noir… mais son attaque ne devrait pas fonctionner.",
     "texte_en": "The opponent gives up a pawn to weaken the black king… but the attack shouldn't work."
    },
-   "49": {
-    "joue": false,
-    "brut": "Ici, les blancs menaçaient d'attaquer notre roi maintenant que la colonne g est ouverte. Le cavalier doit venir défendre. Pour le moment, notre roi est en sécurité. Mais l'attaque de l'adversaire arrive ! on va aussi avoir besoin de notre Dame pour défendre...",
-    "texte": "Les Blancs menaçaient d'attaquer le roi par la colonne g, maintenant ouverte. Le cavalier vient défendre. Pour l'instant, le roi est en sécurité, mais l'attaque arrive : la dame va aussi devoir aider à défendre…",
+   "48": {
+    "brut": "Ici, les blancs menacent d'attaquer notre roi maintenant que la colonne g est ouverte. Un seul coup permet de défendre.",
+    "texte": "Les Blancs menacent d'attaquer le roi noir, maintenant que la colonne g est ouverte. Un seul coup permet de défendre.",
+    "texte_en": "White threatens to attack the black king, now that the g-file is open. Only one move defends.",
     "fleches": [
      [
       "d3g3",
       "danger"
      ],
      [
-      "e5f7",
+      "e5g4",
+      "adversaire"
+     ],
+     [
+      "g4h6",
+      "adversaire"
+     ]
+    ]
+   },
+   "49": {
+    "joue": true,
+    "brut": "Le cavalier doit venir défendre. Pour le moment, notre roi est en sécurité. Mais l'attaque de l'adversaire arrive ! on va aussi avoir besoin de notre Dame pour défendre...",
+    "texte": "Le cavalier doit venir défendre. Pour le moment, le roi noir est en sécurité. Mais l'attaque blanche arrive, et Divya va aussi avoir besoin de sa dame pour défendre…",
+    "texte_en": "The knight has to come back to defend. For now, the black king is safe. But White's attack is coming, and Divya will need her queen to defend too…"
+   },
+   "50": {
+    "brut": "La dame blanche aimerait pouvoir capturer le pion h6, mais elle doit défendre d4.",
+    "texte": "La dame blanche aimerait prendre le pion h6, mais elle doit défendre d4.",
+    "texte_en": "The white queen would like to take the h6 pawn, but she has to defend d4.",
+    "fleches": [
+     [
+      "e3h6",
+      "danger"
+     ],
+     [
+      "d6d4",
+      "menace"
+     ],
+     [
+      "d4h4",
+      "menace"
+     ]
+    ]
+   },
+   "51": {
+    "joue": true,
+    "brut": "Du coup, je ne suis pas obligé de défendre h6. Je peux ramener ma dame",
+    "texte": "Du coup, Divya n'a pas besoin de défendre h6 : elle peut ramener sa dame sur la grande diagonale, vers le roi blanc.",
+    "texte_en": "So Divya doesn't need to defend h6: she can bring her queen to the long diagonal, towards the white king.",
+    "fleches": [
+     [
+      "b7h1",
+      "suite"
+     ]
+    ]
+   },
+   "52": {
+    "fleches": [
+     [
+      "c5d6",
       "danger"
      ]
-    ],
-    "texte_en": "White was threatening to attack the king along the g-file, which is now open. The knight comes back to defend. For now, the king is safe, but the attack is coming: the queen will have to help defend too…"
+    ]
    },
-   "55": {
-    "brut": "La dame était attaquée, il fallait la bouger.",
-    "texte": "La dame était attaquée : il fallait la déplacer.",
+   "54": {
+    "brut": "La dame est attaquée. Que faire ?",
+    "texte": "La dame est attaquée. Que faire ?",
+    "texte_en": "The queen is under attack. What now?",
     "fleches": [
      [
       "c6b7",
       "danger"
      ]
-    ],
-    "texte_en": "The queen was attacked: it had to move."
+    ]
+   },
+   "55": {
+    "brut": "J'ai choisi la case e7. c7 aurait pu convenir également, mais d'ici, je peux accéder à la colonne h ou à la colonne b plus tard.",
+    "texte": "Divya choisit la case e7. c7 convenait aussi, mais d'ici, la dame pourra aller plus tard sur la colonne h ou sur la colonne b.",
+    "texte_en": "Divya chooses e7. c7 was fine too, but from here the queen can later reach the h-file or the b-file.",
+    "fleches": [
+     [
+      "c6b7",
+      "danger"
+     ],
+     [
+      "e7h4",
+      "suite"
+     ],
+     [
+      "e7b4",
+      "suite"
+     ]
+    ]
+   },
+   "58": {
+    "brut": "Mon adversaire a peut-être eu peur que ma dame arrive près de son roi. Mais en poussant son pion, son roi est un peu affaibli.",
+    "texte": "Bibisara a peut-être eu peur que la dame noire arrive près de son roi. Mais en poussant ce pion, elle affaiblit un peu son roi.",
+    "texte_en": "Bibisara may have been afraid of the black queen coming near her king. But by pushing this pawn, she weakens her king a little.",
+    "fleches": [
+     [
+      "e7h4",
+      "suite"
+     ],
+     [
+      "g3h4",
+      "menace"
+     ]
+    ]
    },
    "65": {
     "joue": true,
-    "brut": "Dans les parties de championnes, on voit souvent des coups qui se répètent vers le 30ème coup. Ca nous sert à gagner un peu de temps (au coup n°41, on gagne un bonus temps).",
-    "texte": "Dans les parties de championnes, on voit souvent des coups qui se répètent vers le 30e coup. Cela fait gagner un peu de temps : au 41e coup, chaque joueuse reçoit un bonus de temps.",
-    "texte_en": "In games between champions, you often see moves being repeated around move 30. It saves a little time: on move 41, each player gets extra time on the clock."
+    "brut": "Dans les parties de championnes, on voit souvent des coups qui se répètent vers le 30ème coup. Ca nous sert à gagner un peu de temps (au coup n°41, on gagne un bonus temps). Ici, on a même répété la position une fois de trop. Mon adversaire ou moi-même aurions pu appeler l'arbitre pour conclure à une partie nulle.",
+    "texte": "Dans les parties de championnes, on voit souvent des coups répétés vers le 30e coup : ça permet de gagner un peu de temps à la pendule (au 41e coup, chaque joueuse reçoit du temps en plus). Ici, la position s'est même répétée une fois de trop : l'une des deux joueuses aurait pu demander la nulle à l'arbitre.",
+    "texte_en": "In top-level games, you often see moves repeated around move 30: it saves a little time on the clock (on move 41, each player gets extra time). Here the position was even repeated one time too many: either player could have asked the arbiter for a draw."
+   },
+   "75": {
+    "brut": "Je propose un échange de dames qui me permettrait de remettre mes pions en ordre.",
+    "texte": "Divya propose l'échange des dames, qui lui permettrait de remettre ses pions en ordre.",
+    "texte_en": "Divya offers a queen trade, which would let her put her pawns back in order."
    },
    "77": {
     "brut": "L'adversaire a refusé d'échanger les dames. Ca me permet de gagner le pion. Ici, c'est important de voir que notre dame contrôle la case d8, ça empêche la dame blanche de venir nous embêter.",
     "texte": "L'adversaire a refusé d'échanger les dames, ce qui permet à Divya de gagner un pion. Ici, il faut bien voir que la dame noire contrôle la case d8 : la dame blanche ne peut pas venir y semer le trouble.",
+    "texte_en": "The opponent refused to trade queens, which lets Divya win a pawn. Here, it's important to see that the black queen controls d8: the white queen can't come there and cause trouble.",
     "fleches": [
      [
       "d3d8",
@@ -548,24 +1513,50 @@
       "g5d8",
       "suite"
      ]
-    ],
-    "texte_en": "The opponent refused to trade queens, which lets Divya win a pawn. Here, it's important to see that the black queen controls d8: the white queen can't come there and cause trouble."
+    ]
+   },
+   "78": {
+    "brut": "Les blancs l'ont vu ! Comment défendre maintenant ?",
+    "texte": "Les Blancs l'ont vu ! Comment défendre maintenant ?",
+    "texte_en": "White has spotted it! How to defend now?",
+    "fleches": [
+     [
+      "g5d8",
+      "menace"
+     ]
+    ]
    },
    "79": {
     "brut": "Avec le dernier coup des blancs, notre dame ne controle plus la case d8 ! Les blancs menaçaient de faire échec et mat en un coup.",
     "texte": "Avec son dernier coup, les Blancs ont coupé la dame noire de la case d8 ! Ils menaçaient de faire échec et mat en un coup.",
+    "texte_en": "With their last move, White cut the black queen off from d8! They were threatening mate in one.",
     "fleches": [
      [
       "d3d8",
       "danger"
      ]
-    ],
-    "texte_en": "With their last move, White cut the black queen off from d8! They were threatening mate in one."
+    ]
+   },
+   "80": {
+    "brut": "Aïe aïe aïe ! Les blancs renforcent leur pression sur la colonne d. Ils menacent encore une fois de faire échec et mat en d8 en sacrifiant leur dame ! Est-ce que je peux défendre ?",
+    "texte": "Aïe aïe aïe ! Les Blancs renforcent leur pression sur la colonne d. Ils menacent encore une fois de faire échec et mat en d8, en sacrifiant leur dame ! Divya peut-elle se défendre ?",
+    "texte_en": "Uh-oh! White increases the pressure on the d-file. Once again they threaten checkmate on d8 by sacrificing the queen! Can Divya defend?",
+    "fleches": [
+     [
+      "c7",
+      "suite"
+     ],
+     [
+      "d3d8",
+      "danger"
+     ]
+    ]
    },
    "81": {
     "joue": true,
-    "brut": "Les blancs menacent encore une fois de faire échec et mat en d8 en sacrifiant leur dame ! il faut défendre en permettant à notre dame de revenir en g8.",
-    "texte": "Les Blancs menacent encore de faire mat en d8, en sacrifiant leur dame ! Pour se défendre, le roi libère la case g8, où la dame noire pourra revenir.",
+    "brut": "Défendre avec la tour était possible (en e8 ou en f8), mais le mieux est de faire de la place pour défendre avec la dame !",
+    "texte": "Défendre avec la tour était possible (en e8 ou en f8), mais le mieux est de faire de la place pour défendre avec la dame !",
+    "texte_en": "Defending with the rook was possible (on e8 or f8), but the best is to make room to defend with the queen!",
     "fleches": [
      [
       "d3d8",
@@ -583,19 +1574,37 @@
       "g5g8",
       "suite"
      ]
-    ],
-    "texte_en": "White is threatening mate on d8 again, by sacrificing the queen! To defend, the king frees g8, where the black queen can come back."
+    ]
    },
    "83": {
     "joue": false
    },
+   "84": {
+    "brut": "Au tour de mon adversaire de proposer un échange de dames. Est-ce que j'accepte ?",
+    "texte": "Au tour de Bibisara de proposer l'échange des dames. Divya va-t-elle accepter ?",
+    "texte_en": "Now it's Bibisara who offers a queen trade. Will Divya accept?"
+   },
+   "85": {
+    "brut": "Je pourrais. Mais sa tour en d2 serait très forte.",
+    "texte": "Elle pourrait. Mais la tour blanche serait alors très forte en d2.",
+    "texte_en": "She could. But the white rook would then be very strong on d2."
+   },
    "89": {
-    "joue": false
+    "joue": false,
+    "brut": "Je renforce mon attaque. Et j'ai une petite idée en tête. Est-ce que mon adversaire va la voir ?",
+    "texte": "Divya renforce son attaque. Et elle a une petite idée en tête. Bibisara va-t-elle la voir ?",
+    "texte_en": "Divya strengthens her attack. And she has a little idea in mind. Will Bibisara see it?"
+   },
+   "90": {
+    "brut": "Non, elle n'a pas vu ! Et toi ?",
+    "texte": "Non, elle ne l'a pas vue ! Et toi ?",
+    "texte_en": "No, she didn't see it! Did you?"
    },
    "91": {
     "joue": true,
     "brut": "Le pion g3 est cloué, il ne peut pas capturer ma dame. Je menace de prendre la tour au prochain coup.",
     "texte": "Le pion g3 est cloué : il ne peut pas prendre la dame. Et Divya menace de prendre la tour au coup suivant.",
+    "texte_en": "The g3 pawn is pinned: it can't take the queen. And Divya threatens to take the rook on the next move.",
     "fleches": [
      [
       "f4e3",
@@ -605,8 +1614,7 @@
       "g8g3",
       "menace"
      ]
-    ],
-    "texte_en": "The g3 pawn is pinned: it can't take the queen. And Divya threatens to take the rook on the next move."
+    ]
    }
   },
   "fin_brut": "Même si les blancs reviennent défendre avec la dame, je peux tout échanger en g3. la finale de pions avec 2 pions de plus est gagnante pour les noirs.",
@@ -1083,5 +2091,1218 @@
   "intro_brut": "Le 30 mai 2024 (lors de la 3e ronde de Norway Chess 2024), Praggnanandhaa a battu Magnus Carlsen en parties classiques pour la première fois de sa carrière, prenant ainsi la tête du tournoi. La partie s'est jouée sur une Défense sicilienne ouverte (variante Kahn) où le jeune grand-maître indien de 18 ans a exercé une pression positionnelle décisive.",
   "intro": "Le 30 mai 2024, à la 3e ronde du tournoi Norway Chess, Praggnanandhaa bat Magnus Carlsen en partie classique pour la première fois de sa carrière et prend la tête du tournoi. Sur une défense sicilienne (variante Kan), le jeune grand maître indien de 18 ans exerce une pression qui finit par être décisive.",
   "intro_en": "On 30 May 2024, in round 3 of Norway Chess, Praggnanandhaa beat Magnus Carlsen in a classical game for the first time in his career and took the lead in the tournament. In a Sicilian Defence (Kan Variation), the 18-year-old Indian grandmaster built up pressure that proved decisive."
+ },
+ "assaubayeva-uh44qw": {
+  "partie": {
+   "annee": 2026,
+   "blancs": "Zhu Jiner",
+   "champion": "assaubayeva",
+   "debut": "e4 c5 Nf3 Nc6 Bb5 d6 O-O Bd7 Re1 Nf6 h3 a6",
+   "noirs": "Bibisara Assaubayeva"
+  },
+  "moments": {
+   "35": {
+    "brut": "Le pion b3 était attaqué. Le fou vient le défendre en gagnant un tempo sur la dame (je force mon adversaire à la déplacer).",
+    "texte": "Le pion b3 était attaqué. Le fou vient le défendre en gagnant un tempo sur la dame : Zhu Jiner est obligée de la déplacer.",
+    "texte_en": "The b3 pawn was under attack. The bishop comes to defend it while gaining a tempo on the queen: Zhu Jiner has to move it.",
+    "fleches": [
+     [
+      "e3b3",
+      "danger"
+     ],
+     [
+      "c2d1",
+      "suite"
+     ],
+     [
+      "c2b3",
+      "suite"
+     ]
+    ]
+   },
+   "37": {
+    "brut": "J'ai maintenant une pièce lourde (tour ou dame) sur chaque colonne libre (où je n'ai pas de pion).",
+    "texte": "Bibisara a maintenant une pièce lourde (tour ou dame) sur chaque colonne où elle n'a pas de pion.",
+    "texte_en": "Bibisara now has a heavy piece (rook or queen) on every file where she has no pawn.",
+    "fleches": [
+     [
+      "g8g2",
+      "suite"
+     ],
+     [
+      "d8d4",
+      "suite"
+     ],
+     [
+      "c8c4",
+      "suite"
+     ]
+    ]
+   },
+   "39": {
+    "brut": "Mon cavalier était attaqué. Je le bouge sur la case la plus active. Les cases en rouge n'étaient pas accessibles. D'ici, j'attaque le pion c4, qui est le pion le plus faible de mon adversaire. Il est impossible à défendre, et tu vas voir que je vais finir par le gagner.",
+    "texte": "Le cavalier était attaqué : Bibisara le place sur la case la plus active (les cases en rouge n'étaient pas accessibles). De là, il attaque le pion c4, le pion le plus faible des Blancs. Impossible de le défendre : tu vas voir qu'elle va finir par le gagner.",
+    "texte_en": "The knight was under attack: Bibisara puts it on the most active square (the red squares weren't available). From there, it attacks the c4 pawn, White's weakest pawn. It can't be defended: you'll see that she ends up winning it.",
+    "fleches": [
+     [
+      "d5c6",
+      "danger"
+     ],
+     [
+      "b4",
+      "danger"
+     ],
+     [
+      "d4",
+      "danger"
+     ],
+     [
+      "e5",
+      "danger"
+     ],
+     [
+      "a7",
+      "suite"
+     ],
+     [
+      "b8",
+      "suite"
+     ],
+     [
+      "a5c4",
+      "menace"
+     ]
+    ]
+   },
+   "45": {
+    "joue": true,
+    "brut": "C'est une enfilade ! J'attaque la tour e3, et le cavalier qui est derrière !",
+    "texte": "C'est une enfilade ! Le fou attaque la tour e3, et le cavalier qui est derrière !",
+    "texte_en": "It's a skewer! The bishop attacks the rook on e3, and the knight behind it!",
+    "fleches": [
+     [
+      "h6e3",
+      "menace"
+     ],
+     [
+      "e3d2",
+      "menace"
+     ]
+    ]
+   },
+   "49": {
+    "joue": false
+   },
+   "53": {
+    "joue": true,
+    "brut": "Après toutes ces captures, j'ai maintenant deux pions de plus que mon adversaire.",
+    "texte": "Après toutes ces prises, Bibisara a deux pions de plus que son adversaire.",
+    "texte_en": "After all these captures, Bibisara is two pawns up.",
+    "fleches": [
+     [
+      "h5",
+      "suite"
+     ],
+     [
+      "f7",
+      "suite"
+     ],
+     [
+      "e7",
+      "suite"
+     ],
+     [
+      "b7",
+      "suite"
+     ],
+     [
+      "a6",
+      "suite"
+     ],
+     [
+      "b3",
+      "suite"
+     ],
+     [
+      "a3",
+      "adversaire"
+     ],
+     [
+      "d5",
+      "adversaire"
+     ],
+     [
+      "f2",
+      "adversaire"
+     ],
+     [
+      "g2",
+      "adversaire"
+     ]
+    ]
+   },
+   "57": {
+    "brut": "Ma dame, qui n'avait pas encore bougé pendant les 28 premiers coups de la partie, peut se développer sur une case très active ! Je mets de la pression sur le pion g2, avec des idées d'attaque rapide.",
+    "texte": "La dame noire, qui n'avait pas bougé pendant les 28 premiers coups, se développe sur une case très active ! Elle met la pression sur le pion g2, avec des idées d'attaque rapide.",
+    "texte_en": "The black queen, which hadn't moved in the first 28 moves, develops to a very active square! She puts pressure on the g2 pawn, with ideas of a quick attack.",
+    "fleches": [
+     [
+      "g5g2",
+      "menace"
+     ],
+     [
+      "c2e4",
+      "menace"
+     ],
+     [
+      "c4c2",
+      "menace"
+     ]
+    ]
+   },
+   "59": {
+    "brut": "Je menace maintenant de prendre en g2 en faisant échec et mat ! Comment mon adversaire va-t-elle pouvoir défendre ?",
+    "texte": "Bibisara menace maintenant de prendre en g2 avec échec et mat ! Comment Zhu Jiner va-t-elle se défendre ?",
+    "texte_en": "Bibisara now threatens to take on g2 with checkmate! How will Zhu Jiner defend?",
+    "fleches": [
+     [
+      "g5g2",
+      "menace"
+     ]
+    ]
+   },
+   "61": {
+    "brut": "Mon adversaire a joué f4 pour défendre le pion g2 avec sa dame, et attaquer ma dame en même temps. Mais j'avais une idée contre ça : je sacrifie ma tour en c1 !! Son roi est en échec, elle ne peut donc pas capturer ma dame avec son pion.\nEt si elle prend ma tour avec sa dame, sa dame ne défendra plus le pion g2, que je pourrai prendre en faisant échec et mat !",
+    "texte": "Zhu Jiner a joué f4 pour défendre le pion g2 avec sa dame et attaquer la dame noire en même temps. Mais Bibisara avait une idée contre ça : elle sacrifie sa tour en c1 !! Le roi blanc est en échec, donc le pion f4 ne peut pas prendre la dame. Et si la dame blanche prend la tour, elle ne défend plus le pion g2 : Dxg2 sera échec et mat !",
+    "texte_en": "Zhu Jiner played f4 to defend the g2 pawn with her queen and attack the black queen at the same time. But Bibisara had an idea against that: she sacrifices her rook on c1!! The white king is in check, so the f4 pawn can't take the queen. And if the white queen takes the rook, she no longer defends g2: Qxg2 will be checkmate!",
+    "fleches": [
+     [
+      "b2g2",
+      "adversaire"
+     ],
+     [
+      "b2c1",
+      "danger"
+     ],
+     [
+      "g5g2",
+      "menace"
+     ],
+     [
+      "f4g5",
+      "danger"
+     ]
+    ]
+   },
+   "63": {
+    "brut": "Je continue à attaquer son roi. Elle n'a qu'un seul coup possible dans la position : bloquer avec sa tour. Mais j'ai déjà mes coups suivants en tête 😈",
+    "texte": "Bibisara continue d'attaquer le roi. Zhu Jiner n'a qu'un seul coup possible : bloquer avec sa tour. Mais Bibisara a déjà les coups suivants en tête 😈",
+    "texte_en": "Bibisara keeps attacking the king. Zhu Jiner has only one possible move: block with her rook. But Bibisara already has the next moves in mind 😈",
+    "fleches": [
+     [
+      "e3h3",
+      "adversaire"
+     ]
+    ]
+   },
+   "71": {
+    "brut": "J'ai toujours mes 6 pions contre les 4 de mon adversaire. Ici, je décide de simplifier la position en échangeant les dames.\nIl faut toujours faire attention car nous entrons dans ce qu'on appelle \"une finale de fous de couleur opposée\". J'ai le fou de cases blanches et mon adversaire a le fou de cases noires. Ces finales aboutissent souvent à des matchs nuls, même avec un ou deux pions en plus. \nMais dans ce cas précis, je pense que je devrais pouvoir gagner facilement avec le \"trois contre un\" à l'aile dame.",
+    "texte": "Bibisara a toujours six pions contre quatre. Ici, elle décide de simplifier la position en échangeant les dames. Attention : c'est ce qu'on appelle une « finale de fous de couleurs opposées ». Bibisara a le fou des cases blanches, son adversaire celui des cases noires. Ces finales se terminent souvent par une nulle, même avec un ou deux pions de plus. Mais ici, le « trois contre un » à l'aile dame devrait permettre de gagner facilement.",
+    "texte_en": "Bibisara still has six pawns against four. Here she decides to simplify by trading queens. Careful: this is what we call an \"opposite-coloured bishops endgame\". Bibisara has the light-squared bishop, her opponent the dark-squared one. These endgames often end in a draw, even with one or two extra pawns. But here, the \"three against one\" on the queenside should win easily.",
+    "fleches": [
+     [
+      "b7",
+      "suite"
+     ],
+     [
+      "a6",
+      "suite"
+     ],
+     [
+      "b3",
+      "suite"
+     ],
+     [
+      "a3",
+      "adversaire"
+     ]
+    ]
+   },
+   "73": {
+    "brut": "Le roi blanc menaçait de venir capturer mon pion h. Maintenant, je contrôle les cases g3 et f3, j'empêche le roi de passer par là.",
+    "texte": "Le roi blanc menaçait de venir prendre le pion h. Maintenant, les cases g3 et f3 sont contrôlées (par le pion et par le fou) : le roi ne peut plus passer par là.",
+    "texte_en": "The white king was threatening to come and take the h-pawn. Now the g3 and f3 squares are covered (by the pawn and the bishop): the king can't get through.",
+    "fleches": [
+     [
+      "f2g3",
+      "danger"
+     ],
+     [
+      "g3h4",
+      "danger"
+     ],
+     [
+      "g3",
+      "suite"
+     ],
+     [
+      "f3",
+      "suite"
+     ]
+    ]
+   },
+   "79": {
+    "brut": "Je dois bien sûr défendre mon pion qui était attaqué.\nCette structure, avec un pion passé défendu par un fou, est très utile dans les finales. À partir de maintenant, son roi est condamné à garder le pion h jusqu'à la fin de la partie.",
+    "texte": "Bien sûr, Bibisara doit défendre son pion attaqué. Cette structure, avec un pion passé défendu par un fou, est très utile dans les finales : à partir de maintenant, le roi blanc est condamné à garder le pion h jusqu'à la fin de la partie.",
+    "texte_en": "Of course, Bibisara has to defend her attacked pawn. This structure, with a passed pawn defended by a bishop, is very useful in endgames: from now on, the white king is stuck guarding the h-pawn until the end of the game.",
+    "fleches": [
+     [
+      "h3",
+      "suite"
+     ],
+     [
+      "h2",
+      "danger"
+     ],
+     [
+      "g2",
+      "suite"
+     ]
+    ]
+   },
+   "85": {
+    "fleches": [
+     [
+      "b5b4",
+      "menace"
+     ],
+     [
+      "a4a3",
+      "menace"
+     ],
+     [
+      "a3b4",
+      "adversaire"
+     ],
+     [
+      "b3b2",
+      "menace"
+     ],
+     [
+      "b2b1",
+      "menace"
+     ]
+    ]
+   }
+  },
+  "fin_brut": "C'est un coup classique en finale. Je menace de sacrifier le pion b5 en b4. Et une fois qu'elle aura capturé le pion, je pourrai avancer mon pion a et mon pion b pour faire une dame.",
+  "fin": "C'est un coup classique en finale : Bibisara menace de sacrifier le pion b5 en b4. Une fois ce pion pris, elle pourra avancer ses pions a et b pour faire une dame.",
+  "fin_en": "A classic endgame move: Bibisara threatens to sacrifice the b5 pawn on b4. Once it has been taken, she can push her a- and b-pawns to make a queen."
+ },
+ "firouzja-1xxtsti": {
+  "partie": {
+   "annee": 2024,
+   "blancs": "Alireza Firouzja",
+   "champion": "firouzja",
+   "debut": "d4 d5 c4 c6 cxd5 cxd5 Bf4 Nf6 e3 Nc6 Bb5 Bd7",
+   "noirs": "Nodirbek Abdusattorov"
+  },
+  "moments": {
+   "2": {
+    "brut": "C'est l'ouverture \"gambit dame\".",
+    "texte": "C'est l'ouverture du « gambit dame ».",
+    "texte_en": "This is the Queen's Gambit."
+   },
+   "8": {
+    "brut": "L'ouverture se transpose dans une variante du système de Londres. C'est la même position qu'on peut obtenir par exemple après 1. d4 d5  ; 2. Ff4 c5 ; 3. e3 Cf6 ; 4. c3 cxd4 ; 5. cxd4",
+    "texte": "L'ouverture rejoint une variante du système de Londres : c'est la même position qu'après, par exemple, 1.d4 d5 2.Ff4 c5 3.e3 Cf6 4.c3 cxd4 5.cxd4.",
+    "texte_en": "The opening has transposed into a line of the London System: it's the same position as after, for example, 1.d4 d5 2.Bf4 c5 3.e3 Nf6 4.c3 cxd4 5.cxd4."
+   },
+   "13": {
+    "fleches": [
+     [
+      "a6b5",
+      "menace"
+     ]
+    ]
+   },
+   "18": {
+    "fleches": [
+     [
+      "h3g4",
+      "suite"
+     ],
+     [
+      "f6g4",
+      "danger"
+     ]
+    ]
+   },
+   "20": {
+    "brut": "Nos rois sont bien à l'abri. Nous entrons dans le milieu de jeu.",
+    "texte": "Les deux rois sont bien à l'abri : on entre dans le milieu de jeu.",
+    "texte_en": "Both kings are safe: we're entering the middlegame."
+   },
+   "21": {
+    "fleches": [
+     [
+      "b6b2",
+      "menace"
+     ]
+    ]
+   },
+   "22": {
+    "brut": "C'est une manière originale de défendre le pion b2 avec un piège. Si la dame capture, je peux maintenant jouer Ca4, et elle sera piégée ! Je contrôlerai toutes les cases coloriées, et elle n'aura aucun moyen de s'échapper !",
+    "texte": "Une façon originale de défendre le pion b2, avec un piège : si la dame le prend, Firouzja peut jouer Ca4, et elle sera piégée ! Il contrôlera toutes les cases coloriées : elle n'aura aucun moyen de s'échapper !",
+    "texte_en": "An original way to defend the b2 pawn, with a trap: if the queen takes it, Firouzja can play Na4 and she's trapped! He'll control all the coloured squares: she'll have no way out!",
+    "fleches": [
+     [
+      "b6b2",
+      "adversaire"
+     ],
+     [
+      "c3a4",
+      "menace"
+     ],
+     [
+      "b2",
+      "menace"
+     ],
+     [
+      "b3",
+      "menace"
+     ],
+     [
+      "b4",
+      "menace"
+     ],
+     [
+      "b5",
+      "menace"
+     ],
+     [
+      "b6",
+      "menace"
+     ],
+     [
+      "c3",
+      "menace"
+     ],
+     [
+      "a3",
+      "menace"
+     ],
+     [
+      "a2",
+      "menace"
+     ],
+     [
+      "a1",
+      "menace"
+     ],
+     [
+      "b1",
+      "menace"
+     ],
+     [
+      "c1",
+      "menace"
+     ],
+     [
+      "c2",
+      "menace"
+     ],
+     [
+      "d2",
+      "menace"
+     ],
+     [
+      "e2",
+      "menace"
+     ],
+     [
+      "d4",
+      "menace"
+     ]
+    ]
+   },
+   "23": {
+    "brut": "Zut, Nodirbek n'est pas tombé dans notre piège...",
+    "texte": "Zut, Nodirbek n'est pas tombé dans le piège…",
+    "texte_en": "Too bad, Nodirbek didn't fall into the trap…"
+   },
+   "28": {
+    "brut": "J'ai développé mes cavaliers et mes fous, mon roi est roqué. C'est souvent le bon moment pour sortir la dame et \"connecter les tours\". Ca veut dire qu'elles se défendent l'une l'autre sur la première rangée.",
+    "texte": "Firouzja a sorti ses cavaliers et ses fous, et son roi est roqué : c'est souvent le bon moment pour sortir la dame et « connecter les tours ». Ça veut dire qu'elles se défendent l'une l'autre sur la première rangée.",
+    "texte_en": "Firouzja has developed his knights and bishops, and his king has castled: it's often the right time to bring out the queen and \"connect the rooks\". That means they defend each other along the first rank.",
+    "fleches": [
+     [
+      "a4",
+      "suite"
+     ],
+     [
+      "e2",
+      "suite"
+     ],
+     [
+      "f3",
+      "suite"
+     ],
+     [
+      "f4",
+      "suite"
+     ],
+     [
+      "f1",
+      "suite"
+     ],
+     [
+      "g1",
+      "suite"
+     ],
+     [
+      "e1b1",
+      "suite"
+     ],
+     [
+      "b1e1",
+      "suite"
+     ]
+    ]
+   },
+   "29": {
+    "brut": "On dirait que son cavalier a trouvé un avant-poste sur un case centrale. De là, il est très fort, en contrôlant beaucoup de cases.",
+    "texte": "On dirait que le cavalier noir a trouvé un avant-poste sur une case centrale. De là, il est très fort : il contrôle beaucoup de cases.",
+    "texte_en": "It looks like the black knight has found an outpost on a central square. From there it's very strong: it controls lots of squares.",
+    "fleches": [
+     [
+      "e4f2",
+      "menace"
+     ],
+     [
+      "e4d2",
+      "menace"
+     ],
+     [
+      "e4c3",
+      "menace"
+     ],
+     [
+      "e4c5",
+      "menace"
+     ],
+     [
+      "e4d6",
+      "menace"
+     ],
+     [
+      "e4f6",
+      "menace"
+     ],
+     [
+      "e4g5",
+      "menace"
+     ],
+     [
+      "e4g3",
+      "menace"
+     ]
+    ]
+   },
+   "32": {
+    "brut": "Je me débarrasse de son cavalier très fort, au prix de ma paire de fous.",
+    "texte": "Firouzja se débarrasse de ce cavalier très fort, au prix de sa paire de fous.",
+    "texte_en": "Firouzja gets rid of that very strong knight, at the cost of his bishop pair."
+   },
+   "33": {
+    "brut": "Mon cavalier est attaqué. Où le déplacer ?",
+    "texte": "Le cavalier f3 est attaqué. Où le déplacer ?",
+    "texte_en": "The f3 knight is under attack. Where should it go?",
+    "fleches": [
+     [
+      "e4f3",
+      "menace"
+     ]
+    ]
+   },
+   "34": {
+    "brut": "La meilleure case pour lui est de revenir en d2 pour contre-attaquer le pion. Retiens cette manœuvre, elle est souvent utile lorsqu'un pion attaque un de tes cavaliers.",
+    "texte": "La meilleure case : revenir en d2 pour contre-attaquer le pion. Retiens cette manœuvre, elle est souvent utile quand un pion attaque un de tes cavaliers.",
+    "texte_en": "The best square: back to d2, to counter-attack the pawn. Remember this manoeuvre: it's often useful when a pawn attacks one of your knights.",
+    "fleches": [
+     [
+      "e4f3",
+      "danger"
+     ],
+     [
+      "f3d2",
+      "suite"
+     ],
+     [
+      "f4",
+      "suite"
+     ],
+     [
+      "d2e4",
+      "suite"
+     ]
+    ]
+   },
+   "38": {
+    "brut": "Et voilà ! Je peux maintenant capturer le pion e4 qui n'était pas défendu. J'aurais pu le prendre aussi avec l'autre cavalier. \nNote que mon pion b4 est attaqué trois fois et défendu seulement deux fois, mais j'ai une tactique pour défendre : Fd6.",
+    "texte": "Et voilà ! Firouzja peut maintenant prendre le pion e4, qui n'était pas défendu. Il aurait pu le prendre aussi avec l'autre cavalier. Note que le pion b4 est attaqué trois fois et défendu seulement deux fois, mais Firouzja a une tactique pour le défendre : Fd6.",
+    "texte_en": "There we go! Firouzja can now take the undefended e4 pawn. He could also have taken it with the other knight. Note that the b4 pawn is attacked three times and defended only twice, but Firouzja has a tactic to defend it: Bd6.",
+    "fleches": [
+     [
+      "a5b4",
+      "adversaire"
+     ],
+     [
+      "f4d6",
+      "adversaire"
+     ]
+    ]
+   },
+   "39": {
+    "brut": "On dirait que Nodirbek vient de faire sa première petite erreur. Comment en profiter ?",
+    "texte": "On dirait que Nodirbek vient de faire sa première petite erreur. Comment en profiter ?",
+    "texte_en": "It looks like Nodirbek has just made his first small mistake. How can White take advantage?"
+   },
+   "40": {
+    "brut": "Quelle magnifique case c5 pour mon cavalier ! De là, il attaque la tour, la dame et le fou. Cela oblige les noirs à échanger leur fou sur mon cavalier, ce qui me permettra d'avoir un pion passé en c5.",
+    "texte": "Quelle magnifique case pour le cavalier ! De c5, il attaque la tour, la dame et le fou. Les Noirs sont obligés d'échanger leur fou contre lui, et Firouzja aura un pion passé en c5.",
+    "texte_en": "What a great square for the knight! From c5 it attacks the rook, the queen and the bishop. Black has to trade the bishop for it, and Firouzja will get a passed pawn on c5.",
+    "fleches": [
+     [
+      "c5b7",
+      "menace"
+     ],
+     [
+      "c5a6",
+      "menace"
+     ],
+     [
+      "c5d7",
+      "menace"
+     ]
+    ]
+   },
+   "42": {
+    "brut": "Le pion c5 est un pion passé. Ca veut dire qu'aucun pion de l'adversaire ne pourra l'attaquer, et qu'il pourra peut-être un jour faire une promotion.",
+    "texte": "Le pion c5 est un pion passé : aucun pion adverse ne peut l'attaquer ni lui barrer la route, et il pourra peut-être un jour aller à la promotion.",
+    "texte_en": "The c5 pawn is a passed pawn: no enemy pawn can attack it or block its way, and one day it may reach promotion.",
+    "fleches": [
+     [
+      "c5",
+      "menace"
+     ],
+     [
+      "c5c6",
+      "suite"
+     ],
+     [
+      "c6c7",
+      "suite"
+     ],
+     [
+      "c7c8",
+      "suite"
+     ]
+    ]
+   },
+   "43": {
+    "brut": "Mon adversaire sacrifie un pion pour affaiblir ma position. C'était le meilleur coup dans cette position.",
+    "texte": "Nodirbek sacrifie un pion pour affaiblir la position blanche. C'était le meilleur coup dans cette position.",
+    "texte_en": "Nodirbek sacrifices a pawn to weaken White's position. It was the best move here."
+   },
+   "44": {
+    "brut": "Mais j'ai maintenant deux pions d'avance ! Sept contre cinq.",
+    "texte": "Mais Firouzja a maintenant deux pions d'avance ! Sept contre cinq.",
+    "texte_en": "But Firouzja is now two pawns up! Seven against five."
+   },
+   "45": {
+    "fleches": [
+     [
+      "e6b3",
+      "danger"
+     ]
+    ]
+   },
+   "49": {
+    "brut": "Bon coup de Nodirbek. Il menace d'ouvrir la colonne b et d'en prendre le contrôle avec sa batterie tour-dame.",
+    "texte": "Bon coup de Nodirbek : il menace d'ouvrir la colonne b et d'en prendre le contrôle avec sa batterie tour-dame.",
+    "texte_en": "Good move by Nodirbek: he threatens to open the b-file and take control of it with his rook-and-queen battery.",
+    "fleches": [
+     [
+      "b4a3",
+      "danger"
+     ]
+    ]
+   },
+   "50": {
+    "brut": "Je choisis de ne pas lui laisser le contrôle de la colonne, mais cela lui donne à lui aussi un pion passé.",
+    "texte": "Firouzja choisit de ne pas lui laisser la colonne, mais cela donne aux Noirs, eux aussi, un pion passé.",
+    "texte_en": "Firouzja chooses not to give him the file, but this gives Black a passed pawn too.",
+    "fleches": [
+     [
+      "b4",
+      "danger"
+     ],
+     [
+      "b4b3",
+      "danger"
+     ],
+     [
+      "b3b2",
+      "danger"
+     ],
+     [
+      "b2b1",
+      "danger"
+     ]
+    ]
+   },
+   "52": {
+    "joue": true,
+    "brut": "Au tour de mon second cavalier de trouver un bel avant-poste ! Un avant-poste, c'est une case dans le territoire de mon adversaire où ma pièce est défendue par un, ou même dans ce cas-ci, par deux de mes pions, et d'où elle ne pourra jamais être attaquée par un pion de mon adversaire.",
+    "texte": "Au tour du second cavalier de trouver un bel avant-poste ! Un avant-poste, c'est une case dans le camp adverse où la pièce est défendue par un pion (ici, même par deux), et d'où aucun pion adverse ne pourra jamais la chasser.",
+    "texte_en": "Now the second knight finds a nice outpost! An outpost is a square in the opponent's camp where the piece is defended by a pawn (here, even by two), and from which no enemy pawn can ever chase it away.",
+    "fleches": [
+     [
+      "c5d6",
+      "suite"
+     ],
+     [
+      "e5d6",
+      "suite"
+     ]
+    ]
+   },
+   "53": {
+    "fleches": [
+     [
+      "a7c5",
+      "danger"
+     ]
+    ]
+   },
+   "54": {
+    "brut": "Je défends le pion c5.",
+    "texte": "Firouzja défend le pion c5.",
+    "texte_en": "Firouzja defends the c5 pawn."
+   },
+   "56": {
+    "brut": "Le pion est défendu par mon cavalier. Ce coup ouvre les cases e3 ou d2 pour mon fou.",
+    "texte": "Le pion est défendu par le cavalier. Ce coup ouvre les cases e3 et d2 pour le fou.",
+    "texte_en": "The pawn is defended by the knight. This move opens the e3 and d2 squares for the bishop.",
+    "fleches": [
+     [
+      "d6e4",
+      "suite"
+     ],
+     [
+      "b4e4",
+      "danger"
+     ],
+     [
+      "f4e3",
+      "suite"
+     ],
+     [
+      "e3d2",
+      "suite"
+     ]
+    ]
+   },
+   "59": {
+    "brut": "Aïe, mon adversaire a trouvé une fourchette ! Vaut-il mieux décaler la tour et se retrouver avec des pions triplés sur la colonne e, ou sacrifier une qualité (ça veut dire donner une tour en échange d'un cavalier) ? Qu'en penses-tu ?",
+    "texte": "Aïe, Nodirbek a trouvé une fourchette ! Vaut-il mieux déplacer la tour et se retrouver avec des pions triplés sur la colonne e, ou sacrifier la qualité (c'est-à-dire donner une tour contre un cavalier) ? Qu'en penses-tu ?",
+    "texte_en": "Ouch, Nodirbek has found a fork! Is it better to move the rook and end up with tripled pawns on the e-file, or to give up the exchange (a rook for a knight)? What do you think?",
+    "fleches": [
+     [
+      "c2a1",
+      "danger"
+     ],
+     [
+      "c2e3",
+      "danger"
+     ]
+    ]
+   },
+   "60": {
+    "brut": "Oui ! C'est la meilleure option. Comme j'avais déjà deux pions d'avance, je vais avoir suffisamment de matériel en échange de la qualité.",
+    "texte": "Oui ! C'est la meilleure option. Avec déjà deux pions d'avance, Firouzja aura assez de matériel en échange de la qualité.",
+    "texte_en": "Yes! That's the best option. Already two pawns up, Firouzja will have enough material for the exchange."
+   },
+   "62": {
+    "brut": "Après les échanges, j'ai trois pions et un cavalier contre une tour. 6 points contre 5.",
+    "texte": "Après les échanges, Firouzja a trois pions et un cavalier contre une tour : 6 points contre 5.",
+    "texte_en": "After the trades, Firouzja has three pawns and a knight against a rook: 6 points against 5.",
+    "fleches": [
+     [
+      "e4",
+      "menace"
+     ],
+     [
+      "e5",
+      "menace"
+     ],
+     [
+      "c5",
+      "menace"
+     ],
+     [
+      "d6",
+      "menace"
+     ],
+     [
+      "b4",
+      "adversaire"
+     ]
+    ]
+   },
+   "63": {
+    "brut": "Mon adversaire serait-il en train de planifier un sacrifice ? Est-ce que je dois m'en inquiéter ?",
+    "texte": "Nodirbek préparerait-il un sacrifice ? Faut-il s'en inquiéter ?",
+    "texte_en": "Could Nodirbek be planning a sacrifice? Should White be worried?",
+    "fleches": [
+     [
+      "e6h3",
+      "danger"
+     ]
+    ]
+   },
+   "64": {
+    "fleches": [
+     [
+      "d2b4",
+      "menace"
+     ]
+    ]
+   },
+   "67": {
+    "brut": "Il sacrifie son fou ! Est-ce que j'ai bien calculé ma défense ? J'espère bien...",
+    "texte": "Il sacrifie son fou ! Firouzja a-t-il bien calculé sa défense ? Espérons-le…",
+    "texte_en": "He sacrifices his bishop! Has Firouzja calculated his defence correctly? Let's hope so…"
+   },
+   "69": {
+    "brut": "Alors, c'est quoi le meilleur coup pour défendre contre l'attaque de la dame ?",
+    "texte": "Alors, quel est le meilleur coup pour se défendre contre l'attaque de la dame ?",
+    "texte_en": "So, what's the best move to defend against the queen's attack?"
+   },
+   "70": {
+    "brut": "Oui ! Lorsqu'on a un avantage matériel, c'est souvent une bonne idée de proposer un échange de dames.",
+    "texte": "Oui ! Quand on a l'avantage matériel, c'est souvent une bonne idée de proposer l'échange des dames.",
+    "texte_en": "Yes! When you're ahead in material, offering a queen trade is often a good idea."
+   },
+   "71": {
+    "brut": "Échec ! Mon roi a 4 cases. Est-ce qu'une est meilleure que les autres ?",
+    "texte": "Échec ! Le roi blanc a quatre cases. L'une est-elle meilleure que les autres ?",
+    "texte_en": "Check! The white king has four squares. Is one better than the others?",
+    "fleches": [
+     [
+      "g4g1",
+      "danger"
+     ],
+     [
+      "g1h2",
+      "suite"
+     ],
+     [
+      "g1h1",
+      "suite"
+     ],
+     [
+      "g1f2",
+      "suite"
+     ],
+     [
+      "g1f1",
+      "suite"
+     ]
+    ]
+   },
+   "72": {
+    "brut": "Précis ! f1 convenait aussi, mais f2 est un peu mieux pour forcer l'échange de dames par après.",
+    "texte": "Précis ! f1 convenait aussi, mais f2 est un peu mieux pour forcer ensuite l'échange des dames.",
+    "texte_en": "Precise! f1 was fine too, but f2 is a little better for forcing the queen trade afterwards."
+   },
+   "74": {
+    "brut": "Avant de proposer à nouveau d'échanger les dames, je bloque le repli de la sienne. Et en même temps, je menace la fourchette en e7.",
+    "texte": "Avant de proposer à nouveau l'échange des dames, Firouzja bloque le repli de la dame noire. Et en même temps, il menace la fourchette en e7.",
+    "texte_en": "Before offering the queen trade again, Firouzja cuts off the black queen's retreat. At the same time, he threatens the fork on e7.",
+    "fleches": [
+     [
+      "g4d7",
+      "adversaire"
+     ],
+     [
+      "f5e7",
+      "menace"
+     ],
+     [
+      "c3f3",
+      "menace"
+     ]
+    ]
+   }
+  },
+  "fin_brut": "La menace de fourchette et la possibilité d'échanger les dames avec un avantage matériel pour moi, c'en est trop pour mon adversaire. Il abandonne.",
+  "fin": "La menace de fourchette, et la possibilité d'échanger les dames avec un avantage matériel : c'en est trop pour Nodirbek. Il abandonne.",
+  "fin_en": "The fork threat, plus the chance to trade queens with extra material: it's too much for Nodirbek. He resigns."
+ },
+ "sindarov-pwfqcf": {
+  "partie": {
+   "annee": 2026,
+   "blancs": "Javokhir Sindarov",
+   "champion": "sindarov",
+   "debut": "Nf3 d5 g3 Nf6 Bg2 c5 O-O g6 d3 Bg7 Nbd2 O-O",
+   "noirs": "Gukesh Dommaraju"
+  },
+  "moments": {
+   "2": {
+    "brut": "Mon choix d'ouverture surprend mon adversaire. D'habitude, je joue presque toujours e4 comme premier coup. Mais pour les championnats du monde, j'ai prévu quelques surprises.",
+    "texte": "Ce choix d'ouverture surprend Gukesh. D'habitude, Sindarov joue presque toujours e4 au premier coup. Mais pour le championnat du monde, il a préparé quelques surprises.",
+    "texte_en": "This choice of opening surprises Gukesh. Sindarov nearly always plays e4 on move one. But for the World Championship, he has prepared a few surprises."
+   },
+   "7": {
+    "brut": "Dans l'attaque est-indienne, 4... g6 n'est pas le coup le plus courant, mais je sais que Gukesh l'a déjà joué. Je suis prêt.",
+    "texte": "Dans l'attaque est-indienne, 4...g6 n'est pas le coup le plus courant, mais Sindarov sait que Gukesh l'a déjà joué : il est prêt.",
+    "texte_en": "In the King's Indian Attack, 4...g6 isn't the most common move, but Sindarov knows Gukesh has played it before: he's ready.",
+    "fleches": [
+     [
+      "d2d3",
+      "suite"
+     ],
+     [
+      "d2d4",
+      "suite"
+     ],
+     [
+      "c2c4",
+      "suite"
+     ]
+    ]
+   },
+   "18": {
+    "brut": "De2 sort mon adversaire de sa préparation. Il ne connaît pas ce coup. Il réfléchit presque 30 minutes à son coup suivant.",
+    "texte": "De2 fait sortir Gukesh de sa préparation : il ne connaît pas ce coup, et réfléchit presque 30 minutes avant de jouer.",
+    "texte_en": "Qe2 takes Gukesh out of his preparation: he doesn't know this move, and thinks for almost 30 minutes before replying."
+   },
+   "19": {
+    "brut": "tour colonne ouverte.",
+    "texte": "La tour noire s'installe sur la colonne ouverte.",
+    "texte_en": "The black rook takes the open file."
+   },
+   "20": {
+    "brut": "Ce coup libère la diagonale pour le fou qui aimerait pouvoir sortir en f4, et prépare la poussée du pion en e5.",
+    "texte": "Ce coup libère la diagonale du fou, qui aimerait sortir en f4, et prépare la poussée e5.",
+    "texte_en": "This move opens the diagonal for the bishop, which would like to come out to f4, and prepares the e5 push.",
+    "fleches": [
+     [
+      "c1f4",
+      "menace"
+     ],
+     [
+      "e4e5",
+      "menace"
+     ],
+     [
+      "c4e5",
+      "adversaire"
+     ]
+    ]
+   },
+   "21": {
+    "brut": "La menace est très claire. Est-ce que je dois bouger mon cavalier tout de suite ?",
+    "texte": "La menace est très claire. Sindarov doit-il déplacer son cavalier tout de suite ?",
+    "texte_en": "The threat is very clear. Does Sindarov have to move his knight straight away?",
+    "fleches": [
+     [
+      "b5c4",
+      "danger"
+     ]
+    ]
+   },
+   "22": {
+    "brut": "Le meilleur coup ici est de contre-attaquer la dame. Je développe mon fou en gagnant un tempo. Dans le début de partie, c'est précieux.",
+    "texte": "Le meilleur coup ici : contre-attaquer la dame. Sindarov développe son fou en gagnant un tempo. En début de partie, c'est précieux.",
+    "texte_en": "The best move here: counter-attack the queen. Sindarov develops his bishop while gaining a tempo. In the opening, that's precious.",
+    "fleches": [
+     [
+      "f4c7",
+      "menace"
+     ]
+    ]
+   },
+   "23": {
+    "brut": "Maintenant que j'ai gagné un tempo, je dois bouger mon cavalier... à moins que...",
+    "texte": "Maintenant que le tempo est gagné, il faut déplacer le cavalier… à moins que…",
+    "texte_en": "Now that the tempo is gained, the knight has to move… unless…"
+   },
+   "24": {
+    "joue": true,
+    "brut": "Je ne suis pas obligé de bouger, je peux encore contre-attaquer. S'il prend mon cavalier, je prends le sien. Après les échanges, il se retrouvera avec un pion isolé en c5. Mon pion b2 est empoisonné, la dame ne peut pas le capturer.",
+    "texte": "Sindarov n'est pas obligé de bouger : il peut encore contre-attaquer. Si Gukesh prend le cavalier, il prend le sien. Après les échanges, les Noirs auront un pion isolé en c5. Et le pion b2 est empoisonné : la dame noire ne peut pas le prendre.",
+    "texte_en": "Sindarov doesn't have to move: he can counter-attack again. If Gukesh takes the knight, he takes his. After the trades, Black will have an isolated pawn on c5. And the b2 pawn is poisoned: the black queen can't take it.",
+    "fleches": [
+     [
+      "b5c4",
+      "adversaire"
+     ],
+     [
+      "e5f6",
+      "suite"
+     ],
+     [
+      "g7f6",
+      "adversaire"
+     ],
+     [
+      "e2c4",
+      "suite"
+     ]
+    ]
+   },
+   "25": {
+    "brut": "Mon adversaire a pris encore 30 minutes pour ce coup. J'ai maintenant une belle avance à la pendule. Maintenant que j'ai gagné deux tempo, je dois bouger mon cavalier. à moins que...",
+    "texte": "Gukesh a encore pris 30 minutes pour ce coup : Sindarov a maintenant une belle avance à la pendule. Après avoir gagné deux tempos, il doit déplacer son cavalier… à moins que…",
+    "texte_en": "Gukesh took another 30 minutes for this move: Sindarov now has a big lead on the clock. Having gained two tempi, he has to move his knight… unless…"
+   },
+   "26": {
+    "brut": "Non, là je ne pouvais plus contre-attaquer. Repli ! Je n'ai pas trop peur de Cxf4 , gxf4. Mes pions seront doublés, mais j'ai suffisamment de pièces autour de mon roi pour le défendre.",
+    "texte": "Non, cette fois, impossible de contre-attaquer. Repli ! Sindarov n'a pas trop peur de Cxf4 gxf4 : ses pions seront doublés, mais il a assez de pièces autour de son roi pour le défendre.",
+    "texte_en": "No, this time there's no counter-attack. Retreat! Sindarov isn't too worried about Nxf4 gxf4: his pawns will be doubled, but he has enough pieces around his king to defend it.",
+    "fleches": [
+     [
+      "d5f4",
+      "adversaire"
+     ],
+     [
+      "g3f4",
+      "adversaire"
+     ]
+    ]
+   },
+   "31": {
+    "brut": "Mon pion est attaqué. Comment le défendre ?",
+    "texte": "Le pion f4 est attaqué. Comment le défendre ?",
+    "texte_en": "The f4 pawn is under attack. How can it be defended?",
+    "fleches": [
+     [
+      "h6f4",
+      "danger"
+     ]
+    ]
+   },
+   "32": {
+    "joue": true,
+    "brut": "Parfois, pour défendre une pièce, on peut en interposer une autre. Ici, si on échange les pièces, mon pion sera de retour sur la colonne g, et je pourrai le défendre avec f4 ou même f4.",
+    "texte": "Parfois, pour défendre une pièce, on peut en placer une autre devant. Ici, après l'échange, le pion reviendra sur la colonne g, et Sindarov pourra le défendre avec h4, ou même f4.",
+    "texte_en": "Sometimes, to defend a piece, you can put another one in the way. Here, after the trade, the pawn goes back to the g-file, and Sindarov can defend it with h4, or even f4.",
+    "fleches": [
+     [
+      "h6g5",
+      "adversaire"
+     ],
+     [
+      "f4g5",
+      "suite"
+     ],
+     [
+      "h2h4",
+      "suite"
+     ],
+     [
+      "f2f4",
+      "suite"
+     ]
+    ]
+   },
+   "35": {
+    "brut": "Pendant un bon moment, nos tours se regardent sur la seule colonne ouverte du jeu. Aucun de nous n'a intérêt à capturer en premier. La position est assez égale. Tous les coups qui vont suivre sont des légères améliorations de la position, qui ne changent pas grand chose à la dynamique de jeu.",
+    "texte": "Pendant un bon moment, les tours se font face sur la seule colonne ouverte. Aucun des deux joueurs n'a intérêt à prendre en premier : la position est assez égale. Les coups qui suivent sont de petites améliorations, qui ne changent pas grand-chose à la partie.",
+    "texte_en": "For quite a while, the rooks face each other on the only open file. Neither player wants to capture first: the position is fairly equal. The next moves are small improvements that don't change much.",
+    "fleches": [
+     [
+      "d8d1",
+      "adversaire"
+     ],
+     [
+      "d1d8",
+      "suite"
+     ]
+    ]
+   },
+   "48": {
+    "brut": "Ce coup semble fermer la position. Mais il sera bien utile plus tard !",
+    "texte": "Ce coup semble fermer la position. Mais il sera bien utile plus tard !",
+    "texte_en": "This move seems to close the position. But it will be very useful later!"
+   },
+   "55": {
+    "brut": "L'adversaire menace de doubles ses tours sur la colonne d.",
+    "texte": "Gukesh menace de doubler ses tours sur la colonne d.",
+    "texte_en": "Gukesh threatens to double his rooks on the d-file.",
+    "fleches": [
+     [
+      "c8d8",
+      "danger"
+     ]
+    ]
+   },
+   "56": {
+    "brut": "Je préfère ne prendre aucun risque et éliminer directement la menace.",
+    "texte": "Sindarov préfère ne prendre aucun risque et éliminer tout de suite la menace.",
+    "texte_en": "Sindarov prefers not to take any risk and removes the threat at once."
+   },
+   "61": {
+    "brut": "Mon adversaire me propose d'échanger les dames. Est-ce que j'accepte ?",
+    "texte": "Gukesh propose d'échanger les dames. Sindarov doit-il accepter ?",
+    "texte_en": "Gukesh offers a queen trade. Should Sindarov accept?"
+   },
+   "62": {
+    "brut": "En vrai, je n'ai pas le choix. La dame noire attaquait aussi les pions b2 et g5.",
+    "texte": "En fait, il n'a pas le choix : la dame noire attaquait aussi les pions b2 et g5.",
+    "texte_en": "In fact, he has no choice: the black queen was also attacking the b2 and g5 pawns."
+   },
+   "63": {
+    "brut": "La tour menace mon pion faible en b2. Comment défendre ?",
+    "texte": "La tour menace le pion faible b2. Comment le défendre ?",
+    "texte_en": "The rook threatens the weak b2 pawn. How can it be defended?",
+    "fleches": [
+     [
+      "d2",
+      "suite"
+     ],
+     [
+      "d2b2",
+      "danger"
+     ]
+    ]
+   },
+   "64": {
+    "brut": "Tu l'as compris, le thème de cette partie c'est \"on ne défend pas, on contre-attaque !\". axb5!",
+    "texte": "Tu l'as compris, le thème de cette partie, c'est « on ne défend pas, on contre-attaque ! ». axb5 !",
+    "texte_en": "You've got it: the theme of this game is \"don't defend, counter-attack!\". axb5!"
+   },
+   "65": {
+    "brut": "La menace est toujours la même. Est-ce que je défends ?",
+    "texte": "La menace est toujours la même. Sindarov va-t-il défendre ?",
+    "texte_en": "The threat is still the same. Will Sindarov defend?",
+    "fleches": [
+     [
+      "d2b2",
+      "danger"
+     ]
+    ]
+   },
+   "66": {
+    "brut": "Évidemment que non ! Je contre-attaque !",
+    "texte": "Bien sûr que non ! Il contre-attaque !",
+    "texte_en": "Of course not! He counter-attacks!"
+   },
+   "67": {
+    "brut": "C'est maintenant qu'il faut bien calculer...",
+    "texte": "C'est maintenant qu'il faut bien calculer…",
+    "texte_en": "This is the moment to calculate carefully…"
+   },
+   "68": {
+    "joue": true,
+    "brut": "J'abandonne mon pion b2. Mon adversaire peut le prendre, et même faire une dame avant moi ! Mais je ferai une dame avec échec et mat !",
+    "texte": "Sindarov abandonne son pion b2. Gukesh peut le prendre, et même faire une dame avant lui ! Mais Sindarov, lui, fera une dame avec échec et mat !",
+    "texte_en": "Sindarov gives up his b2 pawn. Gukesh can take it, and even queen first! But Sindarov will make a queen with checkmate!"
+   },
+   "69": {
+    "brut": "Si je n'échange pas ma tour maintenant, elle risque peut-être de se faire enfermer. Tu en penses quoi ?",
+    "texte": "Si Sindarov n'échange pas sa tour maintenant, elle risque de se faire enfermer. Tu en penses quoi ?",
+    "texte_en": "If Sindarov doesn't trade his rook now, it might get trapped. What do you think?"
+   },
+   "70": {
+    "joue": false,
+    "brut": "On n'a pas fait tout ce chemin pour une partie nulle ! On prend le pion !",
+    "texte": "On n'a pas fait tout ce chemin pour une partie nulle ! Sindarov prend le pion !",
+    "texte_en": "We didn't come all this way for a draw! Sindarov takes the pawn!"
+   },
+   "75": {
+    "brut": "Maintenant, ma tour est coincée... Et si j'avance mon pion h, elle sera capturée. Comment se sortir de là ?",
+    "texte": "Maintenant, la tour blanche est coincée… Et si le pion h avance, elle sera prise. Comment s'en sortir ?",
+    "texte_en": "Now the white rook is stuck… And if the h-pawn moves forward, it will be taken. How to get out of this?"
+   },
+   "76": {
+    "brut": "Oui ! En sacrifiant le pion f !",
+    "texte": "Oui ! En sacrifiant le pion f !",
+    "texte_en": "Yes! By sacrificing the f-pawn!"
+   },
+   "80": {
+    "brut": "Maintenant, ma tour a retrouvé de la mobilité. Et elle menace le pion e.",
+    "texte": "La tour a retrouvé sa liberté, et elle menace le pion e.",
+    "texte_en": "The rook is free again, and it threatens the e-pawn.",
+    "fleches": [
+     [
+      "g6e6",
+      "menace"
+     ],
+     [
+      "g6",
+      "menace"
+     ]
+    ]
+   },
+   "81": {
+    "brut": "Le roi défend et attaque ma tour.",
+    "texte": "Le roi défend le pion et attaque la tour.",
+    "texte_en": "The king defends the pawn and attacks the rook.",
+    "fleches": [
+     [
+      "f7e6",
+      "suite"
+     ],
+     [
+      "f7g6",
+      "danger"
+     ]
+    ]
+   },
+   "82": {
+    "brut": "En f6 elle est bien. En g7, ça marchait aussi, mais c'était un peu moins direct. Ici, si le roi va en e7, je peux pousser le pion h, puis ramener mon roi tranquillement.",
+    "texte": "En f6, la tour est bien placée. En g7, ça marchait aussi, mais c'était un peu moins direct. Ici, si le roi va en e7, Sindarov peut pousser le pion h, puis ramener tranquillement son roi.",
+    "texte_en": "On f6 the rook is well placed. Rg7 also worked, but it was a bit less direct. Here, if the king goes to e7, Sindarov can push the h-pawn, then calmly bring his king over."
+   },
+   "85": {
+    "brut": "J'ai maintenant un pion d'avance, mais mon adversaire va le récupérer.",
+    "texte": "Sindarov a maintenant un pion d'avance, mais Gukesh va le récupérer.",
+    "texte_en": "Sindarov is now a pawn up, but Gukesh will win it back."
+   },
+   "89": {
+    "brut": "Les noirs ont récupéré le pion, mais les miens sont trop près de la promotion...",
+    "texte": "Les Noirs ont récupéré le pion, mais les pions blancs sont trop près de la promotion…",
+    "texte_en": "Black has won the pawn back, but the white pawns are too close to promotion…"
+   },
+   "92": {
+    "brut": "Ce coup signe la fin de la partie. Il n'y a plus de possiblité pour les noirs de stopper l'avancée de mes pions.",
+    "texte": "Ce coup signe la fin de la partie : les Noirs ne peuvent plus arrêter les pions blancs.",
+    "texte_en": "This move decides the game: Black can no longer stop the white pawns.",
+    "fleches": [
+     [
+      "g7f7",
+      "menace"
+     ],
+     [
+      "f7f8",
+      "menace"
+     ],
+     [
+      "e7e8",
+      "menace"
+     ]
+    ]
+   }
+  },
+  "fin_brut": "Peu importe ce que font les noirs, j'ai Tf7, puis Tf8+ pour préparer la poussée du pion e. Le pion e va faire une dame, et les Noirs devront sacrifier leur tour contre la dame. La tour blanche achèvera le travail.",
+  "fin": "Quoi que fassent les Noirs, Sindarov jouera Tf7 puis Tf8+ pour préparer la poussée du pion e. Le pion e va faire une dame, et les Noirs devront sacrifier leur tour contre elle. La tour blanche finira le travail.",
+  "fin_en": "Whatever Black does, Sindarov will play Rf7 then Rf8+ to prepare the e-pawn's advance. The e-pawn will queen, and Black will have to give up the rook for it. The white rook will finish the job.",
+  "intro_brut": "C'est la cinquième partie du championnat du monde entre Sindarov et Gukesh. Les 4 premières parties se sont soldées par des nulles. Le score est de 2-2. Qui sera le premier à prendre un avantage ?",
+  "intro": "C'est la cinquième partie du championnat du monde entre Sindarov et Gukesh. Les quatre premières se sont terminées par des nulles : le score est de 2-2. Qui sera le premier à prendre l'avantage ?",
+  "intro_en": "This is game five of the World Championship match between Sindarov and Gukesh. The first four games were drawn: the score is 2-2. Who will be the first to take the lead?"
  }
 }
