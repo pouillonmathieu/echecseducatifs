@@ -804,7 +804,8 @@
       "e3d1",
       "suite"
      ]
-    ]
+    ],
+    "joue": true
    }
   },
   "fin_brut": "Avec l'aide du roi, le cavalier va pouvoir prendre le pion e3 au prochain coup, et est prêt à se sacrifier contre le pion d si il fait une promotion. Les pions blancs peuvent tranquillement avancer vers la promotion.",
@@ -1722,12 +1723,14 @@
       "e3g3",
       "menace"
      ]
-    ]
+    ],
+    "joue": true
    },
    "70": {
     "brut": "Lorsqu'il n'y a plus de tour sur la première rangée, c'est souvent une bonne idée de mettre son roi à l'abri.",
     "texte": "Quand il n'y a plus de tour sur la première rangée, c'est souvent une bonne idée de mettre son roi à l'abri.",
-    "texte_en": "When there's no rook left on the back rank, it's often a good idea to tuck your king away to safety."
+    "texte_en": "When there's no rook left on the back rank, it's often a good idea to tuck your king away to safety.",
+    "joue": true
    },
    "76": {
     "fleches": [
@@ -1735,7 +1738,8 @@
       "f5h7",
       "menace"
      ]
-    ]
+    ],
+    "joue": true
    },
    "82": {
     "joue": true,
@@ -2031,12 +2035,14 @@
       "f8g7",
       "adversaire"
      ]
-    ]
+    ],
+    "joue": true
    },
    "66": {
     "brut": "Ma tour arrive sur la 7eme rangée. Les tours sur la 7eme rangée sont extrêmement puissantes.",
     "texte": "La tour arrive sur la 7e rangée : une tour sur la 7e rangée est extrêmement puissante.",
-    "texte_en": "The rook reaches the 7th rank: a rook on the 7th rank is extremely powerful."
+    "texte_en": "The rook reaches the 7th rank: a rook on the 7th rank is extremely powerful.",
+    "joue": true
    },
    "68": {
     "brut": "Je pouvais simplement recapturer le pion, mais ce que je veux, c'est attaquer son roi. Mon idée, c'est de le mater en amenant ma dame en f7. Mais je ne peux pas jouer Db3 directement, car ça laisserait Magnus jouer Dc1+ avec une séquence semblable à ce qu'on a vu juste avant. Rh2! est le seul coup qui me permet de garder mes menaces.",
@@ -2082,7 +2088,8 @@
       "g8g7",
       "adversaire"
      ]
-    ]
+    ],
+    "joue": true
    }
   },
   "fin_brut": "Je menace Db8# si Magnus ne fait rien pour défendre. Les rares coups qu'il peut essayer pour défendre ne fonctionnent pas : mes menaces sont trop nombreuses.",

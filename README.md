@@ -309,7 +309,8 @@ commentaires : on rejoue les parties de « Joue le coup », on choisit les coups
 l'explication de chaque coup (avec des flèches), la raison de l'abandon et une introduction. Les commentaires sont
 enregistrés dans la base de l'artefact, puis repris (style seulement) dans `outils/commentaires-coach.json`
 (le texte d'origine est gardé à côté) et intégrés aux données du jeu par `outils/parties-champions.js` : ils
-remplacent l'explication automatique, avec leurs flèches et leurs cases colorées, et décident des coups que l'enfant doit trouver. Un coup
+remplacent l'explication automatique, avec leurs flèches et leurs cases colorées, et décident des coups que l'enfant doit trouver (comme dans l'atelier : un coup coché « à jouer » est à trouver,
+un coup décoché ne l'est plus, sans choix on garde le choix automatique ; un coup de l'adversaire ne l'est jamais). Un coup
 commenté mais pas « à jouer » est joué tout seul, puis la partie s'arrête pour montrer le commentaire. On peut aussi
 commenter les **coups de l'adversaire** (texte et flèches, sans interrupteur « à trouver ») : juste avant un coup à
 trouver, le commentaire reste affiché (« Le mot du coach », avec ses flèches) pendant que l'enfant cherche, même après

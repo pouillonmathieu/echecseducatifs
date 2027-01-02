@@ -369,14 +369,17 @@ for (const bloc of texte.split(/\n(?=\[White )/)) {
   const uci = [];
   for (const san of coups) { const m = j.move(san); uci.push(m.from + m.to + (m.promotion || '')); }
   let moments = choisirMoments(coups, champion, ANALYSE[numero]);
-  // les choix du coach : un coup commenté (ou coché) devient un moment, un coup décoché n'en est plus un
+  // les choix du coach, comme dans l'atelier : un coup coché devient un moment, un coup décoché n'en est plus un ;
+  // sans choix, on garde le choix automatique (un coup seulement commenté est joué tout seul, avec « Suivant »).
+  // Les coups de l'adversaire ne sont jamais à trouver : leur commentaire seul est repris (co).
   const cleCh = CHAMPIONS[vainqueur] || 'autres';
   const coach = COACH[`${cleCh}-${empreinte(coups.join(' '))}`];
   if (coach) {
     const ici = new Set(moments.map(m => m.i));
     for (const [k, v] of Object.entries(coach.moments || {})) {
       const i = +k;
-      const veut = v.joue !== undefined ? v.joue : ici.has(i) || !!(v.texte || (v.fleches && v.fleches.length));
+      if ((i % 2 === 0 ? 'w' : 'b') !== champion) continue;
+      const veut = v.joue !== undefined ? v.joue : ici.has(i);
       if (!veut) moments = moments.filter(m => m.i !== i);
       else if (!ici.has(i)) {
         const q = new Chess();
